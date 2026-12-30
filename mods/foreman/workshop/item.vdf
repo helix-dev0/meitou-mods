@@ -1,0 +1,7 @@
+"workshopitem"
+{
+	"appid"		"233860"
+	"publishedfileid"		"3865450097"
+	"visibility"		"3"
+	"changenote"		"0.3.0: Optimize is now a switch that looks again every game hour. Haulers wait for a load worth the walk, stations that are stuck or not needed no longer hold people, and you choose person by person who may leave the walls. The Item Furnace is filled before it is lit, and poor clothing burns with the body. When someone has nothing to do, a short line says why. The Base button now sits above the Floor and speed buttons, always in view. The server and every player need the same version"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "helix.foreman",
+  "version": "0.3.0",
+  "apiVersion": 9,
+  "assemblies": ["Foreman.dll"],
+  "entry": "Foreman.ForemanMod",
+  "gameVersion": ">=0.53.0"
+}
