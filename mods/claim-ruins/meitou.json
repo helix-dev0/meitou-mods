@@ -1,0 +1,8 @@
+{
+  "id": "helix.claim-ruins",
+  "version": "0.2.4",
+  "apiVersion": 2,
+  "assemblies": ["ClaimRuins.dll"],
+  "entry": "ClaimRuins.ClaimRuinsMod",
+  "gameVersion": ">=0.56.0"
+}

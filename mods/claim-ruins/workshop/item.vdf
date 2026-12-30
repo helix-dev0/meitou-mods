@@ -1,0 +1,7 @@
+"workshopitem"
+{
+	"appid"		"233860"
+	"publishedfileid"		"3862733310"
+	"visibility"		"0"
+	"changenote"		"0.2.4: a ruin given back with unclaimruin stays given back after a restart. Needs Meitou 0.56 or later"
+}

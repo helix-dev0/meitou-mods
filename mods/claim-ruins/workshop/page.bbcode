@@ -1,0 +1,48 @@
+[MeitouClient] Claim Ruins - Make an Abandoned Ruin Your Outpost
+[b]Move into a ruin instead of building beside it.[/b] Click a building in an abandoned ruin, press Claim, and the whole place is your clan's, walls and gate included.
+
+[h2]How it works[/h2]
+[olist]
+[*]Bring a character to a ruin where nobody lives any more.
+[*]Click any building in it and press [b]Claim[/b]. It is free, and any player can do it.
+[*]Repair the ruined buildings and the gate with Build and materials.
+[/olist]
+If a ruin can't be claimed, a message says why. Passers-by count as somebody living there, so wait until they are gone or make them go.
+
+[h2]What you get[/h2]
+[list]
+[*]Every building in the ruin belongs to your clan
+[*]You can build on the open ground inside it, as at your own outpost. Other clans can't.
+[*]Claims and repairs are saved with the world
+[*][b]Raids can target it[/b], like any outpost
+[/list]
+
+[h2]For server admins[/h2]
+On the server console or by RCON, to undo a claim or claim for somebody else:
+[list]
+[*][b]claimruin <town> --list[/b]: the buildings, their owner and state. Changes nothing.
+[*][b]claimruin <town> <player or clan>[/b]: gives the ruin to that clan. Add --force if somebody lives in it.
+[*][b]unclaimruin <town>[/b]: gives it back to its old faction. What was repaired is a ruin again.
+[/list]
+Put a name with spaces in quotes, or use the town's number from the towns command.
+
+[h2]Requirements[/h2]
+[list]
+[*][b][url=https://github.com/VlcekM/MeitouClient]Meitou[/url] 0.56.0 or newer.[/b] This is a code mod for Meitou, the open-source rebuild of Kenshi's engine. It does nothing in the original game.
+[*][b]Multiplayer:[/b] the server and every player need it, in the same version.
+[/list]
+
+[h2]Before you remove the mod[/h2]
+Run unclaimruin on every claimed ruin first. Otherwise the walls and whatever wasn't repaired go back to the old faction, while your clan keeps the buildings it repaired.
+
+[h2]Problems?[/h2]
+Leave a comment with your Meitou version, what you did and what happened. Lines from Meitou's log.txt that name the mod help a lot. Meitou changes often: if something breaks right after a Meitou update, please say so.
+
+[h2]More of my Meitou mods[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3864080917]Wallwright[/url]: level, curved and joined walls
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3861778571]Party[/url]: your clanmates on the HUD, and who controls which squad
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3864053668]Shared Dialogue[/url]: the whole clan sees a conversation
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3861764507]Clan Pause[/url]: any player can pause a Clans server
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3864085219]Caravan Radio[/url]: the same music for everyone on the server
+[/list]
