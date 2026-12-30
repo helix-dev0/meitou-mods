@@ -15,6 +15,8 @@ A movable window for a clan on a Meitou server: who is online, how their charact
 - **The squad bar shows only the squads you control:** yours and the shared ones. "Squad bar: also show clanmates' private squads" in the mod's
   settings brings the others back.
 - **The clan's owner obeys the lists too.** Without the mod, Meitou lets the owner control every squad. An owner-only squad stays the owner's.
+  An owner who steps back from a squad in Meitou's own Squads tab (0.57.0 and newer) shows as off in the settings; a clanmate gives it back with their tick
+  or Shared.
 
 In the Meitou interface it is a dock of the HUD: it takes your theme, scale and bar colours, and Meitou's HUD editor moves, scales and hides it. In the
 classic interface it is a Kenshi window, with the squad settings folded away at its bottom.

@@ -53,8 +53,12 @@ sealed class PartySystem(string mod) : IWorldReady, ISnapshotSource
         // An empty list is an owner-only squad, and one naming nobody of the clan falls back to the owner: name them before adding to it.
         var now = faction.Roles.ControllersOf(squad.Id)?.Where(members.Contains).ToList();
         if (now is { Count: 0 } && faction.Roles.Owner is { } owner) now.Add(owner);
+        // An owner who stepped back in Meitou's own Squads tab controls nothing whatever the list says, until they or a clanmate undo it.
+        bool steppedBack = ControlLists.OwnerSteppedBack(faction.Roles, squad.Id);
+        bool ownerBack = steppedBack && other?.MemberKey == faction.Roles.Owner;
 
         List<string>? next;
+        bool listAlone = ownerBack || command.Access is Access.Private or Access.Shared;
         string said;
         switch (command.Access)
         {
@@ -64,10 +68,10 @@ sealed class PartySystem(string mod) : IWorldReady, ISnapshotSource
             case Access.Shared:
                 (next, said) = (null, $"{seat.Name} shared {squad.Name} with the clan.");
                 break;
-            case Access.Allow when other is not null && now is not null && !now.Contains(other.MemberKey):
-                (next, said) = ([.. now, other.MemberKey], $"{seat.Name} let {other.Name} control {squad.Name}.");
+            case Access.Allow when other is not null && (ownerBack || now is not null && !now.Contains(other.MemberKey)):
+                (next, said) = (now is null || now.Contains(other.MemberKey) ? now : [.. now, other.MemberKey], $"{seat.Name} let {other.Name} control {squad.Name}.");
                 break;
-            case Access.Deny when other is not null && (now ?? [.. members]).Contains(other.MemberKey):
+            case Access.Deny when other is not null && !ownerBack && (now ?? [.. members]).Contains(other.MemberKey):
                 next = [.. (now ?? [.. members]).Where(k => k != other.MemberKey)];
                 said = $"{other.Name} no longer controls {squad.Name}.";
                 break;
@@ -75,14 +79,14 @@ sealed class PartySystem(string mod) : IWorldReady, ISnapshotSource
                 return;
         }
 
-        if (next is { Count: 0 })
+        if ((next ?? [.. members]).All(k => steppedBack && !listAlone && k == faction.Roles.Owner))
         {
             world.Post(command, "Someone must control the squad.");
             return;
         }
 
         if (next is not null && members.All(next.Contains)) next = null;
-        if (ControlLists.Set(world, faction, squad, next)) world.Post(faction, said);
+        if (ControlLists.Set(world, faction, squad, next, listAlone)) world.Post(faction, said);
     }
 
     #endregion
@@ -128,12 +132,13 @@ sealed class PartySystem(string mod) : IWorldReady, ISnapshotSource
         return new PartyView(members);
     }
 
-    /// <summary>The squads whose list names the player (an owner-only squad: the owner's), the ones nobody else is on first.</summary>
+    /// <summary>The squads whose list names the player (an owner-only squad: the owner's), none the owner stepped back from, the ones nobody else is on first.</summary>
     static List<Squad> SquadsOf(World world, PlayerSeat seat)
     {
         var roles = seat.Faction.Roles;
         return [.. world.Squads.All.Where(s => s.Faction == seat.Faction.Index
-                && roles.ControllersOf(s.Id) is { } list && (list.Contains(seat.MemberKey) || list.Count == 0 && roles.Owner == seat.MemberKey))
+                && roles.ControllersOf(s.Id) is { } list && (list.Contains(seat.MemberKey) || list.Count == 0 && roles.Owner == seat.MemberKey)
+                && roles.MayControl(s.Id, seat.MemberKey))
             .OrderBy(s => roles.ControllersOf(s.Id)!.Count).ThenBy(s => s.Id)];
     }
 }

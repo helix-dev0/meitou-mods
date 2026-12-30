@@ -14,7 +14,7 @@ Code mods for [Meitou](https://github.com/VlcekM/MeitouClient), the open-source 
 | [Foreman](mods/foreman) | Base Work and Outfits | 0.3.0 | 0.53.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865450097) |
 | [Latchkey](mods/latchkey) | Your people unlock, pass and relock your own gates | 0.1.3 | 0.53.0 | server only | [release](../../releases) |
 | [Loudmouths](mods/loudmouths) | Voiced Speech Bubbles | 0.1.0 | 0.53.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866137707) |
-| [Party](mods/party) | Clan HUD and Squad Control | 0.4.2 | 0.52.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861778571) |
+| [Party](mods/party) | Clan HUD and Squad Control | 0.4.3 | 0.52.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861778571) |
 | [Shared Dialogue](mods/shared-dialogue) | Conversations for the Whole Clan | 0.1.4 | 0.53.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864053668) |
 | [Wallwright](mods/wallwright) | Level, Curved and Joined Walls | 0.2.1 | 0.52.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864080917) |
 

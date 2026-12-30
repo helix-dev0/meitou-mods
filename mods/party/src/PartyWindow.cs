@@ -259,7 +259,7 @@ sealed class PartyWindow : IUiExtension
     void DrawMine(UiWindowBind w, WorldSnapshot snapshot)
     {
         var squads = snapshot.PlayerSquads.Where(q => PartyModel.Mine(snapshot, q)).ToList();
-        int shared = squads.Count(q => q.Controllers is null);
+        int shared = squads.Count(PartyModel.Shared);
         bool open = _model.IsOpen("mine");
         _y += 3;
         Button(w, WindowLayout.Mine, $"{(open ? "-" : "+")}  MY SQUADS: {squads.Count - shared} PRIVATE, {shared} SHARED", 0, _y, WindowLayout.ListWidth, 26, false,
@@ -275,7 +275,7 @@ sealed class PartyWindow : IUiExtension
     {
         if (Row(w, "q", ref _squads, WindowLayout.Squads, 42) is not { } row) return;
 
-        bool shared = squad.Controllers is null, mine = !shared && PartyModel.OnlyMine(snapshot, squad);
+        bool shared = PartyModel.Shared(squad), mine = !shared && PartyModel.OnlyMine(snapshot, squad);
         string key = "squad" + squad.Id;
         Fold(w, row + "fold", key, 24);
         Put(w, row + "name", PartyModel.Short(squad.Name, 19), 28, 0, 134, 24);
@@ -295,7 +295,7 @@ sealed class PartyWindow : IUiExtension
         {
             if (Row(w, "t", ref _ticks, WindowLayout.Ticks, 22) is not { } tick) break;
 
-            bool may = shared || squad.Controllers!.Contains(mate.Seat);
+            bool may = PartyModel.Controls(squad, mate);
             int seat = mate.Seat;
             string allow = $"allow{squad.Id}-{seat}", name = PartyModel.Short(mate.Name, 20);
             Button(w, tick + "box", null, 30, 1, 21, 20, may, may ? $"Take control away from {name}" : $"Let {name} control it. Click twice.", () =>

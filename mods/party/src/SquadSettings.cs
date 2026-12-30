@@ -70,7 +70,7 @@ sealed class SquadSettings
     void DrawSquad(WorldSnapshot snapshot, IMeitouCanvas ui, SquadView squad)
     {
         float s = ui.Scale;
-        bool shared = squad.Controllers is null, mine = PartyModel.OnlyMine(snapshot, squad);
+        bool shared = PartyModel.Shared(squad), mine = PartyModel.OnlyMine(snapshot, squad);
         string key = squad.Id.ToString(), share = "share" + key;
         ui.KeyValue(_rows.Row(ui, 20), squad.Name, PartyModel.RuleOf(snapshot, squad), shared ? ui.Tokens.PaperLight : ui.Tokens.GreyedBright, 13);
 
@@ -82,7 +82,7 @@ sealed class SquadSettings
             tooltip: shared ? "The whole clan controls it" : "The whole clan controls it, and it\nstays in the world when you log off.\nClick twice to share.") && !shared)
             _model.Confirm(share, () => _model.Send(squad, Access.Shared));
 
-        foreach (var mate in PartyModel.Clanmates(snapshot)) DrawAllow(ui, squad, mate, shared || squad.Controllers!.Contains(mate.Seat));
+        foreach (var mate in PartyModel.Clanmates(snapshot)) DrawAllow(ui, squad, mate, PartyModel.Controls(squad, mate));
         if (squad.OfflineControllers > 0) _rows.Note(ui, $"and {squad.OfflineControllers} more, offline");
         DrawMains(snapshot, ui, squad);
     }

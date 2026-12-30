@@ -63,8 +63,10 @@ sealed class PartyConsole(PartyModel model)
             var m = party?.Members.FirstOrDefault(m => m.Seat == p.Seat) ?? default;
             return $"[{p.Seat} {p.Name} {p.Role}{(p.Away ? " away" : "")} main={(m.Squads is null ? "?" : Show(m.Main))} squads={string.Join(",", m.Squads ?? [])}]";
         }));
+        string Controlling(SquadView squad) =>
+            string.Join(",", snapshot.Players.Where(p => p.Faction == snapshot.Viewer.Faction && PartyModel.Controls(squad, p)).Select(p => p.Seat).Order());
         string squads = string.Join(" ", snapshot.PlayerSquads.Select(q =>
-            $"[{q.Id} {q.Name} members={string.Join(",", q.Members.Select(id => Show(id) + (byId.GetValueOrDefault(id)?.Body is { } b ? $"/{b.WorstPart:0.00}" : "")))}"
+            $"[{q.Id} {q.Name} may={Controlling(q)} shared={PartyModel.Shared(q)} members={string.Join(",", q.Members.Select(id => Show(id) + (byId.GetValueOrDefault(id)?.Body is { } b ? $"/{b.WorstPart:0.00}" : "")))}"
             + $" list={(q.Controllers is null ? "open" : string.Join(",", q.Controllers))}+{q.OfflineControllers}]"));
         var shown = snapshot.Characters.Where(c => c.Inspected || c.Selected).Select(c =>
             $"{Show(c.Id)}{(c.Selected ? " selected" : "")}{(c.Inspected ? " inspected" : "")} skills={c.Skills is not null} parts={c.HealthParts.Count}");

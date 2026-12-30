@@ -115,6 +115,16 @@ sealed class PartyModel
     public static IEnumerable<SeatListing> Clanmates(WorldSnapshot snapshot) =>
         snapshot.Players.Where(p => p.Faction == snapshot.Viewer.Faction && p.Seat != snapshot.Viewer.SeatId && p.PlayerName is not null);
 
+    /// <summary>Whether the clan's owner stepped back from a squad in Meitou's own Squads tab; missing before Meitou 0.57.0.</summary>
+    static readonly Func<SquadView, bool>? OwnerSteppedBack =
+        typeof(SquadView).GetProperty("OwnerSteppedBack")?.GetGetMethod()?.CreateDelegate<Func<SquadView, bool>>();
+
+    /// <summary>Whether the whole clan controls the squad, its owner too.</summary>
+    public static bool Shared(SquadView squad) => squad.Controllers is null && OwnerSteppedBack?.Invoke(squad) != true;
+
+    /// <summary>Whether that player of the clan controls the squad.</summary>
+    public static bool Controls(SquadView squad, SeatListing player) => squad.ControlledBy(player.Seat, player.Role == FactionRole.Owner);
+
     public static bool Mine(WorldSnapshot snapshot, SquadView squad) =>
         squad.ControlledBy(snapshot.Viewer.SeatId, snapshot.Players.Any(p => p.Seat == snapshot.Viewer.SeatId && p.Role == FactionRole.Owner));
 
