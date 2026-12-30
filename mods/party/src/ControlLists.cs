@@ -38,6 +38,9 @@ static class ControlLists
             .Concat(world.Players.Bindings.Where(b => b.Faction == faction).Select(b => b.PlayerId)).Distinct()];
     }
 
+    /// <summary>Puts a list in place as a load does, and nothing else.</summary>
+    public static void Write(FactionRoles roles, int squad, IReadOnlyList<string> keys) => Restore?.Invoke(roles, [squad, keys]);
+
     /// <summary>Whether the clan's owner stepped back from the squad with Meitou's own tick.</summary>
     public static bool OwnerSteppedBack(FactionRoles roles, int squad) => (Marks?.GetValue(roles) as HashSet<int>)?.Contains(squad) == true;
 

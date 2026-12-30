@@ -11,10 +11,10 @@ Code mods for [Meitou](https://github.com/VlcekM/MeitouClient), the open-source 
 | [Claim Ruins](mods/claim-ruins) | Make an Abandoned Ruin Your Outpost | 0.2.4 | 0.56.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3862733310) |
 | [Clan Pause](mods/clan-pause) | Any Player Can Pause | 0.1.3 | 0.50.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861764507) |
 | [Direct Control MP](mods/direct-control-mp) | WASD Movement for Multiplayer | 0.2.2 | 0.52.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865401575) |
-| [Foreman](mods/foreman) | Base Work and Outfits | 0.3.0 | 0.53.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865450097) |
+| [Straw Boss](mods/foreman) | Base Work and Outfits | 0.3.1 | 0.53.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865450097) |
 | [Latchkey](mods/latchkey) | Your people unlock, pass and relock your own gates | 0.1.3 | 0.53.0 | server only | [release](../../releases) |
 | [Loudmouths](mods/loudmouths) | Voiced Speech Bubbles | 0.1.0 | 0.53.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866137707) |
-| [Party](mods/party) | Clan HUD and Squad Control | 0.4.4 | 0.52.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861778571) |
+| [Party](mods/party) | Clan HUD and Squad Control | 0.4.5 | 0.52.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861778571) |
 | [Shared Dialogue](mods/shared-dialogue) | Conversations for the Whole Clan | 0.1.5 | 0.53.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864053668) |
 | [Wallwright](mods/wallwright) | Level, Curved and Joined Walls | 0.2.1 | 0.52.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864080917) |
 
@@ -42,7 +42,7 @@ Open an issue, with the mod's version, your Meitou version and the lines about t
 
 GPL-3.0 (`LICENSE`), except:
 
-- **Foreman** (`mods/foreman`): PolyForm Noncommercial 1.0.0, because it is adapted from two mods by Sivert Gullberg Hansen. See its
+- **Straw Boss** (`mods/foreman`): PolyForm Noncommercial 1.0.0, because it is adapted from two mods by Sivert Gullberg Hansen. See its
   [credits](mods/foreman/assets/CREDITS.md) and [licence](mods/foreman/assets/LICENSE-sivert-io.md).
 - **The voices** of Loudmouths (`mods/loudmouths/assets/voices.pak`): AI-made with Fish Audio, for noncommercial use only.
 - **The songs** of Caravan Radio Songs: each under its own Creative Commons licence, listed in its [README](mods/caravan-radio-songs).

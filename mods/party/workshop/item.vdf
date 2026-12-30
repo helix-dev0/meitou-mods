@@ -3,5 +3,5 @@
 	"appid"		"233860"
 	"publishedfileid"		"3861778571"
 	"visibility"		"0"
-	"changenote"		"0.4.4: following a clanmate works on Meitou 0.60.0 too; 0.4.3 could not. Nothing else changed. The server and every player need the same version"
+	"changenote"		"0.4.5: in a clan of three or more, the owner no longer loses a squad by ticking or unticking someone else in Meitou's own Squads tab, and a clanmate's private squad stays private. The server and every player need the same version"
 }
