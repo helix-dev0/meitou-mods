@@ -1,0 +1,11 @@
+{
+  "SoundBanks": [
+    "$(modroot \"CaravanRadio\")/audio/caravan_radio.bnk",
+    "Dunes_Music_Bank.bnk",
+    "Savannah_Music_Bank.bnk",
+    "Swamplands_Music_Bank.bnk",
+    "Tarsands_Music_Bank.bnk",
+    "MT_Music_Bank.bnk",
+    "Radio_Music_Bank.bnk"
+  ]
+}

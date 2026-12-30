@@ -1,0 +1,8 @@
+{
+  "id": "helix.caravan-radio",
+  "version": "0.2.0",
+  "apiVersion": 9,
+  "assemblies": ["CaravanRadio.dll"],
+  "entry": "CaravanRadio.CaravanRadioMod",
+  "gameVersion": ">=0.53.0"
+}
