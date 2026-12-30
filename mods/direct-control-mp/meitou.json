@@ -1,0 +1,9 @@
+{
+  "id": "helix.directcontrol-mp",
+  "version": "0.2.2",
+  "apiVersion": 9,
+  "assemblies": ["DirectControlMP.dll"],
+  "entry": "Meitou.DirectControl.DirectControlMod",
+  "gameVersion": ">=0.52.0",
+  "incompatible": ["dxseba.directcontrol", "dxseba.actionrpg"]
+}

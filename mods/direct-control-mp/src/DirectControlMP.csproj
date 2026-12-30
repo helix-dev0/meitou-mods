@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Fork of dxseba's Direct Control port (Workshop 3845650498, GPLv3), made to work on a Meitou multiplayer server. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>DirectControlMP</AssemblyName>
+    <RootNamespace>Meitou.DirectControl</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(MeitouDir)/MeitouClient.dll" Private="false" />
+    <Reference Include="$(MeitouDir)/Meitou.Simulation.dll" Private="false" />
+    <Reference Include="$(MeitouDir)/Meitou.Data.dll" Private="false" />
+    <Reference Include="$(MeitouDir)/Meitou.Core.dll" Private="false" />
+    <Reference Include="$(MeitouDir)/0Harmony.dll" Private="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="UPSTREAM-README.md" />
+  </ItemGroup>
+</Project>
