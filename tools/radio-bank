@@ -1,0 +1,470 @@
+#!/usr/bin/env python3
+"""Turns a folder of .ogg files into a Caravan Radio track pack. No Wwise, and no quality loss: the Vorbis audio is repacked, not re-encoded.
+
+usage: tools/radio-bank <folder> [--name "<mod name>"] [--out <folder>] [--pcm] [--kenshi <folder>]
+
+<folder> holds the .ogg files (Ogg Vorbis, 44.1 kHz stereo, one per song) and a hand-written caravan-radio.json:
+
+    { "songs": [ { "id": "my-song", "title": "My Song", "author": "...", "licence": "CC BY 4.0", "source": "https://...", "file": "my song.ogg" } ] }
+
+Every field is needed, except two. "biomes" lists where the song plays: Dunes (desert), Savannah (plains and bones), Swamplands (swamp) and Tarsands
+(ash and fog); without it, everywhere. "volume": how much to turn the song up or down, in dB (-12.5). -30.9 LUFS minus the file's own loudness makes it as
+loud as the radio's other songs. An id is letters, digits, "-" and "_", and is used once. `file` is relative to the folder.
+
+It writes, and never changes <folder>'s own files:
+
+    audio/<bank>.bnk      the recordings and one event per song, `<bank>__<id>`; <bank> is the mod name with "_" for all but letters and digits
+    caravan-radio.json    the list with `event` and `seconds` filled in, without `file`
+    RE_Kenshi.json        names the bank, so that the game loads it
+
+--name     the pack's mod name: the name of its .mod file, without ".mod". The game finds the bank by it. Default: the name of <folder>
+--out      where to write. Default: <folder>/pack/<mod name>
+--pcm      store files that can't be repacked (not 44.1 kHz stereo, not Vorbis, another encoder) uncompressed: about 10 MB a minute, needs ffmpeg
+--kenshi   the Kenshi install, whose exe holds the Vorbis codebooks. Default: Steam's
+
+The .mod file that makes the folder a mod is not written. The pack needs Caravan Radio enabled: that plays the songs, and its bank holds the node
+that puts them under the Music volume slider and the radio's stop event.
+Formats: ref/meitou docs/formats/wwise-bnk.md and src/Meitou.Data/Audio/WwiseVorbis.cs (v0.53.0), of which `repack` is the inverse."""
+import argparse
+import json
+import re
+import shlex
+import struct
+import subprocess
+import sys
+import tempfile
+import zlib
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+from radio_bank import BIOMES, Writer, hash_id  # noqa: E402
+
+KENSHI = Path.home() / ".local/share/Steam/steamapps/common/Kenshi"
+ROOT = hash_id("Caravan_Radio/root")    # in Caravan Radio's own bank: the music bus, and what its stop event stops
+VORBIS, PCM = 0x00040001, 0x00010001
+FIELDS = ["id", "title", "author", "licence", "source", "file"]
+REVERSED = bytes(int(f"{i:08b}"[::-1], 2) for i in range(256))
+
+
+class Refused(Exception):
+    """The input is wrong or damaged."""
+
+
+class CantRepack(Refused):
+    """A sound file, but not one the game's Vorbis reader can take; --pcm stores it."""
+
+
+class BitReader:
+    """Vorbis bit fields, least significant bit first."""
+
+    def __init__(self, data):
+        self.value, self.length, self.at = int.from_bytes(data, "little"), 8 * len(data), 0
+
+    def read(self, bits):
+        if self.at + bits > self.length:
+            raise Refused("damaged: a header ends too early")
+        self.at += bits
+        return self.value >> self.at - bits & (1 << bits) - 1
+
+
+class BitWriter:
+    def __init__(self):
+        self.value = self.length = 0
+
+    def write(self, value, bits):
+        self.value |= value << self.length
+        self.length += bits
+
+    def bytes(self):
+        return self.value.to_bytes((self.length + 7) // 8, "little")
+
+
+def codebook(r, packed):
+    """A codebook's meaning, the same for the Vorbis layout and for Wwise's packed one."""
+    if not packed and r.read(24) != 0x564342:
+        raise Refused("damaged: no codebook where one should be")
+    dimensions, entries = (r.read(4), r.read(14)) if packed else (r.read(16), r.read(24))
+    lengths = []
+    if r.read(1):
+        length = r.read(5) + 1
+        while len(lengths) < entries:
+            lengths += [length] * r.read((entries - len(lengths)).bit_length())
+            length += 1
+            if length > 64:
+                raise Refused("damaged: bad codebook")
+    else:
+        bits = r.read(3) if packed else 5
+        sparse = r.read(1)
+        lengths = [0 if sparse and not r.read(1) else r.read(bits) + 1 for _ in range(entries)]
+    lookup, values = r.read(1 if packed else 4), ()
+    if lookup:
+        if lookup > 2 or not dimensions:
+            raise Refused("damaged: bad codebook")
+        minimum, delta, bits, sequence = r.read(32), r.read(32), r.read(4) + 1, r.read(1)
+        count = entries * dimensions
+        if lookup == 1:
+            count = 0
+            while (count + 1) ** dimensions <= entries:
+                count += 1
+        values = (minimum, delta, bits, sequence, *(r.read(bits) for _ in range(count)))
+    return dimensions, entries, tuple(lengths), lookup, values
+
+
+def codebook_library(kenshi):
+    """{codebook: its index} from the game's exe: a run of rising pointers to packed codebooks that each fill their span (WwiseCodebookLibrary.cs)."""
+    exe = next((e for e in (kenshi / "kenshi_x64.exe", kenshi / "kenshi_GOG_x64.exe") if e.is_file()), None)
+    if not exe:
+        raise Refused(f"no kenshi_x64.exe in {kenshi}; give the Kenshi folder with --kenshi")
+    data = exe.read_bytes()
+    pe = struct.unpack_from("<I", data, 0x3C)[0]
+    if data[pe:pe + 4] != b"PE\0\0" or data[pe + 24:pe + 26] != b"\x0b\x02":
+        raise Refused(f"{exe} is not a 64-bit Windows program")
+    count, optional = struct.unpack_from("<H", data, pe + 6)[0], struct.unpack_from("<H", data, pe + 20)[0]
+    base = struct.unpack_from("<Q", data, pe + 48)[0]
+    # Each: size, address, size in the file, place in the file, flags.
+    sections = [struct.unpack_from("<8xIIII12xI", data, pe + 24 + optional + 40 * i) for i in range(count)]
+
+    def file_offset(address):
+        return next((raw + address - base - at for _, at, size, raw, _ in sections if at <= address - base < at + size), None)
+
+    def books(pointers):
+        found = {}
+        for i, (a, b) in enumerate(zip(pointers, pointers[1:])):
+            start = file_offset(a)
+            if start is None:
+                return None
+            r = BitReader(data[start:start + b - a])
+            try:
+                book = codebook(r, packed=True)
+            except Refused:
+                return None
+            if r.at // 8 + 1 != b - a:
+                return None
+            found.setdefault(book, i)
+        return found
+
+    for _, _, size, raw, flags in sections:
+        if flags & 0x20000000:      # code
+            continue
+        words = struct.unpack_from(f"<{size // 8}Q", data, raw)
+        i = 0
+        while i < len(words):
+            end = i + 1
+            if words[i] >= base:
+                while end < len(words) and 0 < words[end] - words[end - 1] <= 8000:
+                    end += 1
+                if end - i >= 200 and (found := books(words[i:end])):
+                    return found
+            i = end
+    raise Refused(f"no Vorbis codebooks found in {exe}")
+
+
+def ogg_packets(data):
+    """The stream's packets, and per page that ends one: (packets so far, granule position, which counts samples)."""
+    if data[:4] != b"OggS":
+        raise CantRepack("not an Ogg file")
+    packets, marks, part, at, page, serial, ended = [], [], None, 0, 0, None, False
+    while at < len(data):
+        if data[at:at + 4] != b"OggS":
+            raise Refused(f"damaged: no Ogg page at byte {at}")
+        if len(data) < at + 27 or len(data) < at + 27 + data[at + 26]:
+            raise Refused("cut off in the middle of a page")
+        flags, granule, page_serial, sequence, crc, count = struct.unpack_from("<xBqIIIB", data, at + 4)
+        lacing = data[at + 27:at + 27 + count]
+        body = at + 27 + count
+        end = body + sum(lacing)
+        if end > len(data):
+            raise Refused("cut off in the middle of a page")
+        # Ogg's CRC-32 is zlib's with the bits of each byte and of the result the other way round, and no inversion.
+        whole = data[at:at + 22] + b"\0\0\0\0" + data[at + 26:end]
+        if int(f"{zlib.crc32(whole.translate(REVERSED), 0xFFFFFFFF) ^ 0xFFFFFFFF:032b}"[::-1], 2) != crc:
+            raise Refused(f"damaged: wrong checksum in the page at byte {at}")
+        if ended or page and (flags & 2 or page_serial != serial):
+            raise CantRepack("more than one stream in the file")
+        if page and sequence != previous + 1 or bool(flags & 1) != (part is not None):
+            raise Refused(f"damaged: pages missing before byte {at}")
+        serial, previous, ended = page_serial, sequence, bool(flags & 4)
+        for size in lacing:
+            part = (part or b"") + data[body:body + size]
+            body += size
+            if size < 255:
+                packets.append(part)
+                part = None
+        if granule != -1:
+            marks.append((len(packets), granule))
+        at, page = end, page + 1
+    if not ended or part is not None:
+        raise Refused("cut off: the last page is missing")
+    return packets, marks
+
+
+def repack_setup(packet, channels, library):
+    """The setup header as Wwise stores it: codebooks by number, no type fields. With it, each mode's long-block flag."""
+    r, w = BitReader(packet[7:]), BitWriter()
+
+    def copy(bits):
+        value = r.read(bits)
+        w.write(value, bits)
+        return value
+
+    def fixed(bits, what):
+        if r.read(bits):
+            raise Refused(f"damaged: {what}")
+
+    for _ in range(copy(8) + 1):
+        index = library.get(codebook(r, packed=False))
+        if index is None:
+            raise CantRepack("made by an encoder whose codebooks the game does not have")
+        w.write(index, 10)
+    for _ in range(r.read(6) + 1):
+        fixed(16, "unknown transform")
+    for _ in range(copy(6) + 1):
+        if r.read(16) != 1:
+            raise CantRepack("made by an encoder whose kind of floor the game does not have")
+        classes, dimensions = [copy(4) for _ in range(copy(5))], []
+        for _ in range(max(classes, default=-1) + 1):
+            dimensions.append(copy(3) + 1)
+            subclasses = copy(2)
+            for _ in range((1 << subclasses) + (subclasses > 0)):
+                copy(8)
+        copy(2)
+        bits = copy(4)
+        for _ in range(sum(dimensions[c] for c in classes)):
+            copy(bits)
+    for _ in range(copy(6) + 1):
+        kind = r.read(16)
+        if kind > 2:
+            raise Refused("damaged: unknown residue")
+        w.write(kind, 2)
+        copy(72)
+        count = copy(6) + 1
+        copy(8)
+        books = 0
+        for _ in range(count):
+            books += copy(3).bit_count()
+            books += copy(5).bit_count() if copy(1) else 0
+        for _ in range(books):
+            copy(8)
+    for _ in range(copy(6) + 1):
+        fixed(16, "unknown mapping")
+        submaps = copy(4) + 1 if copy(1) else 1
+        for _ in range(copy(8) + 1 if copy(1) else 0):
+            copy(2 * (channels - 1).bit_length())
+        if copy(2):
+            raise Refused("damaged: bad mapping")
+        for _ in range(channels if submaps > 1 else 0):
+            copy(4)
+        for _ in range(submaps):
+            copy(24)
+    long = []
+    for _ in range(copy(6) + 1):
+        long.append(copy(1))
+        fixed(32, "unknown mode")
+        copy(8)
+    if not r.read(1):
+        raise Refused("damaged: the setup header does not end where it should")
+    return w.bytes(), long
+
+
+def length(marks, ends):
+    """The sample count from the pages' granule positions; `ends` is where each packet's audio ends."""
+    if not marks:
+        raise Refused("no sound in it")
+    offsets = {granule - ends[packets - 1] for packets, granule in marks[:-1]}
+    if len(offsets) > 1:
+        raise Refused("damaged: audio is missing in the middle")
+    first = offsets.pop() if offsets else 0     # not 0 in a piece cut from a longer stream
+    if first < 0:
+        raise CantRepack("its first samples are marked to be skipped, which the game can't do")
+    samples = marks[-1][1] - first
+    if not 0 < samples <= ends[-1]:
+        raise Refused("damaged: its length does not match its audio" if samples > 0 else "no sound in it")
+    return samples
+
+
+def riff(fmt, data):
+    body = b"WAVEfmt " + struct.pack("<I", len(fmt)) + fmt + b"data" + struct.pack("<I", len(data)) + data
+    return b"RIFF" + struct.pack("<I", len(body)) + body
+
+
+def repack(data, library, uid):
+    """An .ogg file as a Wwise Vorbis recording: (WEM, samples, rate)."""
+    packets, marks = ogg_packets(data)
+    head = packets[0] if packets else b""
+    if head[:7] != b"\x01vorbis":
+        raise CantRepack("Opus, not Vorbis" if head[:8] == b"OpusHead" else "Ogg, but not Vorbis")
+    if len(head) != 30 or len(packets) < 4 or packets[1][:7] != b"\x03vorbis" or packets[2][:7] != b"\x05vorbis":
+        raise Refused("damaged: Vorbis headers missing" if len(packets) != 3 else "no sound in it")
+    channels, rate, blocks = struct.unpack_from("<BI12xB", head, 11)
+    if (channels, rate) != (2, 44100):
+        raise CantRepack(f"{rate} Hz with {channels} channel{'s' * (channels != 1)}, not 44100 Hz stereo")
+    setup, long = repack_setup(packets[2], channels, library)
+    mode_bits = (len(long) - 1).bit_length()
+
+    audio, flags = packets[3:], []
+    for p in audio:
+        mode = p[0] >> 1 & (1 << mode_bits) - 1 if p else 0
+        if not p or p[0] & 1 or mode >= len(long):
+            raise Refused("damaged: bad audio packet")
+        flags.append(long[mode])
+    out, ends, end = [struct.pack("<H", len(setup)), setup], [], 0
+    sizes = [1 << (blocks >> 4 if f else blocks & 15) for f in flags]
+    for i, p in enumerate(audio):
+        value, n = int.from_bytes(p, "little") >> 1, len(p)
+        if flags[i]:
+            # The reader takes the neighbours' block sizes from the neighbours. The outer flags of the first and last packet shape no sound.
+            before, after = value >> mode_bits & 1, value >> mode_bits + 1 & 1
+            if i and before != flags[i - 1] or i + 1 < len(audio) and after != flags[i + 1]:
+                raise CantRepack("its packets don't follow each other as an encoder writes them")
+            value = value & (1 << mode_bits) - 1 | value >> mode_bits + 2 << mode_bits
+        # The dropped bits come back as a byte more; without a last byte of zeros the packet comes back exactly as it was.
+        if n > 1 and value >> 8 * (n - 1) == 0:
+            n -= 1
+        if n > 0xFFFF:
+            raise CantRepack("a packet of more than 64 KB")
+        out += [struct.pack("<H", n), value.to_bytes(n, "little")]
+        end += sizes[i - 1] // 4 + sizes[i] // 4 if i else 0
+        ends.append(end)
+    samples = length([(n - 3, g) for n, g in marks if n > 3], ends)
+
+    body = b"".join(out)
+    first = 2 + len(setup)
+    fmt = struct.pack("<HHIIHHHHIIIIIIIIIIIBB", 0xFFFF, channels, rate, len(body) * rate // samples, 0, 0, 48, 0, 3, samples, first, len(body),
+                      0, 0, first, 0, 0, 0, uid, blocks & 15, blocks >> 4)
+    return riff(fmt, body), samples, rate
+
+
+def uncompressed(path):
+    """Any sound file as a 16-bit PCM recording, at its own rate: (WEM, samples, rate)."""
+    with tempfile.TemporaryDirectory() as temp:
+        wav = Path(temp) / "a.wav"
+        try:
+            done = subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-i", str(path), "-map", "0:a:0", "-af", "aformat=channel_layouts=mono|stereo",
+                                   "-c:a", "pcm_s16le", "-bitexact", str(wav)], stdin=subprocess.DEVNULL, capture_output=True, text=True)
+        except FileNotFoundError:
+            raise Refused("--pcm needs ffmpeg, which is not installed") from None
+        if done.returncode:
+            raise Refused(f"ffmpeg can't decode it: {(done.stderr.strip().splitlines() or ['no reason given'])[-1]}")
+        data = wav.read_bytes()
+    at, chunks = 12, {}
+    while at + 8 <= len(data):
+        size = struct.unpack_from("<I", data, at + 4)[0]
+        chunks[data[at:at + 4]] = data[at + 8:at + 8 + size]
+        at += 8 + size + (size & 1)
+    channels, rate = struct.unpack_from("<HI", chunks[b"fmt "], 2)
+    samples = len(chunks[b"data"]) // (2 * channels)
+    if not samples:
+        raise Refused("no sound in it")
+    fmt = struct.pack("<HHIIHHHHI", 0xFFFE, channels, rate, 2 * channels * rate, 2 * channels, 16, 6, 0, 3 if channels == 2 else 4)
+    return riff(fmt, chunks[b"data"]), samples, rate
+
+
+def read_songs(folder):
+    path = folder / "caravan-radio.json"
+    try:
+        listed = json.loads(path.read_text("utf-8"))
+    except FileNotFoundError:
+        raise Refused(f"no caravan-radio.json in {folder}") from None
+    except ValueError as e:
+        raise Refused(f"{path} is not valid JSON: {e}") from None
+    songs = listed.get("songs") if isinstance(listed, dict) else None
+    if not isinstance(songs, list) or not songs or not all(isinstance(s, dict) for s in songs):
+        raise Refused(f'{path} needs a "songs" list with at least one song')
+    problems, seen = [f'"{key}" does not belong in a track pack' for key in listed if key != "songs"], {}
+    for n, song in enumerate(songs, 1):
+        name = f"song {n} ({song.get('id')})"
+        problems += [f'{name}: "{f}" is missing or empty' for f in FIELDS if not isinstance(song.get(f), str) or not song[f].strip()]
+        problems += [f'{name}: unknown field "{f}"' for f in song if f not in [*FIELDS, "biomes", "volume", "event", "seconds"]]
+        biomes = song.get("biomes", BIOMES)
+        if not isinstance(biomes, list) or not biomes or [b for b in BIOMES if b in biomes] != sorted(biomes, key=str):
+            problems.append(f'{name}: "biomes" lists one or more of {", ".join(BIOMES)}, each once')
+        volume = song.get("volume", 0)
+        if isinstance(volume, bool) or not isinstance(volume, (int, float)) or not -60 <= volume <= 12:
+            problems.append(f'{name}: "volume" is a number of dB from -60 to 12')
+        if isinstance(song.get("id"), str) and song["id"]:
+            if not re.fullmatch(r"[A-Za-z0-9_-]*[A-Za-z0-9][A-Za-z0-9_-]*", song["id"]):
+                problems.append(f"{name}: an id is letters, digits, - and _")
+            elif (key := plain(song["id"]).lower()) in seen:
+                problems.append(f"{name}: " + ("the id is used twice" if seen[key] == song["id"] else f'the id is too much like "{seen[key]}"'))
+            else:
+                seen[key] = song["id"]
+    if problems:
+        raise Refused("\n".join([f"{path}:", *problems]))
+    return songs
+
+
+def plain(name):
+    return re.sub(r"[^A-Za-z0-9]+", "_", name).strip("_")
+
+
+def main():
+    args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter, usage=argparse.SUPPRESS)
+    args.add_argument("folder", type=Path)
+    args.add_argument("--name")
+    args.add_argument("--out", type=Path)
+    args.add_argument("--pcm", action="store_true")
+    args.add_argument("--kenshi", type=Path, default=KENSHI)
+    args = args.parse_args()
+    folder = args.folder.resolve()
+    name = args.name or folder.name
+    bank = plain(name) + ("" if name.isascii() else f"_{zlib.crc32(name.encode()):08X}")     # so that names in other scripts stay apart
+    if not plain(bank) or re.search(r'["/\\]', name):
+        raise Refused(f"{name!r} can't be a mod name; give one with --name")
+    if bank.lower() == "caravan_radio":
+        raise Refused("a pack can't have Caravan Radio's own name; give another with --name")
+    songs = read_songs(folder)
+    out = args.out.resolve() if args.out else folder / "pack" / name
+    if out == folder:
+        raise Refused("the output folder is the input folder, whose caravan-radio.json would be overwritten")
+
+    library = codebook_library(args.kenshi)
+    writer, recordings, lengths, problems = Writer(bank), {}, {}, []
+    for song in songs:
+        path = folder / song["file"]
+        try:
+            try:
+                wem, samples, rate = repack(path.read_bytes(), library, writer.own_id(f"media/{song['id']}"))
+                recordings[song["id"]] = VORBIS, wem
+            except CantRepack:
+                if not args.pcm:
+                    raise
+                wem, samples, rate = uncompressed(path)
+                recordings[song["id"]] = PCM, wem
+            lengths[song["id"]] = samples / rate
+        except OSError as e:
+            problems.append(f"{song['file']}: {e.strerror}")
+        except CantRepack as e:
+            problems.append(f"{song['file']}: {e}. Store it uncompressed with --pcm, or re-encode it:\n    ffmpeg -i {shlex.quote(str(path))} "
+                            f"-map 0:a:0 -ar 44100 -ac 2 -c:a libvorbis -q:a 6 {shlex.quote(str(path.with_name(path.stem + '-44k.ogg')))}")
+        except Refused as e:
+            problems.append(f"{song['file']}: {e}")
+    if problems:
+        raise Refused("\n".join(problems))
+
+    listed = []
+    for what, (source, source_id) in writer.embed(recordings).items():
+        song, event = next(s for s in songs if s["id"] == what), f"{bank}__{plain(what)}"
+        segment = writer.song(what, ROOT, source, source_id, lengths[what] * 1000, song.get("volume", 0))
+        writer.event(event, [writer.play(what, segment, hash_id(bank))])
+        biomes = song.get("biomes", BIOMES)
+        for biome in biomes:
+            writer.biome_event(event, biome, segment, hash_id(bank))
+        listed.append({**{f: song[f] for f in FIELDS if f != "file"}, "biomes": biomes, "event": event, "seconds": round(lengths[what], 3)})
+        kind, wem = recordings[what]
+        print(f"{song['file']}: {event}, {lengths[what]:.1f} s, {len(wem) / 1e6:.1f} MB{' uncompressed' * (kind == PCM)}")
+    unused = {p.name for p in folder.glob("*.ogg")} - {s["file"] for s in songs}
+    if unused:
+        print(f"not in the list, left out: {', '.join(sorted(unused))}")
+
+    (out / "audio").mkdir(parents=True, exist_ok=True)
+    writer.write(out / "audio" / f"{bank}.bnk")
+    for file, content in (("caravan-radio.json", {"songs": listed}), ("RE_Kenshi.json", {"SoundBanks": [f'$(modroot "{name}")/audio/{bank}.bnk']})):
+        (out / file).write_text(json.dumps(content, indent=2, ensure_ascii=False) + "\n", "utf-8")
+    print(f"{len(listed)} song{'s' * (len(listed) != 1)} for the mod \"{name}\" in {out}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (Refused, ValueError) as e:
+        sys.exit(f"radio-bank: {e}")

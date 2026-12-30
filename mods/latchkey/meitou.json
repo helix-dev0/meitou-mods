@@ -1,0 +1,9 @@
+{
+  "id": "helix.latchkey",
+  "version": "0.1.2",
+  "apiVersion": 11,
+  "serverOnly": true,
+  "assemblies": ["Latchkey.dll"],
+  "entry": "Latchkey.LatchkeyMod",
+  "gameVersion": ">=0.53.0"
+}

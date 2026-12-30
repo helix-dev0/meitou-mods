@@ -1,0 +1,8 @@
+<Project>
+  <!-- The Meitou a mod without a "gameVersion" in its meitou.json builds against; tools/package.sh takes the others' oldest supported one from there.
+       MeitouDir is an installed Meitou of that version, whose DLLs the projects reference: the launcher keeps each one under versions/. -->
+  <PropertyGroup>
+    <MeitouVersion Condition="'$(MeitouVersion)' == ''">0.53.0</MeitouVersion>
+    <MeitouDir Condition="'$(MeitouDir)' == ''">$(HOME)/.local/share/Meitou/versions/$(MeitouVersion)</MeitouDir>
+  </PropertyGroup>
+</Project>
