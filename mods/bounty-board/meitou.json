@@ -1,0 +1,8 @@
+{
+  "id": "helix.bounty-board",
+  "version": "0.3.1",
+  "apiVersion": 9,
+  "assemblies": ["BountyBoard.dll"],
+  "entry": "BountyBoard.BountyMod",
+  "gameVersion": ">=0.54.0"
+}
