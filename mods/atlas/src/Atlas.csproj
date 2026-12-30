@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Patches the map window, which has no hook for zoom or picture, through publicized references (docs/modding.md "Reference package"). -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>Atlas</AssemblyName>
+    <RootNamespace>Atlas</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <MeitouPublicized>true</MeitouPublicized>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Meitou.References" Version="[$(MeitouVersion)]" />
+  </ItemGroup>
+</Project>

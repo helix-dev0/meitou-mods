@@ -1,0 +1,8 @@
+{
+  "id": "helix.atlas",
+  "version": "0.1.1",
+  "apiVersion": 9,
+  "assemblies": ["Atlas.dll"],
+  "entry": "Atlas.AtlasMod",
+  "gameVersion": ">=0.52.0"
+}
