@@ -24,7 +24,7 @@ It writes, and never changes <folder>'s own files:
 
 The .mod file that makes the folder a mod is not written. The pack needs Caravan Radio enabled: that plays the songs, and its bank holds the node
 that puts them under the Music volume slider and the radio's stop event.
-Formats: ref/meitou docs/formats/wwise-bnk.md and src/Meitou.Data/Audio/WwiseVorbis.cs (v0.53.0), of which `repack` is the inverse."""
+Formats: Meitou's docs/formats/wwise-bnk.md and src/Meitou.Data/Audio/WwiseVorbis.cs (v0.53.0), of which `repack` is the inverse."""
 import argparse
 import json
 import re

@@ -32,7 +32,7 @@ You need the .NET 11 SDK, Python 3 and, installed by the Meitou launcher, the Me
 Elsewhere than on Linux, or for another version, set `MeitouDir` to the folder with Meitou's DLLs and `MeitouVersion` to its version. Caravan Radio Songs has a `build.py` of
 its own, which downloads the songs.
 
-Each mod's folder has its `README.md`, its source in `src/` and its Workshop page in `workshop/`.
+Each mod's folder has its `README.md`, its source in `src/` and its Workshop page in `workshop/`. Comments that name a file under `docs/` mean Meitou's own repository.
 
 ## Problems and ideas
 

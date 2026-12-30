@@ -36,7 +36,7 @@ a graphics card that is not Nvidia. As a code mod it has to be on the server and
   game's own, drawn over the picture and the buildings as before.
 
 The look is five numbers at the top of `src/TileMaker.cs` (strength of relief and of tint detail, the shading's floor and soft limits, the
-smoothing); `tools/ref.py` has the same and is the quick way to try others.
+smoothing).
 
 ## Fog of war
 

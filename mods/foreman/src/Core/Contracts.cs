@@ -7,7 +7,7 @@ namespace Foreman.Core;
 
 /// <summary>
 /// A part of the simulation side. One object per world. Everything here runs on the tick's thread in a serial phase and follows the determinism rules
-/// (ref/meitou-wiki/Writing-code-mods.md): no wall clock, no System.Random, no unordered enumeration, no files. State that decides anything later goes in
+/// (Meitou's wiki, Writing-code-mods): no wall clock, no System.Random, no unordered enumeration, no files. State that decides anything later goes in
 /// <see cref="Write"/>, whose bytes are also what is hashed.
 /// </summary>
 interface IPart

@@ -603,7 +603,7 @@ sealed class MapPicture
         return $"bias {bias}";
     }
 
-    /// <summary>Makes one tile now and writes its two levels as PNG files (for checking the maths against tools/ref.py).</summary>
+    /// <summary>Makes one tile now and writes its two levels as PNG files (for checking the maths).</summary>
     public string Dump(int level, int tx, int ty, string path)
     {
         if (_maker is null) return "open the map first";

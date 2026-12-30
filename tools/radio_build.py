@@ -131,7 +131,7 @@ def listing(songs, mixes):
 
 
 def regions_mod():
-    """CaravanRadio.mod: the `music` field of REGIONS (format: ref/meitou docs/formats/fcs-mod.md)."""
+    """CaravanRadio.mod: the `music` field of REGIONS (format: Meitou's docs/formats/fcs-mod.md)."""
     def text(s):
         return struct.pack("<i", len(s.encode())) + s.encode()
     records = b""

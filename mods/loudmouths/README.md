@@ -11,6 +11,6 @@ Bandits and fogmen say their speech bubbles out loud, from where they stand.
 
 So far: dust bandits, starving bandits and fogmen (who scream only around a prisoner on a pole), and anyone else who says the same lines. Everyone else stays silent.
 
-The voices are AI-made. Built with Fish Audio (Drama 3), in invented voices made with VoxCPM2 and Qwen3-TTS.
+The voices are AI-made. Built with Fish Audio (Drama 3), in invented voices made with VoxCPM2 and Qwen3-TTS. They are free fan work for noncommercial use only.
 
 The server and every player need the same build. The mod changes nothing in the world and saves nothing.

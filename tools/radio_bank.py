@@ -1,4 +1,4 @@
-"""Reads and writes Wwise sound banks (version 112) for Caravan Radio. Layouts: ref/meitou docs/formats/wwise-bnk.md and
+"""Reads and writes Wwise sound banks (version 112) for Caravan Radio. Layouts: Meitou's docs/formats/wwise-bnk.md and
 src/Meitou.Data/Audio/WwiseHierarchyReader.cs (v0.53.0). Writes objects and ids only, never a game's or another mod's audio."""
 import mmap
 import struct

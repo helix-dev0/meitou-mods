@@ -45,9 +45,9 @@ portraits only". A renderer method that is not found is now named in the log.
 Id `helix.directcontrol-mp`, `.mod` name `DirectControlMP`; incompatible with `dxseba.directcontrol` and `dxseba.actionrpg` (enable one).
 Settings and key bindings are stored under the new id, so they start at the defaults.
 
-## Tested (2026-12-22, Meitou 0.45.0, all 21 of the server's mods loaded)
+## Tested (2026-12-22, Meitou 0.45.0, with 21 mods loaded)
 
-A local dedicated server with our server's launch options on a copy of the clans world, with one or two `--no-gpu` clients driven by the control channel.
+A private dedicated server on a copy of a played world with clans, with one or two `--no-gpu` clients driven by the control channel.
 Combat keys were pressed with the `dc` verbs, which call what the keys call. Units are world units; a healthy character runs about 76 a second.
 
 | Test | Result | Measured |
@@ -83,7 +83,7 @@ timing of blocks and dodges: 4 rounds of 9 s each way, a new attacker each round
 Meitou 0.46.2 (2026-12-22): the same DLL again. Rerun and passing: two drivers and release, one clan, stance and swap, fight and perfect block, quick
 rejoin, dodge (3 rounds each way: 3 hits without presses, 0 with). The rest was not rerun on it.
 
-Meitou 0.56.0 (2026-12-28): 0.2.1, all 18 scenarios on a copy of the server's world of that day with its 23 mods (this one in the place of PZA's WASD mod).
+Meitou 0.56.0 (2026-12-28): 0.2.1, all 18 scenarios on a copy of a played world, with 23 mods loaded.
 All pass (65 checks): what the table above lists, with 113 and 114 units in 2 s for two drivers at once and 0.0 after release; dodge, two runs:
 10 hits without presses, 2 with. Also seen in a drawn game: with 0.2.0 the inside of the character's head covers the view in first person; with 0.2.1 the view
 is clear and the portrait has its head. After a join Meitou keeps every character still until the server has loaded its zone (25 to 28 s here), normal orders

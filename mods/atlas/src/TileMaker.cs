@@ -7,8 +7,8 @@ namespace Atlas;
 /// The picture of one map tile, computed from the game's own files: the colours of the game's 8192 map (<c>GUI_Map.dds</c>), times fine relief from
 /// the 18-unit height data (smoothed by one sample, hill shading lit as the game's map is, high-passed so only detail finer than the game's map is added) and the
 /// brightness detail of the 16384 ground tint. Nothing is invented: past the data's 18 units per sample the heights are interpolated smoothly
-/// (Catmull-Rom) and shaded again, and the colours likewise. No engine types here, so that the maths runs and is checked outside the game
-/// (tools/ref.py is the same in numpy). Worker threads; one <see cref="Scratch"/> per thread.
+/// (Catmull-Rom) and shaded again, and the colours likewise. No engine types here, so that the maths runs and is checked outside the game.
+/// Worker threads; one <see cref="Scratch"/> per thread.
 /// </summary>
 /// <remarks>
 /// Coordinates: u, v in "16K pixels" (18 world units; pixel centres at +0.5); height sample (i, j) sits at u = i, v = j, a pixel corner
