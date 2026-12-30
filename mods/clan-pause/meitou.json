@@ -1,0 +1,8 @@
+{
+  "id": "helix.clan-pause",
+  "version": "0.1.3",
+  "apiVersion": 2,
+  "assemblies": ["ClanPause.dll"],
+  "entry": "ClanPause.ClanPauseMod",
+  "gameVersion": ">=0.50.0"
+}
