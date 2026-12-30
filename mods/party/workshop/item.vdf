@@ -3,5 +3,5 @@
 	"appid"		"233860"
 	"publishedfileid"		"3861778571"
 	"visibility"		"0"
-	"changenote"		"0.4.3: if the clan's owner steps back from a squad in Meitou's own Squads tab, the party window now shows it, and a clanmate can give the squad back with Shared or the owner's tick. Before, that did nothing. The server and every player need the same version"
+	"changenote"		"0.4.4: following a clanmate works on Meitou 0.60.0 too; 0.4.3 could not. Nothing else changed. The server and every player need the same version"
 }

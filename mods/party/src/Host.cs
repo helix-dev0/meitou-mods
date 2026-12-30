@@ -17,6 +17,10 @@ static class Host
 
     static readonly FieldInfo? FrameHost = typeof(ModFrame).GetField("_host", Any);
     static readonly FieldInfo? HostPlayer = FrameHost?.FieldType.GetField("Player", Any);
+    /// <summary>CentreOn(id, follow): Meitou adds optional parameters after these two now and then (0.60.0: showFloor).</summary>
+    static readonly MethodInfo? Centre = HostPlayer?.FieldType.GetMethods(Any).FirstOrDefault(m => m.Name == "CentreOn"
+        && m.GetParameters() is [var id, var follow, .. var more] && id.ParameterType == typeof(CharacterId) && follow.ParameterType == typeof(bool)
+        && more.All(p => p.HasDefaultValue));
     static object? s_player;
 
     /// <summary>Meitou's PlayerInterface, which is internal.</summary>
@@ -38,7 +42,7 @@ static class Host
 
     /// <summary>Whether everything the window needs was found.</summary>
     public static bool Complete => HostPlayer?.FieldType is { } type && type.GetProperty("Follow", Any) is not null
-        && type.GetMethod("Inspect", Any, [typeof(CharacterId)]) is not null && type.GetMethod("CentreOn", Any, [typeof(CharacterId), typeof(bool)]) is not null;
+        && type.GetMethod("Inspect", Any, [typeof(CharacterId)]) is not null && Centre is not null;
 
     public static object? Get(object from, string name) =>
         from.GetType().GetProperty(name, Any) is { } p ? p.GetValue(from) : from.GetType().GetField(name, Any)?.GetValue(from);
@@ -60,8 +64,8 @@ static class Host
     {
         if (s_player is not { } p) return false;
         if (Get(p, "FlyTo") is Func<CharacterId, bool> fly && fly(id)) return true;
-        if (p.GetType().GetMethod("CentreOn", Any, [typeof(CharacterId), typeof(bool)]) is not { } centre) return false;
-        centre.Invoke(p, [id, true]);
+        if (Centre is null) return false;
+        Centre.Invoke(p, [id, true, .. Centre.GetParameters().Skip(2).Select(more => more.DefaultValue)]);
         return true;
     }
 
