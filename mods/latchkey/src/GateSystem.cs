@@ -283,7 +283,7 @@ sealed partial class GateSystem(PopulationData data, LatchkeySettings settings) 
                 break;
             default:
                 gate.ClearFor = Needed(world, door) || Occupied(world, door) ? 0 : gate.ClearFor + dt;
-                shut = enemy || gate.ClearFor >= settings.ClearSeconds || gate.Age >= MostSeconds && !Occupied(world, door);
+                shut = enemy || gate.ClearFor >= settings.ClearSeconds || gate.Age >= MostSeconds && !Occupied(world, door, walking: true);
                 break;
         }
 
@@ -326,14 +326,15 @@ sealed partial class GateSystem(PopulationData data, LatchkeySettings settings) 
         return false;
     }
 
-    /// <summary>Whether anyone up and about stands in the gateway.</summary>
-    static bool Occupied(World world, Fixture door)
+    /// <summary>Whether anyone up and about is in the gateway; with <paramref name="walking"/>, only those on their way somewhere.</summary>
+    static bool Occupied(World world, Fixture door, bool walking = false)
     {
         if (world.Fixtures.DoorSpotOf(door) is not { } spot) return false;
-        var look = (World: world, Spot: spot, Found: false);
-        world.Grid.QueryWithin(spot.Centre.X, spot.Centre.Z, spot.HalfWidth + Clear, ref look, static (int slot, ref (World World, DoorSpot Spot, bool Found) l) =>
+        var look = (World: world, Spot: spot, Walking: walking, Found: false);
+        world.Grid.QueryWithin(spot.Centre.X, spot.Centre.Z, spot.HalfWidth + Clear, ref look, static (int slot, ref (World World, DoorSpot Spot, bool Walking, bool Found) l) =>
         {
             ref readonly var n = ref l.World.Characters.Next[slot];
+            if (l.Walking && (n.Flags & (ushort)MoveFlags.AnyPath) == 0) return;
             if (n.Alive && MathF.Abs(Across(l.Spot, n.Position)) < Clear && l.World.Characters.Cold(slot) is { Medical: not { Incapacitated: true } }) l.Found = true;
         });
         return look.Found;

@@ -1,6 +1,6 @@
 {
   "id": "helix.latchkey",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "apiVersion": 11,
   "serverOnly": true,
   "assemblies": ["Latchkey.dll"],
