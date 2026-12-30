@@ -91,7 +91,7 @@ sealed class Face(CharacterId id)
             if (at >= 0 && at < _skills.Length) text.Append('\n').Append(Words.Skill(stat)).Append(": ").Append(_skills[at]);
         }
         if ((Kept & 1 << (int)column) != 0) text.Append("\nSet by hand: Optimize leaves it.");
-        if (Excluded) text.Append("\nLeft out of Foreman. Tick them to change this.");
+        if (Excluded) text.Append("\nLeft out of Straw Boss. Tick them to change this.");
         else if (Priorities.Length == 0) text.Append("\nNot filled in yet.");
         else
         {

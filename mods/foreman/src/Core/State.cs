@@ -149,7 +149,7 @@ sealed class ForemanState
     {
         int version = r.ReadInt32();
         // 2 is 0.1.0 to 0.2.0.
-        if (version is not (2 or Version)) throw new InvalidDataException($"Foreman's save data has version {version}, this build reads {Version}.");
+        if (version is not (2 or Version)) throw new InvalidDataException($"Straw Boss's save data has version {version}, this build reads {Version}.");
 
         Clans.Clear();
         for (int c = Wire.Count(r); c > 0; c--)

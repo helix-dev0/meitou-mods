@@ -1,4 +1,5 @@
 using System.Numerics;
+using System.Reflection;
 using Foreman.Core;
 using Meitou.Data.Gameplay.Ai;
 using Meitou.Simulation;
@@ -241,6 +242,35 @@ sealed partial class BaseReader
         var cold = worker.Cold;
         string? trip = cold.Running is { Row: TaskType.OperateStorage } && (cold.HaulSite is not null || cold.HaulItem is not null) ? cold.HaulTo : null;
         return [.. at.Stores.Select(s => s.Site == trip
-            || cold.Inventory is { } inv && world.Machines.Find(s.Site) is { } store && production.CarriesFor(world, worker.Slot, store, inv, out _))];
+            || cold.Inventory is { } inv && world.Machines.Find(s.Site) is { } store && Hauls.For(production, world, worker.Slot, cold, store, inv))];
     }
+}
+
+/// <summary>
+/// The game's own test for a "Hauling to" job with something carried for the storage (ProductionSystem.CarriesFor, internal). 0.60.0 asks for the person
+/// too, for the weapon on their back (#4450), so it is looked up by name and one build runs on both.
+/// </summary>
+static class Hauls
+{
+    delegate bool Before(ProductionSystem production, World world, int slot, Machine store, Inventory inv, out ItemInstance? full);
+    delegate bool Since060(ProductionSystem production, World world, int slot, CharacterCold cold, Machine store, Inventory inv, out ItemInstance? full);
+
+    static readonly Before? s_before;
+    static readonly Since060? s_since;
+
+    static Hauls()
+    {
+        var method = typeof(ProductionSystem).GetMethods(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic).FirstOrDefault(m => m.Name == "CarriesFor");
+        s_since = Bind<Since060>(method);
+        s_before = Bind<Before>(method);
+        if (s_since is null && s_before is null)
+            Console.Error.WriteLine("mod       helix.foreman: this Meitou has another CarriesFor; what people already carry for a storage is not counted");
+    }
+
+    static T? Bind<T>(MethodInfo? method) where T : Delegate =>
+        method is null ? null : (T?)Delegate.CreateDelegate(typeof(T), method, throwOnBindFailure: false);
+
+    public static bool For(ProductionSystem production, World world, int slot, CharacterCold cold, Machine store, Inventory inv) =>
+        s_since is not null ? s_since(production, world, slot, cold, store, inv, out _)
+        : s_before is not null && s_before(production, world, slot, store, inv, out _);
 }

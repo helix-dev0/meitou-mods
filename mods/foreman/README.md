@@ -1,4 +1,4 @@
-# Foreman
+# Straw Boss
 
 Run your base from one window: a grid says who does which kind of work and how important it is, and named outfits say what they wear. For Meitou 0.53.0 or newer, on the
 server and on every player's game.

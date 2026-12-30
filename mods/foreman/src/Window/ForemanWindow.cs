@@ -13,12 +13,12 @@ static class ForemanWindow
     public static void Install(ModContext context, ClientModel model)
     {
         var panel = new Panel(context, model);
-        context.MeitouUi.AddPanel(Panel.Id, new MeitouPanelOptions("Foreman", Panel.Width, Panel.Height), panel.Draw);
+        context.MeitouUi.AddPanel(Panel.Id, new MeitouPanelOptions("Straw Boss", Panel.Width, Panel.Height), panel.Draw);
         // Above the Floor and speed buttons, always in view: the column with MAP and WIKI shows two mods' buttons and scrolls for more.
         context.MeitouUi.AddUtilityPill("open", 0, (_, canvas, rect) =>
         {
             if (canvas.Button("open", rect, "Base", selected: context.Interface.IsWindowOpen(Panel.Id),
-                tooltip: "Foreman: who does which work at your base, and what they wear"))
+                tooltip: "Straw Boss: who does which work at your base, and what they wear"))
                 panel.Toggle();
         });
         context.AddFrame(panel.Frame);
@@ -174,7 +174,7 @@ sealed class Panel
         float foot = content.Y + content.Height + 4 * s;
         if (!_model.Connected)
         {
-            _paint.Text("Waiting for the server. If this stays, the server does not run Foreman.", content.X, content.Y, 24 * s, _paint.Bright, 13);
+            _paint.Text("Waiting for the server. If this stays, the server does not run Straw Boss.", content.X, content.Y, 24 * s, _paint.Bright, 13);
             return;
         }
         if (_cog)

@@ -26,7 +26,7 @@ sealed partial class ForemanSystem : IPausedCommandHandler, IStateHashed, ISnaps
     /// <summary>The save's data as it was, when this build could not read it: Foreman does nothing then, and saves those bytes again.</summary>
     byte[]? _unread;
     bool _told;
-    const string Unread = "Foreman could not read its data in this save (a newer version, or damaged). It does nothing and keeps the data as it is.";
+    const string Unread = "Straw Boss could not read its data in this save (a newer version, or damaged). It does nothing and keeps the data as it is.";
 
     public ForemanSystem(string mod, PopulationData data, IWork work, IGear gear, IClean clean)
     {
@@ -219,7 +219,7 @@ sealed partial class ForemanSystem : IPausedCommandHandler, IStateHashed, ISnaps
         }
         _roster.Sync(world);
         int away = clan.People.Values.Count(p => p.Original is not null) - (_roster.Crews.FirstOrDefault(c => c.Faction == seat.Faction)?.Workers.Count ?? 0);
-        world.Post(command, "Foreman let everyone go; they have their own jobs back."
+        world.Post(command, "Straw Boss let everyone go; they have their own jobs back."
             + (others > 0 ? $" Squads other players control and still have ticked: {others}." : "")
             + (away > 0 ? $" People who are away and get theirs when they return: {away}." : ""));
     }
@@ -541,7 +541,7 @@ sealed partial class ForemanSystem : IPausedCommandHandler, IStateHashed, ISnaps
 
                 int version = r.ReadInt32(), length = r.ReadInt32();
                 byte[] data = r.ReadBytes(length);
-                if (data.Length != length) throw new EndOfStreamException("Foreman's data is cut short.");
+                if (data.Length != length) throw new EndOfStreamException("Straw Boss's data is cut short.");
                 using var bytes = new BinaryReader(new MemoryStream(data));
                 if (length > 0) part.Read(bytes, version);
             }
@@ -552,7 +552,7 @@ sealed partial class ForemanSystem : IPausedCommandHandler, IStateHashed, ISnaps
         {
             // Were the game to see this, it would go on with the empty state, and the next save would write that over the good data.
             _unread = all.ToArray();
-            Console.Error.WriteLine($"mod       {_mod}: save data not read, Foreman stays idle and keeps it: {e}");
+            Console.Error.WriteLine($"mod       {_mod}: save data not read, Straw Boss stays idle and keeps it: {e}");
         }
     }
 

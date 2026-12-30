@@ -1,4 +1,6 @@
-# Foreman: how it is built
+# Straw Boss: how it is built
+
+The mod was called Foreman until 0.3.0. The code, the console command, this folder and the mod id `helix.foreman` keep that name; saves and settings hang on the id.
 
 One system on the server (`Core/ForemanSystem`) holds the state and calls three parts, **Gear**, **Clean** and **Work**. It publishes one
 view. The **Window** on each player's game reads that view through `ClientModel` and sends commands; it never touches the world.
