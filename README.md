@@ -44,6 +44,7 @@ GPL-3.0 (`LICENSE`), except:
 
 - **Foreman** (`mods/foreman`): PolyForm Noncommercial 1.0.0, because it is adapted from two mods by Sivert Gullberg Hansen. See its
   [credits](mods/foreman/assets/CREDITS.md) and [licence](mods/foreman/assets/LICENSE-sivert-io.md).
+- **The voices** of Loudmouths (`mods/loudmouths/assets/voices.pak`): AI-made with Fish Audio, for noncommercial use only.
 - **The songs** of Caravan Radio Songs: each under its own Creative Commons licence, listed in its [README](mods/caravan-radio-songs).
 
 Direct Control MP is a changed version of dxseba's Direct Control Port, itself a port of smokefoolius' Direct Control, GPL-3.0. Kenshi belongs to Lo-Fi Games.
