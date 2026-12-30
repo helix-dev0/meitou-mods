@@ -1,0 +1,8 @@
+{
+  "id": "helix.shared-dialogue",
+  "version": "0.1.4",
+  "apiVersion": 9,
+  "assemblies": ["SharedDialogue.dll"],
+  "entry": "SharedDialogue.SharedDialogueMod",
+  "gameVersion": ">=0.53.0"
+}

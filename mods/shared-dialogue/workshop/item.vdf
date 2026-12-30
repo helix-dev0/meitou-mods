@@ -1,0 +1,7 @@
+"workshopitem"
+{
+	"appid"		"233860"
+	"publishedfileid"		"3864053668"
+	"visibility"		"0"
+	"changenote"		"0.1.4: also runs on Meitou 0.53.0 and newer (before: 0.56.0). Nothing else changed. The server and every player need the same version"
+}
