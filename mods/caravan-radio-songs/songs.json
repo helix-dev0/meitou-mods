@@ -1,0 +1,571 @@
+[
+  {
+    "id": "post-apocalyptic-wastelands",
+    "title": "Post Apocalyptic Wastelands",
+    "author": "Juhani Junkala",
+    "licence": "CC0",
+    "source": "https://opengameart.org/node/79273",
+    "download": "https://opengameart.org/sites/default/files/Juhani%20Junkala%20-%20Post%20Apocalyptic%20Wastelands%20%5BLoop%20Ready%5D.ogg",
+    "original": "oga-post-apocalyptic-wastelands.ogg",
+    "fade_in": 3,
+    "biomes": [
+      "Tarsands"
+    ]
+  },
+  {
+    "id": "the-world-fell-silent",
+    "title": "The World Fell Silent",
+    "author": "Tsorthan Grove",
+    "licence": "CC0",
+    "source": "https://opengameart.org/node/177977",
+    "download": "https://opengameart.org/sites/default/files/the_world_fell_silent.flac",
+    "original": "oga-the-world-fell-silent.flac",
+    "biomes": [
+      "Tarsands"
+    ]
+  },
+  {
+    "id": "outpost",
+    "title": "Outpost",
+    "author": "Tsorthan Grove",
+    "licence": "CC0",
+    "source": "https://opengameart.org/node/177977",
+    "download": "https://opengameart.org/sites/default/files/outpost.flac",
+    "original": "oga-outpost.flac",
+    "biomes": [
+      "Tarsands"
+    ]
+  },
+  {
+    "id": "desert-settlement",
+    "title": "Desert Settlement",
+    "author": "vitalezzz",
+    "licence": "CC0",
+    "source": "https://opengameart.org/node/141918",
+    "download": "https://opengameart.org/sites/default/files/desert_settlement_0.mp3",
+    "original": "oga-desert-settlement.mp3",
+    "biomes": [
+      "Dunes"
+    ]
+  },
+  {
+    "id": "soundscape-dust",
+    "title": "Soundscape - Dust",
+    "author": "Tri-Tachyon",
+    "licence": "CC BY 4.0",
+    "source": "https://opengameart.org/content/soundscape-dust-ambient-guitar",
+    "download": "https://opengameart.org/sites/default/files/Dust_1.mp3",
+    "original": "oga-soundscape-dust.mp3",
+    "biomes": [
+      "Dunes"
+    ]
+  },
+  {
+    "id": "cry-of-the-desert",
+    "title": "Cry of the Desert",
+    "author": "Mark Wilson X",
+    "licence": "CC BY 4.0",
+    "source": "https://freemusicarchive.org/music/mark-wilson-x/outside-the-wire/cry-of-the-desert/",
+    "download": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/hU8qtALSiIuWi40nu4hv7hn0epLUkasAVlPp3Fq1.mp3",
+    "original": "mw-cry-of-the-desert.mp3",
+    "biomes": [
+      "Dunes"
+    ]
+  },
+  {
+    "id": "searching",
+    "title": "Searching",
+    "author": "Mark Wilson X",
+    "licence": "CC BY 4.0",
+    "source": "https://freemusicarchive.org/music/mark-wilson-x/outside-the-wire/searching-2/",
+    "download": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/8jOQbcqcpJveAB0G28XRUs1Ttz34zWgMjPjzNpeQ.mp3",
+    "original": "mw-searching.mp3",
+    "biomes": [
+      "Savannah"
+    ]
+  },
+  {
+    "id": "outside-the-wire",
+    "title": "Outside the Wire",
+    "author": "Mark Wilson X",
+    "licence": "CC BY 4.0",
+    "source": "https://freemusicarchive.org/music/mark-wilson-x/outside-the-wire/outside-the-wire/",
+    "download": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/a0VuOx32VLscxTrDe1j4FRyQhdcaMBkJkPXdMQ5c.mp3",
+    "original": "mw-outside-the-wire.mp3",
+    "biomes": [
+      "Savannah"
+    ]
+  },
+  {
+    "id": "mirage",
+    "title": "Mirage",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "licence": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100877",
+    "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Mirage.mp3",
+    "original": "km-mirage.mp3",
+    "biomes": [
+      "Dunes"
+    ]
+  },
+  {
+    "id": "dhaka",
+    "title": "Dhaka",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "licence": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400003",
+    "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Dhaka.mp3",
+    "original": "km-dhaka.mp3",
+    "biomes": [
+      "Dunes"
+    ]
+  },
+  {
+    "id": "thunderbird",
+    "title": "Thunderbird",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "licence": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600017",
+    "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Thunderbird.mp3",
+    "original": "km-thunderbird.mp3",
+    "biomes": [
+      "Savannah"
+    ]
+  },
+  {
+    "id": "ossuary-1-a-beginning",
+    "title": "Ossuary 1 - A Beginning",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "licence": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500043",
+    "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ossuary%201%20-%20A%20Beginning.mp3",
+    "original": "km-ossuary-1-a-beginning.mp3",
+    "biomes": [
+      "Swamplands"
+    ]
+  },
+  {
+    "id": "lost-frontier",
+    "title": "Lost Frontier",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "licence": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300039",
+    "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lost%20Frontier.mp3",
+    "original": "km-lost-frontier.mp3",
+    "biomes": [
+      "Savannah"
+    ]
+  },
+  {
+    "id": "shadows-and-dust",
+    "title": "Shadows and Dust",
+    "author": "Scott Buckley (scottbuckley.com.au)",
+    "licence": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/shadows-and-dust/",
+    "download": "https://www.scottbuckley.com.au/library/wp-content/uploads/2023/11/ShadowsAndDust.mp3",
+    "original": "sb-shadows-and-dust.mp3",
+    "biomes": [
+      "Dunes"
+    ]
+  },
+  {
+    "id": "memories-of-stone",
+    "title": "Memories of Stone",
+    "author": "Scott Buckley (scottbuckley.com.au)",
+    "licence": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/memories-of-stone/",
+    "download": "https://www.scottbuckley.com.au/library/wp-content/uploads/2026/02/MemoriesOfStone.mp3",
+    "original": "sb-memories-of-stone.mp3",
+    "biomes": [
+      "Savannah"
+    ]
+  },
+  {
+    "id": "descent",
+    "title": "Descent",
+    "author": "Scott Buckley (scottbuckley.com.au)",
+    "licence": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/descent/",
+    "download": "https://www.scottbuckley.com.au/library/wp-content/uploads/2018/04/descent.mp3",
+    "original": "sb-descent.mp3",
+    "biomes": [
+      "Swamplands"
+    ]
+  },
+  {
+    "id": "chronicle",
+    "title": "Chronicle",
+    "author": "Scott Buckley (scottbuckley.com.au)",
+    "licence": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/chronicle/",
+    "download": "https://www.scottbuckley.com.au/library/wp-content/uploads/2018/04/chronicle.mp3",
+    "original": "sb-chronicle.mp3",
+    "biomes": [
+      "Dunes"
+    ]
+  },
+  {
+    "id": "tenebrous-brothers-carnival-snake-lady",
+    "title": "Tenebrous Brothers Carnival - Snake Lady",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "licence": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100670",
+    "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Tenebrous%20Brothers%20Carnival%20-%20Snake%20Lady.mp3",
+    "original": "km-tenebrous-brothers-carnival-snake-lady.mp3",
+    "biomes": [
+      "Dunes"
+    ]
+  },
+  {
+    "id": "egyptian-style-dune-style",
+    "title": "Egyptian Style/Dune Style",
+    "author": "Spring Spring",
+    "licence": "CC BY 4.0",
+    "source": "https://opengameart.org/content/egyptian-styledune-style",
+    "download": "https://opengameart.org/sites/default/files/Egyptian%20Style%2CDune%20Style.ogg",
+    "original": "oga-egyptian-style-dune-style.ogg",
+    "biomes": [
+      "Dunes"
+    ],
+    "fade_out": 5
+  },
+  {
+    "id": "opium",
+    "title": "Opium",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "licence": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100371",
+    "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Opium.mp3",
+    "original": "km-opium.mp3",
+    "biomes": [
+      "Dunes"
+    ]
+  },
+  {
+    "id": "ride-the-wind",
+    "title": "Ride the Wind",
+    "author": "Scott Buckley (scottbuckley.com.au)",
+    "licence": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/ride-the-wind/",
+    "download": "https://www.scottbuckley.com.au/library/wp-content/uploads/2025/01/RideTheWind.mp3",
+    "original": "sb-ride-the-wind.mp3",
+    "biomes": [
+      "Dunes"
+    ]
+  },
+  {
+    "id": "undivided-a-tension",
+    "title": "Undivided (A Tension)",
+    "author": "Soularflair",
+    "licence": "CC BY 4.0",
+    "source": "https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/undivided-a-tension-epic-dreamy-ethereal-drone/",
+    "download": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/lHhtYNL5Hi4lyExsSnfAYenz0U1pIzvjXHD6bQta.mp3",
+    "original": "sf-undivided-a-tension.mp3",
+    "biomes": [
+      "Dunes"
+    ]
+  },
+  {
+    "id": "soundscape-29",
+    "title": "Soundscape 29",
+    "author": "Soularflair",
+    "licence": "CC BY 4.0",
+    "source": "https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/soundscape-29-open-space-desert-wasteland-drone/",
+    "download": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/4kssu6gfJ1yrpl6apmAquC2VGsq7QvtQ4WcKhSs8.mp3",
+    "original": "sf-soundscape-29.mp3",
+    "biomes": [
+      "Dunes"
+    ]
+  },
+  {
+    "id": "shifting-sands-of-ma-kali",
+    "title": "Shifting Sands of Ma-Kali",
+    "author": "Hitctrl",
+    "licence": "CC BY 3.0",
+    "source": "https://opengameart.org/content/shifting-sands-of-ma-kali",
+    "download": "https://opengameart.org/sites/default/files/Shifting%20Sands%20of%20Ma-Kali.mp3",
+    "original": "oga-shifting-sands-of-ma-kali.mp3",
+    "biomes": [
+      "Dunes"
+    ]
+  },
+  {
+    "id": "eastern-thought",
+    "title": "Eastern Thought",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "licence": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100682",
+    "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Eastern%20Thought.mp3",
+    "original": "km-eastern-thought.mp3",
+    "biomes": [
+      "Dunes"
+    ]
+  },
+  {
+    "id": "evil-temple-ambiance-loop",
+    "title": "Evil temple Ambiance loop",
+    "author": "HaelDB",
+    "licence": "CC0",
+    "source": "https://opengameart.org/content/evil-temple-ambiance-loop",
+    "download": "https://opengameart.org/sites/default/files/evil_temple.ogg",
+    "original": "oga-evil-temple-ambiance-loop.ogg",
+    "biomes": [
+      "Dunes"
+    ],
+    "times": 2,
+    "fade_in": 3,
+    "fade_out": 6
+  },
+  {
+    "id": "desert-sanctuary",
+    "title": "Desert Sanctuary",
+    "author": "Tausdei",
+    "licence": "CC BY 3.0",
+    "source": "https://opengameart.org/content/desert-sanctuary",
+    "download": "https://opengameart.org/sites/default/files/desert_sanctuary.mp3",
+    "original": "oga-desert-sanctuary.mp3",
+    "biomes": [
+      "Dunes"
+    ]
+  },
+  {
+    "id": "wasteland-caravan",
+    "title": "Wasteland Caravan",
+    "author": "vitalezzz",
+    "licence": "CC0",
+    "source": "https://opengameart.org/content/wasteland-caravan",
+    "download": "https://opengameart.org/sites/default/files/wasteland_caravan.mp3",
+    "original": "oga-wasteland-caravan.mp3",
+    "biomes": [
+      "Savannah"
+    ]
+  },
+  {
+    "id": "lone-scavenger",
+    "title": "Lone Scavenger",
+    "author": "vitalezzz",
+    "licence": "CC0",
+    "source": "https://opengameart.org/content/lone-scavenger",
+    "download": "https://opengameart.org/sites/default/files/lone_scavenger_1.mp3",
+    "original": "oga-lone-scavenger.mp3",
+    "biomes": [
+      "Savannah"
+    ]
+  },
+  {
+    "id": "hiraeth",
+    "title": "Hiraeth",
+    "author": "Scott Buckley (scottbuckley.com.au)",
+    "licence": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/hiraeth/",
+    "download": "https://www.scottbuckley.com.au/library/wp-content/uploads/2020/06/sb_hiraeth.mp3",
+    "original": "sb-hiraeth.mp3",
+    "biomes": [
+      "Savannah"
+    ]
+  },
+  {
+    "id": "the-spaces-between",
+    "title": "The Spaces Between",
+    "author": "Scott Buckley (scottbuckley.com.au)",
+    "licence": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/the-spaces-between/",
+    "download": "https://www.scottbuckley.com.au/library/wp-content/uploads/2019/07/sb_monomyth_6_thespacesbetween.mp3",
+    "original": "sb-the-spaces-between.mp3",
+    "biomes": [
+      "Savannah"
+    ]
+  },
+  {
+    "id": "teller-of-the-tales",
+    "title": "Teller of the Tales",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "licence": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1400020",
+    "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Teller%20of%20the%20Tales.mp3",
+    "original": "km-teller-of-the-tales.mp3",
+    "biomes": [
+      "Savannah"
+    ]
+  },
+  {
+    "id": "the-long-dark",
+    "title": "The Long Dark",
+    "author": "Scott Buckley (scottbuckley.com.au)",
+    "licence": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/the-long-dark/",
+    "download": "https://www.scottbuckley.com.au/library/wp-content/uploads/2023/01/TheLongDark.mp3",
+    "original": "sb-the-long-dark.mp3",
+    "biomes": [
+      "Savannah"
+    ]
+  },
+  {
+    "id": "scp-x2x-unseen-presence",
+    "title": "SCP-x2x (Unseen Presence)",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "licence": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN2000008",
+    "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/SCP-x2x.mp3",
+    "original": "km-scp-x2x-unseen-presence.mp3",
+    "biomes": [
+      "Swamplands"
+    ]
+  },
+  {
+    "id": "ossuary-6-air",
+    "title": "Ossuary 6 - Air",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "licence": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500048",
+    "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ossuary%206%20-%20Air.mp3",
+    "original": "km-ossuary-6-air.mp3",
+    "biomes": [
+      "Swamplands"
+    ]
+  },
+  {
+    "id": "ossuary-2-turn",
+    "title": "Ossuary 2 - Turn",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "licence": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1500044",
+    "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ossuary%202%20-%20Turn.mp3",
+    "original": "km-ossuary-2-turn.mp3",
+    "biomes": [
+      "Swamplands"
+    ]
+  },
+  {
+    "id": "incantation",
+    "title": "Incantation",
+    "author": "Scott Buckley (scottbuckley.com.au)",
+    "licence": "CC BY 4.0",
+    "source": "https://www.scottbuckley.com.au/library/incantation/",
+    "download": "https://www.scottbuckley.com.au/library/wp-content/uploads/2024/09/Incantation.mp3",
+    "original": "sb-incantation.mp3",
+    "biomes": [
+      "Swamplands"
+    ]
+  },
+  {
+    "id": "ghost-story",
+    "title": "Ghost Story",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "licence": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300034",
+    "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ghost%20Story.mp3",
+    "original": "km-ghost-story.mp3",
+    "biomes": [
+      "Swamplands"
+    ]
+  },
+  {
+    "id": "soundscape-21",
+    "title": "Soundscape 21",
+    "author": "Soularflair",
+    "licence": "CC BY 4.0",
+    "source": "https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/soundscape-21-deep-dark-ominous-drone-atonal/",
+    "download": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/vfrtcM7mN5n4Qw0FILOPfNuvqttirV2CFYdULo8S.mp3",
+    "original": "sf-soundscape-21.mp3",
+    "biomes": [
+      "Swamplands"
+    ]
+  },
+  {
+    "id": "soundscape-10",
+    "title": "Soundscape 10",
+    "author": "Soularflair",
+    "licence": "CC BY 4.0",
+    "source": "https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/soundscape-10-drone-deep-understated-tension-1/",
+    "download": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/kWH1rn1NGvstOweNOGQaXy3ht75BTyZJ2UW8akXR.mp3",
+    "original": "sf-soundscape-10.mp3",
+    "biomes": [
+      "Swamplands"
+    ]
+  },
+  {
+    "id": "irradiated-skies",
+    "title": "Irradiated Skies",
+    "author": "Tsorthan Grove",
+    "licence": "CC0",
+    "source": "https://opengameart.org/content/irradiated-skies",
+    "download": "https://opengameart.org/sites/default/files/irradiated_skies.ogg",
+    "original": "oga-irradiated-skies.ogg",
+    "biomes": [
+      "Tarsands"
+    ]
+  },
+  {
+    "id": "dark-ambient-drone",
+    "title": "Dark Ambient Drone",
+    "author": "Tsorthan Grove",
+    "licence": "CC0",
+    "source": "https://opengameart.org/content/dark-ambient-drone",
+    "download": "https://opengameart.org/sites/default/files/dark_ambient_drone.mp3",
+    "original": "oga-dark-ambient-drone.mp3",
+    "biomes": [
+      "Tarsands"
+    ]
+  },
+  {
+    "id": "echoes-of-time-v2",
+    "title": "Echoes of Time v2",
+    "author": "Kevin MacLeod (incompetech.com)",
+    "licence": "CC BY 4.0",
+    "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300030",
+    "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Echoes%20of%20Time%20v2.mp3",
+    "original": "km-echoes-of-time-v2.mp3",
+    "biomes": [
+      "Tarsands"
+    ]
+  },
+  {
+    "id": "soundscape-25",
+    "title": "Soundscape 25",
+    "author": "Soularflair",
+    "licence": "CC BY 4.0",
+    "source": "https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/soundscape-25-extd-atonal-mechanical-grinding-dark/",
+    "download": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/4av8tUDeWKdhjfE2PRMQoMqA000N5xnOuf5hmF3e.mp3",
+    "original": "sf-soundscape-25.mp3",
+    "biomes": [
+      "Tarsands"
+    ]
+  },
+  {
+    "id": "soundscape-13",
+    "title": "Soundscape 13",
+    "author": "Soularflair",
+    "licence": "CC BY 4.0",
+    "source": "https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/soundscape-13-deep-dark-drone-1/",
+    "download": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/04s7Zu8Y0sNqG9Rvt5tZ4d3mTQIuxj4WCpHiOS6D.mp3",
+    "original": "sf-soundscape-13.mp3",
+    "biomes": [
+      "Tarsands"
+    ]
+  },
+  {
+    "id": "dystopian-wasteland",
+    "title": "Dystopian Wasteland",
+    "author": "Eric Matyas",
+    "licence": "CC BY 4.0",
+    "source": "https://opengameart.org/content/dystopian-wasteland",
+    "download": "https://opengameart.org/sites/default/files/Dystopian%20Wasteland.mp3",
+    "original": "oga-dystopian-wasteland.mp3",
+    "biomes": [
+      "Tarsands"
+    ]
+  },
+  {
+    "id": "what-will-become-of-us",
+    "title": "What Will Become of Us",
+    "author": "Soularflair",
+    "licence": "CC BY 4.0",
+    "source": "https://freemusicarchive.org/music/Soularflair/cc-by-free-to-use-for-anything-1/what-will-become-of-us-epic-ambient-soundtrack-dark/",
+    "download": "https://files.freemusicarchive.org/storage-freemusicarchive-org/tracks/fLqDmW5J3iDDD2qIo0eafwnTPTzk9CcRAwo40SzA.mp3",
+    "original": "sf-what-will-become-of-us.mp3",
+    "biomes": [
+      "Tarsands"
+    ]
+  }
+]
