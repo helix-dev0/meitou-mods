@@ -20,8 +20,12 @@ sealed class Watcher(ModContext context, Settings settings)
     static readonly FieldInfo s_host = typeof(ModFrame).GetField("_host", Any) ?? throw new MissingFieldException(nameof(ModFrame), "_host");
     static readonly FieldInfo s_player = s_host.FieldType.GetField("Player", Any) ?? throw new MissingFieldException(s_host.FieldType.Name, "Player");
     static readonly PropertyInfo s_session = Member("Session"), s_follow = Member("Follow");
-    static readonly MethodInfo s_centreOn = s_player.FieldType.GetMethod("CentreOn", Any, [typeof(CharacterId), typeof(bool)])
-        ?? throw new MissingMethodException(s_player.FieldType.Name, "CentreOn");
+    /// <summary>CentreOn(id, follow), since Meitou 0.60.0 CentreOn(id, follow, showFloor). Null when it has changed again: the camera then stays put.</summary>
+    static readonly MethodInfo? s_centreOn = s_player.FieldType.GetMethods(Any).FirstOrDefault(m => m.Name == "CentreOn"
+        && m.GetParameters() is [var id, var follow, .. var more] && id.ParameterType == typeof(CharacterId) && follow.ParameterType == typeof(bool)
+        && more.All(p => p.HasDefaultValue));
+    /// <summary>As the game's own dialogue cut: neither follow the character nor change the floor in view.</summary>
+    static readonly object?[] s_cut = [.. s_centreOn?.GetParameters().Skip(1).Select(p => p.ParameterType == typeof(bool) ? false : p.DefaultValue) ?? []];
 
     IReadOnlyList<object>? _extrasFor;
     (object Session, int World)? _game;
@@ -99,11 +103,11 @@ sealed class Watcher(ModContext context, Settings settings)
     {
         if (Talker is { } talker && snapshot.Conversation is { } talk)
         {
-            if (!settings.MoveCamera || _away?.Talker == talker || !snapshot.Characters.Any(c => c.Id == talk.Player)) return;
+            if (s_centreOn is null || !settings.MoveCamera || _away?.Talker == talker || !snapshot.Characters.Any(c => c.Id == talk.Player)) return;
 
             // From one talk straight to the next: the way back stays the first.
             _away = _away is { } first ? first with { Talker = talker } : (camera.Save(), (CharacterId?)s_follow.GetValue(player), talker);
-            s_centreOn.Invoke(player, [talk.Player, false]);
+            s_centreOn.Invoke(player, [talk.Player, .. s_cut]);
         }
         else if (_away is { } back)
         {

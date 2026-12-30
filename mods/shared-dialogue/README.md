@@ -1,4 +1,4 @@
-# Shared Dialogue (Meitou code mod, 0.1.4)
+# Shared Dialogue (Meitou code mod, 0.1.5)
 
 When a clan member talks to someone, the rest of the clan sees the same conversation, wherever they are.
 
