@@ -17,12 +17,21 @@ If a ruin can't be claimed, a message says why. Passers-by count as somebody liv
 [*][b]Raids can target it[/b], like any outpost
 [/list]
 
+[h2]Ruins with good loot stay open to everyone[/h2]
+Chests in a claimed ruin don't refill. So ruins with unique items (AI Cores, science books, the best gear), special maps or documents can't be claimed unless you change it. That leaves 48 of the 111 ruins for you to live in.
+
+Two settings on the Mods page. In multiplayer the server's values count for everyone.
+[list]
+[*][b]Ruins that can't be claimed[/b]: all good loot (default), unique loot only, or nothing.
+[*][b]Most ruins per clan[/b]: no limit by default.
+[/list]
+
 [h2]For server admins[/h2]
 On the server console or by RCON, to undo a claim or claim for somebody else:
 [list]
 [*][b]claimruin <town> --list[/b]: the buildings, their owner and state. Changes nothing.
-[*][b]claimruin <town> <player or clan>[/b]: gives the ruin to that clan. Add --force if somebody lives in it.
-[*][b]unclaimruin <town>[/b]: gives it back to its old faction. What was repaired is a ruin again.
+[*][b]claimruin <town> <player or clan>[/b]: gives the ruin to that clan. Add --force if somebody lives in it or the settings protect it.
+[*][b]unclaimruin <town>[/b]: gives it back to its old faction. What was repaired is a ruin again. Refused while the ruin is a Fiefdom town: turn that off first.
 [/list]
 Put a name with spaces in quotes, or use the town's number from the towns command.
 

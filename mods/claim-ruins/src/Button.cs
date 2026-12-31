@@ -22,6 +22,11 @@ static class Button
     /// </summary>
     const int RuinMark = -1;
 
+    /// <summary>
+    /// The same for a ruin the server's rules keep from being claimed: a press asks nothing and says why.
+    /// </summary>
+    const int ForbiddenMark = -2;
+
     static readonly Type Panel = AccessTools.TypeByName("Meitou.Game.Building.PropertyGifts") ?? throw new TypeLoadException("PropertyGifts");
     static readonly Type Interface = AccessTools.TypeByName("Meitou.Game.PlayerInterface") ?? throw new TypeLoadException("PlayerInterface");
     static readonly Type Line = AccessTools.Inner(Interface, "HudLine") ?? throw new TypeLoadException("PlayerInterface.HudLine");
@@ -56,7 +61,7 @@ static class Button
         foreach (var b in site.Buildings)
             if (world.Fixtures.IsDestroyed(b)) unfinished++;
 
-        __result = new(building, new PropertyRef(RuinMark, building), site.Town.Name, new PropertyPreview(site.Buildings.Count, unfinished, 0, 0, 0, 0));
+        __result = new(building, new PropertyRef(Commands.Forbidden(data, site, faction) is null ? RuinMark : ForbiddenMark, building), site.Town.Name, new PropertyPreview(site.Buildings.Count, unfinished, 0, 0, 0, 0));
     }
 
     /// <summary>
@@ -64,7 +69,7 @@ static class Button
     /// </summary>
     static bool ClaimRuin(World world, PlayerSeat seat, PropertyClaimCommand command)
     {
-        if (command.Property.Town != RuinMark) return true;
+        if (command.Property.Town is not (RuinMark or ForbiddenMark)) return true;
 
         world.Post(command, ClaimText(world, seat, command.Property.Building));
         return false;
@@ -79,6 +84,7 @@ static class Button
             || Commands.RuinOf(data, building) is not { } site) return "Nobody can claim that.";
 
         string name = site.Town.Name;
+        if (Commands.Forbidden(data, site, faction.Index) is { } rule) return $"Can't claim {name}: {rule}.";
         if (!Near(world, faction.Index, site)) return $"A character of your faction must be near {name} to claim it.";
 
         return Commands.ClaimFor(world, data, site, faction.Index, $"{seat.Name} pressed Claim on {building}") is { } why ? $"Can't claim {name}: {why}." : $"{seat.Name} claimed {name}.";
@@ -115,13 +121,14 @@ static class Button
     static void Describe(PropertyListing listing, object stats)
     {
         s_shown = listing;
-        if (listing.Property.Town != RuinMark) return;
+        if (listing.Property.Town is not (RuinMark or ForbiddenMark)) return;
 
         var lines = (IList)stats;
         object line = lines[^1]!;
         var p = listing.Preview;
-        Tooltip.SetValue(line, $"{listing.Name} is abandoned. Claim it for your faction, free: a character of yours must be near it and nobody else in it.\n\n"
-            + $"Included: all {p.Buildings} buildings, walls and gate too. {p.Unfinished} destroyed: repair with Build and materials.");
+        Tooltip.SetValue(line, listing.Property.Town == ForbiddenMark ? $"{listing.Name} is abandoned, but this server's rules keep you from claiming it. Press to see why."
+            : $"{listing.Name} is abandoned. Claim it for your faction, free: a character of yours must be near it and nobody else in it.\n\n"
+            + $"Included: all {p.Buildings} buildings, walls and gate too. {p.Unfinished} destroyed: repair with Build and materials. Its chests don't refill once it is yours.");
         lines[^1] = line;
     }
 
@@ -142,7 +149,7 @@ static class Button
             }
         };
         // Two lines are what the box shows without scrolling; the tooltip says what is included.
-        Confirm.Invoke(Player.GetValue(__instance), [shown.Name, "Do you want to claim this ruin? Raids can come to it.", yes, "Yes", null, "No", false, 0L]);
+        Confirm.Invoke(Player.GetValue(__instance), [shown.Name, "Claim this ruin? Its chests won't refill, and raids can come to it.", yes, "Yes", null, "No", false, 0L]);
         __result = true;
         return false;
     }

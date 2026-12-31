@@ -24,6 +24,12 @@ static class Claims
         s_table is { } t && ReferenceEquals(t.Data, data) && t.Sites.TryGetValue(site, out int owner) ? owner : null;
 
     /// <summary>
+    /// How many placed towns a faction holds.
+    /// </summary>
+    public static int HeldBy(PopulationData data, int faction) =>
+        s_table is { } t && ReferenceEquals(t.Data, data) ? t.Sites.Values.Count(owner => owner == faction) : 0;
+
+    /// <summary>
     /// Makes <paramref name="faction"/> the faction of a placed town and of every building in it. The only way to a claim, so the log line here
     /// names the cause of each: <paramref name="how"/>.
     /// </summary>

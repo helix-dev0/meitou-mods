@@ -12,6 +12,7 @@ public sealed class ClaimRuinsMod : IMod
 {
     public void Initialize(ModContext context)
     {
+        context.AddSettings(Commands.Rules);
         Engine.Resolve();   // throws when a member is missing, so the mod fails at start and not in the middle of a claim
         Patches.Apply(context.Harmony);
         Button.Apply(context.Harmony);

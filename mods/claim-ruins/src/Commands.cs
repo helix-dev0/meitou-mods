@@ -19,6 +19,8 @@ static class Commands
     const string ClaimUsage = "usage: claimruin <town> <player|clan> [--force] | claimruin <town> --list";
     const string UnclaimUsage = "usage: unclaimruin <town>";
 
+    public static readonly Settings Rules = new();
+
     public static string Run(World world, PopulationData data, string cmd, List<string> args)
     {
         bool claim = cmd == "claimruin";
@@ -70,7 +72,7 @@ static class Commands
 
     /// <summary>
     /// Why <paramref name="faction"/> (-1: anyone) can't claim the ruin, and what an admin can do about it at the console; null when it can.
-    /// <paramref name="force"/> skips the residents only.
+    /// <paramref name="force"/> skips the server's rules and the residents.
     /// </summary>
     static (string Why, string Admin)? Refusal(World world, PopulationData data, TownSite site, int faction, bool force)
     {
@@ -84,10 +86,23 @@ static class Commands
             return ($"{data.FactionRecord(built.Owner).Name} has a {built.Name} there", built.Id);
 
         if (force) return null;
+        if (Forbidden(data, site, faction) is { } rule) return (rule, "--force gives it anyway");
         if (!Loaded(world, site)) return ("no player is near it, so whether anyone lives there isn't known", "send someone, or --force");
 
         int residents = Residents(world, site);
         return residents > 0 ? ($"{residents} living in it, residents or passers-by. Clear them out or wait until they leave", "or --force") : null;
+    }
+
+    /// <summary>
+    /// The server's rule (<see cref="Rules"/>) against <paramref name="faction"/> (-1: anyone) claiming the ruin; null for none.
+    /// </summary>
+    public static string? Forbidden(PopulationData data, TownSite site, int faction)
+    {
+        if (Loot.IsProtected(data, site, Rules.Protected)) return "its good loot is left for everyone";
+
+        int most = Rules.MostPerClan;
+        return faction >= 0 && most > 0 && Claims.HeldBy(data, faction) >= most
+            ? $"{data.FactionRecord(faction).Name} has {Count(Claims.HeldBy(data, faction), "ruin")}, and {most} is the most a clan can claim here" : null;
     }
 
     /// <summary>
@@ -206,6 +221,10 @@ static class Commands
         if (Holder(world, data, site) is not { } holder) return $"error: no clan holds {site.Town.Name}";
 
         var twin = Claims.TwinOf(world, site);
+        // Fiefdom keeps a town it runs as "town:<key>" and one it no longer runs as "off:<key>"; without the outpost its residents would be left behind.
+        if (twin is not null && twin.ModTags.TryGetValue("fiefdom", out string? tag) && tag.StartsWith("town", StringComparison.Ordinal))
+            return $"error: {site.Town.Name} is a Fiefdom town (turn that off first)";
+
         var built = world.Buildings.All.Where(s => IsPlaced(world, s) && (s.Town == twin?.Number || Within(site, s.Position))).ToList();
         if (built.Count > 0)
             return $"error: {Count(built.Count, "player building")} still there (dismantle first): {string.Join(", ", built.Take(5).Select(s => $"{s.Name} {s.Id}"))}";
