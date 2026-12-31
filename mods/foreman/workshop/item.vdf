@@ -3,5 +3,5 @@
 	"appid"		"233860"
 	"publishedfileid"		"3865450097"
 	"visibility"		"3"
-	"changenote"		"0.3.3: Workers put ore and other materials from their packs into storage again, also when they change between jobs and when Ditch items is off. The Stations page says when a crafting bill waits because of Unpause at. People change to better hats, and to a better grade of what they wear. The server and every player need the same version"
+	"changenote"		"0.4.0: A new Guard column: put a 1 to keep someone at a turret, or 2 to 4 to call them there when enemies are seen near the outpost. The Work page is calmer and easier to read. The BASE button can be moved, scaled or hidden in HUD Edit Mode. The server and every player need the same version"
 }

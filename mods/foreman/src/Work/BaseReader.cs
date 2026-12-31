@@ -3,6 +3,7 @@ using Foreman.Core;
 using Meitou.Data.Fcs;
 using Meitou.Data.Gameplay.Bodies;
 using Meitou.Data.Gameplay.Construction;
+using Meitou.Data.World;
 using Meitou.Simulation;
 using Meitou.Simulation.Construction;
 using Meitou.Simulation.FirstAid;
@@ -33,6 +34,9 @@ sealed record Spot(string Site, string Name, Vector3 At, Category Category, int 
     public int ResumeAt { get; init; }
 }
 
+/// <summary>A finished turret of the clan at one of its outposts. No station: only the Guard column mans it, inside the walls or out.</summary>
+sealed record Turret(string Site, Vector3 At, int Outpost);
+
 /// <summary>A machine of the base that makes things, or a rock of it.</summary>
 sealed record Supplier(Machine Machine, Vector3 At, int Outpost, bool Outside);
 
@@ -50,6 +54,8 @@ sealed record Base(Outposts Outposts, IReadOnlyList<Spot> Stations, IReadOnlyLis
     /// <summary>By <see cref="Autos"/>: the item there is to carry off (null: none worth the trip), the item to bring it (null: none), and whether none of
     /// that is waiting there.</summary>
     public IReadOnlyList<(string? Take, string? Put, bool Empty)> Work { get; init; } = [];
+    /// <summary>By site.</summary>
+    public IReadOnlyList<Turret> Turrets { get; init; } = [];
 }
 
 /// <summary>Reads the world for the planner, and writes nothing. One per world: what it keeps is worked out from the game's data alone.</summary>
@@ -80,6 +86,7 @@ sealed partial class BaseReader
         var stations = new List<Spot>();
         var stores = new List<(string Site, Vector3 At, bool Any)>();
         var autos = new List<(string Site, Vector3 At)>();
+        var turrets = new List<(string Site, Vector3 At)>();
         var rocks = new List<Machine>();
         // Outpost -1: not told yet.
         var suppliers = new List<(Machine Machine, Vector3 At, int Outpost)>();
@@ -90,9 +97,10 @@ sealed partial class BaseReader
         foreach (var machine in world.Machines.All)
         {
             var data = machine.Data;
-            bool station = data.IsTraining || data.Operable && !data.IsAutomatic;
+            bool turret = data.Function == ObjectRanges.TurretFunction;
+            bool station = !turret && (data.IsTraining || data.Operable && !data.IsAutomatic);
             bool store = data.IsStorageBuilding && machine.Storage is not null;
-            bool plans = station || store || data.IsHauledAutomatic;
+            bool plans = station || turret || store || data.IsHauledAutomatic;
             bool makes = !data.IsStorage && (machine.Output is not null || machine.Craft is not null);
             bool holds = data.IsStorage && machine.Storage is not null;
             if (!plans && !makes && !holds) continue;
@@ -109,8 +117,10 @@ sealed partial class BaseReader
             if (holds) holding.Add((machine, site.Position));
             if (!plans) continue;
 
-            if (station || data.IsStorage) work.Add((site.Id, site.Position, TownOf(world, claimed, site)));
-            if (station) stations.Add(SpotOf(world, production, crew, machine, site.Name, site.Position));
+            // Part of its outpost as a station is, so that walls and homes come out the same with it.
+            if (station || turret || data.IsStorage) work.Add((site.Id, site.Position, TownOf(world, claimed, site)));
+            if (turret) turrets.Add((site.Id, site.Position));
+            else if (station) stations.Add(SpotOf(world, production, crew, machine, site.Name, site.Position));
             else if (!store) autos.Add((site.Id, site.Position));
             else if (offered?.Exists(o => o.On(site.Record)) != true) stores.Add((site.Id, site.Position, data.StorageLimit.Count == 0));
         }
@@ -160,7 +170,11 @@ sealed partial class BaseReader
             if (outpost < 0 && (outpost = outposts.Nearest(at, RockNear).Outpost) < 0) continue;
             held.Add((machine, at, outpost, outposts.Outside(machine.Site, at, outpost, rock: false)));
         }
-        return new Base(outposts, [.. stations.OrderBy(s => s.Site, StringComparer.Ordinal)], open, hauled) { Suppliers = made, Holding = held };
+        return new Base(outposts, [.. stations.OrderBy(s => s.Site, StringComparer.Ordinal)], open, hauled)
+        {
+            Suppliers = made, Holding = held,
+            Turrets = [.. turrets.OrderBy(t => t.Site, StringComparer.Ordinal).Select(t => new Turret(t.Site, t.At, outposts.Of(t.Site)))],
+        };
 
         Spot Placed(Spot spot, int outpost, float walk) =>
             outposts.Outside(spot.Site, spot.At, outpost, walk > 0) is var beyond && beyond && !leaves
@@ -265,15 +279,20 @@ sealed partial class BaseReader
     }
 
     /// <summary>Out of work for now: errand, knocked out, carried, locked up, a slave, or resting (their jobs switch turned off since Foreman
-    /// took them).</summary>
+    /// took them). Who the alarm has called to a turret counts as on an errand: they keep their station and their list below the turret job.</summary>
     public static PersonState StateOf(World world, Worker worker)
     {
         if (worker.Claimed(world)) return PersonState.Claimed;
+        if (Down(worker)) return PersonState.Out;
+        return worker.Guarding && worker.PriorityOf(Category.Guard) > Priority.First ? PersonState.Claimed : PersonState.Free;
+    }
 
+    /// <summary>Knocked out, carried, locked up, a slave, or resting.</summary>
+    public static bool Down(Worker worker)
+    {
         var cold = worker.Cold;
         bool resting = worker.Data.Original is { Written: true } && (cold.Orders & Meitou.Simulation.Player.CharacterOrders.Jobs) == 0;
-        return cold.Medical is { Incapacitated: true } || !cold.CarriedBy.IsNone || cold.IsImprisoned || cold.SlaveState == 1 || resting
-            ? PersonState.Out : PersonState.Free;
+        return cold.Medical is { Incapacitated: true } || !cold.CarriedBy.IsNone || cold.IsImprisoned || cold.SlaveState == 1 || resting;
     }
 
     public static float[] Skills(Meitou.Simulation.CharacterCold cold)
@@ -305,13 +324,21 @@ sealed partial class BaseReader
     public static PlanPerson Person(World world, Worker worker, Base at, string held, int home)
     {
         var from = world.Characters.Next[worker.Slot].Position;
+        // At a turret all day: no station, no filling, no hauling and no harvest, so nothing of the base is in reach.
+        bool gunner = worker.Guarding && worker.PriorityOf(Category.Guard) == Priority.First;
+        var grid = worker.Data.Priorities ?? new byte[Priority.Columns];
+        if (gunner)
+        {
+            grid = [.. grid];
+            grid[(int)Category.Haul] = Priority.Off;
+        }
         string post = held.Length > 0 ? held : worker.Cold.OperateSite ?? "";
         foreach (var station in at.Stations)
             if (station.Site == post && Vector3.DistanceSquared(from, station.At) < Far * Far) { from = station.At; break; }
         var listed = new SortedSet<string>(StringComparer.Ordinal);
         foreach (var job in worker.Cold.Jobs)
             if (job.Site is { } site) listed.Add(site);
-        bool Reaches(string site, Vector3 to, int outpost, bool outside) => outpost == home && (worker.Leaves || !outside) && Vector3.DistanceSquared(from, to) < (listed.Contains(site) ? Far * Far : Near * Near);
+        bool Reaches(string site, Vector3 to, int outpost, bool outside) => !gunner && outpost == home && (worker.Leaves || !outside) && Vector3.DistanceSquared(from, to) < (listed.Contains(site) ? Far * Far : Near * Near);
 
         var fits = new Dictionary<string, bool>(StringComparer.Ordinal);
         bool[] reach = new bool[at.Stations.Count], packed = new bool[at.Stations.Count];
@@ -323,9 +350,9 @@ sealed partial class BaseReader
             else packed[k] = true;
         }
 
-        return new PlanPerson(worker.Lasting, worker.Data.Priorities ?? new byte[Priority.Columns], StateOf(world, worker), Skills(worker.Cold),
+        return new PlanPerson(worker.Lasting, grid, StateOf(world, worker), Skills(worker.Cold),
             reach, [.. at.Stations.Select(s => listed.Contains(s.Site))],
-            [.. at.Stores.Select(s => Reaches(s.Site, s.At, s.Outpost, s.Outside))], [.. at.Autos.Select((s, k) => worker.Cold.HaulSite is not null && worker.Cold.OperateSite == s.Site
+            [.. at.Stores.Select(s => Reaches(s.Site, s.At, s.Outpost, s.Outside))], [.. at.Autos.Select((s, k) => !gunner && worker.Cold.HaulSite is not null && worker.Cold.OperateSite == s.Site
                 || Reaches(s.Site, s.At, s.Outpost, s.Outside) && Due(k))], worker.Cold.OperateSite ?? "",
             [.. at.Stores.Select(s => listed.Contains(s.Site))], Packed: packed);
 

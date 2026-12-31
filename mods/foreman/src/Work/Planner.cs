@@ -672,6 +672,8 @@ static class Planner
         grid[(int)Category.Train] = Priority.Last;
         // Handling the dead is only for those a player picks.
         grid[(int)Category.CleanUp] = Priority.Off;
+        // As is who mans the turrets.
+        grid[(int)Category.Guard] = Priority.Off;
         return grid;
     }
 
@@ -714,7 +716,7 @@ static class Planner
 
     /// <summary>
     /// The team's rows of the grid. Everyone starts from their <see cref="FirstRow"/> (2 where good, 3 elsewhere, Train 4), a column a player emptied
-    /// stays empty, Clean up stays as it is, and nobody without a first aid kit becomes a medic unless a player made them one. Then one 1 for each kind of work in <paramref
+    /// stays empty, Clean up and Guard stay as they are, and nobody without a first aid kit becomes a medic unless a player made them one. Then one 1 for each kind of work in <paramref
     /// name="work"/>: the choice with the most skill over the whole team in which nobody holds more 1s than their even share (more only when some kind
     /// would get nobody otherwise). Skills count by whole levels; between equally good choices the lower id takes the earlier columns. Nothing but the
     /// arguments decides, so the same team gets the same grid again. A kept cell stays as it is; a kept 1 is that work's 1 and counts in the share.
@@ -730,6 +732,7 @@ static class Planner
             for (int c = 0; c < row.Length; c++)
                 if ((person.Emptied & 1 << c) != 0) row[c] = Priority.Off;
             row[(int)Category.CleanUp] = person.Grid[(int)Category.CleanUp];
+            row[(int)Category.Guard] = person.Grid[(int)Category.Guard];
             for (int c = 0; c < row.Length; c++)
                 if (Stays(person, (Category)c)) row[c] = person.Grid[c];
             grids[person.Id] = row;

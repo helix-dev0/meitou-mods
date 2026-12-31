@@ -50,7 +50,11 @@ sealed class Face(CharacterId id)
     public Asked<bool> WantedLeaves;
 
     public string Doing = "", DoingTip = "";
+    /// <summary>What <see cref="Doing"/> says is something that holds them up.</summary>
+    public bool Held;
     public Fitted FitName, FitDoing, FitNote;
+    /// <summary><see cref="PersonRow.Turret"/>.</summary>
+    string _turret = "";
 
     public bool Excluded => (Flags & PersonFlags.Excluded) != 0;
     public bool Away => (Flags & PersonFlags.Away) != 0;
@@ -63,12 +67,12 @@ sealed class Face(CharacterId id)
         bool cells = !_made || name != Name || kept != Kept || (Flags & PersonFlags.Excluded) != (row.Flags & PersonFlags.Excluded)
             || !Priorities.AsSpan().SequenceEqual(row.Priorities) || !_skills.AsSpan().SequenceEqual(row.Skills);
         var task = who?.Task ?? CharacterTask.Idle;
-        bool doing = !_made || Flags != row.Flags || Note != row.Gear || Station != station || task != _task || _idle != row.Idle
+        bool doing = !_made || Flags != row.Flags || Note != row.Gear || _turret != row.Turret || Station != station || task != _task || _idle != row.Idle
             || !string.Equals(who?.Activity, _activityFrom);
 
         (Name, Priorities, _skills, Flags, Outfit, Squad, Note, Station) = (name, row.Priorities, row.Skills, row.Flags, row.Outfit, row.Squad, row.Gear, station);
         Kept = kept;
-        (_task, _made, _idle) = (task, true, row.Idle);
+        (_task, _made, _idle, _turret) = (task, true, row.Idle, row.Turret);
         if (cells)
             for (int c = 0; c < Priority.Columns; c++) Tips[c] = CellTip((Category)c);
         if (!doing) return;
@@ -76,15 +80,19 @@ sealed class Face(CharacterId id)
         _activityFrom = who?.Activity;
         Activity = who is null ? "" : who.Activity is { } said ? Meitou.Localisation.Loc.Tr(said) : Words.Task(task);
         string without = Words.Idle(_idle);
-        Doing = Excluded ? "Left out: own jobs" : Away ? "Away (player offline)" : Note.Length > 0 ? Note : Station.Length > 0 ? Station
-            : without.Length > 0 ? without : Activity;
-        DoingTip = (Station.Length > 0 ? $"Sent to: {Station}\n" : "") + (Activity.Length > 0 ? $"Now: {Activity}" : "No news of them")
+        bool noTurret = (Flags & PersonFlags.NoTurret) != 0;
+        Doing = Excluded ? "Left out: own jobs" : Away ? "Away (player offline)" : _turret.Length > 0 ? _turret : noTurret ? Words.NoTurret
+            : Note.Length > 0 ? Note : Station.Length > 0 ? Station : without.Length > 0 ? without : Activity;
+        Held = !Excluded && !Away && _turret.Length == 0 && (noTurret || (Note.Length > 0 ? Words.HoldsUp(Note) : Station.Length == 0 && without.Length > 0));
+        string sent = _turret.Length > 0 ? _turret : Station;
+        DoingTip = (sent.Length > 0 ? $"Sent to: {sent}\n" : "") + (Activity.Length > 0 ? $"Now: {Activity}" : "No news of them")
+            + ((Flags & PersonFlags.Alarm) != 0 ? "\nEnemies near the outpost" : "") + (noTurret ? $"\n{Words.NoTurret}" : "")
             + (Note.Length > 0 ? $"\nGear: {Note}" : "") + (without.Length > 0 ? $"\n{without}" : "");
     }
 
     string CellTip(Category column)
     {
-        var text = new System.Text.StringBuilder($"{Name}, {Words.Column(column)}: {Words.Priority(Priorities.Length > 0 ? Priorities[(int)column] : (byte)0)}");
+        var text = new System.Text.StringBuilder($"{Name}, {Words.Column(column)}: {Words.Priority(column, Priorities.Length > 0 ? Priorities[(int)column] : (byte)0)}");
         foreach (var stat in Words.Skills(column))
         {
             int at = Array.IndexOf(PersonRow.SkillStats, stat);
@@ -96,7 +104,7 @@ sealed class Face(CharacterId id)
         else
         {
             byte now = Priorities[(int)column];
-            text.Append("\nLeft click: ").Append(Words.Priority(Priority.Step(now, false))).Append("\nRight click: ").Append(Words.Priority(Priority.Step(now, true)));
+            text.Append("\nLeft click: ").Append(Words.Priority(column, Priority.Step(now, false))).Append("\nRight click: ").Append(Words.Priority(column, Priority.Step(now, true)));
         }
         return text.ToString();
     }
@@ -106,7 +114,7 @@ sealed class Face(CharacterId id)
 sealed class Block(int id)
 {
     public readonly int Id = id;
-    public readonly string TickId = $"sq{id}", LessId = $"sl{id}", MoreId = $"sm{id}", EquipId = $"se{id}", AllId = $"sa{id}";
+    public readonly string TickId = $"sq{id}", LessId = $"sl{id}", MoreId = $"sm{id}", EquipId = $"se{id}", AllId = $"sa{id}", FoldId = $"sf{id}";
 
     public string Name = "", Count = "";
     public bool Managed, Autonomous;
@@ -116,12 +124,21 @@ sealed class Block(int id)
     public Asked<int> WantedOutfit;
     public Fitted FitName;
 
+    /// <summary>Folded or unfolded by the viewer on the Work tab, for as long as the game runs; null: by whether it is ticked. Never sent.</summary>
+    public bool? Opened;
+    public bool Open => Opened ?? Listed;
+    /// <summary>Its people have rows of their own.</summary>
+    public bool Listed => Managed && !Autonomous;
+    public IReadOnlyList<CharacterId> All = [];
+
     /// <summary>Those an Equip now for the squad is for.</summary>
     public readonly List<CharacterId> Ready = [];
 
     public void Update(SquadView squad, SquadRow? row)
     {
-        Name = squad.Name;
+        (Name, All) = (squad.Name, squad.Members);
+        // Ticked or let go: it opens or folds by itself again.
+        if (Managed != (row?.Managed == true)) Opened = null;
         (Managed, Autonomous, Outfit) = (row?.Managed == true, row?.Autonomous == true, row?.Outfit ?? Core.Outfit.None);
         Auto = row?.Auto ?? AutoParts.None;
         if (Members == squad.Members.Count) return;

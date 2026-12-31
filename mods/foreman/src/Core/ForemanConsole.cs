@@ -5,17 +5,18 @@ using Meitou.Simulation;
 namespace Foreman.Core;
 
 /// <summary>`foreman ...` in the console: everything the window can do, for tests and for looking at what the server sent.</summary>
-sealed class ForemanConsole(ClientModel model)
+sealed class ForemanConsole(ClientModel model, Func<bool> window)
 {
     public const string Usage = "foreman [tick|untick <squad> | exclude|include <people> | set <people> <column> <0-4> | outfits | outfit <name> [<slot>=<item id or focus>]... | change-outfit <id> <name> [<slot>=...]... "
         + "| drop-outfit <id> | wear <people> <id|squad> | squad-wear <squad> <id> | equip <people> | station <site> <rule> [skill] [workers] | store <site> on|off "
-        + "| walls <people> in|out | settings <number> | release | auto work|gear on|off | undo work|gear]   people: character numbers with commas, or all";
+        + "| walls <people> in|out | settings <number> | release | auto work|gear on|off | undo work|gear | window]   people: character numbers with commas, or all";
 
     public string Run(ConsoleCommandContext x)
     {
         model.Read(x.Snapshot);
         string[] a = [.. x.Arguments];
         if (a.Length == 0) return List();
+        if (a[0] == "window") return window() ? "done" : "the window needs the Meitou interface";
 
         int N(int k) => int.Parse(a[k], CultureInfo.InvariantCulture);
         ForemanCommand? command = a[0] switch
@@ -66,7 +67,7 @@ sealed class ForemanConsole(ClientModel model)
         }
         lines.Add("columns " + string.Join(' ', Enum.GetNames<Category>()));
         foreach (var p in model.Clan.People)
-            lines.Add($"c:{p.Id.Slot} {model.Character(p.Id)?.Name} squad {p.Squad} [{string.Join(' ', p.Priorities)}] {p.Flags} outfit {p.Outfit} {p.Gear}{Kept(p.Kept)}");
+            lines.Add($"c:{p.Id.Slot} {model.Character(p.Id)?.Name} squad {p.Squad} [{string.Join(' ', p.Priorities)}] {p.Flags} outfit {p.Outfit} {p.Gear}{Kept(p.Kept)}{(p.Turret.Length > 0 ? $" turret {p.Turret}" : "")}");
         static string Kept(int bits) => bits == 0 ? "" : " kept " + string.Join(',', Enum.GetValues<Category>().Where(c => (bits & 1 << (int)c) != 0));
         foreach (var s in model.Clan.Stations) lines.Add($"{s.Site} {s.Name} {s.Category} {s.Setting.Rule} {s.State} {s.Workers.Count}/{s.Seats}: {string.Join(' ', s.Workers.Select(w => $"c:{w.Slot}"))}");
         foreach (var s in model.Clan.Stores) lines.Add($"{s.Site} {s.Name} used {s.Used}");

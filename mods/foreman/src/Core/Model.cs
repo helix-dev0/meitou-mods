@@ -3,7 +3,7 @@ using Meitou.Simulation;
 namespace Foreman.Core;
 
 /// <summary>The columns of the grid, in the order they are shown. Saved and sent as numbers: only ever add at the end.</summary>
-public enum Category : byte { Medic, Build, Farm, Cook, Mine, Refine, Research, Smith, Craft, Haul, Train, CleanUp }
+public enum Category : byte { Medic, Build, Farm, Cook, Mine, Refine, Research, Smith, Craft, Haul, Train, CleanUp, Guard }
 
 /// <summary>A cell of the grid: 1 (most important) to 4, or 0 for off.</summary>
 public static class Priority

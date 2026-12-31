@@ -89,6 +89,9 @@ sealed class Outposts
 
     public int Of(string site) => _of.GetValueOrDefault(site, -1);
 
+    /// <summary>A building that stands for the outpost, the same however the outposts are numbered.</summary>
+    public string Key(int outpost) => Name(outpost, "");
+
     /// <summary>Whether the game has its walled regions yet; not for a while after a load.</summary>
     public bool Ready => _regions is not null;
 

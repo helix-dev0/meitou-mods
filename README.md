@@ -11,7 +11,7 @@ Code mods for [Meitou](https://github.com/VlcekM/MeitouClient), the open-source 
 | [Claim Ruins](mods/claim-ruins) | Make an Abandoned Ruin Your Outpost | 0.3.0 | 0.56.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3862733310) |
 | [Clan Pause](mods/clan-pause) | Any Player Can Pause | 0.1.3 | 0.50.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861764507) |
 | [Direct Control MP](mods/direct-control-mp) | WASD Movement for Multiplayer | 0.2.3 | 0.52.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865401575) |
-| [Straw Boss](mods/foreman) | Base Work and Outfits | 0.3.3 | 0.53.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865450097) |
+| [Straw Boss](mods/foreman) | Base Work and Outfits | 0.4.0 | 0.53.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865450097) |
 | [Latchkey](mods/latchkey) | Your people unlock, pass and relock your own gates | 0.1.3 | 0.53.0 | server only | [release](../../releases) |
 | [Loudmouths](mods/loudmouths) | Voiced Speech Bubbles | 0.1.0 | 0.53.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866137707) |
 | [Party](mods/party) | Clan HUD and Squad Control | 0.4.5 | 0.52.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861778571) |

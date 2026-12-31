@@ -81,6 +81,14 @@ sealed class Roster(string mod, PopulationData data, ForemanState state, IWork w
         {
             person.Original = new Original { Jobs = [.. cold.Jobs.Select(j => new SavedJob(j, j.Character.IsNone ? LastingId.None : world.LastingIds.GetOrGive(j.Character)))] };
             clan.WorkDue = clan.GearDue = true;
+
+            // Who was a gunner already stays one, on their turret: all day if that came first in their list.
+            if (cold.Jobs.FindIndex(j => j.Type == TaskType.ManATurretPlayerJob && j.Site is not null) is >= 0 and var k)
+            {
+                person.Priorities = [.. person.Priorities];
+                person.Priorities[(int)Category.Guard] = k == 0 ? Priority.First : Priority.Last;
+                person.Turret = cold.Jobs[k].Site!;
+            }
         }
         return worker;
     }
@@ -108,6 +116,7 @@ sealed class Roster(string mod, PopulationData data, ForemanState state, IWork w
                     if (original.SwitchedOn) cold.Orders = cold.Orders & ~Switches | original.SwitchBefore;
                 }
                 person.Original = null;
+                person.Turret = person.Posted = "";
                 clan.WorkDue = true;
                 if (!sameClan) clan.People.Remove(id);
             }

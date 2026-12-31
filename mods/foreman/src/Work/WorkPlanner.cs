@@ -11,7 +11,7 @@ namespace Foreman.Work;
 /// something was changed (<see cref="ClanState.WorkDue"/>), when someone's state did (knocked out, up again, back from an errand), when a hauler has
 /// put their load away or someone was called back (<see cref="Recall"/>), and every few seconds for what the world did by itself. Adapted from Meitou Work Manager's WorkSystem (assets/LICENSE-sivert-io.md).
 /// </summary>
-sealed class WorkPlanner : IWork
+sealed partial class WorkPlanner : IWork
 {
     /// <summary>A multiple of <see cref="ForemanSystem.StepTicks"/>: 5 seconds at speed 1.</summary>
     const int PlanTicks = 150;
@@ -33,6 +33,7 @@ sealed class WorkPlanner : IWork
     {
         Memories.Read(r, version, _memory);
         _why.Clear();
+        ForgetAlarms();
     }
 
     public byte[] FirstFill(World world, Worker worker) => Planner.FirstRow(BaseReader.Skills(worker.Cold), BaseReader.HasKit(worker.Cold));
@@ -67,8 +68,12 @@ sealed class WorkPlanner : IWork
         var at = _reader.Read(world, crew, new(_memory.GetValueOrDefault(crew.Clan)?.Inside ?? [], StringComparer.Ordinal));
         var work = Planner.BaseWork(at.Stations.Where(s => s.Why != StationState.Outside && crew.State.Stations.GetValueOrDefault(s.Site, StationSetting.Default).Rule != StationRule.Off)
             .Select(s => (s.Category, s.Stat)));
-        return Planner.TeamGrid([.. people.Select(w => new TeamMember(w.Lasting, w.Data.Priorities ?? new byte[Priority.Columns], w.Data.Emptied,
-            BaseReader.Skills(w.Cold), BaseReader.HasKit(w.Cold), w.Data.Kept))], work, keep);
+        // Who is at a turret all day does no other work, so no 1 goes to them and their row stays.
+        bool Gunner(Worker w) => w.PriorityOf(Category.Guard) == Priority.First && w.Data.Turret.Length > 0;
+        var rows = Planner.TeamGrid([.. people.Where(w => !Gunner(w)).Select(w => new TeamMember(w.Lasting, w.Data.Priorities ?? new byte[Priority.Columns],
+            w.Data.Emptied, BaseReader.Skills(w.Cold), BaseReader.HasKit(w.Cold), w.Data.Kept))], work, keep);
+        foreach (var gunner in people.Where(Gunner)) rows[gunner.Lasting] = gunner.Data.Priorities!;
+        return rows;
     }
 
     public void Step(World world, Crew crew)
@@ -77,6 +82,9 @@ sealed class WorkPlanner : IWork
 
         // Both, every step: each watches its own.
         bool called = Recall.Step(world, crew, memory) | Stall.Step(world, crew, memory);
+        // And when someone went to a turret or left one (Watch, earlier in this step).
+        called |= _posted;
+        _posted = false;
         // A hauler stands a moment where they put their load down (15 ticks, longer than a step): in time to take the job off before the game sends
         // them for whatever is nearest next.
         bool due = called || crew.State.WorkDue || world.Tick % PlanTicks == 0
@@ -88,7 +96,7 @@ sealed class WorkPlanner : IWork
     }
 
     void ReadBack(World world, Crew crew, ClanMemory memory) => Rows(world, crew,
-        BaseReader.Judge(world, crew, _reader.Read(world, crew, new(memory.Inside, StringComparer.Ordinal)), memory), memory, Remembered(memory));
+        _seen[crew.Clan] = BaseReader.Judge(world, crew, _reader.Read(world, crew, new(memory.Inside, StringComparer.Ordinal)), memory), memory, Remembered(memory));
 
     void Plan(World world, Crew crew, ClanMemory memory)
     {
@@ -100,7 +108,7 @@ sealed class WorkPlanner : IWork
             return;
         }
         if (left) at = _reader.Read(world, crew, memory.Inside);
-        at = BaseReader.Judge(world, crew, at, memory);
+        at = _seen[crew.Clan] = BaseReader.Judge(world, crew, at, memory);
         foreach (var bar in memory.Barred.Where(b => b.Value <= world.GameHours).Select(b => b.Key).ToArray()) memory.Barred.Remove(bar);
         var settings = crew.State.Stations;
 
@@ -163,12 +171,12 @@ sealed class WorkPlanner : IWork
         _memory[crew.Clan] = next;
 
         foreach (var worker in crew.Workers)
-            if (plan.Jobs.TryGetValue(worker.Lasting, out var list) && worker.SetJobs(world, Entries(worker.Cold, list))) Written++;
+            if (plan.Jobs.TryGetValue(worker.Lasting, out var list) && worker.SetJobs(world, WithTurret(worker, Entries(worker.Cold, list), worker.Data.Posted))) Written++;
 
         foreach (var (id, load) in memory.Laden)
             if (next.People.ContainsKey(id)) next.Laden[id] = load;
         for (int p = 0; p < crew.Workers.Count; p++)
-            if (input.People[p].State == PersonState.Free)
+            if (input.People[p].State == PersonState.Free && !crew.Workers[p].Guarding)
                 PutAway.Step(world, crew.Workers[p], next.Laden, at.Stores.Where((_, k) => input.People[p].Stores[k]).Select(s => s.Site));
 
         Plans++;
@@ -180,7 +188,7 @@ sealed class WorkPlanner : IWork
     }
 
     /// <summary>At something that needs no station: an order, a fight, building, treating, carrying, or in bed.</summary>
-    static bool Busy(World world, Worker worker) => worker.Cold.OrderQueue.Count > 0 || worker.Cold.InCombat
+    static bool Busy(World world, Worker worker) => worker.Guarding || worker.Cold.OrderQueue.Count > 0 || worker.Cold.InCombat
         || (CharacterTask)world.Characters.Next[worker.Slot].Task is CharacterTask.Build or CharacterTask.Dismantle or CharacterTask.Treat
             or CharacterTask.DeliverMaterials or CharacterTask.FetchMaterials or CharacterTask.Haul or CharacterTask.Rest or CharacterTask.Sleep;
 

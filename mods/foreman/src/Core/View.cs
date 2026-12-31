@@ -23,6 +23,10 @@ public enum PersonFlags : byte
     UndoGear = 16,
     /// <summary>They may leave the walls for their work (<see cref="WallRule.Leave"/>).</summary>
     Leaves = 32,
+    /// <summary>They have a number in the Guard column and the alarm rings at their outpost.</summary>
+    Alarm = 64,
+    /// <summary>A 1 in the Guard column, and no turret left for them.</summary>
+    NoTurret = 128,
 }
 
 /// <summary>
@@ -43,6 +47,8 @@ public sealed record PersonRow(CharacterId Id, int Squad, byte[] Priorities, Per
     /// <summary><see cref="Person.Kept"/>.</summary>
     public int Kept { get; init; }
     public IdleWhy Idle { get; init; }
+    /// <summary>The name of the turret they are at or called to; empty for none.</summary>
+    public string Turret { get; init; } = "";
 }
 
 /// <summary>Why someone who could work a station has none: there is none for them, or only one their full pack keeps them from.</summary>
@@ -98,7 +104,7 @@ sealed class ForemanViewCodec : ISnapshotExtraCodec<ForemanView>
         {
             Wire.Write(w, p.Id); w.Write(p.Squad); w.Write(p.Priorities.Length > 0);
             if (p.Priorities.Length > 0) Wire.Write(w, p.Priorities);
-            w.Write((byte)p.Flags); w.Write(p.Outfit); w.Write(p.Gear); w.Write((byte)p.Skills.Length); w.Write(p.Skills); w.Write(p.Kept); w.Write((byte)p.Idle);
+            w.Write((byte)p.Flags); w.Write(p.Outfit); w.Write(p.Gear); w.Write((byte)p.Skills.Length); w.Write(p.Skills); w.Write(p.Kept); w.Write((byte)p.Idle); w.Write(p.Turret);
         });
         Wire.Write(w, c.Outfits, Wire.Write);
         Wire.Write(w, c.Stations, static (w, s) =>
@@ -114,7 +120,7 @@ sealed class ForemanViewCodec : ISnapshotExtraCodec<ForemanView>
     public ForemanView Read(BinaryReader reader) => new(Wire.Read(reader, static r => new ClanView(r.ReadInt32(), (BaseSettings)r.ReadByte(),
         Wire.Read(r, static r => new SquadRow(r.ReadInt32(), r.ReadBoolean(), r.ReadBoolean(), r.ReadInt32(), (AutoParts)r.ReadByte())),
         Wire.Read(r, static r => new PersonRow(Wire.ReadId(r), r.ReadInt32(), r.ReadBoolean() ? Wire.ReadGrid(r) : [], (PersonFlags)r.ReadByte(),
-            r.ReadInt32(), r.ReadString()) { Skills = r.ReadBytes(r.ReadByte()), Kept = r.ReadInt32(), Idle = (IdleWhy)r.ReadByte() }),
+            r.ReadInt32(), r.ReadString()) { Skills = r.ReadBytes(r.ReadByte()), Kept = r.ReadInt32(), Idle = (IdleWhy)r.ReadByte(), Turret = r.ReadString() }),
         Wire.Read(r, Wire.ReadOutfit),
         Wire.Read(r, static r => new StationRow(r.ReadString(), r.ReadString(), (Category)r.ReadByte(), Wire.ReadStation(r), r.ReadInt32(),
             (StationState)r.ReadByte(), Wire.Read(r, Wire.ReadId)) { Item = r.ReadString(), ResumeAt = r.ReadInt32() }),

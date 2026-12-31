@@ -38,6 +38,17 @@ sealed class Paint(ModContext context)
     public Vector4 Bright => Ui.Tokens.PaperLight;
     public Vector4 Dim => Ui.Tokens.GreyedBright;
     public Vector4 Head => Ui.Tokens.BrassLight;
+    /// <summary>What holds someone up.</summary>
+    public Vector4 Warn => Ui.Tokens.BadBright;
+    /// <summary>Behind a squad's header, behind the line under the pointer, and a thin line between columns.</summary>
+    public Vector4 Header => Ui.Tokens.SelectedFill with { W = 0.6f };
+    public Vector4 Band => Ui.Tokens.BrassLight with { W = 0.08f };
+    public Vector4 Edge => Ui.Tokens.PlateRim;
+
+    /// <summary>The pointer in screen pixels, as of this frame (<see cref="ModFrame.Pointer"/>).</summary>
+    public Vector2 Pointer;
+    /// <summary>Changes when text measures differently: the player's font or scale.</summary>
+    public int Font => _font;
 
     public void Begin(IMeitouCanvas ui)
     {

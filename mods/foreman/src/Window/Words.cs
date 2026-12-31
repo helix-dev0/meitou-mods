@@ -10,7 +10,7 @@ static class Words
 {
     public static readonly string[] Numbers = ["", "1", "2", "3", "4"];
 
-    public static readonly string[] Columns = ["Medic", "Build", "Farm", "Cook", "Mine", "Refine", "Research", "Smith", "Craft", "Haul", "Train", "Clean up"];
+    public static readonly string[] Columns = ["Medic", "Build", "Farm", "Cook", "Mine", "Refine", "Research", "Smith", "Craft", "Haul", "Train", "Clean up", "Guard"];
 
     public static readonly string[] ColumnTips =
     [
@@ -26,9 +26,18 @@ static class Words
         "Haul: carries goods into storage.",
         "Train: practises on training dummies.",
         "Clean up: strips dead bandits at your outpost, stores their gear and burns them.\nBurning needs a Corpse Furnace.",
+        "Guard: mans a turret of your outpost.\n1: at a turret all day.\n2, 3, 4: works, and is called to a turret when someone there sees enemies.\nThe lower number gets a turret first.",
     ];
 
     public static string Column(Category c) => Columns[(int)c];
+
+    public static string Priority(Category column, byte value) => (column, value) switch
+    {
+        (Category.Guard, 0) => "empty (never mans a turret)",
+        (Category.Guard, 1) => "1 (at a turret all day)",
+        (Category.Guard, _) => $"{value} (works, called to a turret when enemies are near)",
+        _ => Priority(value),
+    };
 
     public static string Priority(byte value) => value switch
     {
@@ -81,6 +90,13 @@ static class Words
         CharacterTask.Talk => "Talking",
         _ => "Aimless",
     };
+
+    /// <summary>Whether a gear or clean-up note says what holds someone up rather than what they are doing (GearKeeper, Cleaner).</summary>
+    public static bool HoldsUp(string note) => note is not ("Equip now" or "Putting gear away" or "Nothing better in storage" or "Stopped" or "Given another order")
+        && !note.StartsWith("Fetching ", StringComparison.Ordinal) && !note.StartsWith("Stripping ", StringComparison.Ordinal)
+        && !note.StartsWith("Burning ", StringComparison.Ordinal);
+
+    public const string NoTurret = "No free turret";
 
     /// <summary>What the Doing column says of someone who stands without work; empty for anyone else.</summary>
     public static string Idle(IdleWhy why) => why switch

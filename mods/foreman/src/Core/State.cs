@@ -70,6 +70,11 @@ sealed class Person
     /// switched on anew.</summary>
     public int Kept { get; set; }
     public WallRule Walls { get; set; } = WallRule.Stay;
+    /// <summary>The turret that is theirs, by building id, "" for none; only for someone with a number in the Guard column.</summary>
+    public string Turret { get; set; } = "";
+    /// <summary>The turret whose job Straw Boss has put on top of their list: they are at it all day, or the alarm called them; "" otherwise. A turret
+    /// job on any other is one a player gave.</summary>
+    public string Posted { get; set; } = "";
     public bool Excluded { get; set; }
     /// <summary>An outfit's id, <see cref="Outfit.None"/> or <see cref="Outfit.AsSquad"/>.</summary>
     public int Outfit { get; set; } = Core.Outfit.AsSquad;
@@ -110,7 +115,7 @@ sealed class ClanState
 /// <summary>All clans' settings, by the faction's record id (its number may change with the load order), with their save format and hash.</summary>
 sealed class ForemanState
 {
-    const int Version = 3;
+    const int Version = 4;
 
     public SortedDictionary<string, ClanState> Clans { get; } = new(StringComparer.Ordinal);
 
@@ -148,8 +153,8 @@ sealed class ForemanState
     public void Read(BinaryReader r)
     {
         int version = r.ReadInt32();
-        // 2 is 0.1.0 to 0.2.0.
-        if (version is not (2 or Version)) throw new InvalidDataException($"Straw Boss's save data has version {version}, this build reads {Version}.");
+        // 2 is 0.1.0 to 0.2.0, 3 is 0.3.x.
+        if (version is not (2 or 3 or Version)) throw new InvalidDataException($"Straw Boss's save data has version {version}, this build reads {Version}.");
 
         Clans.Clear();
         for (int c = Wire.Count(r); c > 0; c--)
@@ -182,6 +187,8 @@ sealed class ForemanState
         w.Write(p.GearUndo is not null);
         if (p.GearUndo is { } dress) { w.Write(dress.Before); w.Write(dress.BeforeAuto); w.Write(dress.After); w.Write(dress.AfterAuto); }
         w.Write(p.ClaimedUntil);
+        w.Write(p.Turret);
+        w.Write(p.Posted);
         w.Write(p.Original is not null);
         if (p.Original is not { } original) return;
 
@@ -208,6 +215,7 @@ sealed class ForemanState
             Kept = version < 3 ? 0 : r.ReadInt32(), Walls = version < 3 ? WallRule.Unset : (WallRule)r.ReadByte(), Excluded = r.ReadBoolean(), Outfit = r.ReadInt32(),
             AutoDressed = r.ReadBoolean(), WorkUndo = r.ReadBoolean() ? new(Wire.ReadGrid(r), Wire.ReadGrid(r)) : null,
             GearUndo = r.ReadBoolean() ? new(r.ReadInt32(), r.ReadBoolean(), r.ReadInt32(), r.ReadBoolean()) : null, ClaimedUntil = r.ReadDouble(),
+            Turret = version < 4 ? "" : r.ReadString(), Posted = version < 4 ? "" : r.ReadString(),
         };
         if (!r.ReadBoolean()) return p;
 

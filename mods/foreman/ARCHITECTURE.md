@@ -31,6 +31,13 @@ Rules every part relies on:
 - State of a part: `Write`/`Read` with its own `Version`; the written bytes are also hashed, so write everything that decides something later.
 - `Stations`, `Stores`, `Stock` and `Note` are called while publishing: return lists kept from the last step. Core fills in the current settings.
 
+## Guard
+
+`Work/Guard.cs`, a part of `WorkPlanner`, run by `IWork.Watch` every step before the parts. `Person.Turret` is the turret someone holds;
+`Person.Posted` the one whose job is on top of their list now (`Worker.Guarding`: no errand starts). A turret job on any other turret is one a player
+gave. The planner treats the called (`Posted`, Guard 2 to 4) as on an errand, so their station and list stay; a 1 at a turret has nothing in reach. The
+alarm is not saved. Turrets are in `Base.Turrets`, not in the stations. Test: `t_guard.py`.
+
 ## Optimize
 
 A switch per squad and side (`AutoParts` in the squad's tag, `Ticks.SetAuto`): `AutoWork`, `AutoGear`, `UndoWork`, `UndoGear` (region "Optimize" of

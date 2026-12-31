@@ -86,6 +86,11 @@ sealed partial class Cleaner(IWork work) : IClean
         _notes.Remove(worker.Lasting);
     }
 
+    public void Alarm(World world, Worker worker)
+    {
+        if (_state.Trips.TryGetValue(worker.Lasting, out var trip)) Cancel(world, worker, trip, 0, "");
+    }
+
     public void Stopped(World world, Worker worker)
     {
         if (Bind(world) && _state.Trips.TryGetValue(worker.Lasting, out var trip)) Cancel(world, worker, trip, RestOrdered, "Stopped");
@@ -137,7 +142,7 @@ sealed partial class Cleaner(IWork work) : IClean
                 _notes.Remove(who);
                 continue;
             }
-            if (_state.Trips.ContainsKey(who) || _state.Resting.ContainsKey(who)) continue;
+            if (_state.Trips.ContainsKey(who) || _state.Resting.ContainsKey(who) || worker.Guarding) continue;
 
             _notes.Remove(who);
             var cold = worker.Cold;

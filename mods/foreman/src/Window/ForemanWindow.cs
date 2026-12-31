@@ -1,27 +1,35 @@
 using Foreman.Core;
 using Meitou.Data.Ui;
+using Meitou.Game.Ui.Hud;
 using Meitou.Modding;
 
 namespace Foreman.Window;
 
 /// <summary>
-/// The window with the Work and Gear tabs: a panel of the Meitou interface, opened by a button above the command dock. Reads and sends through the model
-/// only. The classic interface has no such panels, so there Foreman is the `foreman` console command.
+/// The window with the Work and Gear tabs: a panel of the Meitou interface, opened by a button above the command dock, a key the player may set, or
+/// `foreman window`. Reads and sends through the model only. The classic interface has no such panels, so there Foreman is the `foreman` console command.
 /// </summary>
 static class ForemanWindow
 {
-    public static void Install(ModContext context, ClientModel model)
+    public static Panel Install(ModContext context, ClientModel model)
     {
         var panel = new Panel(context, model);
         context.MeitouUi.AddPanel(Panel.Id, new MeitouPanelOptions("Straw Boss", Panel.Width, Panel.Height), panel.Draw);
-        // Above the Floor and speed buttons, always in view: the column with MAP and WIKI shows two mods' buttons and scrolls for more.
-        context.MeitouUi.AddUtilityPill("open", 0, (_, canvas, rect) =>
-        {
-            if (canvas.Button("open", rect, "Base", selected: context.Interface.IsWindowOpen(Panel.Id),
-                tooltip: "Straw Boss: who does which work at your base, and what they wear"))
-                panel.Toggle();
-        });
+        // A dock of the HUD, so Meitou's HUD Edit Mode moves, scales and hides it. It starts 6 above the Floor and speed buttons, its left edge on the
+        // command dock's: that one stands 16 from the bottom right and is 498 by 248 (HudLayoutConfig.DefaultPlacementFor, CommandDock). The dock is 92 by
+        // 26 and one more below, for the button sinking when pressed.
+        context.MeitouUi.AddHudDock("base",
+            new MeitouDockOptions("Straw Boss", 92, 27, HudAnchor.BottomRight, -(16 + 498 - 92), -(16 + 248 + 6 - 1)) { Bare = static () => true },
+            (_, canvas, rect) =>
+            {
+                if (canvas.Button("open", rect with { Height = 26 * canvas.Scale }, "Base", selected: context.Interface.IsWindowOpen(Panel.Id),
+                    tooltip: "Straw Boss: who does which work at your base, and what they wear"))
+                    panel.Toggle();
+            });
+        // No key until the player gives it one on the Controls page.
+        context.AddKeyAction("window", "Open or close the window", _ => panel.Toggle());
         context.AddFrame(panel.Frame);
+        return panel;
     }
 }
 
@@ -62,15 +70,18 @@ sealed class Panel
         _settings = new SettingsView(model, _paint);
     }
 
-    public void Toggle()
+    /// <summary>False: there is no window to open, as in the classic interface.</summary>
+    public bool Toggle()
     {
-        if (_context.Interface.IsWindowOpen(Id)) _context.Interface.CloseWindow(Id);
-        else _context.Interface.OpenWindow(Id);
+        if (!_context.Interface.IsWindowOpen(Id)) return _context.Interface.OpenWindow(Id);
+        _context.Interface.CloseWindow(Id);
+        return true;
     }
 
     /// <summary>Once a frame: what has to happen when the window goes, however it was closed.</summary>
     public void Frame(ModFrame frame)
     {
+        _paint.Pointer = frame.Pointer;
         bool open = _context.Interface.IsWindowOpen(Id);
         if (open == _open) return;
 

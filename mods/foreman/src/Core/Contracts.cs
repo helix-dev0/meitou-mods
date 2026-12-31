@@ -39,6 +39,17 @@ interface IWork : IPart
     /// </summary>
     void Step(World world, Crew crew);
 
+    /// <summary>
+    /// The Guard column, every step and before the parts' own: sounds the alarm, shares out the turrets and puts the turret job on top of the lists
+    /// of those at one or called to one, or takes it off.
+    /// </summary>
+    /// <param name="drop">Ends the errand of someone who is wanted at a turret.</param>
+    void Watch(World world, Crew crew, Action<Worker> drop);
+
+    /// <summary>For the window: the name of the turret they are at or called to (""), whether the alarm rings at their outpost, and whether they are
+    /// a 1 for whom there is no turret. Called while publishing.</summary>
+    (string Turret, bool Alarm, bool NoTurret) PostOf(World world, Worker worker);
+
     /// <summary>The base's stations for the window, as the last <see cref="Step"/> left them. Called while publishing: return a kept list.
     /// The settings in it need not be fresh, the core puts the present ones in.</summary>
     IReadOnlyList<StationRow> Stations(Crew crew);
@@ -73,6 +84,9 @@ interface IGear : IPart
     /// </summary>
     void Abandon(World world, Worker worker);
 
+    /// <summary>They are wanted at a turret: a trip of theirs ends there, to be taken up again when they are free.</summary>
+    void Alarm(World world, Worker worker);
+
     /// <summary>A player pressed Stop on them, also while paused: a trip of theirs ends there.</summary>
     void Stopped(World world, Worker worker);
 
@@ -93,6 +107,8 @@ interface IClean : IPart
     void Step(World world, Crew crew);
     /// <summary>As <see cref="IGear.Abandon"/>. What they hold stays with them.</summary>
     void Abandon(World world, Worker worker);
+    /// <summary>As <see cref="IGear.Alarm"/>. What they hold stays listed, to be put away.</summary>
+    void Alarm(World world, Worker worker);
     /// <summary>As <see cref="IGear.Stopped"/>.</summary>
     void Stopped(World world, Worker worker);
     /// <summary>As <see cref="IGear.Stays"/>: a trip of theirs that leads outside ends. What they hold stays listed, to be put away.</summary>
@@ -118,6 +134,9 @@ sealed class Worker(int slot, CharacterId id, CharacterCold cold, ulong lasting,
     public bool Leaves => data.Walls == WallRule.Leave;
 
     public byte PriorityOf(Category category) => data.Priorities is { } grid ? grid[(int)category] : Priority.Off;
+
+    /// <summary>At a turret, or called to one (<see cref="Person.Posted"/>): no errand starts for them.</summary>
+    public bool Guarding => data.Posted.Length > 0;
 
     #region Errands
 

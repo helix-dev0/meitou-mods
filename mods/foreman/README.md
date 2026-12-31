@@ -32,6 +32,15 @@ outpost and up to 100 m outside its gates, put the gear in your storages, and bu
 unconscious and players' people are left alone. With **Melt poor gear** behind the cog, the two lowest grades of weapons and metal armour go into the Item
 Furnace instead, and poor clothing and leather burn with the body, except what an outfit names. The Item Furnace is filled before it is lit.
 
+**Guard** is the last column, empty until you put a number in it. 1 keeps someone at a turret of their outpost all day. 2, 3 or 4: they work as
+usual and, when anyone of your clan at that outpost sees enemies, run to a turret and go back to their work once it is quiet again; the lower number
+gets a turret first. It is one person a turret, the nearest free one, and they keep it. Whoever Straw Boss does not manage keeps the turret they man or
+have a job for. A Turret guard job you give by hand (Shift and right-click on a turret) makes that turret theirs, and someone who had one when you tick
+them is a 1 or a 4 on it. Turrets are no longer stations of the Craft column.
+
+The **BASE** button can be moved, scaled or hidden in the game's HUD Edit Mode, and a key for the window can be set on the Controls page. With the button
+hidden, `foreman window` in the console opens it too.
+
 Squads run by Squad Autonomy are left alone.
 
 Work and gear rules adapted from Meitou Work Manager and Meitou Auto Equip by Sivert Gullberg Hansen, PolyForm Noncommercial 1.0.0 (CREDITS.md,

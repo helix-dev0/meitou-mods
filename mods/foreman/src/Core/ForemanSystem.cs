@@ -86,6 +86,11 @@ sealed partial class ForemanSystem : IPausedCommandHandler, IStateHashed, ISnaps
         foreach (var crew in _roster.Crews)
         {
             Look(world, crew);
+            _work.Watch(world, crew, worker =>
+            {
+                _gear.Alarm(world, worker);
+                _clean.Alarm(world, worker);
+            });
             _gear.Step(world, crew);
             _clean.Step(world, crew);
             _work.Step(world, crew);
@@ -129,9 +134,11 @@ sealed partial class ForemanSystem : IPausedCommandHandler, IStateHashed, ISnaps
                     if (person.Priorities is not { } grid || !Priority.Valid(c.Value)) continue;
                     person.Priorities = [.. grid];
                     person.Priorities[(int)c.Category] = c.Value;
+                    if (c.Category == Category.Guard && c.Value == Priority.Off) person.Turret = "";
                     person.Emptied = c.Value == Priority.Off ? person.Emptied | 1 << (int)c.Category : person.Emptied & ~(1 << (int)c.Category);
                     // What is set by hand while Optimize keeps the grid up is theirs from then on.
-                    if (world.Squads.Find(world.Characters.Cold(id.Slot)!.SquadId) is { } of && Ticks.Auto(of, _mod).HasFlag(AutoParts.Work))
+                    // Optimize never touches Guard, so nothing there is marked.
+                    if (c.Category != Category.Guard && world.Squads.Find(world.Characters.Cold(id.Slot)!.SquadId) is { } of && Ticks.Auto(of, _mod).HasFlag(AutoParts.Work))
                         person.Kept |= 1 << (int)c.Category;
                     clan.WorkDue = true;
                 }
@@ -480,13 +487,15 @@ sealed partial class ForemanSystem : IPausedCommandHandler, IStateHashed, ISnaps
                 var worker = crew?.Workers.FirstOrDefault(w => w.Id == id);
                 var flags = (person is { Excluded: true } ? PersonFlags.Excluded : 0) | (cold.Departed ? PersonFlags.Away : 0)
                     | (worker?.Claimed(world) == true ? PersonFlags.Errand : 0) | (person?.Walls == WallRule.Leave ? PersonFlags.Leaves : 0);
+                var post = worker is null ? ("", false, false) : _work.PostOf(world, worker);
+                flags |= (post.Item2 ? PersonFlags.Alarm : 0) | (post.Item3 ? PersonFlags.NoTurret : 0);
                 if (person is { Excluded: false } && !squad.Autonomous)
                 {
                     if (person.Priorities is { } now && person.WorkUndo?.Back(now) is not null) flags |= PersonFlags.UndoWork;
                     if (person.GearUndo?.Left(person) == true) flags |= PersonFlags.UndoGear;
                 }
                 byte[] skills = cold.Stats is { } stats ? [.. PersonRow.SkillStats.Select(s => (byte)Math.Clamp(stats.Stored(s), 0, 255))] : [];
-                people.Add(new(id, squad.Id, person?.Priorities ?? [], flags, person?.Outfit ?? Outfit.AsSquad, worker is null ? "" : _gear.Note(worker) is { Length: > 0 } note ? note : _clean.Note(worker)) { Skills = skills, Kept = person?.Kept ?? 0, Idle = worker is null ? IdleWhy.None : _work.Idle(crew!, worker.Lasting) });
+                people.Add(new(id, squad.Id, person?.Priorities ?? [], flags, person?.Outfit ?? Outfit.AsSquad, worker is null ? "" : _gear.Note(worker) is { Length: > 0 } note ? note : _clean.Note(worker)) { Turret = post.Item1, Skills = skills, Kept = person?.Kept ?? 0, Idle = worker is null ? IdleWhy.None : _work.Idle(crew!, worker.Lasting) });
             }
         }
         if (clan is null && squads.Count == 0) return null;

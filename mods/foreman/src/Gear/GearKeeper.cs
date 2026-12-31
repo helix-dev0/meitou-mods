@@ -111,6 +111,11 @@ sealed partial class GearKeeper(IWork work) : IGear
         _notes.Remove(who);
     }
 
+    public void Alarm(World world, Worker worker)
+    {
+        if (_state.Errands.TryGetValue(worker.Lasting, out var errand)) Cancel(world, worker, errand, 0, "");
+    }
+
     /// <summary>A player pressed Stop on them: an empty queue would look like our order ran out, and they would be sent again.</summary>
     public void Stopped(World world, Worker worker)
     {
@@ -194,7 +199,7 @@ sealed partial class GearKeeper(IWork work) : IGear
         {
             ulong who = worker.Lasting;
             bool asked = _state.Asked.Contains(who);
-            if (_state.Errands.ContainsKey(who) || !asked && (!Upkeep(world, crew, worker) || Rests(worker))) continue;
+            if (_state.Errands.ContainsKey(who) || worker.Guarding || !asked && (!Upkeep(world, crew, worker) || Rests(worker))) continue;
 
             if (Rules(world, crew, worker) is not { } rules)
             {
