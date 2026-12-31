@@ -30,11 +30,14 @@ On a joined player's game the original says "Direct Control is off: your charact
 - A player's game turns direct control off with a notice when the server has not driven the character for that player for 2 s of running
   game time: "another player is driving this character, or you may not control its squad". A reconnect starts with it off.
 - Joined games use their own session's walkability for the over-the-shoulder camera.
-- `dc` console command (test and diagnosis): `dc on [c:slot.gen] [force]`, `dc walk <forward> <right>`, `dc off`, `dc state`, `dc squads`,
+- `dc` console command (test and diagnosis): `dc on [c:slot.gen] [force]`, `dc look <c:slot.gen>`, `dc walk <forward> <right>`, `dc off`, `dc state`, `dc squads`,
   `dc control <squad id> <seat> on|off`, `dc manual on|off`, `dc press attack|dodge|block|blockup [0-4]`, `dc stance sheathed|drawn`, `dc swap`,
   `dc bed`, `dc target <c:slot.gen>|none`. The server logs one line per event kind: `seat N drives c:x.y`, `seat N lets go of ...`.
 
 The server and every player need the same build. 0.2.0 changed the command format, so it does not work with a 0.1.0 build.
+
+0.2.3: a double click on a character you do not control (a clanmate's, in the squad bar or a party list) keeps the camera there and turns direct control off, with a
+notice; before, the camera jumped straight back to the driven character. A double click on one you control still hands direct control over to it.
 
 0.2.2: the same mod built for Meitou 0.52.0 and newer.
 

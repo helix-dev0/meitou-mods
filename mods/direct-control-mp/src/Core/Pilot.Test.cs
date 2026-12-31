@@ -27,7 +27,7 @@ sealed partial class Pilot
     public long ControlTicks;
 
     public void AddTestCommand() => context.AddConsoleCommand("dc",
-        "dc on [c:slot.gen] [force] | dc walk <forward> <right> | dc off | dc state | dc squads | dc control <squad id> <seat> on|off | "
+        "dc on [c:slot.gen] [force] | dc look <c:slot.gen> | dc walk <forward> <right> | dc off | dc state | dc squads | dc control <squad id> <seat> on|off | "
         + "dc manual on|off | dc press attack|dodge|block|blockup [direction 0-4] | dc stance sheathed|drawn | dc swap | dc bed | dc target c:slot.gen|none",
         "Direct Control (MP): turn on as Shift+V does (on the selected or the given character), hold a WASD move, turn off, show the state, "
         + "or fight as the manual combat keys do.",
@@ -60,6 +60,10 @@ sealed partial class Pilot
             case "control" when args.Count >= 4 && int.TryParse(args[1], out int squad) && int.TryParse(args[2], out int seat):
                 context.Enqueue(new Meitou.Simulation.Factions.SquadControlCommand(squad, seat, args[3] == "on") { Tick = context.Tick });
                 return $"squad {squad} seat {seat} {args[3]} sent";
+            case "look" when args.Count >= 2: // the camera goes to a character, as a double click on its portrait sends it (PlayerInterface.CentreOn)
+                if (Parse(args[1]) is not { } seen || HostAccess.Find(c.Snapshot, seen) is null) return $"no character {args[1]}";
+                HostAccess.Follow = seen;
+                return $"camera on {Show(seen)}";
             case "off":
                 _testHold = Vector2.Zero;
                 TurnOff();
@@ -105,7 +109,7 @@ sealed partial class Pilot
                        $"server-drivers={view?.Views.Count ?? 0} mine={(view?.Of(Controlled) is { } v ? $"stuck={v.Stuck} reward={v.RewardShown}" : "-")} " +
                        $"tick={c.Snapshot.Tick} block={_blockSince >= 0} drawn={me?.WeaponDrawn.ToString() ?? "-"} " +
                        $"backdrawn={me?.BackDrawn.ToString() ?? "-"} orders={me?.Orders.ToString().Replace(" ", "") ?? "-"} " +
-                       $"lastperfect={HostState.LastPerfect} seat={c.Snapshot.Viewer.SeatId}";
+                       $"lastperfect={HostState.LastPerfect} seat={c.Snapshot.Viewer.SeatId} follow={(HostAccess.Follow is { } f ? Show(f) : "none")}";
             }
         }
     }

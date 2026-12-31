@@ -1,6 +1,6 @@
 {
   "id": "helix.directcontrol-mp",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "apiVersion": 9,
   "assemblies": ["DirectControlMP.dll"],
   "entry": "Meitou.DirectControl.DirectControlMod",

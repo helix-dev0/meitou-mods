@@ -2,6 +2,6 @@
 {
 	"appid"		"233860"
 	"publishedfileid"		"3865401575"
-	"visibility"		"3"
-	"changenote"		"0.2.2: also runs on Meitou 0.52.0 and newer (before: 0.56.0). Nothing else changed. The server and every player need the same version"
+	"visibility"		"0"
+	"changenote"		"0.2.3: with direct control on, a double click on a clanmate you do not control now takes the camera there and turns direct control off. Before, the camera snapped straight back. The server and every player need the same version"
 }

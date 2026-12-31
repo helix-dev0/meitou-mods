@@ -74,7 +74,13 @@ sealed partial class Pilot
         FollowSelection(frame);
         _inventoryOpen = frame.IsOpen("inventory") && frame.Shown == Controlled;
         _inCombat = me.InCombat;
-        HostAccess.Follow = Controlled;
+        if (!LooksElsewhere(frame.Snapshot)) HostAccess.Follow = Controlled;
+        if (!On)
+        {
+            Tag = null;
+            return;
+        }
+
         Tag = settings.AimNameTag && Manual ? TagOf(frame, me) : null;
         Glint(frame, me);
         Reward();
@@ -94,6 +100,39 @@ sealed partial class Pilot
         Manual = manual;
         TurnOn(next.Id);
         SetView(view);
+    }
+
+    /// <summary>
+    /// MP fork: when the player sent the camera to another character than the driven one (Environment.TickCount64), 0 while they have not.
+    /// </summary>
+    long _elsewhereSince;
+
+    /// <summary>
+    /// How long the camera may be on a character the player can drive before its selection arrives: a double click moves the camera at once, the
+    /// selection comes back from the server.
+    /// </summary>
+    const long SelectionMs = 1000;
+
+    /// <summary>
+    /// MP fork: whether the player sent the camera to another character (a double click on a clanmate, who is not selected by it). The camera stays
+    /// there and direct control turns off, unless <see cref="FollowSelection"/> takes the character over in time.
+    /// </summary>
+    bool LooksElsewhere(WorldSnapshot snapshot)
+    {
+        if (HostAccess.Follow is not { IsNone: false } other || other == Controlled)
+        {
+            _elsewhereSince = 0;
+            return false;
+        }
+
+        long now = Environment.TickCount64;
+        if (_elsewhereSince == 0) _elsewhereSince = now;
+        bool canDrive = HostAccess.Find(snapshot, other) is { } c && Fit(snapshot, c);
+        if (canDrive && now - _elsewhereSince < SelectionMs) return true;
+
+        _elsewhereSince = 0;
+        TurnOff(context.Tr("Direct Control is off: the camera went to another character."));
+        return true;
     }
 
     /// <summary>
