@@ -9,7 +9,7 @@ namespace Foreman.Core;
 
 /// <summary>
 /// Who is managed now. Keeps a person's own job list from the moment Foreman takes them until it lets them go, whatever the reason: unticked, excluded, moved
-/// to another squad or clan, their squad handed to the AI, everyone released. Someone who is away then gets it back when they return.
+/// to another squad or clan, their squad handed to the AI, everyone released. Someone who is away then gets it back when they return; who settles in another mod's town does not.
 /// </summary>
 sealed class Roster(string mod, PopulationData data, ForemanState state, IWork work, IGear gear, IClean clean)
 {
@@ -102,14 +102,23 @@ sealed class Roster(string mod, PopulationData data, ForemanState state, IWork w
                 gear.Abandon(world, leaving);
                 clean.Abandon(world, leaving);
                 person.ClaimedUntil = 0;
-                JobWriter.Write(world, slot, cold, JobWriter.GiveBack(original.Jobs.Select(j => Found(world, j)), cold.Jobs));
-                if (original.SwitchedOn) cold.Orders = cold.Orders & ~Switches | original.SwitchBefore;
+                if (!Settled(world, cold))
+                {
+                    JobWriter.Write(world, slot, cold, JobWriter.GiveBack(original.Jobs.Select(j => Found(world, j)), cold.Jobs));
+                    if (original.SwitchedOn) cold.Orders = cold.Orders & ~Switches | original.SwitchBefore;
+                }
                 person.Original = null;
                 clan.WorkDue = true;
                 if (!sameClan) clan.People.Remove(id);
             }
         }
     }
+
+    /// <summary>
+    /// Whether another mod took them out of their squad into one nobody leads, such as a townsman of Fiefdom's: it has taken their jobs off them and gives
+    /// them its own. A ticked squad that such a mod borrows whole still has the lists from here, and gets its own back.
+    /// </summary>
+    bool Settled(World world, CharacterCold cold) => world.Squads.Find(cold.SquadId) is { Independent: true } squad && Ticks.Of(squad, mod) is null;
 
     /// <summary>A bodyguard job read from a save knows its character by lasting id only.</summary>
     static PermaJob Found(World world, SavedJob saved) =>

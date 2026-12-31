@@ -8,6 +8,7 @@ using Meitou.Simulation.Construction;
 using Meitou.Simulation.FirstAid;
 using Meitou.Simulation.Items;
 using Meitou.Simulation.Player;
+using Meitou.Simulation.Population;
 using Meitou.Simulation.Production;
 
 namespace Foreman.Work;
@@ -84,6 +85,7 @@ sealed partial class BaseReader
         var holding = new List<(Machine Machine, Vector3 At)>();
         // Where the clan's work is: not a campfire or a lamp, which would make an outpost of every spot somebody once camped at.
         var work = new List<(string Site, Vector3 At, int Town)>();
+        var claimed = Claimed(world, crew);
         foreach (var machine in world.Machines.All)
         {
             var data = machine.Data;
@@ -106,13 +108,13 @@ sealed partial class BaseReader
             if (holds) holding.Add((machine, site.Position));
             if (!plans) continue;
 
-            if (station || data.IsStorage) work.Add((site.Id, site.Position, site.Town));
+            if (station || data.IsStorage) work.Add((site.Id, site.Position, TownOf(world, claimed, site)));
             if (station) stations.Add(SpotOf(world, production, crew, machine, site.Name, site.Position));
             else if (!store) autos.Add((site.Id, site.Position));
             else if (offered?.Exists(o => o.On(site.Record)) != true) stores.Add((site.Id, site.Position, data.StorageLimit.Count == 0));
         }
 
-        var outposts = new Outposts(world, work, inside, _walls);
+        var outposts = new Outposts(world, crew.Faction.Index, work, inside, _walls);
         for (int k = 0; k < stations.Count; k++) stations[k] = Placed(stations[k], outposts.Of(stations[k].Site), 0);
 
         // A rock belongs to nobody: it is the clan's mine when it lies at an outpost, or one of its people had a job on it before Foreman.
@@ -162,6 +164,32 @@ sealed partial class BaseReader
         Spot Placed(Spot spot, int outpost, float walk) =>
             outposts.Outside(spot.Site, spot.At, outpost, walk > 0) is var beyond && beyond && !leaves
                 ? spot with { Outpost = outpost, Walk = walk, Outside = true, Why = StationState.Outside } : spot with { Outpost = outpost, Walk = walk, Outside = beyond };
+    }
+
+    /// <summary>The placed towns that are the clan's outposts, such as a ruin it claimed: the outpost's number and the placed town's centre.</summary>
+    static List<(int Town, Vector3 Centre)> Claimed(World world, Crew crew)
+    {
+        var claimed = new List<(int, Vector3)>();
+        if (world.SystemOf<PopulationSystem>()?.Data is { } data)
+            foreach (var town in world.Buildings.Towns)
+                if (town.Twin && town.Owner == crew.Faction.Index && TownTwins.SiteOf(data, town) is >= 0 and var site) claimed.Add((town.Number, data.Sites[site].Position));
+        return claimed;
+    }
+
+    /// <summary>
+    /// The outpost a building is part of; 0: none. The game leaves what stands in a placed town's own houses without a number, also when the town is the
+    /// clan's (ConstructionSystem.KeepParentTown), so for those it is asked whose house it is. Not how near: many a ruin has houses beyond its radius.
+    /// </summary>
+    static int TownOf(World world, List<(int Town, Vector3 Centre)> claimed, BuildSite site)
+    {
+        if (site.Town > 0 || claimed.Count == 0) return site.Town;
+
+        var root = world.Buildings.TownRoot(site);
+        if ((root.LevelPlacement is null ? root.Container : root.Id) is not { } house
+            || ConstructionSystem.NearestLevelBuilding(world, house, root.Position) is not { } level) return site.Town;
+        foreach (var (town, centre) in claimed)
+            if (centre == level.Town) return town;
+        return site.Town;
     }
 
     /// <summary>The column a station's work belongs to.</summary>

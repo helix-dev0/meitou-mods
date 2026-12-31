@@ -5,7 +5,7 @@ using Meitou.Simulation.Locks;
 namespace Foreman.Work;
 
 /// <summary>
-/// A clan's outposts, and what of them lies inside their walls. Buildings go together as the game has them (<c>BuildSite.Town</c>, "Your Outpost");
+/// A clan's outposts, and what of them lies inside their walls. Buildings go together as the game has them ("Your Outpost", or a ruin claimed);
 /// those outside every outpost, such as a house bought in a town, by how near they stand. What is walled in is what the game's gate regions say
 /// (<see cref="IGateRegions"/>, docs/game/pathfinding.md "Gate codes"): ground closed off by walls, cliffs and gates, whether the gates are open or not.
 /// </summary>
@@ -37,6 +37,7 @@ sealed class Outposts
     }
 
     readonly IGateRegions? _regions;
+    readonly int _clan;
     readonly Known _known;
     readonly SortedDictionary<string, double> _inside;
     readonly double _now;
@@ -46,11 +47,12 @@ sealed class Outposts
     readonly HashSet<int> _built = [];
     readonly List<SortedSet<int>> _codes = [];
 
-    /// <param name="work">The clan's stations and storages, by site, with the game's outpost number (0: none).</param>
+    /// <param name="clan">The clan's faction.</param>
+    /// <param name="work">Its stations and storages, by site, with the number of the outpost they are part of (0: none).</param>
     /// <param name="inside">The game hour each site was last seen inside walls (<see cref="ClanMemory.Inside"/>); brought up to date here.</param>
-    public Outposts(World world, IEnumerable<(string Site, Vector3 At, int Town)> work, SortedDictionary<string, double> inside, Known known)
+    public Outposts(World world, int clan, IEnumerable<(string Site, Vector3 At, int Town)> work, SortedDictionary<string, double> inside, Known known)
     {
-        _known = known;
+        (_clan, _known) = (clan, known);
         (_regions, _inside, _now) = (world.SystemOf<LockSystem>()?.Regions, inside, Math.Floor(world.GameHours));
         if (_regions is not null)
             foreach (string old in inside.Where(i => _now - i.Value > Remembered).Select(i => i.Key).ToArray()) inside.Remove(old);
@@ -134,9 +136,14 @@ sealed class Outposts
         if (_regions.CodeAt(at) != 0 && Codes(_regions, at).Any(own.Contains)) return true;
         if (!beyond) return false;
         foreach (var gate in _regions.Gates)
-            if (gate.Codes.Any(own.Contains) && world.Buildings.Find(gate.Building) is { } site && Flat(site.Position, at) < reach) return true;
+            if (gate.Codes.Any(own.Contains) && GateAt(world, gate.Building) is { } spot && Flat(spot, at) < reach) return true;
         return false;
     }
+
+    /// <summary>Where a gate stands. One of a claimed ruin that never fell is not in the game's list of buildings; its doors are the clan's, a city's are not.</summary>
+    Vector3? GateAt(World world, string gate) =>
+        world.Buildings.Find(gate) is { } site ? site.Position
+        : world.Fixtures.OwnerOf(gate) == _clan && _regions?.SidesOf(gate) is { } sides ? (sides.First + sides.Second) / 2 : null;
 
     /// <summary>The nearest station or storage, seen from above; no outpost within <paramref name="most"/>: -1.</summary>
     /// <param name="built">Only outposts the clan built: the ore round a house bought in a town is not the clan's.</param>

@@ -3,5 +3,5 @@
 	"appid"		"233860"
 	"publishedfileid"		"3865450097"
 	"visibility"		"3"
-	"changenote"		"0.3.1: Foreman is now called Straw Boss, because another mod has the old name. It also works with Meitou 0.60.0. Nothing else changes, and saves and settings carry over. Tick Straw Boss in your mod list. The server and every player need the same version"
+	"changenote"		"0.3.2: Works better with Claim Ruins and Fiefdom. A ruin you claimed now counts as one outpost, so people work and haul between its old houses and what you built in the open. Someone you settle in a Fiefdom town no longer gets their old jobs back. The server and every player need the same version"
 }
