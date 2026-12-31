@@ -463,6 +463,10 @@ sealed partial class ForemanSystem : IPausedCommandHandler, IStateHashed, ISnaps
 
     public object? Publish(World world) => _unread is not null ? null : _view ??= new ForemanView([.. world.Players.Factions.Where(f => f is { Exists: true, Dissolved: false }).Select(f => ViewOf(world, f)).OfType<ClanView>()]);
 
+    /// <summary>The medic's 1 without a first aid kit treats nobody. Only the 1: at 2 or 3 the note would hide where most of a clan works.</summary>
+    static string NoKit(Person? person, CharacterCold cold) =>
+        person?.Priorities is { } row && row[(int)Category.Medic] == Priority.First && !Work.BaseReader.HasKit(cold) ? "Needs a first aid kit" : "";
+
     ClanView? ViewOf(World world, PlayerFaction faction)
     {
         var squads = new List<SquadRow>();
@@ -495,7 +499,7 @@ sealed partial class ForemanSystem : IPausedCommandHandler, IStateHashed, ISnaps
                     if (person.GearUndo?.Left(person) == true) flags |= PersonFlags.UndoGear;
                 }
                 byte[] skills = cold.Stats is { } stats ? [.. PersonRow.SkillStats.Select(s => (byte)Math.Clamp(stats.Stored(s), 0, 255))] : [];
-                people.Add(new(id, squad.Id, person?.Priorities ?? [], flags, person?.Outfit ?? Outfit.AsSquad, worker is null ? "" : _gear.Note(worker) is { Length: > 0 } note ? note : _clean.Note(worker)) { Turret = post.Item1, Skills = skills, Kept = person?.Kept ?? 0, Idle = worker is null ? IdleWhy.None : _work.Idle(crew!, worker.Lasting) });
+                people.Add(new(id, squad.Id, person?.Priorities ?? [], flags, person?.Outfit ?? Outfit.AsSquad, worker is null ? "" : _gear.Note(worker) is { Length: > 0 } note ? note : _clean.Note(worker) is { Length: > 0 } cleaning ? cleaning : NoKit(person, cold)) { Turret = post.Item1, Skills = skills, Kept = person?.Kept ?? 0, Idle = worker is null ? IdleWhy.None : _work.Idle(crew!, worker.Lasting) });
             }
         }
         if (clan is null && squads.Count == 0) return null;
@@ -503,7 +507,7 @@ sealed partial class ForemanSystem : IPausedCommandHandler, IStateHashed, ISnaps
         clan ??= new ClanState();
         return new ClanView(faction.Index, clan.Settings, squads, people, [.. clan.Outfits.Values],
             crew is null ? [] : [.. _work.Stations(crew).Select(s => s with { Setting = clan.Stations.GetValueOrDefault(s.Site, StationSetting.Default) })],
-            crew is null ? [] : [.. _gear.Stores(crew).Select(s => s with { Used = !clan.ClosedStores.Contains(s.Site) })],
+            crew is null ? [] : [.. _gear.Stores(world, crew).Select(s => s with { Used = !s.Forbidden && !clan.ClosedStores.Contains(s.Site) })],
             crew is null ? [] : _gear.Stock(crew))
         { Holdups = crew is null ? [] : _work.Holdups(crew) };
     }

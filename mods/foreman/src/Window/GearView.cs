@@ -31,7 +31,7 @@ sealed class GearView(ClientModel model, Board board, Paint paint)
     {
         public readonly string Site = site, Id = "store" + site;
         public string Name = "";
-        public bool Used;
+        public bool Used, Forbidden;
         public Fitted Fit;
     }
 
@@ -81,7 +81,7 @@ sealed class GearView(ClientModel model, Board board, Paint paint)
         {
             var row = _clan.Stores[i];
             if (!_stores.TryGetValue(row.Site, out var store)) _stores[row.Site] = store = new Store(row.Site);
-            (store.Name, store.Used) = (row.Name, row.Used);
+            (store.Name, store.Used, store.Forbidden) = (row.Name, row.Used, row.Forbidden);
         }
         if (_picking >= 0) Fill((GearSlot)_picking);
     }
@@ -420,10 +420,11 @@ sealed class GearView(ClientModel model, Board board, Paint paint)
             {
                 if (!Paint.Visible(list, y, Paint.Row * s) || !_stores.TryGetValue(stores[i].Site, out var store)) continue;
 
-                if (ui.Tick(store.Id, paint.At(x, y, 4, 4, 18, 18), store.Used, store.Used ? "Untick to keep what is in here" : "Tick to let outfits take from here"))
+                if (ui.Tick(store.Id, paint.At(x, y, 4, 4, 18, 18), store.Used, store.Forbidden ? "Forbidden in the game: see Take priority on its panel"
+                        : store.Used ? "Untick to keep what is in here" : "Tick to let outfits take from here") && !store.Forbidden)
                     model.Send(new UseStore(store.Site, !store.Used) { Tick = model.Tick });
                 paint.Text(paint.Fit(ref store.Fit, store.Name, 320 * s), x + 32 * s, y, 26 * s, store.Used ? paint.Main : paint.Dim);
-                if (!store.Used) paint.Text("Left alone", x + 360 * s, y, 26 * s, paint.Dim, 11);
+                if (!store.Used) paint.Text(store.Forbidden ? "Forbidden" : "Left alone", x + 360 * s, y, 26 * s, paint.Dim, 11);
             }
         }
         finally { paint.EndList(StoreList, list, height); }

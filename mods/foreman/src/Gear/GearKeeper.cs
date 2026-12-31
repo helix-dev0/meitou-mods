@@ -140,7 +140,13 @@ sealed partial class GearKeeper(IWork work) : IGear
             ? e.Pieces.Count > 1 ? $"Fetching {e.Pieces[0].Name} +{e.Pieces.Count - 1}" : $"Fetching {e.Pieces[0].Name}"
             : _notes.GetValueOrDefault(worker.Lasting, "");
 
-    public IReadOnlyList<StoreRow> Stores(Crew crew) => _storeRows.GetValueOrDefault(crew.Clan) ?? [];
+    /// <summary>The rows of the last look, "Forbidden" read now: the panel is changed between two looks and the window has to follow.</summary>
+    public IReadOnlyList<StoreRow> Stores(World world, Crew crew)
+    {
+        var rows = _storeRows.GetValueOrDefault(crew.Clan) ?? [];
+        var anyone = Anyone(crew);
+        return [.. rows.Select(r => r with { Forbidden = Forbidden(world, anyone, r.Site, StorageUse.Take, null) })];
+    }
     public IReadOnlyList<StockRow> Stock(Crew crew) => _stockRows.GetValueOrDefault(crew.Clan) ?? [];
 
     void Show(Crew crew, List<Store> stores, List<Piece> pieces)
@@ -185,13 +191,16 @@ sealed partial class GearKeeper(IWork work) : IGear
     {
         var stores = StoresOf(world, crew.Faction);
         var open = new List<Piece>();
+        // What is in one whose "Take priority" is Forbidden is no stock for the window. Who may take which piece is asked per person in Pick.
+        var anyone = Anyone(crew);
+        var forbidden = stores.Where(s => Forbidden(world, anyone, s.Site.Id, StorageUse.Take, null)).Select(s => s.Site.Id).ToHashSet(StringComparer.Ordinal);
         foreach (var store in stores)
         {
             if (crew.State.ClosedStores.Contains(store.Site.Id)) continue;
             foreach (var item in store.Storage.Items)
                 if (item.Section == "main" && SlotOf(item) is { } slot) open.Add(new(store, item, slot));
         }
-        Show(crew, stores, open);
+        Show(crew, stores, [.. open.Where(p => !forbidden.Contains(p.Store.Site.Id))]);
 
         if (act) Forget();
         var people = new List<Dressed>();
@@ -235,7 +244,7 @@ sealed partial class GearKeeper(IWork work) : IGear
             : string.CompareOrdinal(a.Store.Site.Id, b.Store.Site.Id) is var site && site != 0 ? site
             : a.Item.Y != b.Item.Y ? a.Item.Y.CompareTo(b.Item.Y) : a.Item.X.CompareTo(b.Item.X));
 
-        var chosen = Pick(people, pool, near: true, site => work.Outside(crew, site));
+        var chosen = Pick(world, people, pool, near: true, site => work.Outside(crew, site));
         var safe = new SortedDictionary<string, bool>(StringComparer.Ordinal);
         bool Safe(Store store) => safe.TryGetValue(store.Site.Id, out bool known) ? known
             : safe[store.Site.Id] = !Enemies(world, crew.Faction, store.Site.Position);
@@ -375,7 +384,7 @@ sealed partial class GearKeeper(IWork work) : IGear
             if (OpenStore(world, crew, wanted.Site) is { } store && SlotOf(item) == wanted.Slot)
                 there.Add((wanted, new(store, item, wanted.Slot)));
         var still = Rules(world, crew, worker) is { } rules
-            ? Pick([new(worker, rules, at)], [.. there.Select(t => t.Piece)], near: false, site => work.Outside(crew, site)).Select(c => c.Piece).ToHashSet()
+            ? Pick(world, [new(worker, rules, at)], [.. there.Select(t => t.Piece)], near: false, site => work.Outside(crew, site)).Select(c => c.Piece).ToHashSet()
             : [];
         var pieces = there.Where((_, k) => still.Contains(k)).ToList();
         string aimed = errand.Pieces[0].Site;

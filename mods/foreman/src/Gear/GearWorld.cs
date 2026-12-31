@@ -64,6 +64,12 @@ sealed partial class GearKeeper
         !crew.State.ClosedStores.Contains(id) && StoreAt(world, crew.Faction.Index, id) is { } site
         && world.Machines.Find(id) is { Data.IsStorage: true, Storage: { } storage } machine ? new Store(site, machine, storage) : null;
 
+    static CharacterId Anyone(Crew crew) => crew.Workers.Count > 0 ? crew.Workers[0].Id : default;
+
+    /// <summary>Whether the game keeps them out of that storage, for taking out or putting in (World.StorageRank, as its own searches ask it).</summary>
+    static bool Forbidden(World world, CharacterId who, string storage, StorageUse use, string? record) =>
+        world.StorageRank(who, storage, use, record) == StoragePriority.Forbidden;
+
     /// <summary>The same piece again: in its cell when it is still there, else one just like it.</summary>
     static ItemInstance? Find(Inventory storage, Wanted p, HashSet<ItemInstance> taken)
     {
@@ -201,8 +207,9 @@ sealed partial class GearKeeper
     /// </summary>
     /// <param name="near">Only storages within reach of where they stand (a trip under way is not asked again).</param>
     /// <param name="outside">Storages outside the walls: only for those who may leave them, or whom a player sent for gear.</param>
-    List<(int Person, int Piece)> Pick(IReadOnlyList<Dressed> people, IReadOnlyList<Piece> pool, bool near, Func<string, bool>? outside = null)
+    List<(int Person, int Piece)> Pick(World world, IReadOnlyList<Dressed> people, IReadOnlyList<Piece> pool, bool near, Func<string, bool>? outside = null)
     {
+        var closed = new Dictionary<(int Person, string Store, string Record), bool>();
         var candidates = pool.Select(p => new Candidate(p.Slot, p.Item.Record, Scores.Grade(p.Item.Level))).ToList();
         var wearers = people.Select(p => WearerOf(p.Worker.Cold)).ToList();
         var wanters = new List<Wanter>(people.Count);
@@ -225,6 +232,10 @@ sealed partial class GearKeeper
             if (near && Flat(at, piece.Store.Site.Position) > StoreReach) return null;
             if (outside?.Invoke(piece.Store.Site.Id) == true && !worker.Leaves && !_state.Asked.Contains(worker.Lasting)) return null;
             if (_state.Resting.TryGetValue(worker.Lasting, out var rest) && rest.Avoid.TryGetValue(piece.Store.Site.Id, out double until) && until > _now) return null;
+            // A storage whose "Take priority" is Forbidden, or that another mod's filter keeps them out of: not even when they are told to equip now.
+            var key = (w, piece.Store.Site.Id, piece.Item.Record);
+            if (!closed.TryGetValue(key, out bool shut)) closed[key] = shut = Forbidden(world, worker.Id, piece.Store.Site.Id, StorageUse.Take, piece.Item.Record);
+            if (shut) return null;
 
             if (piece.Slot == GearSlot.Bolts)
             {
@@ -309,7 +320,9 @@ sealed partial class GearKeeper
                 old.Section = "main";
                 old.Death = false;
                 // What a player could put there by hand. (The haulers' filter is narrower: a general chest asks them for no gear at all.)
-                if (!(store.Machine.Data.TakesByHand(old.Record, old.Type) && storage.AddTo("main", old)) && !own.Add(old))
+                // Nor into one whose "Put priority" is Forbidden.
+                if (!(store.Machine.Data.TakesByHand(old.Record, old.Type) && !Forbidden(world, worker.Id, store.Site.Id, StorageUse.Put, old.Record)
+                        && storage.AddTo("main", old)) && !own.Add(old))
                 {
                     own.Items.Remove(item);
                     Undo();

@@ -76,7 +76,8 @@ public enum HoldupKind : byte { NoRoom, NoInput, NoPower, PacksFull, NoWork }
 /// <summary>Something that holds work up, with the record of the item and the station's name where its kind has one.</summary>
 public sealed record Holdup(HoldupKind Kind, string Item = "", string Station = "");
 
-public sealed record StoreRow(string Site, string Name, bool Used);
+/// <summary><paramref name="Forbidden"/>: its "Take priority" in the game is Forbidden, so nothing is taken from it whatever its tick says.</summary>
+public sealed record StoreRow(string Site, string Name, bool Used, bool Forbidden = false);
 
 /// <summary>Gear in the storages that are used, for the outfit editor: <paramref name="Best"/> is the highest level among them.</summary>
 public sealed record StockRow(string Record, GearSlot Slot, int Best, int Count);
@@ -112,7 +113,7 @@ sealed class ForemanViewCodec : ISnapshotExtraCodec<ForemanView>
             w.Write(s.Site); w.Write(s.Name); w.Write((byte)s.Category); Wire.Write(w, s.Setting); w.Write(s.Seats); w.Write((byte)s.State);
             Wire.Write(w, s.Workers, Wire.Write); w.Write(s.Item); w.Write(s.ResumeAt);
         });
-        Wire.Write(w, c.Stores, static (w, s) => { w.Write(s.Site); w.Write(s.Name); w.Write(s.Used); });
+        Wire.Write(w, c.Stores, static (w, s) => { w.Write(s.Site); w.Write(s.Name); w.Write(s.Used); w.Write(s.Forbidden); });
         Wire.Write(w, c.Stock, static (w, s) => { w.Write(s.Record); w.Write((byte)s.Slot); w.Write(s.Best); w.Write(s.Count); });
         Wire.Write(w, c.Holdups, static (w, h) => { w.Write((byte)h.Kind); w.Write(h.Item); w.Write(h.Station); });
     });
@@ -124,7 +125,7 @@ sealed class ForemanViewCodec : ISnapshotExtraCodec<ForemanView>
         Wire.Read(r, Wire.ReadOutfit),
         Wire.Read(r, static r => new StationRow(r.ReadString(), r.ReadString(), (Category)r.ReadByte(), Wire.ReadStation(r), r.ReadInt32(),
             (StationState)r.ReadByte(), Wire.Read(r, Wire.ReadId)) { Item = r.ReadString(), ResumeAt = r.ReadInt32() }),
-        Wire.Read(r, static r => new StoreRow(r.ReadString(), r.ReadString(), r.ReadBoolean())),
+        Wire.Read(r, static r => new StoreRow(r.ReadString(), r.ReadString(), r.ReadBoolean(), r.ReadBoolean())),
         Wire.Read(r, static r => new StockRow(r.ReadString(), (GearSlot)r.ReadByte(), r.ReadInt32(), r.ReadInt32())))
         { Holdups = Wire.Read(r, static r => new Holdup((HoldupKind)r.ReadByte(), r.ReadString(), r.ReadString())) }));
 }

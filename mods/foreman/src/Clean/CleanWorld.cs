@@ -86,9 +86,9 @@ sealed partial class Cleaner
         {
             if (PlayerSystem.BecomesCats(world, worker.Cold, item)) return State.Dressed;
             if (item.Contents is { Items.Count: > 0 } || Rubbish(world, crew, body, owner, item)) continue;
-            if (PlaceFor(world, crew, item, home, default, worker.Leaves, out bool waits) is not null) return State.Dressed;
+            if (PlaceFor(world, crew, worker, item, home, default, out bool waits) is not null) return State.Dressed;
             if (waits) state = state == State.Bare ? State.Waiting : state;
-            else if (Keeps(world, crew, item, home)) state = State.Full;
+            else if (Keeps(world, crew, worker, item, home)) state = State.Full;
         }
         return state;
     }
@@ -97,7 +97,7 @@ sealed partial class Cleaner
     /// Whether a piece with no place now is waited for: gear always, other things when the outpost has a storage for them, one outside included, or
     /// whoever stays inside would burn what others can put away. The rest burns.
     /// </summary>
-    bool Keeps(World world, Crew crew, ItemInstance item, int home) => IsGear(item) || Stores(world, crew, item, home, true).Any();
+    bool Keeps(World world, Crew crew, Worker worker, ItemInstance item, int home) => IsGear(item) || Stores(world, crew, worker, item, home, true).Any();
 
     static bool IsGear(ItemInstance item) => item.Type is FcsRecordType.Weapon or FcsRecordType.Armour or FcsRecordType.Crossbow or FcsRecordType.LimbReplacement
         || item.Contents is not null;
@@ -111,7 +111,7 @@ sealed partial class Cleaner
         {
             if (item.Contents is { Items.Count: > 0 }) continue;
             bool cash = PlayerSystem.BecomesCats(world, worker.Cold, item);
-            if (!cash && (Rubbish(world, crew, body, owner, item) || PlaceFor(world, crew, item, home, default, worker.Leaves, out _) is null)) continue;
+            if (!cash && (Rubbish(world, crew, body, owner, item) || PlaceFor(world, crew, worker, item, home, default, out _) is null)) continue;
             if (cash || pack.Add(item.Copy())) any = true;
             else all = false;
         }
@@ -136,7 +136,7 @@ sealed partial class Cleaner
                 pieces++;
                 continue;
             }
-            if (item.Contents is { Items.Count: > 0 } || Rubbish(world, crew, body, owner, item) || PlaceFor(world, crew, item, home, default, worker.Leaves, out _) is null) continue;
+            if (item.Contents is { Items.Count: > 0 } || Rubbish(world, crew, body, owner, item) || PlaceFor(world, crew, worker, item, home, default, out _) is null) continue;
 
             var (mark, section, loot) = (item.Mark, item.Section, Loot.Of(item, 0));
             int limb = InventoryCommands.LimbSlotOf(section);
@@ -170,11 +170,12 @@ sealed partial class Cleaner
 
     /// <summary>
     /// The outpost's open storages for such a thing: those made for it, and the general ones. By hand it would also go into another kind's (a helmet in a
-    /// crossbow locker), where nobody looks for it.
+    /// crossbow locker), where nobody looks for it. Not one whose "Put priority" is Forbidden.
     /// </summary>
-    IEnumerable<Machine> Stores(World world, Crew crew, ItemInstance item, int home, bool leaves) => At(world, crew).Stores(home, leaves)
+    IEnumerable<Machine> Stores(World world, Crew crew, Worker worker, ItemInstance item, int home, bool leaves) => At(world, crew).Stores(home, leaves)
         .Where(m => !crew.State.ClosedStores.Contains(m.Site)
-            && (m.Data.Accepts(item.Record, item.Type) || m.Data.ItemTypeLimit == FcsRecordType.Item && m.Data.TakesByHand(item.Record, item.Type)));
+            && (m.Data.Accepts(item.Record, item.Type) || m.Data.ItemTypeLimit == FcsRecordType.Item && m.Data.TakesByHand(item.Record, item.Type))
+            && world.StorageRank(worker.Id, m.Site, StorageUse.Put, item.Record) != StoragePriority.Forbidden);
 
     static bool General(Machine m) => m.Data.StorageLimit.Count == 0 && m.Data.ItemTypeLimit == FcsRecordType.Item;
 
@@ -183,16 +184,17 @@ sealed partial class Cleaner
     /// beside what is there; else, while one burns or a player has something out of it, none yet (<paramref name="waits"/>). Anything else, and poor metal that no furnace will take: the
     /// nearest storage with room, one made for such things before a general one. Null: none.
     /// </summary>
-    Machine? PlaceFor(World world, Crew crew, ItemInstance item, int home, Vector3 from, bool leaves, out bool waits)
+    Machine? PlaceFor(World world, Crew crew, Worker worker, ItemInstance item, int home, Vector3 from, out bool waits)
     {
         waits = false;
+        bool leaves = worker.Leaves;
         if (Melts(world, crew, item))
         {
             var furnaces = At(world, crew).ItemFurnaces(home, from, leaves).Where(m => Holdable(m, item)).ToList();
             if ((furnaces.Find(m => Takes(world, crew, m, item)) ?? furnaces.Find(m => FullUp(world, crew, m))) is { } furnace) return furnace;
             if (waits = furnaces.Exists(m => BurnsOut(world, m) || Held(world, m))) return null;
         }
-        return Stores(world, crew, item, home, leaves).Where(m => m.Storage!.HasRoomIn("main", item)).OrderBy(m => General(m) ? 1 : 0)
+        return Stores(world, crew, worker, item, home, leaves).Where(m => m.Storage!.HasRoomIn("main", item)).OrderBy(m => General(m) ? 1 : 0)
             .ThenBy(m => Vector3.DistanceSquared(m.Position, from)).ThenBy(m => m.Site, StringComparer.Ordinal).FirstOrDefault();
     }
 
@@ -233,7 +235,7 @@ sealed partial class Cleaner
 
         var here = world.Characters.Next[worker.Slot].Position;
         var held = Held(worker);
-        if (held.Select(h => PlaceFor(world, crew, h.Item, home, here, worker.Leaves, out _)).OfType<Machine>().FirstOrDefault() is { } to) return to;
+        if (held.Select(h => PlaceFor(world, crew, worker, h.Item, home, here, out _)).OfType<Machine>().FirstOrDefault() is { } to) return to;
 
         _state.Loads.Remove(worker.Lasting);
         foreach (var (_, item, count) in held)
@@ -243,7 +245,7 @@ sealed partial class Cleaner
 
     /// <summary>What to say when what they hold goes nowhere now.</summary>
     string Stuck(World world, Crew crew, Worker worker, int home) =>
-        Held(worker).TrueForAll(h => PlaceFor(world, crew, h.Item, home, default, worker.Leaves, out bool waits) is null && waits)
+        Held(worker).TrueForAll(h => PlaceFor(world, crew, worker, h.Item, home, default, out bool waits) is null && waits)
             ? "Waiting for the furnace" : "No room for gear";
 
     /// <summary>
@@ -260,7 +262,7 @@ sealed partial class Cleaner
         foreach (var (owner, item, count) in Held(worker))
         {
             if (furnace ? !(Melts(world, crew, item) && Takes(world, crew, machine, item))
-                : PlaceFor(world, crew, item, home, here, worker.Leaves, out _)?.Site != site) continue;
+                : PlaceFor(world, crew, worker, item, home, here, out _)?.Site != site) continue;
 
             var loot = Loot.Of(item, 0);
             int moved = InventoryCommands.MoveUnits(owner, item, count, storage);

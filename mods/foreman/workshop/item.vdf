@@ -3,5 +3,5 @@
 	"appid"		"233860"
 	"publishedfileid"		"3865450097"
 	"visibility"		"3"
-	"changenote"		"0.4.0: A new Guard column: put a 1 to keep someone at a turret, or 2 to 4 to call them there when enemies are seen near the outpost. The Work page is calmer and easier to read. The BASE button can be moved, scaled or hidden in HUD Edit Mode. The server and every player need the same version"
+	"changenote"		"0.4.1: With your storages full, stations now keep working until they are full themselves, and the goods stay in the station instead of filling your people's packs. A storage set to Forbidden in the game is now left alone. People put left-overs away before walking off to a far mine, not from out there, and in one trip where one storage takes them. Optimize now gives the medic job to your best medic with a first aid kit. Less running about: no more trips to a far mine its own miner empties, or two people going for one load. The server and every player need the same version"
 }

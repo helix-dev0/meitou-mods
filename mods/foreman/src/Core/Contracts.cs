@@ -96,7 +96,7 @@ interface IGear : IPart
     /// <summary>The short note in the person's row. Called while publishing.</summary>
     string Note(Worker worker);
     /// <summary>The storages of the base and what outfits could take from them. Called while publishing: return kept lists.</summary>
-    IReadOnlyList<StoreRow> Stores(Crew crew);
+    IReadOnlyList<StoreRow> Stores(World world, Crew crew);
     IReadOnlyList<StockRow> Stock(Crew crew);
 }
 

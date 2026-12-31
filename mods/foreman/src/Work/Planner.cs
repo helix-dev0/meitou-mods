@@ -31,9 +31,10 @@ sealed record PlanPerson(ulong Id, byte[] Grid, PersonState State, float[] Skill
 /// <paramref name="Ore"/> is what a mine digs; <paramref name="Walk"/> how far a rock lies from the outpost's work, 0 for what the clan built: a rock
 /// waits until the nearer mines of the same ore are full. <paramref name="Need"/>: how short the base is of what it makes (<see cref="Planner.Need"/>).
 /// <paramref name="Hands"/>: how many people its work is enough for (<see cref="Planner.HandsFor"/>), 0: as many as have a seat. A number of the player's own wins.
+/// <paramref name="FullStores"/>: for each thing made there that no storage has room for, the storages that take it, the nearest to the station first.
 /// </summary>
 sealed record PlanStation(string Site, Category Category, int Stat, int Seats, StationSetting Setting, bool Closed, bool Food, bool Ripe, bool Empty,
-    bool Room, bool Fillable, int Cap, string Ore = "", float Walk = 0, int Need = 1, int Hands = 0);
+    bool Room, bool Fillable, int Cap, string Ore = "", float Walk = 0, int Need = 1, int Hands = 0, string[][]? FullStores = null);
 
 /// <summary>
 /// What a machine holds for a storage, <paramref name="Distance"/> away. <paramref name="Cap"/> is what its output holds, 0 for a bench's finished
@@ -47,9 +48,10 @@ sealed record Load(string Site, int Count, int Cap, float Distance, bool Outside
 /// <summary>
 /// What waits to be hauled to a storage. <paramref name="Pick"/> is the machine the game would fetch from: the nearest to the storage with something it
 /// takes and has room for. <paramref name="Behind"/> is a full one it would only come to after that. <paramref name="Loose"/> and <paramref
-/// name="LooseOutside"/>: goods for it lie on the ground, inside the walls or beyond.
+/// name="LooseOutside"/>: goods for it lie on the ground, inside the walls or beyond. <paramref name="Sends"/>: the game would send a hauler to fetch
+/// something for it, whether or not that is a walk this plan would ask for.
 /// </summary>
-sealed record PlanStore(Load? Pick = null, Load? Behind = null, bool Loose = false, bool LooseOutside = false);
+sealed record PlanStore(Load? Pick = null, Load? Behind = null, bool Loose = false, bool LooseOutside = false, bool Sends = false);
 
 /// <summary>People by <see cref="PlanPerson.Id"/>, stations, storages and automatic machines by site. <paramref name="Fresh"/>: something was changed
 /// by a player, so nobody is kept where they are unless it is a tie. <paramref name="Loads"/> is by storage; null: every one has something waiting.
@@ -61,8 +63,12 @@ sealed record PlanInput(IReadOnlyList<PlanPerson> People, IReadOnlyList<PlanStat
     BaseSettings Settings, bool Fresh, IReadOnlyList<PlanStore>? Loads = null, bool Calm = false,
     IReadOnlyList<(bool Empty, bool Room)>? Feeds = null);
 
-/// <summary>One entry of a job list. <see cref="Fill"/> and <see cref="Haul"/> are both "Hauling to": the one to a machine, the other to a storage.</summary>
-enum JobKind : byte { Medic, RepairRobot, Splint, Rescue, PutInBed, Build, Operate, Train, Fill, Haul, Auto }
+/// <summary>
+/// One entry of a job list. <see cref="Fill"/>, <see cref="Haul"/> and <see cref="Wait"/> are all "Hauling to": to a machine, to a storage, and to a
+/// full storage, which never runs while it is full. It is there so that the game leaves what they make in the station instead of their pack
+/// (<c>ProductionSystem.WaitsForStorage</c>, Meitou 0.60.0).
+/// </summary>
+enum JobKind : byte { Medic, RepairRobot, Splint, Rescue, PutInBed, Build, Operate, Train, Fill, Haul, Auto, Wait }
 
 readonly record struct Job(JobKind Kind, string Site = "");
 
@@ -77,6 +83,12 @@ sealed record TeamMember(ulong Id, byte[] Grid, int Emptied, float[] Skills, boo
 
 /// <summary>Job lists by person (none for the claimed), who is sent to each station, and what to remember.</summary>
 sealed record PlanResult(SortedDictionary<ulong, List<Job>> Jobs, SortedDictionary<string, List<ulong>> Workers, ClanMemory Memory);
+
+/// <summary>Where the game would send someone for an input a machine holds none of: nowhere, inside their outpost's walls, or past them.</summary>
+public enum Fetch : byte { Nowhere, Inside, Beyond }
+
+/// <summary>An input a machine holds none of, as it is to one person (<see cref="Planner.Stops"/>). <paramref name="Spent"/>: its last unit too.</summary>
+public readonly record struct Unstocked(string Item, bool Spent, bool Carried, Fetch From);
 
 static class Planner
 {
@@ -103,6 +115,8 @@ static class Planner
     const double HandHours = 1;
     /// <summary>For someone with no station a load this full is worth any walk: they have the time, but nobody walks far for one unit.</summary>
     const double SpareShare = 0.4;
+    /// <summary>With more than this between a machine and its storage, the one working it is there with the load before anyone sent for it.</summary>
+    const float OwnCarry = 1000;
     /// <summary>Above these shares of what the storages could hold the need is 2, 1 and 0; a share has to pass one by <see cref="Slack"/> to count.</summary>
     static readonly float[] Stocked = [0.25f, 0.6f, 0.9f];
     const float Slack = 0.05f;
@@ -131,11 +145,6 @@ static class Planner
         return was < 0 ? Plain(fill) : Math.Clamp(was, Plain(fill + Slack), Plain(fill - Slack));
     }
 
-    /// <summary>
-    /// Whether what a machine makes has nowhere to go: its output is full and no storage has room. Once so, it stays so until there is room for a whole
-    /// output again (in it and the storages together), so a few units taken from them do not send anyone to and fro.
-    /// </summary>
-    /// <param name="room">What the storages still take of it, of <paramref name="capacity"/> in all.</param>
     /// <summary>Whether what an automatic machine holds is worth walking there for; a full one always is.</summary>
     public static bool WorthTaking(int count, int cap, float distance) => count > 0 && count >= LoadFor(cap, distance);
 
@@ -155,22 +164,30 @@ static class Planner
     /// Whether what a station makes has nowhere to go (<see cref="NoRoom"/>), from what there is of it: <paramref name="stored"/> in the storages and
     /// <paramref name="room"/> left in them, <paramref name="accepted"/> when any takes it at all, the room in the <paramref name="inputs"/> of other
     /// machines, how much is <paramref name="lying"/> in storages and outputs, how much is <paramref name="carried"/> in packs, and whether anyone free
-    /// has <paramref name="packRoom"/> for one more.
+    /// has <paramref name="packRoom"/> for one more. <paramref name="waits"/>: a <see cref="JobKind.Wait"/> job can be given for a storage that takes
+    /// it, so it stays in the station while there is no room, and what is in packs says nothing of it.
     /// </summary>
-    public static bool Clogged(bool was, int count, int cap, bool accepted, int stored, int room, int inputs, int lying, int carried, bool packRoom)
+    public static bool Clogged(bool was, int count, int cap, bool accepted, int stored, int room, int inputs, int lying, int carried, bool packRoom,
+        bool waits = true)
     {
         // What is in the packs goes into the inputs first.
         int fill = Math.Max(0, inputs - carried);
         // With no storage for it the operator packs a full output and works on, so it stops only when the packs are full as well.
         if (!accepted) return count >= cap && fill == 0 && !packRoom;
-        // What is carried counts against it, or with full storages every pack fills and nobody can carry anything else. Not while there is too little
-        // lying to fetch: closed then, whoever uses it would stand as well, with it all in the packs.
+        if (waits) return NoRoom(was, count, cap, room + inputs, stored + room + inputs);
+        // No such job (another mod runs every storage that takes it): the operator packs it, so what is carried counts against the storages, or
+        // every pack fills. Not while there is too little lying to fetch: closed then, whoever uses it would stand as well, with it all in the packs.
         int packs = lying >= Restock ? carried : 0;
         return NoRoom(was, count + packs, cap, room + fill, stored + room + fill);
     }
 
+    /// <summary>
+    /// Whether a full output has no room to go to. Once so, it stays so until half an output fits again (in it and the storages together), so a unit or
+    /// two taken do not send anyone to and fro.
+    /// </summary>
+    /// <param name="room">What the storages still take of it, of <paramref name="capacity"/> in all.</param>
     public static bool NoRoom(bool was, int count, int cap, int room, int capacity) =>
-        count >= cap && room == 0 || was && room + Math.Max(0, cap - count) < Math.Min(cap, capacity);
+        count >= cap && room == 0 || was && room + Math.Max(0, cap - count) < (Math.Min(cap, capacity) + 1) / 2;
 
     /// <summary>
     /// Whether something a machine takes is gone. Once so, it takes a few units, or a machine full of it, before it counts as there again.
@@ -178,6 +195,29 @@ static class Planner
     /// <param name="capacity">What the machine's input holds.</param>
     /// <param name="full">A machine that makes it is full, so there will be no more until some is taken.</param>
     public static bool NoInput(bool was, int stock, int capacity, bool full) => stock == 0 || was && !full && stock < Math.Min(Restock, capacity);
+
+    /// <summary>
+    /// The input that keeps someone from working a machine; null when none does. Of what the machine holds none of, in the game's order, an operator
+    /// sets off for the first they have a place to fetch from, with its last unit still being worked too. Who stays inside is called back from a place
+    /// beyond the walls and the next would be sent, so that keeps them off as much as a spent input with no place at all. What they carry needs no
+    /// trip.
+    /// </summary>
+    public static string? Stops(IReadOnlyList<Unstocked> inputs, bool leaves)
+    {
+        bool first = !inputs.Any(i => i.Carried);
+        foreach (var input in inputs)
+        {
+            if (input.Carried) continue;
+            if (input.From == Fetch.Nowhere)
+            {
+                if (input.Spent) return input.Item;
+                continue;
+            }
+            if ((first || input.Spent) && !leaves && input.From == Fetch.Beyond) return input.Item;
+            first = false;
+        }
+        return null;
+    }
 
     /// <summary>
     /// For a save of before 0.3.0: with the old clan-wide switch on everyone may leave the walls, else only those whose own station (<paramref
@@ -355,8 +395,10 @@ static class Planner
                         bool keeps = had[p] == s, returning = keeps && held[p].State == PersonState.Out;
                         float bonus = keeps && !input.Fresh && (returning || !reclaimed[s]) ? Margin : 0;
                         float skill = people[p].Skill(at.Stat);
-                        float value = (at.Setting.Rule == StationRule.Lowest ? 100 - skill : skill) + bonus;
+                        float value = at.Setting.Rule == StationRule.Lowest ? 100 - skill : skill;
                         if (at.Stat == Labouring) value *= LabourWeight;
+                        // Keeping the place is worth the same at every station: weighted with the skill, miners would swap over a point or two.
+                        value += bonus;
                         // What the base has least of comes first, ahead of small differences in skill.
                         value += NeedStep * at.Need;
                         pairs.Add((value, returning, keeps, incumbents[s] - (keeps ? 1 : 0), rank[s], p, s));
@@ -511,10 +553,18 @@ static class Planner
         var workers = new SortedDictionary<string, List<ulong>>(StringComparer.Ordinal);
         for (int s = 0; s < m; s++) workers[stations[s].Site] = [];
         var jobs = new SortedDictionary<ulong, List<Job>>();
+        var storeAt = new Dictionary<string, int>(StringComparer.Ordinal);
+        for (int k = 0; k < input.Stores.Count; k++) storeAt[input.Stores[k]] = k;
         // Whether more will come to a machine: someone is at it, or it runs by itself.
         bool Grows(Load load) => load.Auto || index.TryGetValue(load.Site, out int s) && occupied[s] > 0;
+        // Someone free who has the station carries its goods off when it is full (a full pack keeps people from being placed).
+        bool Carried(Load load) => !load.Auto && index.TryGetValue(load.Site, out int s)
+            && Enumerable.Range(0, n).Any(p => people[p].State == PersonState.Free && (primary[p] == s || helping[p] == s));
+        // Without other work: no station, or a dummy that comes after their hauling.
+        bool[] idle = [.. Enumerable.Range(0, n).Select(p => people[p].State == PersonState.Free && helping[p] < 0
+            && (primary[p] < 0 || stations[primary[p]].Category == Category.Train && people[p].Grid[(int)Category.Haul] <= LevelOf(p, primary[p])))];
         // Whoever got no station has the time for smaller loads.
-        var hauls = Hauls(people, input, Grows, [.. Enumerable.Range(0, n).Select(p => people[p].State == PersonState.Free && primary[p] < 0 && helping[p] < 0 && filling[p].Count == 0)]);
+        var hauls = Hauls(people, input, Grows, Carried, [.. Enumerable.Range(0, n).Select(p => people[p].State == PersonState.Free && primary[p] < 0 && helping[p] < 0 && filling[p].Count == 0)], idle);
         var load = new int[m];
         for (int p = 0; p < n; p++)
         {
@@ -563,7 +613,7 @@ static class Planner
             void Add(JobKind kind, string site = "")
             {
                 var job = new Job(kind, site);
-                if (!list.Contains(job) && !who.Bars(kind == JobKind.Fill ? JobKind.Haul : kind, site)) list.Add(job);
+                if (!list.Contains(job) && !who.Bars(kind is JobKind.Fill or JobKind.Wait ? JobKind.Haul : kind, site)) list.Add(job);
             }
             for (int level = Priority.First; level <= Priority.Last; level++)
             {
@@ -600,6 +650,20 @@ static class Planner
                 foreach (int s in dummies)
                     if (LevelOf(p, s) == level) Add(JobKind.Train, stations[s].Site);
             }
+            // Last of all, so it takes nobody from their station: for each full storage of what a listed station makes, a "Hauling to" job. The game
+            // asks only that it is on the list. Someone who does not haul gets none that could send them for something else the storage takes.
+            foreach (var job in list.ToArray())
+            {
+                if (job.Kind != JobKind.Operate || stations[index[job.Site]].FullStores is not { } goods) continue;
+                foreach (string[] takers in goods)
+                    foreach (string store in takers)
+                    {
+                        if (!storeAt.TryGetValue(store, out int k) || !who.Stores[k] || who.Bars(JobKind.Haul, store)
+                            || who.Grid[(int)Category.Haul] == Priority.Off && input.Loads?[k]?.Sends == true) continue;
+                        if (!list.Contains(new(JobKind.Haul, store))) Add(JobKind.Wait, store);
+                        break;
+                    }
+            }
             return list;
         }
     }
@@ -611,8 +675,10 @@ static class Planner
     /// for hauling are too few to go round. Each number is shared out by itself, so the few who haul first still see to every storage (the 1 Optimize
     /// gives to one person included): the storages with the fewest of them first, then those someone hauls to already. Someone on an errand keeps their
     /// share, so nobody else's list changes while they are away; someone who is out takes none from the others.
+    /// A far machine that <paramref name="carried"/> says its own worker empties is nobody's walk, and of the <paramref name="idle"/> one load is
+    /// one person's, the lower Haul number first: two sent for it would find it gone.
     /// </summary>
-    static int[][] Hauls(IReadOnlyList<PlanPerson> people, PlanInput input, Func<Load, bool> grows, bool[] spare)
+    static int[][] Hauls(IReadOnlyList<PlanPerson> people, PlanInput input, Func<Load, bool> grows, Func<Load, bool> carried, bool[] spare, bool[] idle)
     {
         int stores = input.Stores.Count;
         bool Waiting(int k, bool leaves, bool idle = false) => input.Loads?[k] is not { } at || at.Loose || leaves && at.LooseOutside
@@ -627,7 +693,10 @@ static class Planner
             if (p.State != PersonState.Out) haulers[p.Grid[(int)Category.Haul]]++;
         var served = new int[Priority.Last + 1, stores];
         var shares = new int[people.Count][];
-        for (int p = 0; p < shares.Length; p++)
+        var sent = new bool[stores];
+        bool Theirs(int k) => input.Loads?[k] is { Loose: false, Pick: { Cap: > 0, Distance: > OwnCarry } pick } && carried(pick);
+        // The order within one number stays that of the people, which is what the shares below go by.
+        foreach (int p in Enumerable.Range(0, people.Count).OrderBy(p => people[p].Grid[(int)Category.Haul]).ThenBy(p => p))
         {
             var who = people[p];
             int level = who.Grid[(int)Category.Haul];
@@ -637,12 +706,18 @@ static class Planner
                 continue;
             }
             bool Under(int k) => who.Carries?[k] == true;
-            int[] open = [.. Enumerable.Range(0, stores).Where(k => who.Stores[k] && !who.Bars(JobKind.Haul, input.Stores[k]) && (Under(k) || Waiting(k, who.Leaves, spare[p])))];
+            int[] open = [.. Enumerable.Range(0, stores).Where(k => who.Stores[k] && !who.Bars(JobKind.Haul, input.Stores[k])
+                && (Under(k) || !Theirs(k) && !(idle[p] && sent[k]) && Waiting(k, who.Leaves, spare[p])))];
             int most = haulers[level] == 0 ? MostHauls : Math.Max(MostHauls, (busy + haulers[level] - 1) / haulers[level]);
             shares[p] = [.. open.OrderBy(k => Under(k) ? 0 : 1).ThenBy(k => served[level, k]).ThenBy(k => Full(k) ? 0 : 1).ThenBy(k => who.Hauled?[k] == true ? 0 : 1)
                 .ThenBy(k => k).Take(Math.Max(most, open.Count(Under))).OrderBy(k => Under(k) ? 0 : 1).ThenBy(k => Full(k) ? 0 : 1).ThenBy(k => k)];
             if (who.State != PersonState.Out)
-                foreach (int k in shares[p]) served[level, k]++;
+                foreach (int k in shares[p])
+                {
+                    served[level, k]++;
+                    // Things on the ground are many walks, not one.
+                    if (idle[p] && input.Loads?[k] is { Loose: false }) sent[k] = true;
+                }
         }
         return shares;
     }
@@ -716,7 +791,8 @@ static class Planner
 
     /// <summary>
     /// The team's rows of the grid. Everyone starts from their <see cref="FirstRow"/> (2 where good, 3 elsewhere, Train 4), a column a player emptied
-    /// stays empty, Clean up and Guard stay as they are, and nobody without a first aid kit becomes a medic unless a player made them one. Then one 1 for each kind of work in <paramref
+    /// stays empty, Clean up and Guard stay as they are. The medic's 1 goes to the highest Field medic of those with a first aid kit (of all, if nobody
+    /// has one), on top of their share: the medic jobs run only while someone is hurt. Then one 1 for each other kind of work in <paramref
     /// name="work"/>: the choice with the most skill over the whole team in which nobody holds more 1s than their even share (more only when some kind
     /// would get nobody otherwise). Skills count by whole levels; between equally good choices the lower id takes the earlier columns. Nothing but the
     /// arguments decides, so the same team gets the same grid again. A kept cell stays as it is; a kept 1 is that work's 1 and counts in the share.
@@ -740,9 +816,21 @@ static class Planner
 
         // The columns somebody can take that no kept 1 covers, and what each person brings to them.
         bool KeptOne(TeamMember p, Category c) => Stays(p, c) && p.Grid[(int)c] == Priority.First;
-        Category[] columns = [.. work.Keys.Where(c => c != Category.Train && !people.Any(p => KeptOne(p, c))
+
+        if (work.ContainsKey(Category.Medic) && !people.Any(p => KeptOne(p, Category.Medic)))
+        {
+            var able = people.Where(p => !Stays(p, Category.Medic) && (p.Emptied & 1 << (int)Category.Medic) == 0).ToList();
+            // Without a kit the job does nothing, so whoever has one comes before any skill.
+            if (able.Exists(p => p.Kit)) able.RemoveAll(p => !p.Kit);
+            // In parts of a level, as below: who has it keeps it unless someone is more than the margin better. Ties: the lower id.
+            var medic = able.OrderByDescending(p => (int)p.Skill(Medic) * Parts + (keep && p.Grid[(int)Category.Medic] == Priority.First ? (int)Margin * Parts + 1 : 0))
+                .ThenBy(p => p.Id).FirstOrDefault();
+            if (medic is not null) grids[medic.Id][(int)Category.Medic] = Priority.First;
+        }
+
+        Category[] columns = [.. work.Keys.Where(c => c is not (Category.Train or Category.Medic) && !people.Any(p => KeptOne(p, c))
             && people.Any(p => !Stays(p, c) && grids[p.Id][(int)c] != Priority.Off)).Order()];
-        int[] has = [.. people.Select(p => work.Keys.Count(c => KeptOne(p, c)))];
+        int[] has = [.. people.Select(p => work.Keys.Count(c => c != Category.Medic && KeptOne(p, c)))];
         int n = people.Length, k = columns.Length;
         if (n == 0 || k == 0) return grids;
 

@@ -60,6 +60,19 @@ What trials in the game showed:
 - Mines are stations without a building: their id starts with `natural:`.
 - A client's snapshot has worn items (`CharacterSnapshot.ItemGrid`) only for people it has selected or inspects, and no `CharacterSnapshot` for the away.
 
+## Full and Forbidden storages
+
+- A full storage: `BaseReader.Judge` gives each station `FullStores`, for each thing it makes that no storage has room for, the storages that take it.
+  `Planner.Plan` ends the list of everyone who has that station with a "Hauling to" job for one (`JobKind.Wait`), which makes the engine leave the goods
+  in the station (`ProductionSystem.WaitsForStorage`). `Planner.Clogged` closes it only when its own output is full; packs count only where no such job
+  can be given (every storage that takes the goods is run by another mod).
+- Forbidden: `World.StorageRank`, never the panel's level by itself. `BaseReader.Read` leaves a storage closed to putting in out of `Base.Stores`
+  (no hauling, clean-up or put-away), `Judge` gives it no room, and no stock to one closed to taking out; `PutAway`, `CleanWorld` and `GearWorld` ask
+  again per item or person.
+- Put-away (`Work/PutAway.cs`): the half hour is skipped for someone about to walk to a rock or a station beyond the walls (more than `BaseReader.Beside`
+  off, with a storage at most half as far); out there they keep left-overs while the pack has room for what they came for. It runs between plans too, for
+  whoever has left-overs, or they would be half way there before it looked.
+
 ## The parts
 
 ### Work (`Work/`)

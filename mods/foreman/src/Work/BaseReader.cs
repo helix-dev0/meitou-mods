@@ -29,6 +29,8 @@ sealed record Spot(string Site, string Name, Vector3 At, Category Category, int 
     public int Need { get; init; } = 1;
     /// <summary>How many people a ripe farm's harvest is enough for (<see cref="PlanStation.Hands"/>).</summary>
     public int Hands { get; init; }
+    /// <summary>See <see cref="PlanStation.FullStores"/>.</summary>
+    public string[][]? FullStores { get; init; }
     /// <summary><see cref="StationRow.Item"/> and <see cref="StationRow.ResumeAt"/>.</summary>
     public string Item { get; init; } = "";
     public int ResumeAt { get; init; }
@@ -68,7 +70,7 @@ sealed partial class BaseReader
     /// <summary>How near an outpost's stations and storages a rock has to be to count as one of its mines; an automatic machine, to be hauled for.</summary>
     const float RockNear = 4000;
     /// <summary>Anything else that makes things belongs to an outpost only right by it: not a campfire somebody once lit out there.</summary>
-    const float Beside = 1000;
+    public const float Beside = 1000;
     const string Natural = "natural:";
 
     readonly Outposts.Known _walls = new();
@@ -94,6 +96,7 @@ sealed partial class BaseReader
         // Where the clan's work is: not a campfire or a lamp, which would make an outpost of every spot somebody once camped at.
         var work = new List<(string Site, Vector3 At, int Town)>();
         var claimed = Claimed(world, crew);
+        var anyone = Anyone(crew);
         foreach (var machine in world.Machines.All)
         {
             var data = machine.Data;
@@ -122,7 +125,9 @@ sealed partial class BaseReader
             if (turret) turrets.Add((site.Id, site.Position));
             else if (station) stations.Add(SpotOf(world, production, crew, machine, site.Name, site.Position));
             else if (!store) autos.Add((site.Id, site.Position));
-            else if (offered?.Exists(o => o.On(site.Record)) != true) stores.Add((site.Id, site.Position, data.StorageLimit.Count == 0));
+            // Nothing is brought to one with its "Put priority" on Forbidden (or that a filter of another mod closes to the clan).
+            else if (offered?.Exists(o => o.On(site.Record)) != true && !Forbidden(world, anyone, site.Id, StorageUse.Put, null))
+                stores.Add((site.Id, site.Position, data.StorageLimit.Count == 0));
         }
 
         var outposts = new Outposts(world, crew.Faction.Index, work, inside, _walls);
@@ -180,6 +185,16 @@ sealed partial class BaseReader
             outposts.Outside(spot.Site, spot.At, outpost, walk > 0) is var beyond && beyond && !leaves
                 ? spot with { Outpost = outpost, Walk = walk, Outside = true, Why = StationState.Outside } : spot with { Outpost = outpost, Walk = walk, Outside = beyond };
     }
+
+    /// <summary>Who the game's storage ranking is asked for where no one person is meant: the clan's first.</summary>
+    static CharacterId Anyone(Crew crew) => crew.Workers.Count > 0 ? crew.Workers[0].Id : default;
+
+    /// <summary>
+    /// Whether that storage is closed to them for taking out or putting in: its priority on its panel, or another mod's storage filter or priority
+    /// system (World.StorageRank, as the game's own searches ask it).
+    /// </summary>
+    static bool Forbidden(World world, CharacterId who, string storage, StorageUse use, string? record) =>
+        world.StorageRank(who, storage, use, record) == StoragePriority.Forbidden;
 
     /// <summary>The placed towns that are the clan's outposts, such as a ruin it claimed: the outpost's number and the placed town's centre.</summary>
     static List<(int Town, Vector3 Centre)> Claimed(World world, Crew crew)
@@ -345,7 +360,8 @@ sealed partial class BaseReader
         for (int k = 0; k < reach.Length; k++)
         {
             var s = at.Stations[k];
-            if (!Reaches(s.Site, s.At, s.Outpost, s.Outside)) continue;
+            // No place to send them, and none for a backup entry on their list.
+            if (!Reaches(s.Site, s.At, s.Outpost, s.Outside) || world.Machines.Find(s.Site) is { } m && Stops(world, worker, m, s.Outpost, at.Outposts) is not null) continue;
             if (Clears(s.Site)) reach[k] = true;
             else packed[k] = true;
         }

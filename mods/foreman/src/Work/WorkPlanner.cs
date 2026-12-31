@@ -33,10 +33,14 @@ sealed partial class WorkPlanner : IWork
     {
         Memories.Read(r, version, _memory);
         _why.Clear();
+        _open.Clear();
         ForgetAlarms();
     }
 
     public byte[] FirstFill(World world, Worker worker) => Planner.FirstRow(BaseReader.Skills(worker.Cold), BaseReader.HasKit(worker.Cold));
+
+    /// <summary>By person: the storages open to them at the last plan, for <see cref="PutAway"/> between two plans.</summary>
+    readonly Dictionary<ulong, string[]> _open = [];
 
     public IReadOnlyList<StationRow> Stations(Crew crew) => _rows.GetValueOrDefault(crew.Clan) ?? [];
 
@@ -91,6 +95,15 @@ sealed partial class WorkPlanner : IWork
             || crew.Workers.Any(w => w.Cold is { Running.Row: TaskType.OperateStorage, HaulTo: not null, HaulSite: null, HaulItem: null }
                 || !memory.People.TryGetValue(w.Lasting, out var held) || held.State != BaseReader.StateOf(world, w));
         if (due) Plan(world, crew, memory);
+        // Between two plans, those who carry left-overs are looked at every step: the second storage comes straight after the first, and nobody is
+        // turned round halfway to a mine.
+        else if (_seen.TryGetValue(crew.Clan, out var seen))
+        {
+            foreach (var worker in crew.Workers)
+                if (memory.Laden.ContainsKey(worker.Lasting) && _open.TryGetValue(worker.Lasting, out var open) && !worker.Guarding
+                    && BaseReader.StateOf(world, worker) == PersonState.Free)
+                    PutAway.Step(world, worker, memory.Laden, open, seen);
+        }
         // After a load the window has no rows until the next plan: they are read back from what was remembered, which changes nothing.
         else if (!_rows.ContainsKey(crew.Clan)) ReadBack(world, crew, memory);
     }
@@ -121,7 +134,7 @@ sealed partial class WorkPlanner : IWork
         var stations = at.Stations.Select(s => new PlanStation(s.Site, s.Category, s.Stat, s.Seats, settings.GetValueOrDefault(s.Site, StationSetting.Default),
             // Outside the walls is at once: nobody finishes a shift out there.
             s.Why == StationState.Outside || Planner.Settle(memory.Shut, s.Site, s.Why, staffed.Contains(s.Site), world.GameHours) != StationState.Open,
-            s.Food, s.Ripe, s.Empty, s.Room, s.Fillable, s.Cap, s.Ore, s.Walk, s.Need, s.Hands)).ToArray();
+            s.Food, s.Ripe, s.Empty, s.Room, s.Fillable, s.Cap, s.Ore, s.Walk, s.Need, s.Hands, s.FullStores)).ToArray();
         var input = new PlanInput(
             [.. crew.Workers.Select(w =>
             {
@@ -176,8 +189,11 @@ sealed partial class WorkPlanner : IWork
         foreach (var (id, load) in memory.Laden)
             if (next.People.ContainsKey(id)) next.Laden[id] = load;
         for (int p = 0; p < crew.Workers.Count; p++)
-            if (input.People[p].State == PersonState.Free && !crew.Workers[p].Guarding)
-                PutAway.Step(world, crew.Workers[p], next.Laden, at.Stores.Where((_, k) => input.People[p].Stores[k]).Select(s => s.Site));
+        {
+            string[] open = [.. at.Stores.Where((_, k) => input.People[p].Stores[k]).Select(s => s.Site)];
+            _open[crew.Workers[p].Lasting] = open;
+            if (input.People[p].State == PersonState.Free && !crew.Workers[p].Guarding) PutAway.Step(world, crew.Workers[p], next.Laden, open, at);
+        }
 
         Plans++;
         crew.State.WorkDue = false;
