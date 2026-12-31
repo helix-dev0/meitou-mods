@@ -28,8 +28,9 @@ sealed record Spot(string Site, string Name, Vector3 At, Category Category, int 
     public int Need { get; init; } = 1;
     /// <summary>How many people a ripe farm's harvest is enough for (<see cref="PlanStation.Hands"/>).</summary>
     public int Hands { get; init; }
-    /// <summary><see cref="StationRow.Item"/>.</summary>
+    /// <summary><see cref="StationRow.Item"/> and <see cref="StationRow.ResumeAt"/>.</summary>
     public string Item { get; init; } = "";
+    public int ResumeAt { get; init; }
 }
 
 /// <summary>A machine of the base that makes things, or a rock of it.</summary>
@@ -207,6 +208,7 @@ sealed partial class BaseReader
         var data = m.Data;
         bool food = data.Output is { } made && _food!.Contains(made.Item) || data.Craft is { } craft && craft.Options.Any(c => _food!.Contains(c.Item));
         var category = KindOf(production, m);
+        var (item, resumeAt) = Paused(m);
         return new Spot(m.Site, string.IsNullOrWhiteSpace(name) ? data.Name : name, at, category, data.Stat, Math.Max(1, data.MaxOperators),
             Why(world, production, crew, m), food,
             m.Farm is { Status: FarmStatus.Harvest or FarmStatus.OutputFull },
@@ -214,8 +216,15 @@ sealed partial class BaseReader
             // Full but for one counts as full: a unit is drawn right after a fill, and a look every few seconds would never see it full.
             m.Inputs.Any(i => i.FillRoom > 1),
             !data.IsCrafting && !data.IsResearch && !data.IsTraining && m.Inputs.Length > 0 && ProductionSystem.FilledByHauler(m),
-            data.IsTraining ? (int)data.OutputValue : 0) { Ore = category == Category.Mine ? m.Output?.Recipe.Item ?? "" : "" };
+            data.IsTraining ? (int)data.OutputValue : 0)
+            { Ore = category == Category.Mine ? m.Output?.Recipe.Item ?? "" : "", Item = item, ResumeAt = resumeAt };
     }
+
+    /// <summary>For a bench with no active bill, one that "Unpause at" holds: what it makes and the stock at which it goes on; else nothing.</summary>
+    static (string Item, int ResumeAt) Paused(Machine m) =>
+        m.Craft is { } bench && !bench.Queue.Exists(j => j.Runnable)
+            && bench.Queue.Find(j => j.Bill is { StockPaused: true, Settings.ResumeAt: not null }) is { } held
+            ? (held.Option.Item, held.Bill!.Settings.ResumeAt!.Value) : ("", 0);
 
     static StationState Why(World world, ProductionSystem production, Crew crew, Machine m)
     {

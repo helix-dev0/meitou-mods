@@ -1,6 +1,6 @@
 {
   "id": "helix.foreman",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "apiVersion": 9,
   "assemblies": ["StrawBoss.dll"],
   "entry": "Foreman.ForemanMod",

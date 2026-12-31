@@ -3,5 +3,5 @@
 	"appid"		"233860"
 	"publishedfileid"		"3865450097"
 	"visibility"		"3"
-	"changenote"		"0.3.2: Works better with Claim Ruins and Fiefdom. A ruin you claimed now counts as one outpost, so people work and haul between its old houses and what you built in the open. Someone you settle in a Fiefdom town no longer gets their old jobs back. The server and every player need the same version"
+	"changenote"		"0.3.3: Workers put ore and other materials from their packs into storage again, also when they change between jobs and when Ditch items is off. The Stations page says when a crafting bill waits because of Unpause at. People change to better hats, and to a better grade of what they wear. The server and every player need the same version"
 }

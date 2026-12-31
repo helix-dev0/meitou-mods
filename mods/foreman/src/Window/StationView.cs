@@ -24,23 +24,25 @@ sealed class StationView(ClientModel model, Board board, Paint paint)
         public Asked<StationSetting> Wanted;
         StationState _state;
         string _item = "";
+        int _resumeAt;
         bool _made;
         public Fitted FitName, FitThere;
 
         public void Update(StationRow row, Board board, Paint paint)
         {
             Row = row;
-            bool same = _made && _state == row.State && _item == row.Item && Workers.Count == row.Workers.Count;
+            bool same = _made && _state == row.State && _item == row.Item && _resumeAt == row.ResumeAt && Workers.Count == row.Workers.Count;
             for (int i = 0; same && i < Workers.Count; i++) same = Workers[i] == row.Workers[i];
             if (same) return;
 
-            (_state, _item, _made) = (row.State, row.Item, true);
+            (_state, _item, _resumeAt, _made) = (row.State, row.Item, row.ResumeAt, true);
             Workers.Clear();
             for (int i = 0; i < row.Workers.Count; i++) Workers.Add(row.Workers[i]);
             There = row.State switch
             {
                 StationState.SwitchedOff => "Switched off",
-                StationState.BillsMet => "Crafting bills are met",
+                StationState.BillsMet => row.Item.Length > 0
+                    ? $"{paint.ItemName(row.Item)} waits until {row.ResumeAt} {(row.ResumeAt == 1 ? "is" : "are")} left" : "Crafting bills are met",
                 StationState.NothingToDo => row.Category == Category.Farm ? "Growing" : "Nothing to do",
                 StationState.NoPower => "No power",
                 StationState.Outside => "Outside, and nobody may leave the walls",

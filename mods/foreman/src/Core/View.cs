@@ -58,9 +58,11 @@ public enum StationState : byte { Open, SwitchedOff, BillsMet, NothingToDo, NoPo
 public sealed record StationRow(string Site, string Name, Category Category, StationSetting Setting, int Seats, StationState State,
     IReadOnlyList<CharacterId> Workers)
 {
-    /// <summary>The record of the item there is no room for (<see cref="StationState.NoRoom"/>) or none of (<see cref="StationState.NoInput"/>); else
-    /// empty.</summary>
+    /// <summary>The record of the item there is no room for (<see cref="StationState.NoRoom"/>), none of (<see cref="StationState.NoInput"/>), or
+    /// whose bill "Unpause at" holds (<see cref="StationState.BillsMet"/>); else empty.</summary>
     public string Item { get; init; } = "";
+    /// <summary>For such a bill, the stock at which it goes on.</summary>
+    public int ResumeAt { get; init; }
 }
 
 public enum HoldupKind : byte { NoRoom, NoInput, NoPower, PacksFull, NoWork }
@@ -102,7 +104,7 @@ sealed class ForemanViewCodec : ISnapshotExtraCodec<ForemanView>
         Wire.Write(w, c.Stations, static (w, s) =>
         {
             w.Write(s.Site); w.Write(s.Name); w.Write((byte)s.Category); Wire.Write(w, s.Setting); w.Write(s.Seats); w.Write((byte)s.State);
-            Wire.Write(w, s.Workers, Wire.Write); w.Write(s.Item);
+            Wire.Write(w, s.Workers, Wire.Write); w.Write(s.Item); w.Write(s.ResumeAt);
         });
         Wire.Write(w, c.Stores, static (w, s) => { w.Write(s.Site); w.Write(s.Name); w.Write(s.Used); });
         Wire.Write(w, c.Stock, static (w, s) => { w.Write(s.Record); w.Write((byte)s.Slot); w.Write(s.Best); w.Write(s.Count); });
@@ -115,7 +117,7 @@ sealed class ForemanViewCodec : ISnapshotExtraCodec<ForemanView>
             r.ReadInt32(), r.ReadString()) { Skills = r.ReadBytes(r.ReadByte()), Kept = r.ReadInt32(), Idle = (IdleWhy)r.ReadByte() }),
         Wire.Read(r, Wire.ReadOutfit),
         Wire.Read(r, static r => new StationRow(r.ReadString(), r.ReadString(), (Category)r.ReadByte(), Wire.ReadStation(r), r.ReadInt32(),
-            (StationState)r.ReadByte(), Wire.Read(r, Wire.ReadId)) { Item = r.ReadString() }),
+            (StationState)r.ReadByte(), Wire.Read(r, Wire.ReadId)) { Item = r.ReadString(), ResumeAt = r.ReadInt32() }),
         Wire.Read(r, static r => new StoreRow(r.ReadString(), r.ReadString(), r.ReadBoolean())),
         Wire.Read(r, static r => new StockRow(r.ReadString(), (GearSlot)r.ReadByte(), r.ReadInt32(), r.ReadInt32())))
         { Holdups = Wire.Read(r, static r => new Holdup((HoldupKind)r.ReadByte(), r.ReadString(), r.ReadString())) }));

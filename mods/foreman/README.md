@@ -18,8 +18,8 @@ harvest only calls a few. Whoever has a place keeps it; someone clearly better t
 The game does not take materials for a machine out of a General Storage Chest, nor put anything a machine made in one, so it does not count. A generator that runs low is refuelled before other work. Untick a station on the Stations page to
 close it.
 
-Materials left over in someone's pack go to a storage of their outpost after half a game hour, between jobs, as long as "Ditch items" is on for the squad (the
-game's AI tab) and a storage has room.
+Materials left over in someone's pack go to a storage of their outpost after half a game hour, between jobs, and so does ore or anything else their own station makes once they carry a full
+load of it. This holds for everyone Straw Boss manages, whatever the game's "Ditch items" option says; people you left out still follow that option.
 
 **Optimize** is a switch on each tab, for the ticked squads you control, and it looks again every game hour. On the Work tab it hands the 1s to those
 good at it, one for every kind of work your base has except hauling, which people do when their own work is done; who has a 1 keeps it unless someone is

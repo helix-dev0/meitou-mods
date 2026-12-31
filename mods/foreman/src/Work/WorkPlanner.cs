@@ -236,7 +236,7 @@ sealed class WorkPlanner : IWork
                 : memory.Shut.TryGetValue(s.Site, out double since) && world.GameHours - since >= Planner.CloseDelayHours ? s.Why : StationState.Open;
             return new StationRow(s.Site, s.Name, s.Category, setting, s.Seats, state,
                 [.. (workers.GetValueOrDefault(s.Site) ?? []).Where(ids.ContainsKey).Select(id => ids[id])])
-            { Item = state is StationState.NoRoom or StationState.NoInput ? s.Item : "" };
+            { Item = state is StationState.NoRoom or StationState.NoInput or StationState.BillsMet ? s.Item : "", ResumeAt = s.ResumeAt };
         })];
     }
 

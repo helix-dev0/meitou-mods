@@ -11,8 +11,9 @@ namespace Foreman.Work;
 
 /// <summary>
 /// Takes left-over materials out of people's packs. The game does this itself (the squad AI's "Ditch items", 242), but only for someone with nothing to
-/// do, and a managed worker always has something: what a machine did not need stays in the pack and leaves no room for the next load. The trip is the
-/// game's own, run as a step of the job they are at, as its builders make room (<c>ProductionSystem.MakeRoom</c>), so they go on with it after.
+/// do, and a managed worker always has something: what a machine did not need stays in the pack and leaves no room for the next load. So the clan's
+/// option does not matter for them. The trip is the game's own, run as a step of the job they are at, as its builders make room
+/// (<c>ProductionSystem.MakeRoom</c>), so they go on with it after.
 /// </summary>
 static class PutAway
 {
@@ -25,15 +26,22 @@ static class PutAway
     {
         var cold = worker.Cold;
         if (cold.Running is { Row: TaskType.DitchAllResources }) return;
+        // The game has them on the way to a storage with their machine's output already: that trip stays, and the half hour goes on.
+        if (cold is { HaulSite: not null, HaulFetch: null, HaulTo: null }) return;
 
-        var left = cold.Inventory is { } inv && (SquadAiRules.For(world, cold) & SquadAi.Ditch) != 0 ? Leftovers(world, worker, inv) : [];
+        var at = cold.OperateSite is { } site ? world.Machines.Find(site) : null;
+        // What their machine makes (a bench's product aside), which they are only now and then to walk off with.
+        var made = at is { Craft: null } ? at.Output?.Recipe : null;
+        var left = cold.Inventory is { } inv ? Leftovers(world, worker, inv, at) : [];
         var here = world.Characters.Next[worker.Slot].Position;
         string? to = left.Count == 0 ? null : stores.Select(world.Machines.Find).OfType<Machine>()
-            .Where(m => left.Exists(i => ProductionSystem.DitchesInto(m, i)))
+            // Their machine's goods only where a full output fits: nobody walks from the mine for one free place.
+            .Where(m => left.Exists(i => ProductionSystem.DitchesInto(m, i) && (i.Record != made?.Item || Fits(world, m, i.Record, made!.Value.Capacity))))
             .OrderBy(m => System.Numerics.Vector3.DistanceSquared(m.Position, here)).ThenBy(m => m.Site, StringComparer.Ordinal).FirstOrDefault()?.Site;
         if (to is null)
         {
-            laden.Remove(worker.Lasting);
+            // What is kept back only for the machine they are at is a leftover again at the next one: the half hour goes on.
+            if (made is null || cold.Inventory?.All().Any(i => i.Record == made.Value.Item) != true) laden.Remove(worker.Lasting);
             return;
         }
 
@@ -50,14 +58,19 @@ static class PutAway
 
     /// <summary>
     /// Materials they carry that nothing they are doing needs: not what the machine they are at takes or makes, nor what the storage of their trip takes.
-    /// Food stays: it is their own.
+    /// What it makes is left over all the same once they carry a full output of it (a bench's product never is). Food stays: it is their own.
     /// </summary>
-    static List<ItemInstance> Leftovers(World world, Worker worker, Inventory inv)
+    static List<ItemInstance> Leftovers(World world, Worker worker, Inventory inv, Machine? at)
     {
-        var at = worker.Cold.OperateSite is { } site ? world.Machines.Find(site) : null;
         var trip = worker.Cold.HaulTo is { } to ? world.Machines.Find(to) : null;
-        return [.. ProductionSystem.Ditchable(world, worker.Cold, inv).Where(i => i.ItemFunction != FeedSystem.FoodFunction
-            && !(at is not null && (at.Inputs.Any(n => n.Item == i.Record) || ProductionSystem.Makes(at, i.Record)))
+        var spare = ProductionSystem.Ditchable(world, worker.Cold, inv).ToList();
+        bool Loaded(string record) => at is { Craft: null, Output.Recipe: var made } && made.Item == record
+            && spare.Where(i => i.Record == record).Sum(i => i.Quantity) >= made.Capacity;
+        return [.. spare.Where(i => i.ItemFunction != FeedSystem.FoodFunction
+            && !(at is not null && (at.Inputs.Any(n => n.Item == i.Record) || ProductionSystem.Makes(at, i.Record) && !Loaded(i.Record)))
             && !(trip is not null && ProductionSystem.DitchesInto(trip, i)) && !ProductionSystem.ForBuilding(world, worker.Slot, i))];
     }
+
+    static bool Fits(World world, Machine store, string record, int units) => store.Storage is { } grid
+        && world.SystemOf<ProductionSystem>()!.Items.Create(record, units) is { } load && grid.Copy().Add(load);
 }

@@ -13,12 +13,14 @@ readonly record struct Candidate(GearSlot Slot, string Record, int Grade);
 
 /// <summary>
 /// Shares the pieces out. Pure: plain inputs, no world. Each piece goes to one person, each person gets at most one piece per slot, and only one that is
-/// clearly better than what they have. Nobody's gear gets worse, so nothing goes back and forth.
+/// clearly better than what they have, or the same item in a better grade. Nobody's gear gets worse, so nothing goes back and forth.
 /// </summary>
 static class Chooser
 {
-    /// <summary>How much better the best piece has to score (Auto Equip's "worth").</summary>
+    /// <summary>How much better another item has to score (Auto Equip's "worth").</summary>
     public const float Margin = 0.06f;
+    /// <summary>For the head: most hats differ by less than <see cref="Margin"/>.</summary>
+    public const float HeadMargin = 0.02f;
 
     /// <summary>An empty slot is worth this: any piece of armour that helps, any weapon at all.</summary>
     public static float Nothing(GearSlot slot) => slot switch
@@ -58,7 +60,9 @@ static class Chooser
                         offers.Add((0, has?.Record == rule.Item ? piece.Grade - has.Value.Grade : 100 + piece.Grade, w, p));
                     }
                     // Anything that helps at all goes into an empty slot (boots and hats score little); replacing needs a clear gain.
-                    else if (score(w, p) is { } value && value - (has?.Score ?? Nothing(slot)) is var gain && (has is null ? gain > 0 : gain >= Margin))
+                    else if (score(w, p) is { } value && value - (has?.Score ?? Nothing(slot)) is var gain
+                        && (has is not { } old ? gain > 0 : old.Record == piece.Record && piece.Grade > old.Grade ? gain > 0
+                            : gain >= (slot == GearSlot.Head ? HeadMargin : Margin)))
                     {
                         offers.Add((1, gain, w, p));
                     }

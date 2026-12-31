@@ -134,7 +134,7 @@ sealed partial class BaseReader
                 if (stored + room > 0) need = Planner.Need((float)stored / (stored + room), memory.Need.TryGetValue(spot.Site, out byte was) ? was : -1);
             }
             var why = spot.Why;
-            string item = "";
+            string item = spot.Item;
             if (why == StationState.Open)
             {
                 var before = memory.Short.GetValueOrDefault(spot.Site);
