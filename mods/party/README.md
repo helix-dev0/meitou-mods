@@ -17,6 +17,8 @@ A movable window for a clan on a Meitou server: who is online, how their charact
 - **The clan's owner obeys the lists too.** Without the mod, Meitou lets the owner control every squad. An owner-only squad stays the owner's.
   An owner who steps back from a squad in Meitou's own Squads tab (0.57.0 and newer) shows as off in the settings; a clanmate gives it back with their tick
   or Shared. The owner's ticks there for other players leave the owner's own control as it was.
+- **Private stays private.** A Leader (0.61.0 and newer) can use Meitou's ticks only on a squad they control, and a private squad leaves the world with
+  its player even when it holds one of the owner's own characters (0.58.0 and newer).
 
 In the Meitou interface it is a dock of the HUD: it takes your theme, scale and bar colours, and Meitou's HUD editor moves, scales and hides it. In the
 classic interface it is a Kenshi window, with the squad settings folded away at its bottom.
@@ -24,4 +26,4 @@ classic interface it is a Kenshi window, with the squad settings folded away at 
 The server and every player need the same build; a player with another one is refused.
 
 Console: `party` (state), `party private|shared <squad>`, `party allow|deny <squad> <seat>`, `party main|look|follow|after <slot.gen>` (follow: the camera; after: your selection), `party window|collapse`.
-It patches eight Meitou internals (the owner bypass twice, the portraits twice, the click three times, the squad tabs) and uses others by name, so test it on every Meitou release.
+It patches eleven Meitou internals (who controls a squad five times, the portraits twice, the click three times, the squad tabs) and uses others by name, so test it on every Meitou release.
