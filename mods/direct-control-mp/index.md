@@ -46,11 +46,11 @@ On the [Mods page of the settings](https://helix-dev0.github.io/meitou-mods/sett
 
 ### Keys
 
-| Setting | What it does | Default | Choices | Set by | Name in the file | Scheme |
-|---|---|---|---|---|---|---|
-| Attack key | One press, one swing at the enemy you point at (a key name such as E). | E | Text | You | `AttackKey` | Direct Control |
-| Block key | Hold to guard; tap as a hit lands for a perfect block. | F | Text | You | `BlockKey` | Direct Control |
-| Dodge key | Press as an attack comes in. | Q | Text | You | `DodgeKey` | Direct Control |
+| Setting | What it does | Default | Choices | Set by | Name in the file |
+|---|---|---|---|---|---|
+| Attack key | One press, one swing at the enemy you point at (a key name such as E). Only in the Direct Control scheme. | E | Text | You | `AttackKey` |
+| Block key | Hold to guard; tap as a hit lands for a perfect block. Only in the Direct Control scheme. | F | Text | You | `BlockKey` |
+| Dodge key | Press as an attack comes in. Only in the Direct Control scheme. | Q | Text | You | `DodgeKey` |
 
 ### Movement
 
@@ -62,28 +62,28 @@ On the [Mods page of the settings](https://helix-dev0.github.io/meitou-mods/sett
 
 ### Manual combat
 
-| Setting | What it does | Default | Choices | Set by | Name in the file | Scheme |
-|---|---|---|---|---|---|---|
-| Character still blocks on their own | In manual combat your character also blocks by itself. | Off | On, off | You | `AiBlocks` | Both |
-| Character still dodges on their own | In manual combat your character also dodges by itself. | Off | On, off | You | `AiDodges` | Direct Control |
-| Longest held block (ms) | A held Block guards this long, then drops. | 1200 | 200 to 5000 | You | `BlockHoldMs` | Direct Control |
-| Block cooldown (ms) | Wait before Block counts again. | 800 | 0 to 3000 | You | `BlockCooldownMs` | Direct Control |
-| Perfect-block window (ms) | After a Block tap, hits from the front are stopped whatever the skill. | 1000 | 100 to 3000 | You | `PerfectBlockWindowMs` | Direct Control |
-| Perfect-block reward (ms) | After a perfect block, how long the next press is free (blue glow). | 1200 | 0 to 5000 | You | `PerfectBlockRewardMs` | Direct Control |
-| Dodge window (ms) | How long a Dodge press is remembered. | 600 | 100 to 3000 | You | `DodgeWindowMs` | Direct Control |
-| Dodge skill bonus | Dodge skill added for a timed press. | 20 | 0 to 100 | You | `DodgeSkillBonus` | Direct Control |
-| Dodge cooldown (ms) | Extra wait after a dodge. | 300 | 0 to 3000 | You | `DodgeCooldownMs` | Direct Control |
-| Attack window (ms) | How long an Attack press is remembered. | 400 | 100 to 3000 | You | `AttackWindowMs` | Both |
-| Attack step-in (ms) | Step-in time for an out-of-reach attack. | 1500 | 0 to 5000 | You | `AttackApproachMs` | Both |
-| Attack recovery (ms) | Pause after a swing before the next Attack press counts. | 400 | 0 to 3000 | You | `AttackRecoveryMs` | Both |
-| Dodge recovery (ms) | Pause after a dodge before the next Dodge press counts. | 400 | 0 to 3000 | You | `DodgeRecoveryMs` | Direct Control |
-| Double-press guard (ms) | Ignore presses closer together than this. | 250 | 0 to 1000 | You | `InputRepeatGuardMs` | Both |
-| Crosshair target cone (degrees) | First and third person: the enemy nearest the crosshair within this cone is the target. | 35 | 5 to 90 | You | `AimConeDeg` | Both |
-| Target name and health bars | Name and blood / head / chest / stomach bars over the target. | On | On, off | You | `AimNameTag` | Both |
-| Weapon glint | An enemy's weapon glows while it swings at you. | On | On, off | You | `WeaponGlint` | Direct Control |
-| Glint length (ms) | How long a swing's glint lasts. | 700 | 100 to 3000 | You | `GlintLeadMs` | Direct Control |
-| Show direction arrows | Show the mouse direction and the locked attack direction around the crosshair. | On | On, off | You | `ShowDirectionArrows` | Action RPG |
-| Combat focus HUD | In V mode hide the squad, orders, shortcut, floor and build panels while the view is held. | On | On, off | You | `CombatFocusHud` | Action RPG |
+| Setting | What it does | Default | Choices | Set by | Name in the file |
+|---|---|---|---|---|---|
+| Character still blocks on their own | In manual combat your character also blocks by itself. | Off | On, off | You | `AiBlocks` |
+| Character still dodges on their own | In manual combat your character also dodges by itself. Only in the Direct Control scheme. | Off | On, off | You | `AiDodges` |
+| Longest held block (ms) | A held Block guards this long, then drops. Only in the Direct Control scheme. | 1200 | 200 to 5000 | You | `BlockHoldMs` |
+| Block cooldown (ms) | Wait before Block counts again. Only in the Direct Control scheme. | 800 | 0 to 3000 | You | `BlockCooldownMs` |
+| Perfect-block window (ms) | After a Block tap, hits from the front are stopped whatever the skill. Only in the Direct Control scheme. | 1000 | 100 to 3000 | You | `PerfectBlockWindowMs` |
+| Perfect-block reward (ms) | After a perfect block, how long the next press is free (blue glow). Only in the Direct Control scheme. | 1200 | 0 to 5000 | You | `PerfectBlockRewardMs` |
+| Dodge window (ms) | How long a Dodge press is remembered. Only in the Direct Control scheme. | 600 | 100 to 3000 | You | `DodgeWindowMs` |
+| Dodge skill bonus | Dodge skill added for a timed press. Only in the Direct Control scheme. | 20 | 0 to 100 | You | `DodgeSkillBonus` |
+| Dodge cooldown (ms) | Extra wait after a dodge. Only in the Direct Control scheme. | 300 | 0 to 3000 | You | `DodgeCooldownMs` |
+| Attack window (ms) | How long an Attack press is remembered. | 400 | 100 to 3000 | You | `AttackWindowMs` |
+| Attack step-in (ms) | Step-in time for an out-of-reach attack. | 1500 | 0 to 5000 | You | `AttackApproachMs` |
+| Attack recovery (ms) | Pause after a swing before the next Attack press counts. | 400 | 0 to 3000 | You | `AttackRecoveryMs` |
+| Dodge recovery (ms) | Pause after a dodge before the next Dodge press counts. Only in the Direct Control scheme. | 400 | 0 to 3000 | You | `DodgeRecoveryMs` |
+| Double-press guard (ms) | Ignore presses closer together than this. | 250 | 0 to 1000 | You | `InputRepeatGuardMs` |
+| Crosshair target cone (degrees) | First and third person: the enemy nearest the crosshair within this cone is the target. | 35 | 5 to 90 | You | `AimConeDeg` |
+| Target name and health bars | Name and blood / head / chest / stomach bars over the target. | On | On, off | You | `AimNameTag` |
+| Weapon glint | An enemy's weapon glows while it swings at you. Only in the Direct Control scheme. | On | On, off | You | `WeaponGlint` |
+| Glint length (ms) | How long a swing's glint lasts. Only in the Direct Control scheme. | 700 | 100 to 3000 | You | `GlintLeadMs` |
+| Show direction arrows | Show the mouse direction and the locked attack direction around the crosshair. Only in the Action RPG scheme. | On | On, off | You | `ShowDirectionArrows` |
+| Combat focus HUD | In V mode hide the squad, orders, shortcut, floor and build panels while the view is held. Only in the Action RPG scheme. | On | On, off | You | `CombatFocusHud` |
 
 ### Third person
 
@@ -108,7 +108,7 @@ On the [Mods page of the settings](https://helix-dev0.github.io/meitou-mods/sett
 | Eye height | Raise or lower the eye from the head bone. | -0.2 | -5 to 5 | You | `EyeDrop` |
 | Eye forward | Move the eye forward of the head bone. | 0 | -3 to 5 | You | `EyeForward` |
 
-The window shows only the rows of the scheme in use: Direct Control (keys for combat) or Action RPG (mouse for combat).
+The Mods page shows only the rows of the scheme in use: Direct Control (keys for combat) or Action RPG (mouse for combat).
 
 ## All keys
 

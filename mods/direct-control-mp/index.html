@@ -50,36 +50,32 @@
 <th>Choices</th>
 <th>Set by</th>
 <th>Name in the file</th>
-<th>Scheme</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Attack key</td>
-<td>One press, one swing at the enemy you point at (a key name such as E).</td>
+<td>One press, one swing at the enemy you point at (a key name such as E). Only in the Direct Control scheme.</td>
 <td>E</td>
 <td>Text</td>
 <td>You</td>
 <td><code>AttackKey</code></td>
-<td>Direct Control</td>
 </tr>
 <tr>
 <td>Block key</td>
-<td>Hold to guard; tap as a hit lands for a perfect block.</td>
+<td>Hold to guard; tap as a hit lands for a perfect block. Only in the Direct Control scheme.</td>
 <td>F</td>
 <td>Text</td>
 <td>You</td>
 <td><code>BlockKey</code></td>
-<td>Direct Control</td>
 </tr>
 <tr>
 <td>Dodge key</td>
-<td>Press as an attack comes in.</td>
+<td>Press as an attack comes in. Only in the Direct Control scheme.</td>
 <td>Q</td>
 <td>Text</td>
 <td>You</td>
 <td><code>DodgeKey</code></td>
-<td>Direct Control</td>
 </tr>
 
 </tbody>
@@ -134,7 +130,6 @@
 <th>Choices</th>
 <th>Set by</th>
 <th>Name in the file</th>
-<th>Scheme</th>
 </tr>
 </thead>
 <tbody>
@@ -145,79 +140,70 @@
 <td>On, off</td>
 <td>You</td>
 <td><code>AiBlocks</code></td>
-<td>Both</td>
 </tr>
 <tr>
 <td>Character still dodges on their own</td>
-<td>In manual combat your character also dodges by itself.</td>
+<td>In manual combat your character also dodges by itself. Only in the Direct Control scheme.</td>
 <td>Off</td>
 <td>On, off</td>
 <td>You</td>
 <td><code>AiDodges</code></td>
-<td>Direct Control</td>
 </tr>
 <tr>
 <td>Longest held block (ms)</td>
-<td>A held Block guards this long, then drops.</td>
+<td>A held Block guards this long, then drops. Only in the Direct Control scheme.</td>
 <td>1200</td>
 <td>200 to 5000</td>
 <td>You</td>
 <td><code>BlockHoldMs</code></td>
-<td>Direct Control</td>
 </tr>
 <tr>
 <td>Block cooldown (ms)</td>
-<td>Wait before Block counts again.</td>
+<td>Wait before Block counts again. Only in the Direct Control scheme.</td>
 <td>800</td>
 <td>0 to 3000</td>
 <td>You</td>
 <td><code>BlockCooldownMs</code></td>
-<td>Direct Control</td>
 </tr>
 <tr>
 <td>Perfect-block window (ms)</td>
-<td>After a Block tap, hits from the front are stopped whatever the skill.</td>
+<td>After a Block tap, hits from the front are stopped whatever the skill. Only in the Direct Control scheme.</td>
 <td>1000</td>
 <td>100 to 3000</td>
 <td>You</td>
 <td><code>PerfectBlockWindowMs</code></td>
-<td>Direct Control</td>
 </tr>
 <tr>
 <td>Perfect-block reward (ms)</td>
-<td>After a perfect block, how long the next press is free (blue glow).</td>
+<td>After a perfect block, how long the next press is free (blue glow). Only in the Direct Control scheme.</td>
 <td>1200</td>
 <td>0 to 5000</td>
 <td>You</td>
 <td><code>PerfectBlockRewardMs</code></td>
-<td>Direct Control</td>
 </tr>
 <tr>
 <td>Dodge window (ms)</td>
-<td>How long a Dodge press is remembered.</td>
+<td>How long a Dodge press is remembered. Only in the Direct Control scheme.</td>
 <td>600</td>
 <td>100 to 3000</td>
 <td>You</td>
 <td><code>DodgeWindowMs</code></td>
-<td>Direct Control</td>
 </tr>
 <tr>
 <td>Dodge skill bonus</td>
-<td>Dodge skill added for a timed press.</td>
+<td>Dodge skill added for a timed press. Only in the Direct Control scheme.</td>
 <td>20</td>
 <td>0 to 100</td>
 <td>You</td>
 <td><code>DodgeSkillBonus</code></td>
-<td>Direct Control</td>
 </tr>
 <tr>
 <td>Dodge cooldown (ms)</td>
-<td>Extra wait after a dodge.</td>
+<td>Extra wait after a dodge. Only in the Direct Control scheme.</td>
 <td>300</td>
 <td>0 to 3000</td>
 <td>You</td>
 <td><code>DodgeCooldownMs</code></td>
-<td>Direct Control</td>
 </tr>
 <tr>
 <td>Attack window (ms)</td>
@@ -226,7 +212,6 @@
 <td>100 to 3000</td>
 <td>You</td>
 <td><code>AttackWindowMs</code></td>
-<td>Both</td>
 </tr>
 <tr>
 <td>Attack step-in (ms)</td>
@@ -235,7 +220,6 @@
 <td>0 to 5000</td>
 <td>You</td>
 <td><code>AttackApproachMs</code></td>
-<td>Both</td>
 </tr>
 <tr>
 <td>Attack recovery (ms)</td>
@@ -244,16 +228,14 @@
 <td>0 to 3000</td>
 <td>You</td>
 <td><code>AttackRecoveryMs</code></td>
-<td>Both</td>
 </tr>
 <tr>
 <td>Dodge recovery (ms)</td>
-<td>Pause after a dodge before the next Dodge press counts.</td>
+<td>Pause after a dodge before the next Dodge press counts. Only in the Direct Control scheme.</td>
 <td>400</td>
 <td>0 to 3000</td>
 <td>You</td>
 <td><code>DodgeRecoveryMs</code></td>
-<td>Direct Control</td>
 </tr>
 <tr>
 <td>Double-press guard (ms)</td>
@@ -262,7 +244,6 @@
 <td>0 to 1000</td>
 <td>You</td>
 <td><code>InputRepeatGuardMs</code></td>
-<td>Both</td>
 </tr>
 <tr>
 <td>Crosshair target cone (degrees)</td>
@@ -271,7 +252,6 @@
 <td>5 to 90</td>
 <td>You</td>
 <td><code>AimConeDeg</code></td>
-<td>Both</td>
 </tr>
 <tr>
 <td>Target name and health bars</td>
@@ -280,43 +260,38 @@
 <td>On, off</td>
 <td>You</td>
 <td><code>AimNameTag</code></td>
-<td>Both</td>
 </tr>
 <tr>
 <td>Weapon glint</td>
-<td>An enemy's weapon glows while it swings at you.</td>
+<td>An enemy's weapon glows while it swings at you. Only in the Direct Control scheme.</td>
 <td>On</td>
 <td>On, off</td>
 <td>You</td>
 <td><code>WeaponGlint</code></td>
-<td>Direct Control</td>
 </tr>
 <tr>
 <td>Glint length (ms)</td>
-<td>How long a swing's glint lasts.</td>
+<td>How long a swing's glint lasts. Only in the Direct Control scheme.</td>
 <td>700</td>
 <td>100 to 3000</td>
 <td>You</td>
 <td><code>GlintLeadMs</code></td>
-<td>Direct Control</td>
 </tr>
 <tr>
 <td>Show direction arrows</td>
-<td>Show the mouse direction and the locked attack direction around the crosshair.</td>
+<td>Show the mouse direction and the locked attack direction around the crosshair. Only in the Action RPG scheme.</td>
 <td>On</td>
 <td>On, off</td>
 <td>You</td>
 <td><code>ShowDirectionArrows</code></td>
-<td>Action RPG</td>
 </tr>
 <tr>
 <td>Combat focus HUD</td>
-<td>In V mode hide the squad, orders, shortcut, floor and build panels while the view is held.</td>
+<td>In V mode hide the squad, orders, shortcut, floor and build panels while the view is held. Only in the Action RPG scheme.</td>
 <td>On</td>
 <td>On, off</td>
 <td>You</td>
 <td><code>CombatFocusHud</code></td>
-<td>Action RPG</td>
 </tr>
 
 </tbody>
@@ -457,7 +432,7 @@
 
 </tbody>
 </table></div>
-<p>The window shows only the rows of the scheme in use: Direct Control (keys for combat) or Action RPG (mouse for combat).</p>
+<p>The Mods page shows only the rows of the scheme in use: Direct Control (keys for combat) or Action RPG (mouse for combat).</p>
 <h2 id="all-keys">All keys</h2>
 <p>Change them under <strong>Settings &gt; Controls</strong>.</p>
 <div class="scroll"><table>
