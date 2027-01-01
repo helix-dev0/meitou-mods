@@ -1,0 +1,19 @@
+// The hand cart's one material: an atlas made by art/textures.py. Vertex colours carry the weathering.
+material handcart_scrap
+{
+	technique
+	{
+		pass
+		{
+			diffuse vertexcolour
+			texture_unit diffuse
+			{
+				texture handcart_diffuse.dds
+			}
+			texture_unit normal
+			{
+				texture handcart_normal.dds
+			}
+		}
+	}
+}

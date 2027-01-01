@@ -1,0 +1,9 @@
+{
+  "id": "HandCart",
+  "version": "0.2.0",
+  "apiVersion": 10,
+  "gameVersion": ">=0.61.0",
+  "assemblies": ["HandCart.dll"],
+  "entry": "HandCart.HandCartMod",
+  "dependencies": [{ "id": "VehicleFrameworkMP", "version": ">=0.2.0 <0.3.0" }]
+}

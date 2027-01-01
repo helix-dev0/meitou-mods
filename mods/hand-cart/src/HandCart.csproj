@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>HandCart</AssemblyName>
+    <RootNamespace>HandCart</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <!-- The folder of the framework, built (mods/vehicle-framework-mp). Override with -p: or the environment. -->
+    <VehicleFrameworkRepo Condition="'$(VehicleFrameworkRepo)' == ''">$(MSBuildThisFileDirectory)../../vehicle-framework-mp</VehicleFrameworkRepo>
+    <VehicleFrameworkDll Condition="'$(VehicleFrameworkDll)' == ''">$(VehicleFrameworkRepo)/src/VehicleFramework/bin/Release/net11.0/VehicleFramework.dll</VehicleFrameworkDll>
+    <!-- The framework's licence, which this mod shares; absent when building from source.zip. -->
+    <FrameworkLicence>$(VehicleFrameworkRepo)/LICENSE</FrameworkLicence>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Private=false: the game loads the framework from its own mod, so no copy goes into the package. -->
+    <Reference Include="VehicleFramework" HintPath="$(VehicleFrameworkDll)" Private="false" />
+    <Reference Include="$(MeitouDir)/MeitouClient.dll" Private="false" />
+    <Reference Include="$(MeitouDir)/Meitou.Simulation.dll" Private="false" />
+    <Reference Include="$(MeitouDir)/Meitou.Data.dll" Private="false" />
+  </ItemGroup>
+  <Target Name="CheckVehicleFramework" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(VehicleFrameworkDll)')"
+           Text="VehicleFramework.dll not found at '$(VehicleFrameworkDll)'. Build mods/vehicle-framework-mp first (its build.sh) or set VehicleFrameworkDll." />
+  </Target>
+  <!-- LICENSE and source.zip into ../assets, so the package ships them. -->
+  <Target Name="PackageSource" AfterTargets="Build" Condition="Exists('$(FrameworkLicence)')">
+    <Exec Command="python3 -I &quot;$(MSBuildThisFileDirectory)source_zip.py&quot; &quot;$(FrameworkLicence)&quot;" />
+  </Target>
+</Project>
