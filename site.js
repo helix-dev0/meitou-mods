@@ -11,3 +11,5 @@ if (find) find.oninput = () => {
   const q = find.value.trim().toLowerCase();
   for (const tr of document.querySelectorAll('tbody tr')) tr.hidden = !tr.textContent.toLowerCase().includes(q);
 };
+// On a phone a settings table is a list; each value then needs its column's name.
+for (const td of document.querySelectorAll('.set tbody td')) td.dataset.l = td.closest('table').rows[0].cells[td.cellIndex].textContent;

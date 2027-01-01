@@ -35,3 +35,6 @@ pre{background:var(--code);padding:16px 18px;border-radius:8px;overflow-x:auto;p
 @media(max-width:900px){.cols{display:flex;flex-direction:column;gap:0}.cols>nav{order:2;border-top:1px solid var(--line);margin-top:28px;padding-top:20px}.cols>nav div{position:static;max-height:none}.cols>nav a{display:inline-block;margin-right:16px}.hero img{width:74vw;right:-4%}.hero .in{padding-bottom:42vw}}
 @media(max-width:600px){.cover{float:none;width:100%;margin:0 0 20px}.mods{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.mods b{font-size:21px}table{font-size:15px}.facts{grid-template-columns:1fr;gap:0}.facts dd{margin-bottom:10px}}
 .scroll td:first-child code{overflow-wrap:normal}
+.set code{white-space:nowrap}.set td:nth-child(4){white-space:nowrap}
+@media(max-width:700px){.top{position:static}html{scroll-padding-top:16px}.set thead{display:none}.set tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}.set td,.scroll.set td:nth-child(n){display:block;min-width:0;border:0;padding:2px 0;white-space:normal}
+.set td:nth-child(n+3)::before{content:attr(data-l) ": ";color:var(--dim)}.set td:first-child{font-size:17px}}
