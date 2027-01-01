@@ -17,7 +17,7 @@ Play Kenshi with friends, run a base without the busywork, build walls that fit 
 - [Loudmouths](https://helix-dev0.github.io/meitou-mods/mods/loudmouths/): Voiced Speech Bubbles
 - [Party](https://helix-dev0.github.io/meitou-mods/mods/party/): Clan HUD and Squad Control
 - [Shared Dialogue](https://helix-dev0.github.io/meitou-mods/mods/shared-dialogue/): Conversations for the Whole Clan
-- [Straw Boss](https://helix-dev0.github.io/meitou-mods/mods/foreman/): Base Work and Outfits
+- [Taskmaster](https://helix-dev0.github.io/meitou-mods/mods/foreman/): Base Work and Outfits
 - [Vehicle Framework MP](https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/): Vehicles for Multiplayer (early test version)
 - [Wallwright](https://helix-dev0.github.io/meitou-mods/mods/wallwright/): Level, Curved and Joined Walls
 

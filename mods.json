@@ -1754,10 +1754,10 @@
  },
  {
   "mod": "foreman",
-  "name": "Straw Boss",
+  "name": "Taskmaster",
   "line": "Base Work and Outfits",
   "id": "helix.foreman",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "meitou": "0.53.0",
   "install": "server and every player",
   "early": false,
@@ -1792,6 +1792,17 @@
    }
   ],
   "changes": [
+   {
+    "version": "0.4.2",
+    "date": "2027-01-01",
+    "line": "Straw Boss is now called Taskmaster. Tick Taskmaster in your mod list.",
+    "points": [
+     {
+      "kind": "Changed",
+      "text": "The mod has a new name, Taskmaster. Nothing else changes: your settings, outfits and jobs stay."
+     }
+    ]
+   },
    {
     "version": "0.4.1",
     "date": "2026-12-31",

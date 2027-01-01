@@ -1,4 +1,4 @@
-# Straw Boss
+# Taskmaster
 
 [Get it on the Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3865450097) · [Source](https://github.com/helix-dev0/meitou-mods/tree/master/mods/foreman)
 
@@ -41,7 +41,7 @@ Both Optimize switches have an Undo beside them. For gear it puts back the outfi
 
 ## Good to know
 
-- This mod was called Foreman until version 0.3.0. Saves and settings carry over; tick Straw Boss in your mod list. The other Foreman on the Workshop is a different mod: use one of the two.
+- This mod was called Straw Boss until version 0.4.1, and Foreman before that. Saves and settings carry over; tick Taskmaster in your mod list. The other Foreman on the Workshop is a different mod: use one of the two.
 - Make a save before you try it on a big base.
 - The game does not take materials for a machine out of a General Storage Chest. Keep them in the storage made for them.
 - Untick a squad and everyone in it gets back the job list they had before. **Before you remove the mod,** press Release everyone behind the cog.
@@ -54,7 +54,7 @@ The work and gear rules are adapted from [Meitou Work Manager](https://github.co
 
 ## Settings
 
-Straw Boss keeps its settings in its own window, behind the cog. They belong to your clan and are saved with the world, so they are not on the Mods page.
+Taskmaster keeps its settings in its own window, behind the cog. They belong to your clan and are saved with the world, so they are not on the Mods page.
 
 | Setting | What it does | Default |
 |---|---|---|
@@ -83,12 +83,18 @@ Change them under **Settings > Controls**.
 
 ## Versions and other mods
 
-- **Version:** 0.4.1, for Meitou 0.53.0 or newer
+- **Version:** 0.4.2, for Meitou 0.53.0 or newer
 - **Install on:** the server and every player, all in the same version
 - **Mod id:** `helix.foreman`
 - **For other mods:** it has no API
 
 ## Changes
+
+### 0.4.2
+
+2027-01-01. Straw Boss is now called Taskmaster. Tick Taskmaster in your mod list.
+
+- **Changed:** The mod has a new name, Taskmaster. Nothing else changes: your settings, outfits and jobs stay.
 
 ### 0.4.1
 

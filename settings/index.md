@@ -214,9 +214,9 @@ Id in the file: `helix.shared-dialogue`
 
 **On a server with several clans** think about switching the pause off: every conversation stops the world for everyone.
 
-### Straw Boss
+### Taskmaster
 
-Straw Boss keeps its settings in its own window, behind the cog. They belong to your clan and are saved with the world, so they are not on the Mods page.
+Taskmaster keeps its settings in its own window, behind the cog. They belong to your clan and are saved with the world, so they are not on the Mods page.
 
 | Setting | What it does | Default |
 |---|---|---|

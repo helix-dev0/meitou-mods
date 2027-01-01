@@ -43,7 +43,7 @@ Every page is Markdown. The framework is a modified version of deseven's Vehicle
 - [Loudmouths](https://helix-dev0.github.io/meitou-mods/mods/loudmouths/index.md): Loudmouths: Voiced Speech Bubbles. A mod for Kenshi under Meitou.
 - [Party](https://helix-dev0.github.io/meitou-mods/mods/party/index.md): Party: Clan HUD and Squad Control. A mod for Kenshi under Meitou.
 - [Shared Dialogue](https://helix-dev0.github.io/meitou-mods/mods/shared-dialogue/index.md): Shared Dialogue: Conversations for the Whole Clan. A mod for Kenshi under Meitou.
-- [Straw Boss](https://helix-dev0.github.io/meitou-mods/mods/foreman/index.md): Straw Boss: Base Work and Outfits. A mod for Kenshi under Meitou.
+- [Taskmaster](https://helix-dev0.github.io/meitou-mods/mods/foreman/index.md): Taskmaster: Base Work and Outfits. A mod for Kenshi under Meitou.
 - [Vehicle Framework MP](https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/index.md): Vehicle Framework MP: Vehicles for Multiplayer. A mod for Kenshi under Meitou.
 - [Wallwright](https://helix-dev0.github.io/meitou-mods/mods/wallwright/index.md): Wallwright: Level, Curved and Joined Walls. A mod for Kenshi under Meitou.
 - [All mods as JSON](https://helix-dev0.github.io/meitou-mods/mods.json): ids, versions, settings, keys, changes

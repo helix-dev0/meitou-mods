@@ -45,7 +45,7 @@ They have no API: nothing in their code is meant to be called by another mod, an
 if (context.HasDependency("helix.wallwright")) { /* leave the wall tool alone */ }
 ```
 
-- **Read the source.** All of it is on [GitHub](https://github.com/helix-dev0/meitou-mods). Mind the licence of the mod you copy from: most are GPL-3.0, the vehicle mods AGPL-3.0, Straw Boss is for noncommercial use.
+- **Read the source.** All of it is on [GitHub](https://github.com/helix-dev0/meitou-mods). Mind the licence of the mod you copy from: most are GPL-3.0, the vehicle mods AGPL-3.0, Taskmaster is for noncommercial use.
 
 The ids, versions and settings of all mods are in [mods.json](https://helix-dev0.github.io/meitou-mods/mods.json).
 
