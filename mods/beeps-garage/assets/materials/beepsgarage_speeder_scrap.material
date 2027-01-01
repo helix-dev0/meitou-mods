@@ -1,0 +1,19 @@
+// The speeder's one material: an atlas made by art/textures.py. Vertex colours carry the weathering.
+material BeepsGarageSpeederScrap
+{
+	technique
+	{
+		pass
+		{
+			diffuse vertexcolour
+			texture_unit diffuse
+			{
+				texture beepsgarage_speeder_diffuse.dds
+			}
+			texture_unit normal
+			{
+				texture beepsgarage_speeder_normal.dds
+			}
+		}
+	}
+}

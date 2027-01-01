@@ -1,0 +1,9 @@
+{
+  "id": "BeepsGarage",
+  "version": "0.1.0",
+  "apiVersion": 10,
+  "gameVersion": ">=0.61.0",
+  "assemblies": ["BeepsGarage.dll"],
+  "entry": "BeepsGarage.BeepsGarageMod",
+  "dependencies": [{ "id": "VehicleFrameworkMP", "version": ">=0.2.0 <0.3.0" }]
+}

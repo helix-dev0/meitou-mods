@@ -1,0 +1,261 @@
+material BeepsGarageBonesOfBlanket
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material BeepsGarageBonesOfBlanketStripe
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Tiling_Cloth_diffuse.dds
+            }
+            texture_unit normal
+            {
+                texture Tiling_Cloth_normal.dds
+            }
+        }
+    }
+}
+
+material BeepsGarageBonesOfBone
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture beepsgarage_bones_bone_g04.png
+            }
+            texture_unit normal
+            {
+                texture beepsgarage_bones_bone_g04_n.png
+            }
+        }
+    }
+}
+
+material BeepsGarageBonesOfGlass
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Scratch_C_82.dds
+            }
+        }
+    }
+}
+
+material BeepsGarageBonesOfHole
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture wall02.dds
+            }
+            texture_unit normal
+            {
+                texture wall02_n.dds
+            }
+        }
+    }
+}
+
+material BeepsGarageBonesOfHorn
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Plaster-Walls_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Plaster-Walls_NML.dds
+            }
+        }
+    }
+}
+
+material BeepsGarageBonesOfIron
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture wall02.dds
+            }
+            texture_unit normal
+            {
+                texture wall02_n.dds
+            }
+        }
+    }
+}
+
+material BeepsGarageBonesOfOldBone
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture beepsgarage_bones_bone_g04.png
+            }
+            texture_unit normal
+            {
+                texture beepsgarage_bones_bone_g04_n.png
+            }
+        }
+    }
+}
+
+material BeepsGarageBonesOfPelt
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture beepsgarage_bones_pelt_g00.png
+            }
+            texture_unit normal
+            {
+                texture beepsgarage_bones_pelt_g00_n.png
+            }
+        }
+    }
+}
+
+material BeepsGarageBonesOfPipe
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture wall02.dds
+            }
+            texture_unit normal
+            {
+                texture wall02_n.dds
+            }
+        }
+    }
+}
+
+material BeepsGarageBonesOfPole
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture beepsgarage_bough_g02.png
+            }
+            texture_unit normal
+            {
+                texture beepsgarage_bough_g02_n.png
+            }
+        }
+    }
+}
+
+material BeepsGarageBonesOfRawHide
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material BeepsGarageBonesOfTarHide
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture Leatheresque_DIF.dds
+            }
+            texture_unit normal
+            {
+                texture Leatheresque_NML.dds
+            }
+        }
+    }
+}
+
+material BeepsGarageBonesOfWornIron
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}

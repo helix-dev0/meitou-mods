@@ -1,0 +1,19 @@
+// The wagon's one material: an atlas made by art/textures.py. Vertex colours carry the weathering.
+material BeepsGarageWagonScrap
+{
+	technique
+	{
+		pass
+		{
+			diffuse vertexcolour
+			texture_unit diffuse
+			{
+				texture beepsgarage_wagon_diffuse.dds
+			}
+			texture_unit normal
+			{
+				texture beepsgarage_wagon_normal.dds
+			}
+		}
+	}
+}

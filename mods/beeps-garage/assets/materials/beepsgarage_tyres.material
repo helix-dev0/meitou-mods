@@ -1,0 +1,94 @@
+material BeepsGarageTyresDark
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material BeepsGarageTyresPatch
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture beepsgarage_armour_g04.png
+            }
+            texture_unit normal
+            {
+                texture beepsgarage_armour_g04_n.png
+            }
+        }
+    }
+}
+
+material BeepsGarageTyresRubber
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture beepsgarage_rubber_g04.png
+            }
+            texture_unit normal
+            {
+                texture beepsgarage_rubber_g04_n.png
+            }
+        }
+    }
+}
+
+material BeepsGarageTyresSmooth
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
+
+material BeepsGarageTyresSteel
+{
+    technique
+    {
+        pass
+        {
+            diffuse vertexcolour
+            texture_unit diffuse
+            {
+                texture basicGate.dds
+            }
+            texture_unit normal
+            {
+                texture basicGate_n.dds
+            }
+        }
+    }
+}
