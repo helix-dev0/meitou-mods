@@ -3,6 +3,7 @@
   tools/workshop_page.py check                     every page and change list: length, tags closed, no character that breaks SteamCMD's file
   tools/workshop_page.py vdf <mod> <out.vdf>       a page-only update (title, description, picture, visibility): it has no contentfolder, so the mod's files stay as they are
   tools/workshop_page.py upload <mod> <out.vdf>    a release: the files in dist/ with the change note, the page left alone (tools/workshop-upload.sh runs it)
+  tools/workshop_page.py release <mod> <out.vdf>   files, change note and page in one update, for a version that changes the page too (a new name)
   tools/workshop_page.py note <mod> [version]      prints the change note as Steam gets it
 Source: mods/<mod>/workshop/page.bbcode, first line the title, the rest the description; preview.jpg; id and visibility from item.vdf; changes.md, newest version first:
   ## 1.2.0 (2027-01-31)
@@ -76,7 +77,7 @@ if __name__ == "__main__":
             mod = page.parent.parent.name; p = problems(mod); bad += bool(p); print(f"{mod:22}{len(load(mod)[1].encode()):5} bytes  {'; '.join(p) or 'ok'}")
         sys.exit(bad > 0)
     if len(sys.argv) in (3, 4) and sys.argv[1] == "note": print(note(*sys.argv[2:])); sys.exit()
-    if len(sys.argv) != 4 or sys.argv[1] not in ("vdf", "upload"): sys.exit(__doc__)
+    if len(sys.argv) != 4 or sys.argv[1] not in ("vdf", "upload", "release"): sys.exit(__doc__)
     what, mod, out = sys.argv[1:]
     if p := [x for x in problems(mod) if what == "vdf" or x != "no item id"]: sys.exit(f"{mod}: {'; '.join(p)}")
     title, text, item, vis, picture = load(mod)
@@ -89,5 +90,5 @@ if __name__ == "__main__":
         if len(names) != 1 or not (packed.is_file() or (content / "caravan-radio.json").is_file()): sys.exit(f"no packaged mod in {content} (run tools/package.sh {mod})")
         if packed.is_file() and packed.read_text() != (root / mod / "meitou.json").read_text(): sys.exit(f"{content} is not built from this meitou.json (run tools/package.sh {mod})")
         keys |= dict(contentfolder=content, changenote=note(mod))
-        if item == "0": keys |= dict(previewfile=picture, title=title, description=text)      # a new item starts with its page
+        if item == "0" or what == "release": keys |= dict(previewfile=picture, title=title, description=text)      # a new item starts with its page
     pathlib.Path(out).write_text('"workshopitem"\n{\n' + "".join(f'\t"{k}"\t\t"{v}"\n' for k, v in keys.items()) + "}\n")
