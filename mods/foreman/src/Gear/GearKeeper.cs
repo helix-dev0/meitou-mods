@@ -56,7 +56,7 @@ sealed partial class GearKeeper(IWork work) : IGear
     public void Write(BinaryWriter w) => _state.Write(w);
     public void Read(BinaryReader r, int version)
     {
-        if (version != Version) throw new InvalidDataException($"Straw Boss's gear data has version {version}, this build reads {Version}.");
+        if (version != Version) throw new InvalidDataException($"Taskmaster's gear data has version {version}, this build reads {Version}.");
         _state.Read(r);
     }
 

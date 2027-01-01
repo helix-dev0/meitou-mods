@@ -43,7 +43,7 @@ sealed partial class Cleaner(IWork work) : IClean
     public void Write(BinaryWriter w) => _state.Write(w);
     public void Read(BinaryReader r, int version)
     {
-        if (version is not (1 or 2)) throw new InvalidDataException($"Straw Boss's clean-up data has version {version}, this build reads 1 and {Version}.");
+        if (version is not (1 or 2)) throw new InvalidDataException($"Taskmaster's clean-up data has version {version}, this build reads 1 and {Version}.");
         _state.Read(r, version);
     }
 

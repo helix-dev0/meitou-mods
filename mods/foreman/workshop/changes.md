@@ -1,3 +1,7 @@
+## 0.4.2 (2027-01-01)
+Straw Boss is now called Taskmaster. Tick Taskmaster in your mod list.
+- Changed: the mod has a new name, Taskmaster. Nothing else changes: your settings, outfits and jobs stay.
+
 ## 0.4.1 (2026-12-31)
 Less running about.
 - Changed: with your storages full, stations keep working until they are full themselves. The goods stay in the station instead of filling your people's packs.

@@ -14,16 +14,16 @@ static class ForemanWindow
     public static Panel Install(ModContext context, ClientModel model)
     {
         var panel = new Panel(context, model);
-        context.MeitouUi.AddPanel(Panel.Id, new MeitouPanelOptions("Straw Boss", Panel.Width, Panel.Height), panel.Draw);
+        context.MeitouUi.AddPanel(Panel.Id, new MeitouPanelOptions("Taskmaster", Panel.Width, Panel.Height), panel.Draw);
         // A dock of the HUD, so Meitou's HUD Edit Mode moves, scales and hides it. It starts 6 above the Floor and speed buttons, its left edge on the
         // command dock's: that one stands 16 from the bottom right and is 498 by 248 (HudLayoutConfig.DefaultPlacementFor, CommandDock). The dock is 92 by
         // 26 and one more below, for the button sinking when pressed.
         context.MeitouUi.AddHudDock("base",
-            new MeitouDockOptions("Straw Boss", 92, 27, HudAnchor.BottomRight, -(16 + 498 - 92), -(16 + 248 + 6 - 1)) { Bare = static () => true },
+            new MeitouDockOptions("Taskmaster", 92, 27, HudAnchor.BottomRight, -(16 + 498 - 92), -(16 + 248 + 6 - 1)) { Bare = static () => true },
             (_, canvas, rect) =>
             {
                 if (canvas.Button("open", rect with { Height = 26 * canvas.Scale }, "Base", selected: context.Interface.IsWindowOpen(Panel.Id),
-                    tooltip: "Straw Boss: who does which work at your base, and what they wear"))
+                    tooltip: "Taskmaster: who does which work at your base, and what they wear"))
                     panel.Toggle();
             });
         // No key until the player gives it one on the Controls page.
@@ -185,7 +185,7 @@ sealed class Panel
         float foot = content.Y + content.Height + 4 * s;
         if (!_model.Connected)
         {
-            _paint.Text("Waiting for the server. If this stays, the server does not run Straw Boss.", content.X, content.Y, 24 * s, _paint.Bright, 13);
+            _paint.Text("Waiting for the server. If this stays, the server does not run Taskmaster.", content.X, content.Y, 24 * s, _paint.Bright, 13);
             return;
         }
         if (_cog)

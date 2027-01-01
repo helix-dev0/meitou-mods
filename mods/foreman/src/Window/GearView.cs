@@ -152,7 +152,7 @@ sealed class GearView(ClientModel model, Board board, Paint paint)
         float s = paint.S;
         ui.Rule(x, y + 1 * s, width, true);
         paint.Text(paint.Fit(ref squad.FitName, squad.Name, 200 * s, 13), x + 4 * s, y + 2 * s, 28 * s, paint.Bright, 13);
-        if (squad.Autonomous) paint.Text("Run by Squad Autonomy, so Straw Boss leaves it alone", x + Choice * s, y + 2 * s, 28 * s, paint.Dim, 11);
+        if (squad.Autonomous) paint.Text("Run by Squad Autonomy, so Taskmaster leaves it alone", x + Choice * s, y + 2 * s, 28 * s, paint.Dim, 11);
         else if (!squad.Managed) paint.Text("Not managed. Tick this squad on the Work tab.", x + Choice * s, y + 2 * s, 28 * s, paint.Dim, 11);
         if (!squad.Managed || squad.Autonomous) return;
 

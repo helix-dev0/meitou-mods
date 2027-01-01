@@ -9,7 +9,7 @@ static class Wire
 
     public static int Count(BinaryReader r, int most = MostRows) => r.ReadInt32() is var n && n >= 0 && n <= most ? n : throw Bad("count");
 
-    public static InvalidDataException Bad(string what) => new($"bad {what} in Straw Boss's data");
+    public static InvalidDataException Bad(string what) => new($"bad {what} in Taskmaster's data");
 
     public static void Write<T>(BinaryWriter w, IReadOnlyList<T> rows, Action<BinaryWriter, T> write)
     {

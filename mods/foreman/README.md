@@ -1,4 +1,4 @@
-# Straw Boss
+# Taskmaster
 
 Run your base from one window: a grid says who does which kind of work and how important it is, and named outfits say what they wear. For Meitou 0.53.0 or newer, on the
 server and on every player's game.
@@ -23,15 +23,15 @@ With the storages full, a station is worked until it is full itself, then it sto
 0.60.0 or newer does that for whoever has a "Hauling to" job for the full storage, so you will see such a job at the end of their list. (Older Meitou: the
 worker takes a full station's goods into their pack. So does any Meitou when only another mod runs the storages for them.)
 
-**Forbidden storages are left alone.** Set "Take priority" to Forbidden on a storage's panel and Straw Boss takes no gear from it and does not count what
+**Forbidden storages are left alone.** Set "Take priority" to Forbidden on a storage's panel and Taskmaster takes no gear from it and does not count what
 is in it; the Gear page shows it as Forbidden. Set "Put priority" to Forbidden and nothing is brought to it: no loot, old gear or left-over materials, no
 hauling, and its room does not count. Jobs and orders you give by hand are yours. The game applies these panel settings only while the server's (or your
-own game's) interface setting is Meitou; under Faithful it ignores them, and so does Straw Boss.
+own game's) interface setting is Meitou; under Faithful it ignores them, and so does Taskmaster.
 
 Materials left over in someone's pack go to a storage of their outpost after half a game hour, between jobs, and so does ore or anything else their own station makes once they carry a full
 load of it. Someone about to walk far off (to a rock or past the walls) puts left-overs away first, and once out there does not walk back for them while
 their pack still has room. A storage that takes all of the load is preferred over a slightly nearer one that takes part of it, and what one storage cannot
-take goes to the next straight away. This holds for everyone Straw Boss manages, whatever the game's "Ditch items" option says; people you left out still follow that option.
+take goes to the next straight away. This holds for everyone Taskmaster manages, whatever the game's "Ditch items" option says; people you left out still follow that option.
 
 **Optimize** is a switch on each tab, for the ticked squads you control, and it looks again every game hour. On the Work tab it hands the 1s to those
 good at it, one for every kind of work your base has except hauling, which people do when their own work is done; who has a 1 keeps it unless someone is
@@ -47,7 +47,7 @@ Furnace instead, and poor clothing and leather burn with the body, except what a
 
 **Guard** is the last column, empty until you put a number in it. 1 keeps someone at a turret of their outpost all day. 2, 3 or 4: they work as
 usual and, when anyone of your clan at that outpost sees enemies, run to a turret and go back to their work once it is quiet again; the lower number
-gets a turret first. It is one person a turret, the nearest free one, and they keep it. Whoever Straw Boss does not manage keeps the turret they man or
+gets a turret first. It is one person a turret, the nearest free one, and they keep it. Whoever Taskmaster does not manage keeps the turret they man or
 have a job for. A Turret guard job you give by hand (Shift and right-click on a turret) makes that turret theirs, and someone who had one when you tick
 them is a 1 or a 4 on it. Turrets are no longer stations of the Craft column.
 

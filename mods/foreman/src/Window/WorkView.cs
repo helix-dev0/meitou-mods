@@ -42,7 +42,7 @@ sealed class WorkView(ClientModel model, Board board, Paint paint)
             float x = list.X + 4 * s, width = list.Width - 18 * s;
             if (!board.AnyTicked)
             {
-                paint.Text(model.Squads.Count == 0 ? "You control no squad." : "None of your squads is managed yet. Tick one to let Straw Boss hand out its jobs.",
+                paint.Text(model.Squads.Count == 0 ? "You control no squad." : "None of your squads is managed yet. Tick one to let Taskmaster hand out its jobs.",
                     x + 4 * s, y, 24 * s, paint.Bright, 13);
                 y += Hint * s;
             }
@@ -150,12 +150,12 @@ sealed class WorkView(ClientModel model, Board board, Paint paint)
         if (squad.Managed || !squad.Autonomous)
         {
             if (ui.Tick(squad.TickId, paint.At(x, y, 22, 5, 18, 18), squad.Managed,
-                    squad.Managed ? "Untick: everyone in this squad gets their own jobs back" : "Tick: Straw Boss gives this squad its jobs. Their own are kept for later."))
+                    squad.Managed ? "Untick: everyone in this squad gets their own jobs back" : "Tick: Taskmaster gives this squad its jobs. Their own are kept for later."))
                 model.Send(new ManageSquad(squad.Id, !squad.Managed) { Tick = model.Tick });
         }
         paint.Text(paint.Fit(ref squad.FitName, squad.Name, 200 * s, 13), x + 46 * s, y + 1 * s, 26 * s, paint.Bright, 13);
         float after = x + 256 * s;
-        if (squad.Autonomous) paint.Text("Run by Squad Autonomy, so Straw Boss leaves it alone", after, y + 1 * s, 26 * s, paint.Dim, 11);
+        if (squad.Autonomous) paint.Text("Run by Squad Autonomy, so Taskmaster leaves it alone", after, y + 1 * s, 26 * s, paint.Dim, 11);
         else
         {
             paint.Text(squad.Count, after, y + 1 * s, 26 * s, paint.Dim, 11);
@@ -184,7 +184,7 @@ sealed class WorkView(ClientModel model, Board board, Paint paint)
         float s = paint.S;
         Split(area.X, y, Paint.Row * s);
         if (ui.Tick(who.TickId, paint.At(x, y, 22, 5, 16, 16), !who.Excluded,
-                who.Excluded ? "Tick: Straw Boss gives them jobs again" : "Untick: leave this one out. They get their own jobs back."))
+                who.Excluded ? "Tick: Taskmaster gives them jobs again" : "Untick: leave this one out. They get their own jobs back."))
             model.Send(new ExcludePeople(who.Just, !who.Excluded) { Tick = model.Tick });
         bool dim = who.Excluded || who.Away;
         paint.Text(paint.Fit(ref who.FitName, who.Name, (Names - 48) * s), x + 46 * s, y, 26 * s, dim ? paint.Dim : paint.Main);

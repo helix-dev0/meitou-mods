@@ -108,7 +108,7 @@ static class Memories
 
     public static void Read(BinaryReader r, int version, SortedDictionary<string, ClanMemory> clans)
     {
-        if (version is < 1 or > Version) throw new InvalidDataException($"Straw Boss's work data has version {version}, this build reads {Version}.");
+        if (version is < 1 or > Version) throw new InvalidDataException($"Taskmaster's work data has version {version}, this build reads {Version}.");
 
         clans.Clear();
         for (int c = Wire.Count(r); c > 0; c--)

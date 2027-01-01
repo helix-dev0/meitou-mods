@@ -27,7 +27,7 @@ public sealed class ForemanMod : IMod
 
         var model = new ClientModel(context);
         var panel = ForemanWindow.Install(context, model);
-        context.AddConsoleCommand("foreman", ForemanConsole.Usage, "Straw Boss: who is managed, the grid and the outfits",
+        context.AddConsoleCommand("foreman", ForemanConsole.Usage, "Taskmaster: who is managed, the grid and the outfits",
             new ForemanConsole(model, panel.Toggle).Run);
     }
 }

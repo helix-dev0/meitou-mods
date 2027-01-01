@@ -72,7 +72,7 @@ sealed class Person
     public WallRule Walls { get; set; } = WallRule.Stay;
     /// <summary>The turret that is theirs, by building id, "" for none; only for someone with a number in the Guard column.</summary>
     public string Turret { get; set; } = "";
-    /// <summary>The turret whose job Straw Boss has put on top of their list: they are at it all day, or the alarm called them; "" otherwise. A turret
+    /// <summary>The turret whose job Taskmaster has put on top of their list: they are at it all day, or the alarm called them; "" otherwise. A turret
     /// job on any other is one a player gave.</summary>
     public string Posted { get; set; } = "";
     public bool Excluded { get; set; }
@@ -154,7 +154,7 @@ sealed class ForemanState
     {
         int version = r.ReadInt32();
         // 2 is 0.1.0 to 0.2.0, 3 is 0.3.x.
-        if (version is not (2 or 3 or Version)) throw new InvalidDataException($"Straw Boss's save data has version {version}, this build reads {Version}.");
+        if (version is not (2 or 3 or Version)) throw new InvalidDataException($"Taskmaster's save data has version {version}, this build reads {Version}.");
 
         Clans.Clear();
         for (int c = Wire.Count(r); c > 0; c--)

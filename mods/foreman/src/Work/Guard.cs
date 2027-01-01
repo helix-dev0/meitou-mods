@@ -128,7 +128,7 @@ sealed partial class WorkPlanner
 
     /// <summary>
     /// The turret jobs a player gave (Shift and right-click on a turret): that turret is theirs from now, and an empty Guard becomes a 4. A turret job
-    /// is a player's when it is not on the turret Straw Boss put on the list. Returns who has one.
+    /// is a player's when it is not on the turret Taskmaster put on the list. Returns who has one.
     /// </summary>
     static HashSet<ulong> GivenByHand(World world, Crew crew)
     {
@@ -175,7 +175,7 @@ sealed partial class WorkPlanner
         var production = world.SystemOf<ProductionSystem>()!;
         var turrets = at.Turrets.Where(t => Usable(world, crew, production, t.Site)).ToList();
 
-        // What anyone Straw Boss does not manage mans or has as a job is taken.
+        // What anyone Taskmaster does not manage mans or has as a job is taken.
         var taken = new HashSet<string>(StringComparer.Ordinal);
         var managed = crew.Workers.Select(w => w.Id).ToHashSet();
         foreach (var (id, _, cold) in People(world, crew))

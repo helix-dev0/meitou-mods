@@ -2,7 +2,7 @@
   <!-- Reaches a few internals of Meitou.Simulation the supported way (docs/modding.md "Reference package"): publicized references. -->
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
-    <AssemblyName>StrawBoss</AssemblyName>
+    <AssemblyName>Taskmaster</AssemblyName>
     <RootNamespace>Foreman</RootNamespace>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
