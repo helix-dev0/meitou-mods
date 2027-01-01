@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Reaches a few internals of Meitou.Simulation the supported way (docs/modding.md "Reference package"): publicized references. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>Stockroom</AssemblyName>
+    <RootNamespace>Stockroom</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <MeitouPublicized>true</MeitouPublicized>
+  </PropertyGroup>
+  <!-- Part=core or Part=window compiles that half alone, on top of the shared Core/View.cs. -->
+  <ItemGroup>
+    <Compile Remove="obj/**" />
+    <Compile Remove="Window/**;StockroomMod.cs" Condition="'$(Part)' == 'core'" />
+    <Compile Remove="Core/**;StockroomMod.cs" Condition="'$(Part)' == 'window'" />
+    <Compile Include="Core/View.cs" Condition="'$(Part)' == 'window'" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Meitou.References" Version="[$(MeitouVersion)]" />
+  </ItemGroup>
+</Project>

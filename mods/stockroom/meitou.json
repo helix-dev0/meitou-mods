@@ -1,0 +1,8 @@
+{
+  "id": "helix.stockroom",
+  "version": "0.1.0",
+  "apiVersion": 9,
+  "assemblies": ["Stockroom.dll"],
+  "entry": "Stockroom.StockroomMod",
+  "gameVersion": ">=0.53.0"
+}
