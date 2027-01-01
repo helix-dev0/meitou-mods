@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wallwright · Meitou mods</title>
+<meta name="description" content="Wallwright: Level, Curved and Joined Walls. A mod for Kenshi under Meitou."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/mods/wallwright/index.md">
+<meta property="og:title" content="Wallwright"><meta property="og:description" content="Wallwright: Level, Curved and Joined Walls. A mod for Kenshi under Meitou."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/wallwright/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods" aria-current="page">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Mods"><div><b>Mods</b><a href="/meitou-mods/mods/atlas/">Atlas</a><a href="/meitou-mods/mods/beeps-garage/">Beep&#x27;s Garage</a><a href="/meitou-mods/mods/bounty-board/">Bounty Board</a><a href="/meitou-mods/mods/caravan-radio/">Caravan Radio</a><a href="/meitou-mods/mods/caravan-radio-songs/">Caravan Radio Songs</a><a href="/meitou-mods/mods/claim-ruins/">Claim Ruins</a><a href="/meitou-mods/mods/clan-pause/">Clan Pause</a><a href="/meitou-mods/mods/direct-control-mp/">Direct Control MP</a><a href="/meitou-mods/mods/hand-cart/">Hand Cart</a><a href="/meitou-mods/mods/latchkey/">Latchkey</a><a href="/meitou-mods/mods/loudmouths/">Loudmouths</a><a href="/meitou-mods/mods/party/">Party</a><a href="/meitou-mods/mods/shared-dialogue/">Shared Dialogue</a><a href="/meitou-mods/mods/foreman/">Straw Boss</a><a href="/meitou-mods/mods/vehicle-framework-mp/">Vehicle Framework MP</a><a href="/meitou-mods/mods/wallwright/" aria-current=page>Wallwright</a></div></nav><div class="text"><img class="cover" src="/meitou-mods/mods/wallwright/cover.jpg" alt="" width="660" height="660"><h1 id="wallwright">Wallwright</h1>
+<div class="go"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3864080917">Get it on the Workshop</a><a href="https://github.com/helix-dev0/meitou-mods/tree/master/mods/wallwright">Source</a></div>
+<p><strong>Build walls without the fiddling.</strong> Flat tops over rough ground, real curves, and ends that meet without a gap.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul>
+<li><strong>Level:</strong> a wall keeps one flat top over uneven ground. Where the ground falls away, a row of the same wall fills in underneath; a small gap is closed by setting the wall a little lower. Gates and towers stand upright instead of leaning with the slope.</li>
+<li><strong>Curve:</strong> click the start, click the end, bow the wall out with the mouse, click again.</li>
+<li><strong>Join:</strong> ends snap to walls and gates nearby and close without a gap, whichever way those were drawn. Point at the side of a tower or house and the wall ends in it, or starts there.</li>
+<li><strong>Other end:</strong> hold the wall by its other end, or turn a started line to face the other way.</li>
+<li><strong>Ramps and stairs</strong> made for a wall slide along it with the pointer, flush with its walkway. On a high wall, further flights are added down to the ground, all with one click.</li>
+</ul>
+<h2 id="how-to-use-it">How to use it</h2>
+<p>Open build mode and pick any wall. The four switches are buttons beside Confirm:</p>
+<ul>
+<li><strong>Level</strong>: Shift+G, on at the start</li>
+<li><strong>Curve</strong>: Shift+U</li>
+<li><strong>Join</strong>: Shift+N, on at the start</li>
+<li><strong>Other end</strong>: Shift+K</li>
+</ul>
+<p>The line above the panel shows what the wall costs, foundation included. The game's height keys raise and lower a level wall. A right click takes back one step of a curve.</p>
+<p><strong>Tip:</strong> place the gate first, at the height you want. A wall joined to it takes its height.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong><a href="https://github.com/VlcekM/MeitouClient">Meitou</a> 0.52.0 or newer.</strong> This is a code mod for Meitou, the open-source rebuild of Kenshi's engine. It does nothing in the original game.</li>
+<li><strong>Multiplayer:</strong> the server and every player need it, in the same version.</li>
+</ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Works with the game's walls and with walls from other mods, such as <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3846561746">Building Variety</a> (the walls in the pictures).</li>
+<li>Only walls you draw from now on are changed. Your old ones stay as they are.</li>
+<li>The walls are ordinary buildings, so they stay when you remove the mod.</li>
+<li>If another mod already uses one of the keys, that key is left out. The buttons still work, and you can pick your own key under Settings, Controls.</li>
+</ul>
+<h2 id="settings">Settings</h2>
+<p>On the <a href="/meitou-mods/settings/#in-the-game">Mods page of the settings</a>. In the <a href="/meitou-mods/settings/#in-the-settings-file">settings file</a> the mod's id is <code>helix.wallwright</code>.</p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Level walls</td>
+<td>Off: walls follow the ground, as in the game. Also a key and a button in build mode</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Level</code></td>
+</tr>
+<tr>
+<td>Curved walls</td>
+<td>Click the start, click the end, bow the wall out with the mouse, click again</td>
+<td>Off</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Curve</code></td>
+</tr>
+<tr>
+<td>Join walls</td>
+<td>New walls snap to the ends of walls and gates nearby and to the sides of buildings, and ramps to any place along a wall</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Join</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h2 id="keys">Keys</h2>
+<p>Change them under <strong>Settings &gt; Controls</strong>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build mode: level walls</td>
+<td><code>Shift+G</code></td>
+</tr>
+<tr>
+<td>Build mode: curved walls</td>
+<td><code>Shift+U</code></td>
+</tr>
+<tr>
+<td>Build mode: join walls</td>
+<td><code>Shift+N</code></td>
+</tr>
+<tr>
+<td>Build mode: hold the wall by its other end</td>
+<td><code>Shift+K</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="versions-and-other-mods">Versions and other mods</h2>
+<ul>
+<li><strong>Version:</strong> 0.2.1, for Meitou 0.52.0 or newer</li>
+<li><strong>Install on:</strong> the server and every player, all in the same version</li>
+<li><strong>Mod id:</strong> <code>helix.wallwright</code></li>
+<li><strong>Changes the game's own code</strong> (Harmony patches), so another mod that changes the same part can get in its way</li>
+<li><strong>For other mods:</strong> it has no API</li>
+</ul>
+<h2 id="changes">Changes</h2>
+<h3 id="0-2-1">0.2.1</h3>
+<p>2026-12-29</p>
+<ul>
+<li><strong>Changed:</strong> Also runs on Meitou 0.52.0 and newer. 0.2.0 needed 0.57.0.</li>
+</ul>
+<h3 id="0-2-0">0.2.0</h3>
+<p>2026-12-29</p>
+<ul>
+<li><strong>New:</strong> Walls attach to the sides of towers and houses, at either end. Point at the end of a wall itself to join it.</li>
+<li><strong>New:</strong> Shift+K holds the wall by its other end, or turns a started line to face the other way.</li>
+<li><strong>Fixed:</strong> A gap of up to 2 m under a level wall no longer adds a second row. The wall goes down instead.</li>
+<li><strong>Fixed:</strong> The cost no longer stays on the screen after a cancelled wall.</li>
+</ul>
+<h3 id="0-1-1">0.1.1</h3>
+<p>2026-12-27. Corners built with 0.1.0 have to be dismantled and drawn again.</p>
+<ul>
+<li><strong>Fixed:</strong> Corners no longer show a gap when a wall was drawn backwards.</li>
+<li><strong>New:</strong> A hint after setting the end of a curve.</li>
+<li><strong>Changed:</strong> The keys are now Shift+G, Shift+U and Shift+N, as other mods use the plain ones.</li>
+</ul>
+<h3 id="0-1-0">0.1.0</h3>
+<p>2026-12-26. First version.</p>
+<p class="md"><a href="/meitou-mods/mods/wallwright/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

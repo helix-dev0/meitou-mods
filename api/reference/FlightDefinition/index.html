@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FlightDefinition · Meitou mods</title>
+<meta name="description" content="FlightDefinition, a record of Vehicle Framework MP&#x27;s API. How an air vehicle flies. What lifts it is a rotor, unless it has `Gas`. A rotor&#x27;s lift and climb come from its engine&#x27;s power (`VehicleDefi"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/FlightDefinition/index.md">
+<meta property="og:title" content="FlightDefinition"><meta property="og:description" content="FlightDefinition, a record of Vehicle Framework MP&#x27;s API. How an air vehicle flies. What lifts it is a rotor, unless it has `Gas`. A rotor&#x27;s lift and climb come from its engine&#x27;s power (`VehicleDefi"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="flightdefinition">FlightDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>How an air vehicle flies. What lifts it is a rotor, unless it has <code>Gas</code>. A rotor's lift and climb come from its engine's power (<a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Power</code></a>), the rotor's size and its mass with its load, by the momentum theory of a hovering rotor, and it leans to move; a gas bag's come from its gas, it stays level and its engine only pushes it (<a href="/meitou-mods/api/reference/GasLift/"><code>GasLift</code></a>). The rest is how its pilot flies it, the same for both.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="gas">Gas</h3>
+<pre><code class="language-csharp"><span class="n">GasLift</span><span class="o">?</span><span class="w"> </span><span class="n">Gas</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Gas that lifts it in place of a rotor (null: a rotor): an airship.</p>
+<h3 id="rotorradius">RotorRadius</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">RotorRadius</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The lifting rotor's radius (units): a larger disc lifts more with the same power.</p>
+<h3 id="sweep">Sweep</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Sweep</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The radius round its <code>Hub</code> it keeps clear of everything as it flies, turns and lands (units): its rotor's, or its gas bag's.</p>
+<h3 id="efficiency">Efficiency</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Efficiency</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The share of the engine's power that becomes lift (the rotor's figure of merit, the tail rotor's and the gears' losses taken out).</p>
+<h3 id="cruiseheight">CruiseHeight</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">CruiseHeight</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The height it flies at over the ground (units) until the player sets another (<a href="/meitou-mods/api/reference/FlightHeights/"><code>FlightHeights</code></a>), and the least it keeps over anything standing on the ground (buildings, trees, rocks, other vehicles).</p>
+<h3 id="clearance">Clearance</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Clearance</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="maxtilt">MaxTilt</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">MaxTilt</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The most it leans to speed up, slow down and turn (radians), and the fastest its nose turns (radians per second).</p>
+<h3 id="turnrate">TurnRate</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">TurnRate</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="maxclimb">MaxClimb</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">MaxClimb</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The fastest it climbs whatever power it has to spare, the fastest it comes down, and how fast it comes down over the last stretch before its wheels touch (units per second).</p>
+<h3 id="sinkrate">SinkRate</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">SinkRate</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="descentrate">DescentRate</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">DescentRate</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The fastest it comes down onto its landing spot from high up (units per second): it starts down gently, comes to this while it has far to go, and slows again for the touch.</p>
+<h3 id="wade">Wade</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Wade</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How deep the water may be where it lands (units; 0: dry ground only): one on tall skids stands in a marsh's shallows, where dry ground is rare. Water does an air vehicle no harm.</p>
+<h3 id="spotslope">SpotSlope</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">SpotSlope</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far the ground it lands on may differ in height under it, as a share of its footprint's diagonal (its wheels and its body's corners): less for a long deck that should stand level.</p>
+<h3 id="touchrate">TouchRate</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">TouchRate</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="spoolseconds">SpoolSeconds</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">SpoolSeconds</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The seconds its rotor takes to come up to speed before it lifts off, and to run down.</p>
+<h3 id="wander">Wander</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Wander</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far it wanders round its line and its height so it does not hang still (units; 0: none): slow waves of its own.</p>
+<h3 id="gusts">Gusts</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Gusts</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How hard the air knocks it about (units per second squared at its design mass; 0: still air): gusts that push it off its line and tip it, which its pilot only corrects after they are felt. A machine laden near what it can lift has less to answer with.</p>
+<h3 id="steadiness">Steadiness</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Steadiness</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How steadily it flies, 0 to 1: 0 is a machine cobbled together, thrown about by the air and swaying as its pilot corrects; toward 1 the gusts and its wandering go (by this share) and its attitude follows what the pilot asks more tightly (up to four times as fast), so it holds its place and its line. A mod sets it for the machine.</p>
+<h3 id="rotors">Rotors</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">RotorDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Rotors</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The rotors drawn turning (none: nothing turns).</p>
+<h3 id="hub">Hub</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">Hub</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The lifting rotor's hub in the vehicle's space: where the lift acts and the height its blades sweep at. A gas bag's: the middle of its underside (what stands lower may stand under it where it lands).</p>
+<h3 id="sound">Sound</h3>
+<pre><code class="language-csharp"><span class="n">RotorSoundDefinition</span><span class="o">?</span><span class="w"> </span><span class="n">Sound</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How its blades sound (null: silent).</p>
+<h3 id="leastclimbrate">LeastClimbRate</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">LeastClimbRate</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The least climb it takes off with and counts on (units per second).</p>
+<h2 id="methods">Methods</h2>
+<h3 id="thrust">Thrust</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="nf">Thrust</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">watts</span><span class="p">)</span>
+</code></pre>
+<p>The most the rotor lifts on <code>watts</code> of engine power, as a force in world units (kg units/s²): a hovering rotor's, the cube root of twice the air's density times its disc's area times the square of the power it turns into lift.</p>
+<h3 id="hoverpower">HoverPower</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="nf">HoverPower</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">mass</span><span class="p">)</span>
+</code></pre>
+<p>The engine power (watts) it takes to hover with <code>mass</code> kilograms.</p>
+<h3 id="takesoff">TakesOff</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">TakesOff</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">watts</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">mass</span><span class="p">)</span>
+</code></pre>
+<p>Whether it leaves the ground with <code>mass</code> kilograms on <code>watts</code>: lift to spare over the weight and the least climb. The one rule for the pilot (with the mass it has) and for the top speed (with the mass it is fitted for), so one that takes off always makes way.</p>
+<h3 id="climb">Climb</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="nf">Climb</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">watts</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">mass</span><span class="p">)</span>
+</code></pre>
+<p>How fast it climbs with <code>mass</code> kilograms on <code>watts</code> (units per second): the power left over from hovering lifts its weight, no faster than <code>MaxClimb</code>; 0 or less when it cannot hover. With gas: by the lift it has to spare (<a href="/meitou-mods/api/reference/GasLift/"><code>GasLift.Spare</code></a>).</p>
+<h3 id="lifts">Lifts</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="nf">Lifts</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">watts</span><span class="p">)</span>
+</code></pre>
+<p>The most that lifts it on <code>watts</code> of engine power, as a force in world units (kg units/s²): its rotor's <code>Thrust</code>, or what its gas carries whatever the power.</p>
+<h3 id="push">Push</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="nf">Push</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">watts</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">speed</span><span class="p">)</span>
+</code></pre>
+<p>The most an airship's propeller pushes it at <code>speed</code> (units per second) on <code>watts</code>, as a force in world units: a standing propeller's (as <code>Thrust</code>, of its own disc), and no more than its power gives at that speed. 0 without gas.</p>
+<p class="md"><a href="/meitou-mods/api/reference/FlightDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

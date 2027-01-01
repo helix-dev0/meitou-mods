@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VehicleFrameworkMod · Meitou mods</title>
+<meta name="description" content="VehicleFrameworkMod, a class of Vehicle Framework MP&#x27;s API. Meitou&#x27;s vehicle framework, a code mod: the vehicles a vehicle mod registers (`AddVehicle`), their simulation (`VehicleSystem`, after the an"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/VehicleFrameworkMod/index.md">
+<meta property="og:title" content="VehicleFrameworkMod"><meta property="og:description" content="VehicleFrameworkMod, a class of Vehicle Framework MP&#x27;s API. Meitou&#x27;s vehicle framework, a code mod: the vehicles a vehicle mod registers (`AddVehicle`), their simulation (`VehicleSystem`, after the an"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="vehicleframeworkmod">VehicleFrameworkMod</h1>
+<p>Class in <code>VehicleFramework</code>, a <code>IMod</code></p>
+<p>Meitou's vehicle framework, a code mod: the vehicles a vehicle mod registers (<code>AddVehicle</code>), their simulation (<a href="/meitou-mods/api/reference/VehicleSystem/"><code>VehicleSystem</code></a>, after the animation), their display and interface (<code>VehicleDisplay</code>) and the dev tools for all of them (<code>VehicleTools</code>). A vehicle mod declares it as a dependency and gets it with <code>context.Dependency&lt;VehicleFrameworkMod&gt;(VehicleFrameworkMod.Id)</code>.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="definitions">Definitions</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyDictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Definitions</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="components">Components</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyDictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Components</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="fuels">Fuels</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyDictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Fuels</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="selectedvehicle">SelectedVehicle</h3>
+<pre><code class="language-csharp"><span class="n">VehicleId</span><span class="o">?</span><span class="w"> </span><span class="n">SelectedVehicle</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The vehicle the player selected with a left click (its panel shown), null for none (host thread: a console command, a frame).</p>
+<h3 id="workshoprule">WorkshopRule</h3>
+<pre><code class="language-csharp"><span class="n">Func</span><span class="o">&lt;</span><span class="n">WorkshopAsk</span><span class="p">,</span><span class="w"> </span><span class="kt">string?</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">WorkshopRule</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Where a vehicle's components may be changed, for a mod to set (a garage): asked for every part a player puts in or takes out by hand, in multiplayer and single player, after the vehicle's owner, the reach and the vehicle standing still. Null allows it, anything else refuses it with that text, already in the player's language. It runs on the simulation, so it may go only by the world. One that throws refuses the change and is logged once. Unset: anywhere.</p>
+<h2 id="fields">Fields</h2>
+<h3 id="id">Id</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"VehicleFrameworkMP"</span>
+</code></pre>
+<h3 id="gamefuel">GameFuel</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">GameFuel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"1514-gamedata.base"</span>
+</code></pre>
+<p>The game's own fuel item (its ITEM record &quot;Fuel&quot;) and the litres one is worth (decided by the user): registered as fuel from the start, its record left as the game has it.</p>
+<h3 id="gamefuellitres">GameFuelLitres</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">GameFuelLitres</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</code></pre>
+<h2 id="methods">Methods</h2>
+<h3 id="addfuel">AddFuel</h3>
+<pre><code class="language-csharp"><span class="k">void</span><span class="w"> </span><span class="nf">AddFuel</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="k">record</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">litres</span><span class="p">)</span>
+</code></pre>
+<p>An item that is fuel: one of the ITEM record <code>record</code> is worth <code>litres</code>, poured into a vehicle's tanks whole by refuelling, once they have room for all of it (the game's own, <code>GameFuel</code>, is one already). Called from a mod's <code>Initialize</code>. A blank record, litres that are not positive, a record the game's data lacks or one registered already throws (refusing that mod).</p>
+<h3 id="addlistener">AddListener</h3>
+<pre><code class="language-csharp"><span class="k">void</span><span class="w"> </span><span class="nf">AddListener</span><span class="p">(</span><span class="n">IVehicleListener</span><span class="w"> </span><span class="n">listener</span><span class="p">)</span>
+</code></pre>
+<p>Has <code>listener</code> told what happens to the vehicles, in every world. Called from a mod's <code>Initialize</code>.</p>
+<h3 id="addblasteffect">AddBlastEffect</h3>
+<pre><code class="language-csharp"><span class="k">void</span><span class="w"> </span><span class="nf">AddBlastEffect</span><span class="p">(</span><span class="n">Func</span><span class="o">&lt;</span><span class="n">BlastEffect</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="o">&gt;</span><span class="w"> </span><span class="n">handler</span><span class="p">)</span>
+</code></pre>
+<p>Registers a display-only hook called for each vehicle blast (primary and secondary) and shell burst. Return <code>true</code> to replace the framework's built-in fire, smoke and spark particles for that blast, or <code>false</code> to layer alongside them; sound and debris still play either way. A hook that throws is logged and called no more. Called from a mod's <code>Initialize</code>.</p>
+<h3 id="menuvehicle">MenuVehicle</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">VehicleId</span><span class="o">?</span><span class="w"> </span><span class="n">MenuVehicle</span><span class="p">(</span><span class="n">UiMenuTarget</span><span class="w"> </span><span class="n">target</span><span class="p">)</span>
+</code></pre>
+<p>The vehicle a right-click menu is for (null: something else's), for a mod's own rows in it (<code>AddMenuVerbs</code>).</p>
+<h3 id="initialize">Initialize</h3>
+<pre><code class="language-csharp"><span class="k">void</span><span class="w"> </span><span class="nf">Initialize</span><span class="p">(</span><span class="n">ModContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span>
+</code></pre>
+<p>The vehicle system, its display and its interface, and the framework's translations.</p>
+<h3 id="addvehicle">AddVehicle</h3>
+<pre><code class="language-csharp"><span class="k">void</span><span class="w"> </span><span class="nf">AddVehicle</span><span class="p">(</span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="n">definition</span><span class="p">)</span>
+</code></pre>
+<p>A kind of vehicle: a <a href="/meitou-mods/api/reference/SpawnVehicle/"><code>SpawnVehicle</code></a> naming its id puts one in the world. Called from a vehicle mod's <code>Initialize</code>. A definition that cannot be built, or whose id is registered already, throws (refusing that mod).</p>
+<h3 id="addcomponent">AddComponent</h3>
+<pre><code class="language-csharp"><span class="k">void</span><span class="w"> </span><span class="nf">AddComponent</span><span class="p">(</span><span class="n">ComponentDefinition</span><span class="w"> </span><span class="n">component</span><span class="p">)</span>
+</code></pre>
+<p>A component vehicles' slots take: an item of its record's id installed in a slot of its kind and size is this component, in any mod's vehicle. Called from a mod's <code>Initialize</code>; the mod makes the item's record in its data phase (<a href="/meitou-mods/api/reference/VehicleComponents/"><code>VehicleComponents.AddRecords</code></a>). A slot's stock component need not be added. One that cannot be built, or whose id is registered already, throws (refusing that mod).</p>
+<p class="md"><a href="/meitou-mods/api/reference/VehicleFrameworkMod/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ComponentDefinition · Meitou mods</title>
+<meta name="description" content="ComponentDefinition, a record of Vehicle Framework MP&#x27;s API. A component: a real item of the game (an ITEM record of the id `Id`, made from this definition by `VehicleComponents.AddRecords` in its mod&#x27;"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/ComponentDefinition/index.md">
+<meta property="og:title" content="ComponentDefinition"><meta property="og:description" content="ComponentDefinition, a record of Vehicle Framework MP&#x27;s API. A component: a real item of the game (an ITEM record of the id `Id`, made from this definition by `VehicleComponents.AddRecords` in its mod&#x27;"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="componentdefinition">ComponentDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A component: a real item of the game (an ITEM record of the id <code>Id</code>, made from this definition by <a href="/meitou-mods/api/reference/VehicleComponents/"><code>VehicleComponents.AddRecords</code></a> in its mod's data phase) that is installed into a vehicle's <a href="/meitou-mods/api/reference/SlotDefinition/"><code>SlotDefinition</code></a> of its <code>Kind</code> and footprint: an engine, a set of tyres, a body for a bay. It fits every vehicle that has such a slot. What it does to the vehicle is data where that is common (its weight is added to the mass, an engine's <code>Watts</code> to the power, its seats after the vehicle's own) and <code>Apply</code> where it is not; what only one chassis knows of it (which wheel meshes these tyres give it) is its slot's (<a href="/meitou-mods/api/reference/SlotDefinition/"><code>SlotDefinition.Fit</code></a>).</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">ComponentDefinition</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">Id</span><span class="p">)</span>
+</code></pre>
+<ul>
+<li><code>Id</code>: The item record's string id, with the mod's own prefix: the component is known by it everywhere (a save, a slot's contents).</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<h3 id="id">Id</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">Id</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The item record's string id, with the mod's own prefix: the component is known by it everywhere (a save, a slot's contents).</p>
+<h3 id="name">Name</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The item's name (English, translated through <code>Translate</code>), and its description.</p>
+<h3 id="description">Description</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">Description</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="kind">Kind</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What it is: a word of the mod's (<code>engine</code>, <code>tyres</code>). A slot takes the components of its own kind.</p>
+<h3 id="width">Width</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its footprint in inventory cells, which is also the size of the slot it fits (exactly).</p>
+<h3 id="height">Height</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="weight">Weight</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Weight</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its weight in kilograms: the item's, and what it adds to the vehicle's mass while it is installed.</p>
+<h3 id="value">Value</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Value</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The item's value (the game's money).</p>
+<h3 id="mesh">Mesh</h3>
+<pre><code class="language-csharp"><span class="kt">string?</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its own mesh: the item's on the ground and in its icon, what a blast throws, and what is drawn at its slot's mount (its origin there) unless <code>Parts</code> or the slot say otherwise. Null: nothing shows.</p>
+<h3 id="parts">Parts</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">VehiclePart</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">Parts</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What is drawn on the vehicle in place of <code>Mesh</code> (null: that mesh at the mount), in the mount's space.</p>
+<h3 id="icon">Icon</h3>
+<pre><code class="language-csharp"><span class="n">ComponentIcon</span><span class="o">?</span><span class="w"> </span><span class="n">Icon</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How the icon's camera looks at the mesh when the game draws the icon (null: <a href="/meitou-mods/api/reference/ComponentIcon/"><code>ComponentIcon</code></a>'s defaults, the mesh's origin in the middle of the picture). A component whose mod ships a picture of it (<a href="/meitou-mods/api/reference/VehicleComponents/"><code>VehicleComponents.AddRecords</code></a>) shows that instead.</p>
+<h3 id="pickercategory">PickerCategory</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">PickerCategory</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Where the debug menu's item picker lists the item: a category and a sub-category of the mod's own naming, shown as given (the mod translates them; no category: where the game puts such an item), handed to the game by <a href="/meitou-mods/api/reference/VehicleComponents/"><code>VehicleComponents.AddPickerCategories</code></a>.</p>
+<h3 id="pickersubcategory">PickerSubCategory</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">PickerSubCategory</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="watts">Watts</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Watts</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>An engine's power at the wheels, in watts (0: no engine). The engines of a vehicle add up.</p>
+<h3 id="sound">Sound</h3>
+<pre><code class="language-csharp"><span class="n">EngineSoundDefinition</span><span class="o">?</span><span class="w"> </span><span class="n">Sound</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How the vehicle's engine sounds with it (null: as the vehicle's own). Of several components with a sound, the one with the most <code>Watts</code> is heard (the first of equals).</p>
+<h3 id="gearing">Gearing</h3>
+<pre><code class="language-csharp"><span class="n">Gearing</span><span class="o">?</span><span class="w"> </span><span class="n">Gearing</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The gearing it gives a ground vehicle (a gearbox's; null: none). Of several, the last slot's.</p>
+<h3 id="generates">Generates</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Generates</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The most electricity an engine's generator makes (<a href="/meitou-mods/api/reference/VehiclePower/"><code>VehiclePower.Generates</code></a>; 0: none). The engines of a vehicle add up.</p>
+<h3 id="fuel">Fuel</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Fuel</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The litres of regular fuel it holds (a tank's; 0: none): added to the vehicle's <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.FuelCapacity</code></a>. The fuel lies in its item, as a kit's charges (<code>FuelTanks</code>): a tank keeps it out of the vehicle and in another one.</p>
+<h3 id="fuelcargo">FuelCargo</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">FuelCargo</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The litres of fuel it carries as cargo (a transport tank's; 0: none; not with <code>Fuel</code>): added to the vehicle's <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.FuelCargoCapacity</code></a>, which its engine never burns. Kept in its item as <code>Fuel</code> is.</p>
+<h3 id="fuelshared">FuelShared</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">FuelShared</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether any number of workers may pour into and take from the fuel it adds (its <code>Fuel</code> or its <code>FuelCargo</code>) at once, and each twice as fast, else one at a time: makes that pool of the vehicle shared (<a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.FuelShared</code></a>, <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.FuelCargoShared</code></a>).</p>
+<h3 id="fuelused">FuelUsed</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">FuelUsed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The switches its tank starts with where it is installed (<a href="/meitou-mods/api/reference/FuelTap/"><code>FuelTap</code></a>, <code>Taps</code>; the player switches them): whether the engine burns its fuel (on by default; a regular tank's only, off makes it a store that workers move fuel out of), whether workers may take its fuel for other tanks (off by default; on for a tank meant to be drawn from, such as a transport tank), and whether they refuel it (on by default). Only for a tank.</p>
+<h3 id="fuelgives">FuelGives</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">FuelGives</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="fueltakes">FuelTakes</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">FuelTakes</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="burn">Burn</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Burn</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The litres of fuel an engine burns an hour at its full rated power (0: it needs none): added to the vehicle's <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Burn</code></a>, in its hours. An engine's upgrades change it through its <code>Tune</code>.</p>
+<h3 id="weapon">Weapon</h3>
+<pre><code class="language-csharp"><span class="n">WeaponDefinition</span><span class="o">?</span><span class="w"> </span><span class="n">Weapon</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The weapon it is (null: none): installed in a slot a station's place names (<a href="/meitou-mods/api/reference/WeaponPlace/"><code>WeaponPlace.Slot</code></a>), it stands there.</p>
+<h3 id="weapons">Weapons</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">WeaponStationDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Weapons</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The weapon stations it adds, in the mount's space: a mount for a weapon and who works it (one of its own <code>Seats</code>, or the driver), an arm that carries weapons.</p>
+<h3 id="ammostore">AmmoStore</h3>
+<pre><code class="language-csharp"><span class="n">AmmoStoreDefinition</span><span class="o">?</span><span class="w"> </span><span class="n">AmmoStore</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The room for ammunition it adds to the vehicle's ammo store (<a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.AmmoGrid</code></a>). Null: <a href="/meitou-mods/api/reference/AmmoStoreDefinition/"><code>AmmoStoreDefinition.Default</code></a> when it has <code>Weapons</code>, none without; given to one without stations, it is a rack for ammunition.</p>
+<h3 id="ammoroom">AmmoRoom</h3>
+<pre><code class="language-csharp"><span class="n">AmmoStoreDefinition</span><span class="o">?</span><span class="w"> </span><span class="n">AmmoRoom</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The room it adds to the ammo store as installed (<code>AmmoStore</code> with its default; null: none).</p>
+<h3 id="armour">Armour</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Armour</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether it is armour: a vehicle with it installed is <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Armoured</code></a>. What it adds to the health is its <code>Apply</code>'s.</p>
+<h3 id="seats">Seats</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">SeatDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Seats</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The seats it adds after the vehicle's own, in the mount's space; none is a driver's.</p>
+<h3 id="inventory">Inventory</h3>
+<pre><code class="language-csharp"><span class="n">InventoryDefinition</span><span class="o">?</span><span class="w"> </span><span class="n">Inventory</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The inventory it gives the vehicle instead of the vehicle's own (null: the vehicle's); of several, the first slot's.</p>
+<h3 id="apply">Apply</h3>
+<pre><code class="language-csharp"><span class="n">Func</span><span class="o">&lt;</span><span class="n">VehicleDefinition</span><span class="p">,</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">Apply</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What else it changes of any vehicle it is installed in (null: nothing): given the definition with every component's data applied, the slots in their order. It keeps the medium and the seats' count. The top speed is set last (<a href="/meitou-mods/api/reference/TopSpeeds/"><code>TopSpeeds</code></a>): where it is worked out of the power, a component changes it through what it is worked out of (the mass, the power, the <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Resistance</code></a>, a hull's drag).</p>
+<h3 id="damageditem">DamagedItem</h3>
+<pre><code class="language-csharp"><span class="kt">string?</span><span class="w"> </span><span class="n">DamagedItem</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The ITEM record of the mod's own that the part is in a wreck (null: it is gone with the wreck and can't be taken out): a record of its own, of this component's footprint or smaller, which is no component, so no slot takes it. A vehicle's destruction puts one such item in this one's place in the slot (<code>Wreck</code>); the wreck stays fitted as it was.</p>
+<h3 id="strippedlast">StrippedLast</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">StrippedLast</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether it is too rare to go early: <a href="/meitou-mods/api/reference/VehicleSystem/"><code>VehicleSystem.Strip</code></a> takes it after every other part.</p>
+<h3 id="slots">Slots</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">SlotDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Slots</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its own slots (none: it takes nothing): what is fitted to it (an engine's upgrades). Installed in a vehicle's slot, each is a slot of the vehicle too (<a href="/meitou-mods/api/reference/SlotDefinition/"><code>SlotDefinition.Fitted</code></a>), shown beside its own and kept in the vehicle's components inventory; what lies there goes out beside the vehicle when this component is taken out, and stays when another that takes it replaces this one. Such a slot is never required and has no stock component; what is fitted there has no slots of its own. A fitting gives the vehicle only what <code>Tune</code> makes of this component with it and its own <code>Apply</code> (after this one's).</p>
+<h3 id="tune">Tune</h3>
+<pre><code class="language-csharp"><span class="n">Func</span><span class="o">&lt;</span><span class="n">ComponentDefinition</span><span class="p">,</span><span class="w"> </span><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">ComponentDefinition</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">Tune</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What its fittings make of it (null: their weights are added to its own): given itself and the components in its <code>Slots</code>, in their order, the component as the vehicle has it (its weight, power, sound).</p>
+<h3 id="refuses">Refuses</h3>
+<pre><code class="language-csharp"><span class="n">Func</span><span class="o">&lt;</span><span class="n">ComponentDefinition</span><span class="p">,</span><span class="w"> </span><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">ComponentDefinition</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="kt">string?</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">Refuses</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The mod's rule for its <code>Slots</code> on top of each slot's own (null: none): why it does not take the first component beside the others fitted to it (English, translated through <code>Translate</code>), or null when it does. Only one of a kind, for one.</p>
+<h3 id="details">Details</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">ComponentDetail</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Details</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What the item's tooltip tells of it beyond what the framework knows (its power, seats, turrets and storage are shown anyway): rows of a label (English, translated through <code>Translate</code>) and a value shown as given (&quot;+20%&quot;, &quot;4.2 m&quot;).</p>
+<h3 id="translate">Translate</h3>
+<pre><code class="language-csharp"><span class="n">Func</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">Translate</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The mod's translations of its texts (null: shown as written), as <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Translate</code></a>.</p>
+<h2 id="fields">Fields</h2>
+<h3 id="maxwidth">MaxWidth</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">MaxWidth</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span>
+</code></pre>
+<p>The largest footprint (cells): the game's biggest backpack.</p>
+<h3 id="maxheight">MaxHeight</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">MaxHeight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span>
+</code></pre>
+<p>The largest footprint (cells): the game's biggest backpack.</p>
+<h2 id="methods">Methods</h2>
+<h3 id="text">Text</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="nf">Text</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">english</span><span class="p">)</span>
+</code></pre>
+<p><code>english</code> in the player's language (<code>Translate</code>), else as written.</p>
+<h3 id="problem">Problem</h3>
+<pre><code class="language-csharp"><span class="kt">string?</span><span class="w"> </span><span class="n">Problem</span><span class="p">()</span>
+</code></pre>
+<p>What is wrong with it, or null.</p>
+<p class="md"><a href="/meitou-mods/api/reference/ComponentDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

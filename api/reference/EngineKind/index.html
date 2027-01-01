@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EngineKind · Meitou mods</title>
+<meta name="description" content="EngineKind, a enum of Vehicle Framework MP&#x27;s API. The engines the framework&#x27;s synthesizer can sound like (`EngineSoundDefinition.Kind`)."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/EngineKind/index.md">
+<meta property="og:title" content="EngineKind"><meta property="og:description" content="EngineKind, a enum of Vehicle Framework MP&#x27;s API. The engines the framework&#x27;s synthesizer can sound like (`EngineSoundDefinition.Kind`)."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="enginekind">EngineKind</h1>
+<p>Enum in <code>VehicleFramework.Vehicles</code></p>
+<p>The engines the framework's synthesizer can sound like (<a href="/meitou-mods/api/reference/EngineSoundDefinition/"><code>EngineSoundDefinition.Kind</code></a>).</p>
+<h2 id="values">Values</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Inline4 = 0</code></td>
+<td>A rough four-stroke inline-four (the framework's first and default sound).</td>
+</tr>
+<tr>
+<td><code>Inline6 = 1</code></td>
+<td>A smooth four-stroke inline-six.</td>
+</tr>
+<tr>
+<td><code>V6 = 2</code></td>
+<td>An odd-firing V6 with an exhaust a bank.</td>
+</tr>
+<tr>
+<td><code>V8 = 3</code></td>
+<td>A cross-plane V8, burbling through an exhaust a bank.</td>
+</tr>
+<tr>
+<td><code>V10 = 4</code></td>
+<td>A high-revving V10.</td>
+</tr>
+<tr>
+<td><code>V12 = 5</code></td>
+<td>A smooth, high-revving V12.</td>
+</tr>
+<tr>
+<td><code>TwoStrokeTwin = 6</code></td>
+<td>A two-stroke twin, a buggy's or a moped's: ringing, and stuttering off the throttle.</td>
+</tr>
+<tr>
+<td><code>Diesel = 7</code></td>
+<td>A big slow diesel, a bulldozer's or a ship's: knocking, slow to rev.</td>
+</tr>
+<tr>
+<td><code>Single = 8</code></td>
+<td>A four-stroke single, a small bike's or a pump's: one firing in two turns, a thump with gaps (untuned).</td>
+</tr>
+<tr>
+<td><code>ParallelTwin = 9</code></td>
+<td>A four-stroke parallel twin with a 360-degree crank: two even firings, a steady beat (untuned).</td>
+</tr>
+<tr>
+<td><code>VTwin = 10</code></td>
+<td>A 45-degree V-twin: two firings close together, then a long gap, the uneven beat of a cruiser (untuned).</td>
+</tr>
+<tr>
+<td><code>Inline3 = 11</code></td>
+<td>A four-stroke inline-three: three even firings, a light thrum (untuned).</td>
+</tr>
+<tr>
+<td><code>Flat4 = 12</code></td>
+<td>A flat-four, a boxer: even firings, two on each side in turn, burbling through uneven pipes (untuned).</td>
+</tr>
+<tr>
+<td><code>DieselV6 = 13</code></td>
+<td>A truck's or a tank's V6 diesel: the V6's uneven beat with a diesel's knock, low-revving and slow to rev. As the V diesels after it, made for about 600 to 2800 rpm (untuned).</td>
+</tr>
+<tr>
+<td><code>DieselV8 = 14</code></td>
+<td>A V8 diesel: the cross-plane burble, knocking and heavy.</td>
+</tr>
+<tr>
+<td><code>DieselV10 = 15</code></td>
+<td>A 90-degree V10 diesel: odd-firing, a lumpy heavy drone.</td>
+</tr>
+<tr>
+<td><code>DieselV12 = 16</code></td>
+<td>A V12 diesel, a tank's: even and deep, the knock running together into a growl.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="md"><a href="/meitou-mods/api/reference/EngineKind/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

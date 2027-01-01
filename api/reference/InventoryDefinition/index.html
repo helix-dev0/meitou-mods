@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>InventoryDefinition · Meitou mods</title>
+<meta name="description" content="InventoryDefinition, a record of Vehicle Framework MP&#x27;s API. A vehicle&#x27;s own item storage: a grid of `Width` by `Height` cells, or `Count` such grids, each opened on its own; without `Stacks` every ite"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/InventoryDefinition/index.md">
+<meta property="og:title" content="InventoryDefinition"><meta property="og:description" content="InventoryDefinition, a record of Vehicle Framework MP&#x27;s API. A vehicle&#x27;s own item storage: a grid of `Width` by `Height` cells, or `Count` such grids, each opened on its own; without `Stacks` every ite"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="inventorydefinition">InventoryDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A vehicle's own item storage: a grid of <code>Width</code> by <code>Height</code> cells, or <code>Count</code> such grids, each opened on its own; without <code>Stacks</code> every item takes a cell of its own.</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">InventoryDefinition</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">Width</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Height</span><span class="p">)</span>
+</code></pre>
+<ul>
+<li><code>Width</code>: The grid's width (cells).</li>
+<li><code>Height</code>: The grid's height (cells).</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<h3 id="width">Width</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The grid's width (cells).</p>
+<h3 id="height">Height</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The grid's height (cells).</p>
+<h3 id="stacks">Stacks</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Stacks</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether items stack in it as in a storage box (false: one item a cell).</p>
+<h3 id="count">Count</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Count</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How many separate grids of <code>Width</code> by <code>Height</code> it has (1 to <code>MostGrids</code>): a big storage split into grids that each fit on a screen. Each is its own container (<a href="/meitou-mods/api/reference/VehicleInventories/"><code>VehicleInventories.Key</code></a>).</p>
+<h3 id="only">Only</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">Only</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The only items it takes, by record id (null or empty: any item): a tank of fuel cans, a rack for one kind of goods. The framework puts nothing else into it (a refit, a save loaded), and anything else the player drags in is put out beside the vehicle at once (<code>Sync</code>): the engine asks a mod nothing about its container's main grid, so the drop can't be refused.</p>
+<h3 id="stackmult">StackMult</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">StackMult</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How much more a cell holds (1 or more): an item's own stack times it where <code>Stacks</code>, else exactly this many of any item (rounded down). The engine's storage bonus (<code>StackBonusMult</code>).</p>
+<h2 id="fields">Fields</h2>
+<h3 id="mostgrids">MostGrids</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">MostGrids</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span>
+</code></pre>
+<p>The most grids one storage has.</p>
+<h2 id="methods">Methods</h2>
+<h3 id="takes">Takes</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">Takes</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="k">record</span><span class="p">)</span>
+</code></pre>
+<p>Whether it takes <code>record</code>'s items (<code>Only</code>).</p>
+<p class="md"><a href="/meitou-mods/api/reference/InventoryDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BalanceDefinition · Meitou mods</title>
+<meta name="description" content="BalanceDefinition, a record of Vehicle Framework MP&#x27;s API. A ground vehicle on wheels in one line (a motorcycle, a bicycle), which nothing but its rider keeps upright: the rider leans it into its tur"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/BalanceDefinition/index.md">
+<meta property="og:title" content="BalanceDefinition"><meta property="og:description" content="BalanceDefinition, a record of Vehicle Framework MP&#x27;s API. A ground vehicle on wheels in one line (a motorcycle, a bicycle), which nothing but its rider keeps upright: the rider leans it into its tur"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="balancedefinition">BalanceDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A ground vehicle on wheels in one line (a motorcycle, a bicycle), which nothing but its rider keeps upright: the rider leans it into its turns and brings it back from what pushes it over, as far as <code>Hold</code> goes; past that it tips, and past <code>FallTilt</code> it is down: its riders are thrown and it lies on its side until somebody takes a seat, which stands it up again. Left standing by a rider who got out, it stays upright (its stand). It is meant to fall more than a car does, that is its price (decided by the user), but nine in ten should drive 10 km of rough ground.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="maxlean">MaxLean</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">MaxLean</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The furthest its rider leans it into a turn (radians from upright; the steering turns no further at speed than this lean holds).</p>
+<h3 id="hold">Hold</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Hold</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far off its balance its rider still brings it back (radians): the rider's push is what holds its weight leaning that far.</p>
+<h3 id="feetspeed">FeetSpeed</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">FeetSpeed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The speed under which its rider's feet help hold it (units per second), and how many times the hold they make it standing (evenly less up to that speed): at a crawl it is not tipped by what tips it at speed, where only its steering saves it.</p>
+<h3 id="feethold">FeetHold</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">FeetHold</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="falltilt">FallTilt</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">FallTilt</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The tilt past which it is down (radians off upright, 65 degrees; decided by the user: a rider holds on tight). At 50 its rider was thrown from leans it comes back from, and the body, not on its side yet, rocked back upright without them.</p>
+<h3 id="frequency">Frequency</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Frequency</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How quickly its rider leans it (Hz): the lean follows the one wanted at this many turns of what it lacks a second.</p>
+<h3 id="safespeed">SafeSpeed</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">SafeSpeed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The speeds (units per second) under which a fall does not hurt its riders, and at which it does the crashes' full blunt damage (<a href="/meitou-mods/api/reference/CrashDefinition/"><code>CrashDefinition.RiderBlunt</code></a>; more past it).</p>
+<h3 id="hurtspeed">HurtSpeed</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">HurtSpeed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p class="md"><a href="/meitou-mods/api/reference/BalanceDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

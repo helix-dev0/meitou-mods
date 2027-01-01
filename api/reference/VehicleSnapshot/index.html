@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VehicleSnapshot · Meitou mods</title>
+<meta name="description" content="VehicleSnapshot, a record of Vehicle Framework MP&#x27;s API. A vehicle as a tick publishes it: its definition, where its origin is and how it is turned, its wheels in the definition&#x27;s order and who sit"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/VehicleSnapshot/index.md">
+<meta property="og:title" content="VehicleSnapshot"><meta property="og:description" content="VehicleSnapshot, a record of Vehicle Framework MP&#x27;s API. A vehicle as a tick publishes it: its definition, where its origin is and how it is turned, its wheels in the definition&#x27;s order and who sit"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="vehiclesnapshot">VehicleSnapshot</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A vehicle as a tick publishes it: its definition, where its origin is and how it is turned, its wheels in the definition's order and who sits in each seat (none for a free seat).</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">VehicleSnapshot</span><span class="p">(</span><span class="n">VehicleId</span><span class="w"> </span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="n">Definition</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">Position</span><span class="p">,</span><span class="w"> </span><span class="n">Quaternion</span><span class="w"> </span><span class="n">Rotation</span><span class="p">,</span><span class="w"> </span><span class="n">WheelView</span><span class="p">[]</span><span class="w"> </span><span class="n">Wheels</span><span class="p">,</span><span class="w"> </span><span class="n">CharacterId</span><span class="p">[]</span><span class="w"> </span><span class="n">Riders</span><span class="p">)</span>
+</code></pre>
+<h2 id="properties">Properties</h2>
+<h3 id="id">Id</h3>
+<pre><code class="language-csharp"><span class="n">VehicleId</span><span class="w"> </span><span class="n">Id</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="definition">Definition</h3>
+<pre><code class="language-csharp"><span class="n">VehicleDefinition</span><span class="w"> </span><span class="n">Definition</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="position">Position</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">Position</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="rotation">Rotation</h3>
+<pre><code class="language-csharp"><span class="n">Quaternion</span><span class="w"> </span><span class="n">Rotation</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="wheels">Wheels</h3>
+<pre><code class="language-csharp"><span class="n">WheelView</span><span class="p">[]</span><span class="w"> </span><span class="n">Wheels</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="riders">Riders</h3>
+<pre><code class="language-csharp"><span class="n">CharacterId</span><span class="p">[]</span><span class="w"> </span><span class="n">Riders</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="legs">Legs</h3>
+<pre><code class="language-csharp"><span class="n">LegView</span><span class="p">[]</span><span class="w"> </span><span class="n">Legs</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>A walker's legs, in the definition's order (none for any other).</p>
+<h3 id="owner">Owner</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Owner</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The faction that uses it, by its index now: its thief's while it is stolen, else its owner's; -1: nobody's.</p>
+<h3 id="titleowner">TitleOwner</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">TitleOwner</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>On a server the faction that owns it, stolen or not; -1: nobody.</p>
+<h3 id="theft">Theft</h3>
+<pre><code class="language-csharp"><span class="n">VehicleTheft</span><span class="w"> </span><span class="n">Theft</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>On a server what another faction can do with it, as of the last second.</p>
+<h3 id="passive">Passive</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="p">[]</span><span class="w"> </span><span class="n">Passive</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The seats whose rider does nothing from them (an animal, one who is down), by seat; empty: none.</p>
+<h3 id="speed">Speed</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Speed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The speed along its length (units per second, negative backwards).</p>
+<h3 id="goal">Goal</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="o">?</span><span class="w"> </span><span class="n">Goal</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Where its driver takes it (null: nowhere).</p>
+<h3 id="pathleft">PathLeft</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">PathLeft</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The points of its path still ahead (0 while it is asked for or without a goal).</p>
+<h3 id="column">Column</h3>
+<pre><code class="language-csharp"><span class="kt">string?</span><span class="w"> </span><span class="n">Column</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its part in a convoy on its way (the dev console's list): <code>lead</code>, <code>trail</code>, <code>rejoin</code>, <code>parted</code>; null in none.</p>
+<h3 id="speedcap">SpeedCap</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">SpeedCap</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The cap on its driver's speed (units per second; the dev console's list).</p>
+<h3 id="speedlimit">SpeedLimit</h3>
+<pre><code class="language-csharp"><span class="n">SpeedLimit</span><span class="w"> </span><span class="n">SpeedLimit</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The player's settings of it (<a href="/meitou-mods/api/reference/SetSpeedLimit/"><code>SetSpeedLimit</code></a>, <a href="/meitou-mods/api/reference/SetCombatStance/"><code>SetCombatStance</code></a>; an air vehicle's height is its flight's, <a href="/meitou-mods/api/reference/FlightView/"><code>FlightView.CruiseHeight</code></a>).</p>
+<h3 id="combatstance">CombatStance</h3>
+<pre><code class="language-csharp"><span class="n">CombatStance</span><span class="w"> </span><span class="n">CombatStance</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="ordered">Ordered</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Ordered</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether a move order of the player's is under way: being planned, waiting for its turn, on any of its stages, or a mod has it (<code>Claimed</code>): what <a href="/meitou-mods/api/reference/StopVehicle/"><code>StopVehicle</code></a> ends. Not under direct control, nor while the combat AI drives.</p>
+<h3 id="claimed">Claimed</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Claimed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether a mod has it (<a href="/meitou-mods/api/reference/VehicleClaim/"><code>VehicleClaim</code></a>).</p>
+<h3 id="steered">Steered</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Steered</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether the player has it under direct control: a held button's orders, or a flight steered (<a href="/meitou-mods/api/reference/FlightSteerOrder/"><code>FlightSteerOrder</code></a>).</p>
+<h3 id="course">Course</h3>
+<pre><code class="language-csharp"><span class="n">SteeredCourse</span><span class="o">?</span><span class="w"> </span><span class="n">Course</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its course under direct control by a held button; null: none, or it stops, the point being at its body, or it follows another that is steered.</p>
+<h3 id="watts">Watts</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Watts</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The drive's power now, in watts (an engine's; a manual one's the work of who drives, pushes and pulls it, 0 with nobody).</p>
+<h3 id="farahead">FarAhead</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">Vector3</span><span class="o">&gt;</span><span class="w"> </span><span class="n">FarAhead</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its planned path still to go (the dev console's far view).</p>
+<h3 id="pathahead">PathAhead</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">Vector3</span><span class="o">&gt;</span><span class="w"> </span><span class="n">PathAhead</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The points of its path still ahead (the dev console's ground view), and whether that path is an earlier order's, driven on while the way to <code>Goal</code> is searched.</p>
+<h3 id="pathstale">PathStale</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">PathStale</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="routeahead">RouteAhead</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">Vector3</span><span class="o">&gt;</span><span class="w"> </span><span class="n">RouteAhead</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What is left of its column's route when it sails in a column of hulls, or the way planned from the end of its way out of a cluster while it is on that (the world map's line: its path is only the piece it steers by); empty otherwise.</p>
+<h3 id="held">Held</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Held</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether its body is held still: parked, its driver asleep, or its ground not there yet.</p>
+<h3 id="ramplowered">RampLowered</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">RampLowered</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far its first ramp is lowered (0 raised, 1 lowered).</p>
+<h3 id="rampdown">RampDown</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">RampDown</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether its first ramp is going down or down.</p>
+<h3 id="rampfit">RampFit</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">RampFit</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its first ramp's fit to the ground: a plate that only tilts, how many times its definition's length it is when lowered; a sliding one, its lowered angle (radians).</p>
+<h3 id="ramps">Ramps</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">RampView</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Ramps</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Each of its ramps, in the order of its definition's <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Ramps</code></a>.</p>
+<h3 id="anchors">Anchors</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">AnchorView</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Anchors</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>A hull's anchors, in the order of its <a href="/meitou-mods/api/reference/AnchorGear/"><code>AnchorGear.Places</code></a> (none without <a href="/meitou-mods/api/reference/WaterHull/"><code>WaterHull.Anchors</code></a>), and whether it lies at anchor (every one down: it may lower a ramp, <code>VehicleAnchors</code>).</p>
+<h3 id="anchored">Anchored</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Anchored</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="anchorrefusal">AnchorRefusal</h3>
+<pre><code class="language-csharp"><span class="kt">string?</span><span class="w"> </span><span class="n">AnchorRefusal</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Why the next anchor order (<code>Weighs</code>) would be refused now (<code>NextRefusal</code>), and why its ramps can't be lowered now (<code>LowerRefusal</code>, only while one is up); null: they would not be.</p>
+<h3 id="ramprefusal">RampRefusal</h3>
+<pre><code class="language-csharp"><span class="kt">string?</span><span class="w"> </span><span class="n">RampRefusal</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="deckopen">DeckOpen</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">DeckOpen</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether its deck is open: any of its ramps is fully down and staying down.</p>
+<h3 id="slots">Slots</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">SlotView</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Slots</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its slots in the definition's order, each with what is installed in it: what a window of slots shows (each slot's kind, size and places on <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Picture</code></a> are the slot's own).</p>
+<h3 id="gone">Gone</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Gone</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>A wreck's slots that nothing is left in: its definition stays as it was destroyed, and these had their parts taken out.</p>
+<h3 id="partsleft">PartsLeft</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">PartsLeft</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether a wreck still has a part that comes out of it (<a href="/meitou-mods/api/reference/ComponentDefinition/"><code>ComponentDefinition.DamagedItem</code></a>).</p>
+<h3 id="salvageable">Salvageable</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Salvageable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether there is anything to do with a wreck: a part to take out, or the wreck itself to pick up (<a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.WreckItem</code></a>).</p>
+<h3 id="operable">Operable</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Operable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether it works (<a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Operable</code></a>), and the required slots that are empty.</p>
+<h3 id="missing">Missing</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">SlotDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Missing</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="componentskey">ComponentsKey</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">ComponentsKey</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The container key of its components inventory (<a href="/meitou-mods/api/reference/VehicleComponents/"><code>VehicleComponents.Key</code></a>): its sections are the slots, by id.</p>
+<h3 id="lightsoff">LightsOff</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">LightsOff</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its lights are switched off (false: on auto).</p>
+<h3 id="lightslit">LightsLit</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">LightsLit</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its lights may shine: it has some, they are on auto, its driver sits in it and it is not broken (the night is the renderer's rule).</p>
+<h3 id="hasdriver">HasDriver</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">HasDriver</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether somebody drives it from a seat that does (<a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Drives</code></a>: its driver's, or any of a walking team's; not one who is <code>Passive</code> there).</p>
+<h3 id="night">Night</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Night</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether it is night by the game's rule for its night lamps (the daylight factor at most <code>WorldLights.NightDaylightLimit</code>).</p>
+<h3 id="daylight">Daylight</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Daylight</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How light the sky is now: 0 by night, 1 by day, between them through the twilights (<code>VehicleSystem.SkyLight</code>).</p>
+<h3 id="lightsshine">LightsShine</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">LightsShine</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its lamps shine now: <code>LightsLit</code> at night (their glass glows).</p>
+<h3 id="crewed">Crewed</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Crewed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether anybody is aboard: in a seat or on its closed deck.</p>
+<h3 id="navigationshine">NavigationShine</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">NavigationShine</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its navigation lights shine now (<a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.NavigationLights</code></a>): at night, crewed, not a wreck.</p>
+<h3 id="aboard">Aboard</h3>
+<pre><code class="language-csharp"><span class="n">CharacterId</span><span class="p">[]</span><span class="w"> </span><span class="n">Aboard</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The characters it carries on its closed deck.</p>
+<h3 id="health">Health</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Health</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its health left, 0 to 1.</p>
+<h3 id="broken">Broken</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Broken</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether it is broken (it needs repair before it drives).</p>
+<h3 id="engineon">EngineOn</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">EngineOn</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether its engine runs or is starting, and the seconds of game time since its last start began (under <code>StartSeconds</code>: it is starting and does not drive yet).</p>
+<h3 id="engineage">EngineAge</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">EngineAge</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="deckdead">DeckDead</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">DeckDead</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The electricity asked for aboard and what its generator makes of that now (units, <code>VehicleElectrics</code>), whether its lamps ask and get none and how many of its deck's buildings do (a weapon station's: <a href="/meitou-mods/api/reference/StationView/"><code>StationView.Unpowered</code></a>).</p>
+<h3 id="electricasked">ElectricAsked</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">ElectricAsked</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="electricload">ElectricLoad</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">ElectricLoad</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="engineload">EngineLoad</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">EngineLoad</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="deckmakes">DeckMakes</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">DeckMakes</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="deckflow">DeckFlow</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">DeckFlow</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="lampsdead">LampsDead</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">LampsDead</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="stations">Stations</h3>
+<pre><code class="language-csharp"><span class="n">StationView</span><span class="p">[]</span><span class="w"> </span><span class="n">Stations</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its weapon stations now, in the order of the definition's <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Stations</code></a>.</p>
+<h3 id="stranded">Stranded</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Stranded</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether it is a hull lying on the ground, standing: its menu offers Recover.</p>
+<h3 id="seashare">SeaShare</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">SeaShare</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>A hull's share of the waves (<code>SeaShare</code>) and how much of its screw is in the water (<code>Immersion</code>: 1 in it, 0 out of it).</p>
+<h3 id="roughness">Roughness</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Roughness</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>A hull's sea roughness (<code>Roughness</code>, units) and whether it is too rough for its ramp (<code>TooRough</code>).</p>
+<h3 id="toorough">TooRough</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">TooRough</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="immersion">Immersion</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Immersion</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="destroyed">Destroyed</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Destroyed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether it is destroyed: a wreck that cannot be repaired.</p>
+<h3 id="burning">Burning</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Burning</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether its wreck burns: broken, or destroyed not long ago.</p>
+<h3 id="throttle">Throttle</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Throttle</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What its driver asks of the throttle this tick (-1 full reverse .. 1 full ahead; 0 without a driver or held); a hull's screw, its brake turning it against its way included (<code>Screw</code>).</p>
+<h3 id="brake">Brake</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Brake</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its driver's brake (0..1) this tick (diagnostics).</p>
+<h3 id="steer">Steer</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Steer</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its driver's steering (-1 left .. 1 right) this tick (diagnostics).</p>
+<h3 id="screws">Screws</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Screws</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>A hull's screws as they turn now, each a signed share of full ahead (-1 full astern .. 1), its main one first (none for any other vehicle). What their moving parts are drawn by (<a href="/meitou-mods/api/reference/PartInput/"><code>PartInput.Screw</code></a>).</p>
+<h3 id="rudder">Rudder</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Rudder</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>A hull's rudder angle now (radians, a turn about the vehicle's up: positive takes its trailing edge toward -x; 0 for any other vehicle). What its moving parts are drawn by (<a href="/meitou-mods/api/reference/PartInput/"><code>PartInput.Rudder</code></a>).</p>
+<h3 id="bowthruster">BowThruster</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">BowThruster</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>A hull's bow and stern side thrusters as they push now, each a signed share of its push at rest (-1 .. 1, positive pushing the hull toward +x, its jet leaving on the -x side; fading with the hull's way; 0 without thrusters, with its engine off, held or out of the water, and for any other vehicle). What the churn at their tunnels is drawn by.</p>
+<h3 id="sternthruster">SternThruster</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">SternThruster</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="items">Items</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Items</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How many items its inventories hold, all grids together (0 without one).</p>
+<h3 id="ammoitems">AmmoItems</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">AmmoItems</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How many items its ammo store holds and how many shots they are (0 without one; its size is its definition's <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.AmmoGrid</code></a>).</p>
+<h3 id="ammorounds">AmmoRounds</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">AmmoRounds</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="ammofill">AmmoFill</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">AmmoFill</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How full its ammo store is, 0 to 1 (<a href="/meitou-mods/api/reference/VehicleAmmo/"><code>VehicleAmmo.Fill</code></a>); null: no weapon fitted on it uses ammunition.</p>
+<h3 id="stores">Stores</h3>
+<pre><code class="language-csharp"><span class="n">StoreView</span><span class="p">[]</span><span class="w"> </span><span class="n">Stores</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its inventories, each a container of its own: its storage's grids in order, then its ammo store (none for a wreck).</p>
+<h3 id="load">Load</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Load</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What it carries on top of its definition's mass, in kilograms.</p>
+<h3 id="fuel">Fuel</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Fuel</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The litres of fuel in the tanks its engine burns (<code>Fuel</code>), what its engine burns now (litres an hour, <code>VehicleFuel</code>), whether it needs fuel and has none in them, and whether workers would refuel it now as it stands, either kind of tank (<code>Refuelable</code>: its menu offers Refuel).</p>
+<h3 id="fuelburn">FuelBurn</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">FuelBurn</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="fuelrate">FuelRate</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">FuelRate</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The figures its window shows: what its engine burns while it stands, averaged over the last seconds (litres an hour, <code>FuelRate</code>; negative: it travels or its engine is off), and the litres it burns on 100 km as it last travelled (<code>FuelPer100Km</code>; negative: not known yet).</p>
+<h3 id="fuelper100km">FuelPer100Km</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">FuelPer100Km</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="dry">Dry</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Dry</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="refuelable">Refuelable</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Refuelable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="fuelcargo">FuelCargo</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">FuelCargo</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The litres in its transport tanks (of its definition's <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.FuelCargoCapacity</code></a>), and in its regular tanks its engine does not use.</p>
+<h3 id="fuelunused">FuelUnused</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">FuelUnused</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="taps">Taps</h3>
+<pre><code class="language-csharp"><span class="n">FuelTap</span><span class="p">[]</span><span class="w"> </span><span class="n">Taps</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The switches of each of its definition's <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.FuelSlots</code></a>' tanks (<code>Taps</code>).</p>
+<h3 id="tanks">Tanks</h3>
+<pre><code class="language-csharp"><span class="n">TankView</span><span class="p">[]</span><span class="w"> </span><span class="n">Tanks</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Each of its tanks with its litres, in <code>Of</code>'s order.</p>
+<h3 id="horntick">HornTick</h3>
+<pre><code class="language-csharp"><span class="kt">long</span><span class="w"> </span><span class="n">HornTick</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The tick its driver last sounded the horn (negative: never).</p>
+<h3 id="broketick">BrokeTick</h3>
+<pre><code class="language-csharp"><span class="kt">long</span><span class="w"> </span><span class="n">BrokeTick</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The ticks it last broke and blew up at (-1: not since the load), and where it blew up: what the sounds and the blast's effects start on.</p>
+<h3 id="blasttick">BlastTick</h3>
+<pre><code class="language-csharp"><span class="kt">long</span><span class="w"> </span><span class="n">BlastTick</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="wreckedtick">WreckedTick</h3>
+<pre><code class="language-csharp"><span class="kt">long</span><span class="w"> </span><span class="n">WreckedTick</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The tick of its first blast (-1: not since the load): a big vehicle has several.</p>
+<h3 id="blastpoint">BlastPoint</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">BlastPoint</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="blastfloor">BlastFloor</h3>
+<pre><code class="language-csharp"><span class="n">BlastFloor</span><span class="o">?</span><span class="w"> </span><span class="n">BlastFloor</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The ground round its first blast (null: none since the load) and the deck buildings destroyed with it, as they stood: what the debris falls on and what flies off the deck.</p>
+<h3 id="blown">Blown</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">BlownSite</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Blown</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="flight">Flight</h3>
+<pre><code class="language-csharp"><span class="n">FlightView</span><span class="o">?</span><span class="w"> </span><span class="n">Flight</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>An air vehicle's flight (null for the others).</p>
+<h3 id="usable">Usable</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Usable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether its seats can be used: not broken and not overturned.</p>
+<h3 id="rises">Rises</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Rises</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether it is a fallen walker that could get up from how it lies: it is boarded as it lies.</p>
+<h3 id="afoot">Afoot</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Afoot</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether it is a walker that is not down: however far it leans with a hillside, it is not overturned.</p>
+<h3 id="recoverable">Recoverable</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Recoverable</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether its menu offers Recover (<a href="/meitou-mods/api/reference/VehicleSystem/"><code>VehicleSystem.Recoverable</code></a>).</p>
+<h3 id="down">Down</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Down</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether a balanced vehicle lies fallen (<a href="/meitou-mods/api/reference/BalanceDefinition/"><code>BalanceDefinition</code></a>): taking a seat stands it up.</p>
+<h2 id="methods">Methods</h2>
+<h3 id="world">World</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="nf">World</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="n">local</span><span class="p">)</span>
+</code></pre>
+<p class="md"><a href="/meitou-mods/api/reference/VehicleSnapshot/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

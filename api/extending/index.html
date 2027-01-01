@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Extending · Meitou mods</title>
+<meta name="description" content="How your own code hears about vehicles, acts on them, drives them and reads their state. To replace how a weapon behaves, see Weapons of your own; for sounds, Looks and sound."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/extending/index.md">
+<meta property="og:title" content="Extending"><meta property="og:description" content="How your own code hears about vehicles, acts on them, drives them and reads their state. To replace how a weapon behaves, see Weapons of your own; for sounds, Looks and sound."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/" aria-current=page>Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/">All types</a></div></nav><div class="text"><h1 id="extending">Extending</h1>
+<p>How your own code hears about vehicles, acts on them, drives them and reads their state. To replace how a weapon behaves, see <a href="/meitou-mods/api/own-weapons/">Weapons of your own</a>; for sounds, <a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a>.</p>
+<p>The engine splits a mod in two, and so does everything here:</p>
+<ul>
+<li><strong>The simulation</strong> runs in ticks and must give the same result everywhere: no clock, no <code>Random</code>, nothing from the screen. Event listeners are part of it.</li>
+<li><strong>The display</strong> draws frames and takes the player's input. It reads snapshots and changes the world only by commands.</li>
+</ul>
+<h2 id="events">Events</h2>
+<pre><code class="language-csharp"><span class="c1">// A rented buggy is taken back when it breaks down.</span>
+<span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">RentalOffice</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IVehicleListener</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Broke</span><span class="p">(</span><span class="n">World</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">VehicleSystem</span><span class="w"> </span><span class="n">vehicles</span><span class="p">,</span><span class="w"> </span><span class="n">VehicleId</span><span class="w"> </span><span class="n">vehicle</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">vehicles</span><span class="p">.</span><span class="n">View</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">vehicle</span><span class="p">)</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Definition</span><span class="p">.</span><span class="n">Id</span><span class="p">:</span><span class="w"> </span><span class="s">"mycars-buggy"</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="n">vehicles</span><span class="p">.</span><span class="n">Remove</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">vehicle</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Register</span><span class="p">(</span><span class="n">VehicleFrameworkMod</span><span class="w"> </span><span class="n">vehicles</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">vehicles</span><span class="p">.</span><span class="n">AddListener</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">RentalOffice</span><span class="p">());</span>
+</code></pre>
+<p><code>IVehicleListener</code> has <code>Spawned</code>, <code>Removed</code>, <code>Boarded</code>, <code>Left</code>, <code>Damaging</code>, <code>Damaged</code>, <code>Broke</code>, <code>Repaired</code>, <code>Destroyed</code> and <code>Taken</code> (on a server, a vehicle stolen or taken back); implement the ones you need. Loading a save raises none of them.</p>
+<p><code>Damaging</code> comes before the damage and may change how much of it the vehicle takes: armour, a shield, a weak spot. It tells what does it, who, and where it strikes in the vehicle's own space, if anywhere (a fire burns all of it).</p>
+<pre><code class="language-csharp"><span class="c1">// Plates on the front of the buggy stop half of what strikes there.</span>
+<span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">FrontPlates</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IVehicleListener</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Damaging</span><span class="p">(</span><span class="n">World</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">VehicleSystem</span><span class="w"> </span><span class="n">vehicles</span><span class="p">,</span><span class="w"> </span><span class="n">VehicleId</span><span class="w"> </span><span class="n">vehicle</span><span class="p">,</span><span class="w"> </span><span class="k">ref</span><span class="w"> </span><span class="n">PendingDamage</span><span class="w"> </span><span class="n">damage</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">damage</span><span class="p">.</span><span class="n">At</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Z</span><span class="p">:</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">vehicles</span><span class="p">.</span><span class="n">View</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">vehicle</span><span class="p">)</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Definition</span><span class="p">.</span><span class="n">Id</span><span class="p">:</span><span class="w"> </span><span class="s">"mycars-buggy"</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="n">damage</span><span class="p">.</span><span class="n">Amount</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<ul>
+<li>A listener that remembers something must save it and add it to the state hash: MeitouClient's <code>docs/modding.md</code> shows how for a system.</li>
+<li>A vehicle spawned or removed in a listener comes or goes right after the vehicles' step. <code>Spawn</code> returns its id at once, but its state is there only from its <code>Spawned</code> event on.</li>
+</ul>
+<h2 id="mending-a-vehicle">Mending a vehicle</h2>
+<p><code>VehicleSystem.Repair(world, id, share)</code> mends that share of a parked vehicle's health, as a repairer's work does: call it from a system of your own for a workshop that repairs what stands in it.</p>
+<h2 id="whose-a-vehicle-is-on-a-server">Whose a vehicle is on a server</h2>
+<p><code>OwnerOf</code> is the clan a vehicle belongs to and <code>HolderOf</code> the faction that holds it stolen, each -1 for none. Whoever holds it uses it as its own until the owner takes it back or, after the days the server sets, it is the thief's for good; a faction that is no player's never gets to own one. <code>VehicleDefinition.BreakInSeconds</code> is what a stranger of middling skill takes to break into a locked one (30 with an engine, none moved by hand). <code>Take</code> hands a vehicle to a faction, a player clan or any other, whether or not somebody guards it: for a mod's own thieves. <code>SetOwner</code> settles a vehicle on a clan and ends any theft. <code>Strip</code> takes one part out of a stolen vehicle for its holder, when the hours it has been held allow one, and gives you the item (null: none now). <code>MoveTo</code> puts a vehicle on the nearest free level spot round a point, facing a yaw and lying as the ground there does (as <code>Spawn</code> does too, on anything up to 30 degrees), with its owner, holder, cargo and parts as they were; it is false while anybody is aboard, it carries something or no spot is near. Call both from a system of yours, not from a listener. <code>VehicleSnapshot</code> has the clan that uses it (<code>Owner</code>), the one it belongs to (<code>TitleOwner</code>) and what another faction can do with it (<code>Theft</code>, as of the last second).</p>
+<h2 id="commands">Commands</h2>
+<p>Anything that acts on a vehicle from outside is a command, sent with <code>ModContext.Enqueue</code>:</p>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">SpawnTestDrive</span><span class="p">(</span><span class="n">ModContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">at</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">Enqueue</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">SpawnVehicle</span><span class="p">(</span><span class="s">"mycars-buggy"</span><span class="p">,</span><span class="w"> </span><span class="n">at</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Components</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="s">"engine"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars-engine-v8"</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">"tyres"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars-tyres-road"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="n">Tick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">Tick</span><span class="p">,</span>
+<span class="p">});</span>
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SpawnVehicle</code>, <code>RemoveVehicle</code></td>
+<td>Put a vehicle in the world, take one out.</td>
+</tr>
+<tr>
+<td><code>BoardOrder</code>, <code>LeaveVehicleOrder</code>, <code>SeatJobOrder</code></td>
+<td>Send characters into a vehicle, out of it, or to a seat for good.</td>
+</tr>
+<tr>
+<td><code>BoardCrewsOrder</code></td>
+<td>Send everyone who has a seat of these vehicles for good back to it.</td>
+</tr>
+<tr>
+<td><code>RepairVehicleOrder</code>, <code>RefuelVehicleOrder</code></td>
+<td>Send characters to work on it.</td>
+</tr>
+<tr>
+<td><code>PickUpVehicleOrder</code></td>
+<td>Send a character to pack it into its item (<a href="/meitou-mods/api/seats-and-cargo/#packing-into-an-item">Packing into an item</a>).</td>
+</tr>
+<tr>
+<td><code>InstallComponent</code>, <code>RemoveComponent</code>, <code>RefitVehicle</code></td>
+<td>Change its parts, one or all.</td>
+</tr>
+<tr>
+<td><code>RampOrder</code>, <code>AnchorOrder</code>, <code>VehicleLightsOrder</code></td>
+<td>Work its gear.</td>
+</tr>
+<tr>
+<td><code>SetSpeedLimit</code>, <code>SetFlightHeight</code>, <code>SetCombatStance</code>, <code>FlightModeOrder</code>, <code>SetWeaponSwitch</code>, <code>SetFuelTap</code></td>
+<td>The player's settings of a vehicle.</td>
+</tr>
+<tr>
+<td><code>DamageVehicle</code>, <code>ShoveVehicle</code>, <code>PlaceVehicle</code></td>
+<td>An explosion's damage, a blow, a teleport.</td>
+</tr>
+<tr>
+<td><code>StopVehicle</code>, <code>RecoverVehicle</code></td>
+<td>End its move order, stand it up again.</td>
+</tr>
+<tr>
+<td><code>FlightSteerOrder</code></td>
+<td>Fly an aircraft by hand: send it every frame while the player steers.</td>
+</tr>
+</tbody>
+</table></div>
+<p>All of them are in <code>VehicleCommands.cs</code>. A move order is the engine's own, given to the driver: one is planned and driven a moment later, one sent every tick for half a second is direct control for as long as it is sent, and then the vehicle stops.</p>
+<h2 id="reading-state">Reading state</h2>
+<ul>
+<li><strong>On the display side</strong> a world snapshot has <code>Vehicles</code>, a <code>VehicleSnapshot</code> each: place, speed, health, fuel, riders, slots, weapons and settings. A character's snapshot has <code>Riding</code>, the vehicle it is in.</li>
+<li><strong>In the simulation</strong> <code>world.SystemOf&lt;VehicleSystem&gt;()</code> gives the system and its <code>View(world, id)</code> the same snapshot of one vehicle, as it is now.</li>
+<li><strong>The player's pick</strong> is <code>VehicleFrameworkMod.SelectedVehicle</code>.</li>
+</ul>
+<pre><code class="language-csharp"><span class="c1">// How many characters ride in vehicles that can't go on.</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">Stranded</span><span class="p">(</span><span class="n">WorldSnapshot</span><span class="w"> </span><span class="n">snapshot</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">    </span><span class="n">snapshot</span><span class="p">.</span><span class="n">Vehicles</span><span class="p">.</span><span class="n">Where</span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">Broken</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">v</span><span class="p">.</span><span class="n">Operable</span><span class="p">).</span><span class="n">Sum</span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">v</span><span class="p">.</span><span class="n">Riders</span><span class="p">.</span><span class="n">Count</span><span class="p">(</span><span class="n">rider</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">!</span><span class="n">rider</span><span class="p">.</span><span class="n">IsNone</span><span class="p">));</span>
+</code></pre>
+<p>A vehicle's inventories are ordinary containers of the engine. Their keys are <code>VehicleInventories.Key(id)</code> for the storage, <code>VehicleAmmo.Key(id)</code> for the ammo store and <code>VehicleComponents.Key(id)</code> for the installed parts.</p>
+<h2 id="driving-a-vehicle-yourself">Driving a vehicle yourself</h2>
+<p>A mod can take the wheel: to line a vehicle up with something, run a bus line, bring a wreck home. A system of its own claims the vehicle and says where it goes; a driver has to sit in it.</p>
+<pre><code class="language-csharp"><span class="c1">// The player's order, given by a row of the vehicle's menu.</span>
+<span class="k">sealed</span><span class="w"> </span><span class="k">record</span><span class="w"> </span><span class="nf">BackToWall</span><span class="p">(</span><span class="n">VehicleId</span><span class="w"> </span><span class="n">Vehicle</span><span class="p">)</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">SimCommand</span><span class="p">;</span>
+
+<span class="c1">// Backs a vehicle up to the wall behind it.</span>
+<span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">WallParking</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ITickSystem</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Look</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">150</span><span class="p">,</span><span class="w"> </span><span class="n">Gap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="n">Speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span><span class="w">       </span><span class="c1">// units and units per second</span>
+<span class="w">    </span><span class="k">readonly</span><span class="w"> </span><span class="n">List</span><span class="o">&lt;</span><span class="n">VehicleClaim</span><span class="o">&gt;</span><span class="w"> </span><span class="n">_backing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Inputs</span><span class="p">(</span><span class="n">World</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">SimCommand</span><span class="o">&gt;</span><span class="w"> </span><span class="n">commands</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">vehicles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">world</span><span class="p">.</span><span class="n">SystemOf</span><span class="o">&lt;</span><span class="n">VehicleSystem</span><span class="o">&gt;</span><span class="p">()</span><span class="o">!</span><span class="p">;</span>
+<span class="w">        </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">order</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">commands</span><span class="p">.</span><span class="n">OfType</span><span class="o">&lt;</span><span class="n">BackToWall</span><span class="o">&gt;</span><span class="p">())</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">vehicles</span><span class="p">.</span><span class="n">Claim</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">order</span><span class="p">.</span><span class="n">Vehicle</span><span class="p">,</span><span class="w"> </span><span class="n">ordered</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">)</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="n">claim</span><span class="p">)</span><span class="w"> </span><span class="n">_backing</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="n">claim</span><span class="p">);</span>
+<span class="w">        </span><span class="n">_backing</span><span class="p">.</span><span class="n">RemoveAll</span><span class="p">(</span><span class="n">claim</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="o">!</span><span class="n">Back</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">vehicles</span><span class="p">,</span><span class="w"> </span><span class="n">claim</span><span class="p">));</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// One tick of it: false once it is over.</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Back</span><span class="p">(</span><span class="n">World</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">VehicleSystem</span><span class="w"> </span><span class="n">vehicles</span><span class="p">,</span><span class="w"> </span><span class="n">VehicleClaim</span><span class="w"> </span><span class="n">claim</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">claim</span><span class="p">.</span><span class="n">Ended</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">ClaimEnd</span><span class="p">.</span><span class="n">None</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">vehicles</span><span class="p">.</span><span class="n">View</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">claim</span><span class="p">.</span><span class="n">Vehicle</span><span class="p">)</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="n">vehicle</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">back</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vector3</span><span class="p">.</span><span class="n">Transform</span><span class="p">(</span><span class="o">-</span><span class="n">Vector3</span><span class="p">.</span><span class="n">UnitZ</span><span class="p">,</span><span class="w"> </span><span class="n">vehicle</span><span class="p">.</span><span class="n">Rotation</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">tail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">vehicle</span><span class="p">.</span><span class="n">Position</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">back</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">vehicle</span><span class="p">.</span><span class="n">Definition</span><span class="p">.</span><span class="n">Size</span><span class="p">.</span><span class="n">Z</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">vehicles</span><span class="p">.</span><span class="n">SceneReady</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">tail</span><span class="p">,</span><span class="w"> </span><span class="n">Look</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">claim</span><span class="p">.</span><span class="n">Stop</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">vehicles</span><span class="p">.</span><span class="n">Raycast</span><span class="p">(</span><span class="n">tail</span><span class="p">,</span><span class="w"> </span><span class="n">back</span><span class="p">,</span><span class="w"> </span><span class="n">Look</span><span class="p">,</span><span class="w"> </span><span class="n">except</span><span class="p">:</span><span class="w"> </span><span class="n">vehicle</span><span class="p">.</span><span class="n">Id</span><span class="p">)</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Building</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">,</span><span class="w"> </span><span class="n">Distance</span><span class="p">:</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">Gap</span><span class="w"> </span><span class="p">})</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">claim</span><span class="p">.</span><span class="n">Steer</span><span class="p">(</span><span class="n">tail</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">back</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Look</span><span class="p">,</span><span class="w"> </span><span class="n">Speed</span><span class="p">,</span><span class="w"> </span><span class="n">reverse</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">);</span>
+
+<span class="w">        </span><span class="n">claim</span><span class="p">.</span><span class="n">Release</span><span class="p">();</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">WallParkingRow</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IUiExtension</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Id</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">"wall-parking"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Register</span><span class="p">(</span><span class="n">UiRegistration</span><span class="w"> </span><span class="n">registration</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">registration</span><span class="p">.</span><span class="n">AddMenuVerbs</span><span class="p">(</span><span class="n">menu</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">VehicleFrameworkMod</span><span class="p">.</span><span class="n">MenuVehicle</span><span class="p">(</span><span class="n">menu</span><span class="p">.</span><span class="n">Target</span><span class="p">)</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="n">vehicle</span>
+<span class="w">        </span><span class="o">?</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">UiMenuVerb</span><span class="p">(</span><span class="s">"Back up to the wall"</span><span class="p">,</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">menu</span><span class="p">.</span><span class="n">Enqueue</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">BackToWall</span><span class="p">(</span><span class="n">vehicle</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Tick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">menu</span><span class="p">.</span><span class="n">Tick</span><span class="w"> </span><span class="p">}))]</span>
+<span class="w">        </span><span class="p">:</span><span class="w"> </span><span class="p">[]);</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">AddWallParking</span><span class="p">(</span><span class="n">ModContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">context</span><span class="p">.</span><span class="n">AddSystem</span><span class="p">(</span><span class="s">"wall-parking"</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WallParking</span><span class="p">(),</span><span class="w"> </span><span class="n">SystemAnchor</span><span class="p">.</span><span class="n">End</span><span class="p">);</span>
+<span class="w">    </span><span class="n">context</span><span class="p">.</span><span class="n">AddUi</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">WallParkingRow</span><span class="p">());</span>
+<span class="p">}</span>
+</code></pre>
+<p>Systems, commands and menu rows are the engine's: its <code>docs/modding.md</code> describes them. What the framework adds is the claim:</p>
+<ul>
+<li><strong>The player comes first</strong>, then a mod, then the combat AI. Any order of the player's ends the claim; every call returns whether you still have the vehicle, and <code>Ended</code> says why not.</li>
+<li><strong><code>ordered: true</code> is only for what the player told your mod to do.</strong> Without it <code>Claim</code> gives no vehicle that has an order of the player's or had one in the last ten seconds, so a mod that acts by itself doesn't get in their way.</li>
+<li><strong>On a server</strong> <code>ordered: true</code> gets no vehicle a clan owns, as <code>Claim</code> isn't told which player asked, and nothing gets one whose clan (the thief's, for a stolen one) is offline. A joined player's menu row reaches the server only when your mod registers its command.</li>
+<li><strong><code>Steer</code> goes straight at a point</strong> and is called every tick. It avoids other vehicles, but looks for no way round a wall or a rock. <strong><code>DriveTo</code> finds its way</strong> like a click of the player's and is called once; <code>Driving</code> is true until the vehicle is there or gave up.</li>
+<li><strong>Call <code>Stop</code> while you wait.</strong> A claim that isn't used for a second ends by itself, so a mod that failed doesn't keep the vehicle.</li>
+<li><strong>It drives as on an order</strong>: only with a driver, a working engine and fuel, with its crew staying aboard, its gunners still fighting, and no faster than the player's speed limit.</li>
+</ul>
+<h2 id="seeing-what-stands-around-a-vehicle">Seeing what stands around a vehicle</h2>
+<p><code>VehicleSystem.Raycast</code> finds the first thing in a direction that a vehicle would collide with: the ground, a building with its battlements, a rock, a trunk or another vehicle, but no character. For the height of a wall's top, look straight down from above it.</p>
+<p>This scene is built only around the vehicles, a little each tick. Before every look ask <code>SceneReady</code>, which builds it where you need it, and wait until it says yes: where nothing is built a ray meets nothing.</p>
+<h2 id="remembering-a-vehicle">Remembering a vehicle</h2>
+<p>A vehicle keeps its <code>VehicleId</code> when the game is saved and loaded, and no other vehicle ever gets it: save what your mod knows of a vehicle by that id. A claim is not saved, as no move order is, so take the vehicle again after a load.</p>
+<h2 id="explosions-of-your-own">Explosions of your own</h2>
+<p><code>AddBlastEffect</code> takes a function that is called for each vehicle's explosion and each shell's burst. Return true to replace the framework's fire and smoke, false to add to them; the sound and the flying debris stay.</p>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">AddBlasts</span><span class="p">(</span><span class="n">ModContext</span><span class="w"> </span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">VehicleFrameworkMod</span><span class="w"> </span><span class="n">vehicles</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">vehicles</span><span class="p">.</span><span class="n">AddBlastEffect</span><span class="p">(</span><span class="n">blast</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">blast</span><span class="p">.</span><span class="n">Underwater</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">blast</span><span class="p">.</span><span class="n">Vehicle</span><span class="w"> </span><span class="k">is</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Definition</span><span class="p">.</span><span class="n">Id</span><span class="p">:</span><span class="w"> </span><span class="s">"mycars-buggy"</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="k">false</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">PlayEffect</span><span class="p">(</span><span class="s">"mycars_buggy_fireball"</span><span class="p">,</span><span class="w"> </span><span class="n">blast</span><span class="p">.</span><span class="n">Point</span><span class="p">,</span><span class="w"> </span><span class="n">seconds</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5f</span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre>
+<h2 id="fuels">Fuels</h2>
+<p><code>vehicles.AddFuel(&quot;mycars-biofuel&quot;, 20)</code> in <code>Initialize</code> makes an item count as fuel, 20 litres each. An item is poured whole, whatever charges it has, so a tank with less room than that doesn't take it. The game's own Fuel item is known already, a litre each.</p>
+<p class="md"><a href="/meitou-mods/api/extending/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

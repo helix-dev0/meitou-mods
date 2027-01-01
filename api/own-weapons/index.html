@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weapons of your own · Meitou mods</title>
+<meta name="description" content="When the framework&#x27;s gun (GunWeapon) and the game&#x27;s turrets (TurretWeapon) are not enough, write the weapon&#x27;s behaviour yourself: a mortar, a rocket launcher, a flamethrower. Read Weapons first: stati"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/own-weapons/index.md">
+<meta property="og:title" content="Weapons of your own"><meta property="og:description" content="When the framework&#x27;s gun (GunWeapon) and the game&#x27;s turrets (TurretWeapon) are not enough, write the weapon&#x27;s behaviour yourself: a mortar, a rocket launcher, a flamethrower. Read Weapons first: stati"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/" aria-current=page>Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/">All types</a></div></nav><div class="text"><h1 id="weapons-of-your-own">Weapons of your own</h1>
+<p>When the framework's gun (<code>GunWeapon</code>) and the game's turrets (<code>TurretWeapon</code>) are not enough, write the weapon's behaviour yourself: a mortar, a rocket launcher, a flamethrower. Read <a href="/meitou-mods/api/weapons/">Weapons</a> first: stations, mounts and ammunition work the same.</p>
+<pre><code class="language-csharp"><span class="c1">// A mortar: one bomb every 4 seconds, never where it would hurt its own side.</span>
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">Mortar</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IVehicleWeapon</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Wait</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">Numbers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w">                                </span><span class="c1">// what it keeps in its memory</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1500</span><span class="p">,</span><span class="w"> </span><span class="n">MinRange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="n">Reload</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">ShellDefinition</span><span class="w"> </span><span class="n">Bomb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="s">"mycars_bomb"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Parts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">VehiclePart</span><span class="p">(</span><span class="s">"mycars_bomb.mesh"</span><span class="p">)],</span>
+<span class="w">        </span><span class="n">Trail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_bomb_smoke"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Blast</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ShellDefinition</span><span class="p">.</span><span class="n">Warhead</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Reach</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">40</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">WeaponDefinition</span><span class="w"> </span><span class="n">Weapon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Mortar</span><span class="p">())</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Memory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Numbers</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Ammo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s">"mycars-bombs"</span><span class="p">],</span>
+<span class="w">        </span><span class="n">Shells</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">Bomb</span><span class="p">],</span>
+<span class="w">        </span><span class="n">Carriage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">CarriageDefinition</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Up</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.2f</span><span class="p">,</span><span class="w"> </span><span class="n">TurnRate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">},</span><span class="w">      </span><span class="c1">// it must reach the shell's elevation</span>
+<span class="w">        </span><span class="n">Parts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">VehiclePart</span><span class="p">(</span><span class="s">"mycars_mortar.mesh"</span><span class="p">)],</span>
+<span class="w">        </span><span class="n">Muzzle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Sound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ShotSoundDefinition</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ShotKind</span><span class="p">.</span><span class="n">Rocket</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="w">    </span><span class="c1">// What it is like this tick. The elevation makes it aim high; a shot this fast is not led.</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">WeaponFacts</span><span class="w"> </span><span class="nf">Facts</span><span class="p">(</span><span class="n">WeaponTick</span><span class="w"> </span><span class="n">tick</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">        </span><span class="k">new</span><span class="p">(</span><span class="n">Range</span><span class="p">,</span><span class="w"> </span><span class="n">ShotSpeed</span><span class="p">:</span><span class="w"> </span><span class="mf">1e5f</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Ready</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tick</span><span class="p">.</span><span class="n">Ammo</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">Tolerance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="n">Elevation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Bomb</span><span class="p">.</span><span class="n">Elevation</span><span class="p">,</span><span class="w"> </span><span class="n">MinRange</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MinRange</span><span class="w"> </span><span class="p">};</span>
+
+<span class="w">    </span><span class="c1">// One tick, after the station has aimed.</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Work</span><span class="p">(</span><span class="n">WeaponTick</span><span class="w"> </span><span class="n">tick</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">tick</span><span class="p">.</span><span class="n">Memory</span><span class="p">[</span><span class="n">Wait</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MathF</span><span class="p">.</span><span class="n">Max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">tick</span><span class="p">.</span><span class="n">Memory</span><span class="p">[</span><span class="n">Wait</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">tick</span><span class="p">.</span><span class="n">Seconds</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tick</span><span class="p">.</span><span class="n">Memory</span><span class="p">[</span><span class="n">Wait</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">tick</span><span class="p">.</span><span class="n">Bears</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">tick</span><span class="p">.</span><span class="n">Ammo</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">point</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tick</span><span class="p">.</span><span class="n">World</span><span class="p">.</span><span class="n">Characters</span><span class="p">.</span><span class="n">Previous</span><span class="p">[</span><span class="n">tick</span><span class="p">.</span><span class="n">Target</span><span class="p">].</span><span class="n">Position</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">float</span><span class="w"> </span><span class="n">reach</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Bomb</span><span class="p">.</span><span class="n">Blast</span><span class="p">.</span><span class="n">Reach</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tick</span><span class="p">.</span><span class="n">Station</span><span class="p">.</span><span class="n">Crowd</span><span class="p">(</span><span class="n">point</span><span class="p">,</span><span class="w"> </span><span class="n">reach</span><span class="p">,</span><span class="w"> </span><span class="n">reach</span><span class="p">).</span><span class="n">Friends</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">tick</span><span class="p">.</span><span class="n">Launch</span><span class="p">(</span><span class="n">Bomb</span><span class="p">,</span><span class="w"> </span><span class="n">point</span><span class="p">))</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">tick</span><span class="p">.</span><span class="n">TakeAmmo</span><span class="p">();</span>
+<span class="w">        </span><span class="n">tick</span><span class="p">.</span><span class="n">Memory</span><span class="p">[</span><span class="n">Wait</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Reload</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// The status in the vehicle window while it reloads.</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="n">WeaponLook</span><span class="w"> </span><span class="nf">Look</span><span class="p">(</span><span class="n">ReadOnlySpan</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">memory</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Loading</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">memory</span><span class="p">[</span><span class="n">Wait</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">};</span>
+<span class="p">}</span>
+</code></pre>
+<p>Use <code>Mortar.Weapon</code> as a component's <code>Weapon</code> or as a built-in <code>WeaponPlace.Weapon</code>.</p>
+<h2 id="the-behaviour">The behaviour</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Member of <code>IVehicleWeapon</code></th>
+<th>When it is asked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Facts</code></td>
+<td>Every tick, before aiming: its range, shot speed, whether it is ready.</td>
+</tr>
+<tr>
+<td><code>Work</code></td>
+<td>Every tick somebody works it, after aiming.</td>
+</tr>
+<tr>
+<td><code>Unworked</code></td>
+<td>Every tick nobody works it: let a spin run down. Does nothing by default.</td>
+</tr>
+<tr>
+<td><code>Takes</code></td>
+<td>Whether it wants this target at all: a launcher that only fires at crowds.</td>
+</tr>
+<tr>
+<td><code>Look</code></td>
+<td>What the display and the window show: a spin, rounds loaded, reloading.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Member of <code>WeaponTick</code></th>
+<th>What it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Bears</code>, <code>CanBear</code></td>
+<td>On target now; able to be, once the carriage has turned.</td>
+</tr>
+<tr>
+<td><code>Target</code>, <code>Aim</code></td>
+<td>The target's slot (-1: none) and the point aimed at, with its lead.</td>
+</tr>
+<tr>
+<td><code>Shoot</code>, <code>Launch</code></td>
+<td>One of the game's bolts; one of your shells.</td>
+</tr>
+<tr>
+<td><code>Ammo</code>, <code>TakeAmmo</code></td>
+<td>Rounds left, and one used, wherever they come from.</td>
+</tr>
+<tr>
+<td><code>Memory</code></td>
+<td>Your numbers, <code>WeaponDefinition.Memory</code> of them, kept in the save.</td>
+</tr>
+<tr>
+<td><code>Skill</code>, <code>Roll</code></td>
+<td>The operator's skill; a repeatable random number.</td>
+</tr>
+<tr>
+<td><code>Station</code></td>
+<td>The station's side of it: <code>Crowd</code>, <code>Landing</code>, <code>Reaches</code>, the vehicle.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="shells">Shells</h2>
+<p>A <code>ShellDefinition</code> is a projectile that flies in an arc and explodes. It is launched to land on a point, falls by its <code>Gravity</code>, and bursts on the first building or ground in its way.</p>
+<ul>
+<li><strong>Its blast</strong> is a <code>BlastDefinition</code>. <code>ShellDefinition.Warhead</code> kills close by and throws people further out; change its <code>Reach</code>, <code>Cut</code> and <code>Blunt</code> for a bigger or smaller one.</li>
+<li><strong>It hurts everyone</strong> in reach, the shooter's own side too. <code>StationTick.Crowd</code> counts hostiles and friends round a point, so check it before you fire.</li>
+<li><strong>Buildings shelter</strong> whoever is behind or under them and take no damage. <code>StationTick.Landing</code> tells where a shell would really go off, such as on a roof.</li>
+<li><strong>Scatter</strong> is yours: pass a <code>LaunchError</code> made of <code>Roll</code> to the longer <code>Launch</code>.</li>
+</ul>
+<h2 id="choosing-targets">Choosing targets</h2>
+<p>A station's <code>Targeting</code> replaces the game's choice for that station alone. Return a character's slot, or -1 for none:</p>
+<pre><code class="language-csharp"><span class="c1">// Only what the player orders it to shoot at.</span>
+<span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">OrderedOnly</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IWeaponTargeting</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">Choose</span><span class="p">(</span><span class="n">StationTick</span><span class="w"> </span><span class="n">tick</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">tick</span><span class="p">.</span><span class="n">Ordered</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<h2 id="moving-parts-of-a-weapon">Moving parts of a weapon</h2>
+<p><code>WeaponDefinition.Pose</code> takes an <code>IWeaponPose</code>, display code run for every frame: it gets the <code>Pose</code> number your <code>Look</code> gave and may move or draw parts. Use it for doors, a rack that folds away or a barrel that slides back. With a <code>Mechanism</code> the movement and the loading are heard.</p>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+<li><strong>It is simulation code.</strong> The same world must give the same result everywhere: no clock, no <code>Random</code>, no static state. Take chance from <code>Roll</code> and keep everything in <code>Memory</code>.</li>
+<li><strong>One object serves every such weapon</strong> in the world, so a field on the class is shared by all of them.</li>
+<li><strong>Name every shell and item.</strong> A shell that is not in <code>Shells</code> is not launched, and an item that is not in <code>Ammo</code> does not go into the ammo store.</li>
+<li><strong>A lofted weapon needs an <code>Up</code></strong> in its carriage that reaches the shell's <code>Elevation</code>, or it never bears.</li>
+<li><strong>Seconds, not ticks.</strong> Count time with <code>tick.Seconds</code>.</li>
+</ul>
+<p class="md"><a href="/meitou-mods/api/own-weapons/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

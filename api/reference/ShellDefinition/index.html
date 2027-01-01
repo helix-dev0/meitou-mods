@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ShellDefinition · Meitou mods</title>
+<meta name="description" content="ShellDefinition, a record of Vehicle Framework MP&#x27;s API. A projectile of the framework&#x27;s own that flies an arc and bursts (`VehicleShells`): a weapon launches it at a point (`WeaponTick.Launch`), i"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/ShellDefinition/index.md">
+<meta property="og:title" content="ShellDefinition"><meta property="og:description" content="ShellDefinition, a record of Vehicle Framework MP&#x27;s API. A projectile of the framework&#x27;s own that flies an arc and bursts (`VehicleShells`): a weapon launches it at a point (`WeaponTick.Launch`), i"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="shelldefinition">ShellDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A projectile of the framework's own that flies an arc and bursts (<code>VehicleShells</code>): a weapon launches it at a point (<a href="/meitou-mods/api/reference/WeaponTick/"><code>WeaponTick.Launch</code></a>), it leaves at <code>Elevation</code> at the speed that brings it there (off by its <a href="/meitou-mods/api/reference/LaunchError/"><code>LaunchError</code></a>), falls by <code>Gravity</code> and bursts where its path meets a building or the ground, or when its <code>Lifetime</code> is over, as a small blast (<code>Blast</code>). A weapon names the shells it may launch (<a href="/meitou-mods/api/reference/WeaponDefinition/"><code>WeaponDefinition.Shells</code></a>), which is how a save knows them by <code>Id</code>.</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">ShellDefinition</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">Id</span><span class="p">)</span>
+</code></pre>
+<ul>
+<li><code>Id</code>: Its id, which a save names it by: prefixed by its mod, as content ids are.</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<h3 id="id">Id</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">Id</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its id, which a save names it by: prefixed by its mod, as content ids are.</p>
+<h3 id="elevation">Elevation</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Elevation</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The angle it leaves at (radians up from level, 0 to half pi exclusive): its speed is what brings it to its point at that angle.</p>
+<h3 id="gravity">Gravity</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Gravity</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What pulls it down (units a second squared). The framework's figure, 15 m/s², makes a short artillery arc: at the default elevation a shot to 30 m lands in about 2 s, one to 150 m in about 4.5 s, topping out at about a quarter of its range.</p>
+<h3 id="lifetime">Lifetime</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Lifetime</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The seconds it flies at most: it bursts where it is then.</p>
+<h3 id="blast">Blast</h3>
+<pre><code class="language-csharp"><span class="n">BlastDefinition</span><span class="w"> </span><span class="n">Blast</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its burst: a blast at a point (<a href="/meitou-mods/api/reference/BlastDefinition/"><code>BlastDefinition</code></a>: its reach, its damage at the point by kind falling off to its reach, the parts it is shared over, the fling, the damage to vehicles and their push, its sound's level, reach and voice).</p>
+<h3 id="firesize">FireSize</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">FireSize</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The size of its burst as seen (the fireball's, 1: the smallest vehicle's) and as heard (the explosion's, 1: a car's).</p>
+<h3 id="soundsize">SoundSize</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">SoundSize</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="parts">Parts</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">VehiclePart</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Parts</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What is drawn of it in flight: its origin its place, +z along its flight.</p>
+<h3 id="trail">Trail</h3>
+<pre><code class="language-csharp"><span class="kt">string?</span><span class="w"> </span><span class="n">Trail</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The particle effect it trails in flight (a <code>.pu</code> system's name, kept emitting on it while it flies, its particles living out as their system says; null: none).</p>
+<h3 id="trailfrom">TrailFrom</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">TrailFrom</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Where the trail leaves it, in its own space (+z along its flight; its tail is behind its origin).</p>
+<h2 id="fields">Fields</h2>
+<h3 id="warhead">Warhead</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">BlastDefinition</span><span class="w"> </span><span class="n">Warhead</span>
+</code></pre>
+<p>The burst's default: a rocket's warhead, felt to 3 m. Within its first metre (a third of its reach) it is whole: each body part takes 120 cut and 200 blunt (times 0.85 to 1.15) through its armour and toughness, past twice a human part's 100 health even at toughness 50 (times 1), so whoever stands there dies unless good heavy armour covers the part (high-grade heavy plate lets through 15% of the cut and 40% of the blunt: at most 113 a part, which downs but does not kill). It falls to a third at 2 m (heavy wounds) and a tenth at 3 m (light ones). Everybody it reaches is knocked off its feet for a moment and thrown away from it and up, by its share: about 6 m/s in the core (a flight of a few metres), 2 m/s at 2 m, and at the edge only enough to fall over. Between a real burst, which fells people where they stand, and a film's: decided by the owner.</p>
+<h2 id="methods">Methods</h2>
+<h3 id="velocity">Velocity</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="o">?</span><span class="w"> </span><span class="n">Velocity</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="k">from</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">to</span><span class="p">)</span>
+</code></pre>
+<p>The velocity that takes it from <code>from</code> to <code>to</code> at its elevation, null when none does (the point is right above it, or higher than that elevation ever climbs to on its bearing).</p>
+<h3 id="velocity-2">Velocity</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="o">?</span><span class="w"> </span><span class="n">Velocity</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="k">from</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">to</span><span class="p">,</span><span class="w"> </span><span class="n">LaunchError</span><span class="w"> </span><span class="n">error</span><span class="p">)</span>
+</code></pre>
+<p><code>Velocity</code> launched off by <code>error</code>: its speed by its share, its bearing turned and its elevation raised by its angles.</p>
+<h3 id="flightseconds">FlightSeconds</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">FlightSeconds</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="k">from</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">to</span><span class="p">)</span>
+</code></pre>
+<p>The seconds it flies from <code>from</code> to <code>to</code>, as <code>Velocity</code> sends it (null: it does not get there).</p>
+<p class="md"><a href="/meitou-mods/api/reference/ShellDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

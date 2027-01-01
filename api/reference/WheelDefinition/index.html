@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WheelDefinition · Meitou mods</title>
+<meta name="description" content="WheelDefinition, a record of Vehicle Framework MP&#x27;s API. One wheel: a ray from its mount straight down the body holds the body up through a spring and a damper, and its tyre grips the ground it sta"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/WheelDefinition/index.md">
+<meta property="og:title" content="WheelDefinition"><meta property="og:description" content="WheelDefinition, a record of Vehicle Framework MP&#x27;s API. One wheel: a ray from its mount straight down the body holds the body up through a spring and a damper, and its tyre grips the ground it sta"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="wheeldefinition">WheelDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>One wheel: a ray from its mount straight down the body holds the body up through a spring and a damper, and its tyre grips the ground it stands on.</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">WheelDefinition</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="n">Mount</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Radius</span><span class="p">)</span>
+</code></pre>
+<h2 id="properties">Properties</h2>
+<h3 id="mount">Mount</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">Mount</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="radius">Radius</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Radius</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="travel">Travel</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Travel</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far the wheel's centre may drop below its mount (units).</p>
+<h3 id="rest">Rest</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Rest</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far into its travel the spring is pressed at rest, as a share of it: the wheel droops the rest's share below that to follow a dip and is pressed the remainder above it (the spring's free length is set to give that, whatever its stiffness).</p>
+<h3 id="frequency">Frequency</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Frequency</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The spring's natural frequency in hertz with the body's mass shared over the wheels (stiffer is higher; a car's is about 1.5).</p>
+<h3 id="damping">Damping</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Damping</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The damper's share of critical damping (0.3..0.5 for a car).</p>
+<h3 id="width">Width</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The tyre's width on its axle (units): the wheel's shape and how wide a track it leaves. Null: 0.7 of its radius.</p>
+<h3 id="treadwidth">TreadWidth</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">TreadWidth</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The tyre's width with the default for none given.</p>
+<h3 id="share">Share</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Share</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How much of the vehicle's weight the wheel carries beside the others (each wheel's share is its own over their sum; all 1: the same each): what its spring, its brake and its tyre's hold are made for, and a driven one's part of the drive. A wheel that stands far from the centre of mass (a sidecar's) carries less, and with an even share its spring would lift its corner.</p>
+<h3 id="steers">Steers</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Steers</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether the wheel turns with the steering.</p>
+<h3 id="driven">Driven</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Driven</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether the drive power reaches this wheel.</p>
+<h3 id="grip">Grip</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Grip</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The tyre's grip factor on top of the ground's (1: an ordinary tyre).</p>
+<h3 id="mesh">Mesh</h3>
+<pre><code class="language-csharp"><span class="kt">string?</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The wheel's mesh (its axle along the mesh's x, centred on its bounds), or null for none drawn.</p>
+<h3 id="meshsize">MeshSize</h3>
+<pre><code class="language-csharp"><span class="n">Vector2</span><span class="o">?</span><span class="w"> </span><span class="n">MeshSize</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The radius (X) and the width along its axle (Y) the <code>Mesh</code> was modelled at (units): it is then drawn scaled to the wheel's <code>Radius</code> and <code>TreadWidth</code>, so one mesh serves wheels of any size. Null: drawn as modelled. A <code>Track</code> unit (not a long belt) is scaled with it as a whole: its wheels, belt and links as modelled for that size.</p>
+<h3 id="mirrored">Mirrored</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Mirrored</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether the mesh is mirrored across its x (a wheel on the left side of a mesh made for the right).</p>
+<h3 id="track">Track</h3>
+<pre><code class="language-csharp"><span class="n">TrackDefinition</span><span class="o">?</span><span class="w"> </span><span class="n">Track</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>A track unit drawn in the wheel's place (null: a wheel): <code>Mesh</code> is then its frame, which steers and follows the suspension but does not roll. Drawn only: on the ground it is still a wheel of <code>Radius</code>, the height of its hub over its belt's sole.</p>
+<p class="md"><a href="/meitou-mods/api/reference/WheelDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

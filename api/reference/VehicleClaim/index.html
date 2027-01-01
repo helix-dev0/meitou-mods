@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VehicleClaim · Meitou mods</title>
+<meta name="description" content="VehicleClaim, a class of Vehicle Framework MP&#x27;s API. A mod&#x27;s hold on a vehicle (`VehicleSystem.Claim`): its driver goes where the mod says, and the combat AI leaves it alone (its gunners fight "><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/VehicleClaim/index.md">
+<meta property="og:title" content="VehicleClaim"><meta property="og:description" content="VehicleClaim, a class of Vehicle Framework MP&#x27;s API. A mod&#x27;s hold on a vehicle (`VehicleSystem.Claim`): its driver goes where the mod says, and the combat AI leaves it alone (its gunners fight "><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="vehicleclaim">VehicleClaim</h1>
+<p>Class in <code>VehicleFramework.Vehicles</code></p>
+<p>A mod's hold on a vehicle (<a href="/meitou-mods/api/reference/VehicleSystem/"><code>VehicleSystem.Claim</code></a>): its driver goes where the mod says, and the combat AI leaves it alone (its gunners fight as ever). Who has a vehicle (user): the player's order before a mod, a mod before the combat AI; so any order of the player's ends the claim, and so does a vehicle that can't go on. Every call says whether the claim still holds; once it doesn't, they do nothing.</p>
+<p>While it holds the crew stays aboard, as on a move order, and the player's speed limit is kept. A claim not used for <code>LapseSeconds</code> ends by itself, but for one on its way by <code>DriveTo</code>: the engine stops a mod's system that throws for good, and its vehicle must not go on forever. However a claim ends, the vehicle stops, unless it has a new order.</p>
+<p>Serial phases only. Not saved, as no driver's route is: after a load the mod claims the vehicle again, by its id, which stays.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="vehicle">Vehicle</h3>
+<pre><code class="language-csharp"><span class="n">VehicleId</span><span class="w"> </span><span class="n">Vehicle</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The vehicle claimed.</p>
+<h3 id="ended">Ended</h3>
+<pre><code class="language-csharp"><span class="n">ClaimEnd</span><span class="w"> </span><span class="n">Ended</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Why the claim ended (<a href="/meitou-mods/api/reference/ClaimEnd/"><code>ClaimEnd.None</code></a>: it holds).</p>
+<h3 id="driving">Driving</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Driving</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether it is still on its way by <code>DriveTo</code>, the search for that way included. False once it got there or gave up: where it stands tells which.</p>
+<h2 id="fields">Fields</h2>
+<h3 id="lapseseconds">LapseSeconds</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">LapseSeconds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+</code></pre>
+<p>How long a claim holds without being used (seconds of game time).</p>
+<h2 id="methods">Methods</h2>
+<h3 id="steer">Steer</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">Steer</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="n">point</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">speed</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">reverse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">,</span><span class="w"> </span><span class="kt">float?</span><span class="w"> </span><span class="n">height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
+</code></pre>
+<p>Drives it straight at <code>point</code> at <code>speed</code> (units per second, 10 units a metre; its definition's top speed or more: all it makes; 0: it stands), backing with <code>reverse</code>. No way is searched and nothing is gone round but other vehicles; it slows for a turn and for rough ground. An aircraft flies at <code>height</code> over the ground (units; null: the height the player set), taking off for it, and never backs. Holds until the next call: a mod that steers does it every tick.</p>
+<h3 id="driveto">DriveTo</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">DriveTo</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="n">goal</span><span class="p">)</span>
+</code></pre>
+<p>Sends it to <code>goal</code> as a click of the player's does: its way is searched, it drives round what stands there, onto decks too, and an aircraft lands or hovers there by its flight mode. Given once; the same goal again only keeps the claim, also when the vehicle got there or gave up (<code>Driving</code>): after a <code>Stop</code> it sets off again.</p>
+<h3 id="stop">Stop</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">Stop</span><span class="p">()</span>
+</code></pre>
+<p>Stops it where it is (an aircraft hovers), the claim still held.</p>
+<h3 id="release">Release</h3>
+<pre><code class="language-csharp"><span class="k">void</span><span class="w"> </span><span class="nf">Release</span><span class="p">()</span>
+</code></pre>
+<p>Gives it up: it stops, free for the player and the combat AI.</p>
+<p class="md"><a href="/meitou-mods/api/reference/VehicleClaim/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

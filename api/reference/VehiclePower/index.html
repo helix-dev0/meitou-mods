@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VehiclePower · Meitou mods</title>
+<meta name="description" content="VehiclePower, a record of Vehicle Framework MP&#x27;s API. A vehicle&#x27;s drive power: an engine&#x27;s watts, or the driver&#x27;s by strength."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/VehiclePower/index.md">
+<meta property="og:title" content="VehiclePower"><meta property="og:description" content="VehiclePower, a record of Vehicle Framework MP&#x27;s API. A vehicle&#x27;s drive power: an engine&#x27;s watts, or the driver&#x27;s by strength."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="vehiclepower">VehiclePower</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A vehicle's drive power: an engine's watts, or the driver's by strength.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="source">Source</h3>
+<pre><code class="language-csharp"><span class="n">PowerSource</span><span class="w"> </span><span class="n">Source</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Where the power comes from.</p>
+<h3 id="watts">Watts</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Watts</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>An engine's power at the wheels, in watts.</p>
+<h3 id="manualwatts">ManualWatts</h3>
+<pre><code class="language-csharp"><span class="n">Vector2</span><span class="w"> </span><span class="n">ManualWatts</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The power a driver of strength 0 and of strength 100 works at (watts, lerped by strength): about a sustained cyclist's 75 to 400 W.</p>
+<h3 id="efficiency">Efficiency</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Efficiency</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The share of a driver's work that reaches the wheels (a bicycle about 0.95, a hand cart less).</p>
+<h3 id="generates">Generates</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Generates</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The most electricity an engine's generator makes while the engine runs, in the game's power units (a generator building's <code>power output</code>; 0: none). The engines of a vehicle add up. It makes only what is drawn (<code>VehicleElectrics</code>).</p>
+<h3 id="unitwatts">UnitWatts</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">UnitWatts</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The drive power each unit of electricity made takes from the engine (watts).</p>
+<h2 id="methods">Methods</h2>
+<h3 id="engine">Engine</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">VehiclePower</span><span class="w"> </span><span class="nf">Engine</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">watts</span><span class="p">)</span>
+</code></pre>
+<p>An engine of <code>watts</code>.</p>
+<h3 id="manual">Manual</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">VehiclePower</span><span class="w"> </span><span class="nf">Manual</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">efficiency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.9</span><span class="p">)</span>
+</code></pre>
+<p>Driven by the driver's strength, at <code>efficiency</code>.</p>
+<h3 id="wattsfor">WattsFor</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="nf">WattsFor</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">strength</span><span class="p">)</span>
+</code></pre>
+<p>The watts at the wheels for a driver of <code>strength</code> (0..100; read only for <a href="/meitou-mods/api/reference/PowerSource/"><code>PowerSource.Manual</code></a>).</p>
+<p class="md"><a href="/meitou-mods/api/reference/VehiclePower/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

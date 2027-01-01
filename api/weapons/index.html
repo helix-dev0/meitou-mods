@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weapons · Meitou mods</title>
+<meta name="description" content="A gun on a vehicle has three parts to it:"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/weapons/index.md">
+<meta property="og:title" content="Weapons"><meta property="og:description" content="A gun on a vehicle has three parts to it:"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/" aria-current=page>Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/">All types</a></div></nav><div class="text"><h1 id="weapons">Weapons</h1>
+<p>A gun on a vehicle has three parts to it:</p>
+<ul>
+<li>the <strong>station</strong>: a place with one operator and one aim (<code>WeaponStationDefinition</code>);</li>
+<li>the <strong>weapon</strong> on it: built in, or a <a href="/meitou-mods/api/components/">component</a> in a slot (<code>WeaponDefinition</code>);</li>
+<li>the <strong>ammunition</strong>, from the vehicle's ammo store.</li>
+</ul>
+<p>The framework finds the operator, chooses a target as the game's turrets do, turns the gun and fires. Every shot is the operator's: its Turrets skill, its experience, its crimes.</p>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">Rounds</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars-rounds"</span><span class="p">;</span>
+
+<span class="c1">// A rack for the bed of any truck: a gunner's seat, a mount and room for ammunition.</span>
+<span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="w"> </span><span class="n">GunRack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="s">"mycars-gunrack"</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Gun rack"</span><span class="p">,</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"bed"</span><span class="p">,</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">90</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1200</span><span class="p">,</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_gunrack.mesh"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Slots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">SlotDefinition</span><span class="p">(</span><span class="s">"gun"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Gun"</span><span class="p">,</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"gun"</span><span class="p">,</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">}],</span>
+<span class="w">    </span><span class="n">Seats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">SeatDefinition</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Gunner"</span><span class="p">,</span><span class="w"> </span><span class="n">Secured</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="p">,</span><span class="w"> </span><span class="n">Yaw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">MathF</span><span class="p">.</span><span class="n">PI</span><span class="p">,</span><span class="w"> </span><span class="n">LoadsWeapons</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="w"> </span><span class="p">}],</span>
+<span class="w">    </span><span class="n">Weapons</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">WeaponStationDefinition</span><span class="p">.</span><span class="n">Mount</span><span class="p">(</span><span class="s">"gun"</span><span class="p">,</span><span class="w"> </span><span class="s">"gun"</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">MathF</span><span class="p">.</span><span class="n">PI</span><span class="p">,</span><span class="w"> </span><span class="n">WeaponOperator</span><span class="p">.</span><span class="n">Seat</span><span class="p">(</span><span class="mi">0</span><span class="p">))],</span>
+<span class="w">    </span><span class="n">AmmoStore</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AmmoStoreDefinition</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">),</span>
+<span class="p">};</span>
+
+<span class="c1">// The framework's gun with numbers of your own, on a pintle that turns all round.</span>
+<span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="w"> </span><span class="n">MachineGun</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="s">"mycars-machinegun"</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Machine gun"</span><span class="p">,</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"gun"</span><span class="p">,</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">Weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">38</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9000</span><span class="p">,</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_mg.mesh"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Weapon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GunWeapon</span><span class="p">.</span><span class="n">Of</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">GunDefinition</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1200</span><span class="p">,</span><span class="w"> </span><span class="n">Interval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2f</span><span class="p">,</span><span class="w"> </span><span class="n">DamageMin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">80</span><span class="p">,</span><span class="w"> </span><span class="n">DamageMax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">110</span><span class="p">,</span><span class="w"> </span><span class="n">Ammo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">Rounds</span><span class="p">]</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="k">with</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Carriage</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">CarriageDefinition</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Down</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.3f</span><span class="p">,</span><span class="w"> </span><span class="n">Up</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.8f</span><span class="p">,</span><span class="w"> </span><span class="n">TurnRate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">Fixed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">VehiclePart</span><span class="p">(</span><span class="s">"mycars_mg_pintle.mesh"</span><span class="p">)]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">Parts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">VehiclePart</span><span class="p">(</span><span class="s">"mycars_mg.mesh"</span><span class="p">)],</span><span class="w">               </span><span class="c1">// the gun, +z along its barrel</span>
+<span class="w">        </span><span class="n">Muzzle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Sound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ShotSoundDefinition</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Calibre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.8f</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">Flash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_muzzle_flash"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Recoil</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">RecoilDefinition</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Kick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.01f</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="p">};</span>
+
+<span class="c1">// The game's own mounted crossbow, for the same slot. It needs no ammunition unless you name some.</span>
+<span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="w"> </span><span class="n">Crossbow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="s">"mycars-crossbow"</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Mounted crossbow"</span><span class="p">,</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"gun"</span><span class="p">,</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">Weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">45</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3000</span><span class="p">,</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_crossbow.mesh"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Weapon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TurretWeapon</span><span class="p">.</span><span class="n">Of</span><span class="p">(</span><span class="s">"2881-gamedata.base"</span><span class="p">)</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Ammo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">TurretWeapon</span><span class="p">.</span><span class="n">HeavyBolts</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<span class="p">};</span>
+</code></pre>
+<h2 id="stations">Stations</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Position</code>, <code>Yaw</code></td>
+<td>Where it stands and which way it faces at rest.</td>
+</tr>
+<tr>
+<td><code>Operator</code></td>
+<td><code>WeaponOperator.Driver</code>, or <code>WeaponOperator.Seat(i)</code>: a seat of the vehicle or component that defines the station.</td>
+</tr>
+<tr>
+<td><code>Places</code></td>
+<td>Where its weapons go, each a <code>Slot</code> or a built-in <code>Weapon</code>.</td>
+</tr>
+<tr>
+<td><code>Carriage</code></td>
+<td>For an arm that aims several weapons together. Without one, the single weapon turns on its own carriage.</td>
+</tr>
+<tr>
+<td><code>Name</code></td>
+<td>What the window calls it.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A vehicle's own stations go into <code>VehicleDefinition.Weapons</code>; a component's are placed by its slot's <code>Mount</code>, as its seats are.</p>
+<p>A <code>CarriageDefinition</code> is a turret: it turns at its <code>Pivot</code>, then tilts at its <code>Elbow</code>, within <code>Left</code>, <code>Right</code>, <code>Down</code> and <code>Up</code> (radians). A target outside these limits is not shot at, so they are also the gun's dead zones. Its <code>Fixed</code>, <code>Turning</code> and <code>Tilting</code> parts are drawn with those joints.</p>
+<h2 id="guns">Guns</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Range</code>, <code>ShotSpeed</code>, <code>Interval</code></td>
+<td>How far, how fast a shot flies, seconds between shots.</td>
+</tr>
+<tr>
+<td><code>DamageMin</code>, <code>DamageMax</code></td>
+<td>Pierce damage of a shot.</td>
+</tr>
+<tr>
+<td><code>Spread</code>, <code>Deviation</code></td>
+<td>The gun's own spread, and what an unskilled operator adds (degrees).</td>
+</tr>
+<tr>
+<td><code>Ammo</code></td>
+<td>The items it uses, in the order it takes them.</td>
+</tr>
+<tr>
+<td><code>SpinUp</code>, <code>SpinDown</code></td>
+<td>For a gun whose barrels must spin before it fires.</td>
+</tr>
+</tbody>
+</table></div>
+<p>On the <code>WeaponDefinition</code> around it: <code>Draw</code> (electricity), <code>Parts</code>, <code>Muzzle</code>, <code>Sound</code>, <code>Flash</code>, <code>Recoil</code>, and for a spinning gun <code>Spinning</code>, <code>SpinAxis</code>, <code>SpinRate</code> and <code>SpinSound</code>.</p>
+<h2 id="ammunition">Ammunition</h2>
+<p>A vehicle with a weapon station has an ammo store, a grid of its own beside the storage. Each component with stations adds its <code>AmmoStore</code> to it, and so does the chassis. It takes only ammunition: what a registered weapon names, and the game's crossbow bolts.</p>
+<p>An ammunition item is an ordinary record with <code>charges</code>, the rounds in it. Add it in the data phase, or in your <code>.mod</code> file:</p>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">AddRounds</span><span class="p">(</span><span class="n">ModDataContext</span><span class="w"> </span><span class="n">data</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">box</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">data</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="n">Rounds</span><span class="p">,</span><span class="w"> </span><span class="n">FcsRecordType</span><span class="p">.</span><span class="n">Item</span><span class="p">,</span><span class="w"> </span><span class="s">"Machine gun rounds"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">box</span><span class="p">.</span><span class="n">Floats</span><span class="p">[</span><span class="s">"weight kg"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">15</span><span class="p">;</span>
+<span class="w">    </span><span class="n">box</span><span class="p">.</span><span class="n">Floats</span><span class="p">[</span><span class="s">"charges"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="w">    </span><span class="n">box</span><span class="p">.</span><span class="n">Ints</span><span class="p">[</span><span class="s">"inventory footprint width"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">    </span><span class="n">box</span><span class="p">.</span><span class="n">Ints</span><span class="p">[</span><span class="s">"inventory footprint height"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
+<span class="w">    </span><span class="n">box</span><span class="p">.</span><span class="n">Ints</span><span class="p">[</span><span class="s">"value"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">400</span><span class="p">;</span>
+<span class="w">    </span><span class="n">box</span><span class="p">.</span><span class="n">Ints</span><span class="p">[</span><span class="s">"stackable"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">box</span><span class="p">.</span><span class="n">Bools</span><span class="p">[</span><span class="s">"auto icon image"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="w">    </span><span class="n">box</span><span class="p">.</span><span class="n">Filenames</span><span class="p">[</span><span class="s">"mesh"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_rounds.mesh"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">box</span><span class="p">.</span><span class="n">Filenames</span><span class="p">[</span><span class="s">"ground mesh"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_rounds.mesh"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+<li><strong>The default damage stops at armour.</strong> Plate takes up to about 90 off a shot's pierce, so the default 20 to 30 hurts only the unarmoured. The game's harpoon turrets do about 56 to 93.</li>
+<li><strong><code>LoadsWeapons</code> is the seat's</strong>: with it the gunner uses the rounds it carries before the store's. Leave it off a seat that fires from afar, such as a pilot's.</li>
+<li><strong>One target for each operator.</strong> Give two guns to one seat only when they cover the same side; two gunners choose for themselves.</li>
+<li><strong>A game turret stands on a plain mount only</strong>, not on a station with a <code>Carriage</code>: there it is left out.</li>
+<li><strong>A flash needs an end.</strong> Give its emitter a <code>duration</code>, and <code>FlashSeconds</code> as long as the particles live: when the effect ends, its particles go with it.</li>
+<li><strong>To test</strong>, <code>vehicle weapons &lt;number&gt;</code> tells what keeps each gun from firing, and <code>vehicle stow &lt;number&gt; &lt;item id&gt; [count]</code> fills the store.</li>
+</ul>
+<p>For shells, or a gun that behaves in its own way, see <a href="/meitou-mods/api/own-weapons/">Weapons of your own</a>.</p>
+<p class="md"><a href="/meitou-mods/api/weapons/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

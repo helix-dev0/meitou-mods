@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ShotSoundDefinition · Meitou mods</title>
+<meta name="description" content="ShotSoundDefinition, a record of Vehicle Framework MP&#x27;s API. A shot&#x27;s sound (`WeaponDefinition.Sound`): the framework&#x27;s synthesized gunshot for a gun of `Calibre`, or the mod&#x27;s own voice."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/ShotSoundDefinition/index.md">
+<meta property="og:title" content="ShotSoundDefinition"><meta property="og:description" content="ShotSoundDefinition, a record of Vehicle Framework MP&#x27;s API. A shot&#x27;s sound (`WeaponDefinition.Sound`): the framework&#x27;s synthesized gunshot for a gun of `Calibre`, or the mod&#x27;s own voice."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="shotsounddefinition">ShotSoundDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A shot's sound (<a href="/meitou-mods/api/reference/WeaponDefinition/"><code>WeaponDefinition.Sound</code></a>): the framework's synthesized gunshot for a gun of <code>Calibre</code>, or the mod's own voice.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="calibre">Calibre</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Calibre</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The gun's size as it is heard: 1 a heavy machine gun, less a lighter and sharper one, more a cannon's deeper and longer shot.</p>
+<h3 id="kind">Kind</h3>
+<pre><code class="language-csharp"><span class="n">ShotKind</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What the framework's sound is: a gun's report or a rocket's whoosh.</p>
+<h3 id="volumedb">VolumeDb</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">VolumeDb</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How loud it is (dB over the framework's level) and how far it is heard (units).</p>
+<h3 id="reach">Reach</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Reach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="voice">Voice</h3>
+<pre><code class="language-csharp"><span class="n">Func</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">IOneShot</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">Voice</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The mod's own sound for a shot (null: the framework's), made for each shot heard: given the sample rate.</p>
+<p class="md"><a href="/meitou-mods/api/reference/ShotSoundDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

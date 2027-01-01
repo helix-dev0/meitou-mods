@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BlastDefinition · Meitou mods</title>
+<meta name="description" content="BlastDefinition, a record of Vehicle Framework MP&#x27;s API. A destroyed vehicle&#x27;s explosion, or a shell&#x27;s burst (`VehicleBlasts`, `ShellDefinition.Blast`). What it does at a distance is its share ther"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/BlastDefinition/index.md">
+<meta property="og:title" content="BlastDefinition"><meta property="og:description" content="BlastDefinition, a record of Vehicle Framework MP&#x27;s API. A destroyed vehicle&#x27;s explosion, or a shell&#x27;s burst (`VehicleBlasts`, `ShellDefinition.Blast`). What it does at a distance is its share ther"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="blastdefinition">BlastDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A destroyed vehicle's explosion, or a shell's burst (<code>VehicleBlasts</code>, <a href="/meitou-mods/api/reference/ShellDefinition/"><code>ShellDefinition.Blast</code></a>). What it does at a distance is its share there (<code>Share</code>): the damage, the throw and the push are each scaled by it.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="impulse">Impulse</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Impulse</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The push on the body of a vehicle of one tonne (N·s, times 0.7 to 1.3), and the most speed it gives a body (m/s). A bigger vehicle has more to blow up, but not by its whole mass: the push grows with the square root of the mass (<code>Push</code>), so the speed it gives falls with it. A car of 1.2 t leaves the ground at 8 m/s, a truck of 4 t at 4.5, a barge of 130 t is bumped at 0.8.</p>
+<h3 id="maxspeed">MaxSpeed</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">MaxSpeed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="reach">Reach</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Reach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far from the blast's point it is felt (units): all of it at the point, nothing from here on.</p>
+<h3 id="blunt">Blunt</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Blunt</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The damage to a rider, or to a body at the blast's point (each times 1 ± <code>Variation</code>), and the body parts it is shared over (with <code>Engulfs</code>, what each part takes).</p>
+<h3 id="cut">Cut</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Cut</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="parts">Parts</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Parts</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="variation">Variation</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Variation</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far each kind of damage is rolled off its figure either way (a share: 0.5 is 0.5 to 1.5 times it).</p>
+<h3 id="engulfs">Engulfs</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Engulfs</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether it strikes every body part with its whole <code>Cut</code> and <code>Blunt</code>, each part through the armour that covers it and the character's toughness as a bolt's hit goes; else it shares them over <code>Parts</code> parts chosen as a blow chooses them, bare of armour and toughness (a vehicle's explosion, as ever).</p>
+<h3 id="core">Core</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Core</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its profile over its <code>Reach</code>: the share of the reach within which it is felt whole, and its share at the reach itself (<code>Share</code>). Both 0: (1 - d / reach)², a vehicle's explosion as ever.</p>
+<h3 id="edge">Edge</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Edge</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="knockoutshare">KnockOutShare</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">KnockOutShare</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The least share that knocks a bystander out (and so throws it, <code>Fling</code>); one further out is only hurt, and thrown only if that downs it. 0: everyone it reaches.</p>
+<h3 id="fling">Fling</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Fling</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The speed a rider is thrown at (units per second, times 0.7 to 1.3), and one at the point (by its share further out).</p>
+<h3 id="damage">Damage</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Damage</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The damage to another vehicle at the blast's point.</p>
+<h3 id="area">Area</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Area</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The footprint (width x length, square units) a blast stands for, and the most blasts of one vehicle: a big one blows up several times in quick succession, over its body (<code>Count</code>).</p>
+<h3 id="most">Most</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Most</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="volumedb">VolumeDb</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">VolumeDb</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The sound's level (dB) and how far it is heard (units).</p>
+<h3 id="heardto">HeardTo</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">HeardTo</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="voice">Voice</h3>
+<pre><code class="language-csharp"><span class="n">Func</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">IOneShot</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">Voice</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The mod's own explosion instead of the synthesizer's (null: the synthesizer), made for the sample rate it is given; silence once it is over.</p>
+<h2 id="methods">Methods</h2>
+<h3 id="push">Push</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="nf">Push</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">mass</span><span class="p">)</span>
+</code></pre>
+<p>The push (N·s) of a vehicle of <code>mass</code> kg.</p>
+<h3 id="share">Share</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="nf">Share</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">distance</span><span class="p">)</span>
+</code></pre>
+<p>Its share at <code>distance</code> (units) from its point: 1 within <code>Core</code> of its reach, falling as a square to <code>Edge</code> at the reach, nothing beyond.</p>
+<h3 id="count">Count</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="nf">Count</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="n">size</span><span class="p">)</span>
+</code></pre>
+<p>How many times a body of <code>size</code> blows up: its footprint over <code>Area</code>, rounded, 1 to <code>Most</code>.</p>
+<p class="md"><a href="/meitou-mods/api/reference/BlastDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

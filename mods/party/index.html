@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Party · Meitou mods</title>
+<meta name="description" content="Party: Clan HUD and Squad Control. A mod for Kenshi under Meitou."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/mods/party/index.md">
+<meta property="og:title" content="Party"><meta property="og:description" content="Party: Clan HUD and Squad Control. A mod for Kenshi under Meitou."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/party/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods" aria-current="page">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Mods"><div><b>Mods</b><a href="/meitou-mods/mods/atlas/">Atlas</a><a href="/meitou-mods/mods/beeps-garage/">Beep&#x27;s Garage</a><a href="/meitou-mods/mods/bounty-board/">Bounty Board</a><a href="/meitou-mods/mods/caravan-radio/">Caravan Radio</a><a href="/meitou-mods/mods/caravan-radio-songs/">Caravan Radio Songs</a><a href="/meitou-mods/mods/claim-ruins/">Claim Ruins</a><a href="/meitou-mods/mods/clan-pause/">Clan Pause</a><a href="/meitou-mods/mods/direct-control-mp/">Direct Control MP</a><a href="/meitou-mods/mods/hand-cart/">Hand Cart</a><a href="/meitou-mods/mods/latchkey/">Latchkey</a><a href="/meitou-mods/mods/loudmouths/">Loudmouths</a><a href="/meitou-mods/mods/party/" aria-current=page>Party</a><a href="/meitou-mods/mods/shared-dialogue/">Shared Dialogue</a><a href="/meitou-mods/mods/foreman/">Straw Boss</a><a href="/meitou-mods/mods/vehicle-framework-mp/">Vehicle Framework MP</a><a href="/meitou-mods/mods/wallwright/">Wallwright</a></div></nav><div class="text"><img class="cover" src="/meitou-mods/mods/party/cover.jpg" alt="" width="660" height="660"><h1 id="party">Party</h1>
+<div class="go"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3861778571">Get it on the Workshop</a><a href="https://github.com/helix-dev0/meitou-mods/tree/master/mods/party">Source</a></div>
+<p><strong>See how your friends are doing, and decide who controls your squads.</strong> A small party window for Clans servers that looks like part of the game.</p>
+<h2 id="the-party-window">The party window</h2>
+<ul>
+<li>Every clanmate who is online, with portrait, status and health</li>
+<li><strong>Click</strong> one to see their health and stats</li>
+<li><strong>Double click</strong> to follow them with the camera. Double click again, or move the camera, to stop.</li>
+<li><strong>&gt;&gt;</strong> has your selected characters walk after them, with the game's own Follow order</li>
+<li>The arrow below a clanmate opens the rest of their squad</li>
+</ul>
+<p>Drag the window by its title, or collapse it with the arrow: the title then shows who is in trouble. <strong>Ctrl+P</strong> shows and hides it. Nothing in it gives orders to a clanmate's characters.</p>
+<h2 id="squad-settings-the-cog">Squad settings (the cog)</h2>
+<ul>
+<li><strong>Private:</strong> only you control the squad, and it leaves the world when you log off</li>
+<li><strong>Shared:</strong> the whole clan controls it, and it stays while anyone is on</li>
+<li>Or tick the clanmates who may control it</li>
+<li><strong>Set as main:</strong> the character your clanmates see for you</li>
+</ul>
+<p>The clan's owner has to follow these lists too. Without the mod, Meitou lets the owner control every squad.</p>
+<h2 id="tidier-squad-bar">Tidier squad bar</h2>
+<p>The squad bar shows only the squads you control. A setting brings the others back.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong><a href="https://github.com/VlcekM/MeitouClient">Meitou</a> 0.52.0 or newer.</strong> This is a code mod for Meitou, the open-source rebuild of Kenshi's engine. It does nothing in the original game.</li>
+<li><strong>Multiplayer:</strong> the server and every player need it, in the same version.</li>
+</ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Works in both the Meitou and the classic interface. In the Meitou one it uses your theme and scale, and the HUD editor can move it.</li>
+<li>Made for servers in Clans mode.</li>
+</ul>
+<h2 id="settings">Settings</h2>
+<p>On the <a href="/meitou-mods/settings/#in-the-game">Mods page of the settings</a>. In the <a href="/meitou-mods/settings/#in-the-settings-file">settings file</a> the mod's id is <code>helix.party</code>.</p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show the party window</td>
+<td>Also: Ctrl+P</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Open</code></td>
+</tr>
+<tr>
+<td>Collapse it to its title</td>
+<td>-</td>
+<td>Off</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Collapsed</code></td>
+</tr>
+<tr>
+<td>Squad bar: also show clanmates' private squads</td>
+<td>Off: only the squads you control. The party window shows your clanmates either way</td>
+<td>Off</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>OthersTabs</code></td>
+</tr>
+<tr>
+<td>Window place, across</td>
+<td>The classic interface's window; set by dragging it</td>
+<td>0</td>
+<td>-4000 to 4000</td>
+<td>You</td>
+<td><code>X</code></td>
+</tr>
+<tr>
+<td>Window place, down</td>
+<td>The classic interface's window; set by dragging it</td>
+<td>0</td>
+<td>-4000 to 4000</td>
+<td>You</td>
+<td><code>Y</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h2 id="keys">Keys</h2>
+<p>Change them under <strong>Settings &gt; Controls</strong>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Party window</td>
+<td><code>Ctrl+P</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="commands">Commands</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>party</code></td>
+<td>Lists the clan and its squads</td>
+</tr>
+<tr>
+<td><code>party window</code></td>
+<td>Opens or closes the window</td>
+</tr>
+<tr>
+<td><code>party private &lt;squad&gt;</code></td>
+<td>Makes a squad private; <code>shared</code> shares it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="versions-and-other-mods">Versions and other mods</h2>
+<ul>
+<li><strong>Version:</strong> 0.4.6, for Meitou 0.52.0 or newer</li>
+<li><strong>Install on:</strong> the server and every player, all in the same version</li>
+<li><strong>Mod id:</strong> <code>helix.party</code></li>
+<li><strong>Changes the game's own code</strong> (Harmony patches), so another mod that changes the same part can get in its way</li>
+<li><strong>For other mods:</strong> it has no API</li>
+</ul>
+<h2 id="changes">Changes</h2>
+<h3 id="0-4-6">0.4.6</h3>
+<p>2026-12-31. Private squads stay private on newer Meitou.</p>
+<ul>
+<li><strong>Fixed:</strong> A Leader can use Meitou's own ticks only on a squad they control.</li>
+<li><strong>Fixed:</strong> Your private squad leaves the world when you log off, even if one of the clan owner's characters is in it.</li>
+</ul>
+<h3 id="0-4-5">0.4.5</h3>
+<p>2026-12-30. For clans of three or more.</p>
+<ul>
+<li><strong>Fixed:</strong> The owner no longer loses a squad by ticking or unticking someone else in Meitou's own Squads tab.</li>
+<li><strong>Fixed:</strong> A clanmate's private squad stays private.</li>
+</ul>
+<h3 id="0-4-4">0.4.4</h3>
+<p>2026-12-30</p>
+<ul>
+<li><strong>Fixed:</strong> Following a clanmate works on Meitou 0.60.0 too.</li>
+</ul>
+<h3 id="0-4-3">0.4.3</h3>
+<p>2026-12-30</p>
+<ul>
+<li><strong>Fixed:</strong> If the clan's owner steps back from a squad in Meitou's own Squads tab, the party window shows it.</li>
+<li><strong>Fixed:</strong> A clanmate can then give the squad back with Shared or the owner's tick.</li>
+</ul>
+<h3 id="0-4-2">0.4.2</h3>
+<p>2026-12-29</p>
+<ul>
+<li><strong>Changed:</strong> Also runs on Meitou 0.52.0 and newer. It needed 0.56.0 before.</li>
+</ul>
+<h3 id="0-4-1">0.4.1</h3>
+<p>2026-12-28</p>
+<ul>
+<li><strong>Changed:</strong> The button now reads PRTY, so it fits.</li>
+</ul>
+<h3 id="0-4-0">0.4.0</h3>
+<p>2026-12-27</p>
+<ul>
+<li><strong>New:</strong> A &gt;&gt; button beside each clanmate has the characters you selected follow them.</li>
+<li><strong>Fixed:</strong> The scrollbar of a long list works again.</li>
+</ul>
+<h3 id="0-3-2">0.3.2</h3>
+<p>2026-12-26</p>
+<ul>
+<li><strong>Fixed:</strong> The party dock is back on Meitou 0.51 and 0.52.</li>
+</ul>
+<p class="md"><a href="/meitou-mods/mods/party/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

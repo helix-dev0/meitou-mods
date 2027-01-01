@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AnchorGear · Meitou mods</title>
+<meta name="description" content="AnchorGear, a record of Vehicle Framework MP&#x27;s API. A hull&#x27;s anchors (`WaterHull.Anchors`, `VehicleAnchors`), all alike: let go, each runs out of its place to its hawse, falls from there to th"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/AnchorGear/index.md">
+<meta property="og:title" content="AnchorGear"><meta property="og:description" content="AnchorGear, a record of Vehicle Framework MP&#x27;s API. A hull&#x27;s anchors (`WaterHull.Anchors`, `VehicleAnchors`), all alike: let go, each runs out of its place to its hawse, falls from there to th"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="anchorgear">AnchorGear</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A hull's anchors (<a href="/meitou-mods/api/reference/WaterHull/"><code>WaterHull.Anchors</code></a>, <code>VehicleAnchors</code>), all alike: let go, each runs out of its place to its hawse, falls from there to the bed under it and digs in by half its <code>Size</code>, then holds the hull on its chain as a leash of <code>Leash</code> round it, measured across the water from its hawse (<code>Tether</code>); weighed, it is hauled back up to its hawse and into its place. Its looks are drawn from <code>Mesh</code> and <code>Link</code> at its <code>Scale</code>.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="places">Places</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">AnchorPlace</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Places</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Where each anchor is: one or more, anywhere on the hull (a stern anchor too).</p>
+<h3 id="mesh">Mesh</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The anchor's mesh: its origin at its shackle (where the chain bears), its shank along its -y. Empty: none drawn.</p>
+<h3 id="scale">Scale</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Scale</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The scale the anchor and its chain are drawn at.</p>
+<h3 id="size">Size</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Size</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far the anchor reaches from its shackle to its crown, at its <code>Scale</code> (units): it digs into the bed by half of it.</p>
+<h3 id="link">Link</h3>
+<pre><code class="language-csharp"><span class="kt">string?</span><span class="w"> </span><span class="n">Link</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>One link of the chain's mesh (null: none drawn): its origin in its middle, its length along its z (every other link is drawn turned a quarter about it); and how far apart the links' origins lie along the chain (units at scale 1: drawn at <code>Scale</code> times it).</p>
+<h3 id="linkpitch">LinkPitch</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">LinkPitch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="chainlength">ChainLength</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">ChainLength</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How deep its chain reaches from the hawse down to the bed (units): the anchor is not let go over a deeper bed.</p>
+<h3 id="leash">Leash</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">Leash</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far its hawse goes freely across the water from over the anchor before the chain holds it (units; null: the hull's beam, its body box's width). It does not depend on the depth (decided by the user): a ship keeps its chain at the length that holds it so near.</p>
+<h3 id="sinkspeed">SinkSpeed</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">SinkSpeed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How fast a let-go anchor falls at most, in the air and through the water alike (units per second): its chain runs out over the windlass' brake, it does not fall freely.</p>
+<h3 id="haulspeed">HaulSpeed</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">HaulSpeed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How fast it is hauled up when weighed, and runs out of its place to its hawse and back in (units per second).</p>
+<h3 id="letgospread">LetGoSpread</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">LetGoSpread</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The most seconds apart its anchors are let go after the order (each its own random share of it, so several go at random intervals; the first goes at once).</p>
+<p class="md"><a href="/meitou-mods/api/reference/AnchorGear/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

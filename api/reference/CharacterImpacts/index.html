@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CharacterImpacts · Meitou mods</title>
+<meta name="description" content="CharacterImpacts, a record of Vehicle Framework MP&#x27;s API. How a vehicle&#x27;s body meets characters: below `MinSpeed` of closing speed one no heavier than `HeavyMass` stops against them; faster, or heav"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/CharacterImpacts/index.md">
+<meta property="og:title" content="CharacterImpacts"><meta property="og:description" content="CharacterImpacts, a record of Vehicle Framework MP&#x27;s API. How a vehicle&#x27;s body meets characters: below `MinSpeed` of closing speed one no heavier than `HeavyMass` stops against them; faster, or heav"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="characterimpacts">CharacterImpacts</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>How a vehicle's body meets characters: below <code>MinSpeed</code> of closing speed one no heavier than <code>HeavyMass</code> stops against them; faster, or heavier, they take the blunt and cut damage the hit's momentum gives, are knocked out and thrown by the body, the vehicle loses the momentum it gives them, and the driver is taken for their attacker.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="minspeed">MinSpeed</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">MinSpeed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The closing speed below which a vehicle no heavier than <code>HeavyMass</code> stops against a character instead of hitting it (units per second; 3 m/s).</p>
+<h3 id="heavymass">HeavyMass</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">HeavyMass</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The mass (kg) past which no character stops the vehicle: one it closes on at any speed is hit (run over), as at <code>MinSpeed</code> at least. A hit hurts as one of a vehicle this heavy at most (a heavier one does not throw a character harder).</p>
+<h3 id="blunt">Blunt</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Blunt</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The blunt damage of the reference hit (<code>ReferenceMomentum</code>); a hit's is this times its vehicle's mass times its closing speed over the reference's, shared over <code>Parts</code> body parts. Blunt damage is mostly stun, a share of it permanent (the race's <code>blunt permanent organ damage</code>).</p>
+<h3 id="cut">Cut</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Cut</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The cut damage of the reference hit, scaled and shared as <code>Blunt</code>: permanent, and it bleeds.</p>
+<h3 id="parts">Parts</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Parts</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How many body parts a hit spreads its damage over, each chosen as a blow chooses it.</p>
+<h3 id="knockoutseconds">KnockOutSeconds</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">KnockOutSeconds</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How long a hit character stays knocked out at least (seconds), when the damage did not already down it.</p>
+<h3 id="bounce">Bounce</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Bounce</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How springy a hit is: a struck body part leaves the body at its speed there plus this share of the closing speed (0: it moves on with the body, 1: a perfectly elastic hit). The vehicle loses the momentum that throw takes.</p>
+<h3 id="lift">Lift</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Lift</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The upward speed a struck body part gets, as a share of the closing speed: the throw's lift.</p>
+<h2 id="fields">Fields</h2>
+<h3 id="referencemomentum">ReferenceMomentum</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">ReferenceMomentum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100000</span>
+</code></pre>
+<p>The momentum of the reference hit <code>Blunt</code> and <code>Cut</code> are given for: 1000 kg closing at 10 m/s (kg x units/s).</p>
+<p class="md"><a href="/meitou-mods/api/reference/CharacterImpacts/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

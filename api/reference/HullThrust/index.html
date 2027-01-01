@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HullThrust · Meitou mods</title>
+<meta name="description" content="HullThrust, a static class of Vehicle Framework MP&#x27;s API. A hull&#x27;s side (tunnel) thrusters (`HullThrusters`): a screw in a tunnel across the hull at the bow and one at the stern, each on half the th"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/HullThrust/index.md">
+<meta property="og:title" content="HullThrust"><meta property="og:description" content="HullThrust, a static class of Vehicle Framework MP&#x27;s API. A hull&#x27;s side (tunnel) thrusters (`HullThrusters`): a screw in a tunnel across the hull at the bow and one at the stern, each on half the th"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="hullthrust">HullThrust</h1>
+<p>Static class in <code>VehicleFramework.Vehicles</code></p>
+<p>A hull's side (tunnel) thrusters (<a href="/meitou-mods/api/reference/HullThrusters/"><code>HullThrusters</code></a>): a screw in a tunnel across the hull at the bow and one at the stern, each on half the thrusters' power, pushing across. Each is the screw's actuator disc (<a href="/meitou-mods/api/reference/HullScrew/"><code>HullScrew.Thrust</code></a>) on the tunnel's disc, with the tunnel's losses (<code>Efficiency</code>: a tunnel thruster gives about 130 N a kW at rest, against the 330 an ideal disc of its size would), the tunnel by default as wide as its power needs (<code>KilowattMetres</code>: 1.2 m for 150 kW, as built), no wider than <code>DraftShare</code> of the draft. Its push fades as the hull gathers way (the stream past the tunnel's mouths bends its jet back along the hull and sucks on the hull behind it): half at <code>FadeSpeed</code>, about 2 knots, and a fifth at 4, after Brix's Manoeuvring Technical Manual (1993).</p>
+<h2 id="fields">Fields</h2>
+<h3 id="draftshare">DraftShare</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">DraftShare</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.7</span>
+</code></pre>
+<h3 id="efficiency">Efficiency</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Efficiency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.4</span>
+</code></pre>
+<p>The share of their power tunnel thrusters turn into the water's momentum (motor, gear and tunnel losses taken out).</p>
+<h3 id="fadespeed">FadeSpeed</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">FadeSpeed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+</code></pre>
+<p>The hull's way (units a second) at which the thrusters' push is half its push at rest.</p>
+<h2 id="methods">Methods</h2>
+<h3 id="fitted">Fitted</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">Fitted</span><span class="p">(</span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="n">d</span><span class="p">)</span>
+</code></pre>
+<p>Whether <code>d</code> has thrusters that push.</p>
+<h3 id="position">Position</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="nf">Position</span><span class="p">(</span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">bow</span><span class="p">)</span>
+</code></pre>
+<p>Where <code>d</code>'s bow thruster (<code>bow</code>) or stern thruster is in the vehicle's space.</p>
+<h3 id="diameter">Diameter</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="nf">Diameter</span><span class="p">(</span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="n">d</span><span class="p">)</span>
+</code></pre>
+<p>The diameter of <code>d</code>'s tunnels (units).</p>
+<h3 id="push">Push</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="nf">Push</span><span class="p">(</span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">speed</span><span class="p">)</span>
+</code></pre>
+<p>What each of <code>d</code>'s two thrusters pushes across with at full power with the hull going <code>speed</code> units a second along its length (a force in the world's units; 0 without thrusters).</p>
+<h3 id="fade">Fade</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="nf">Fade</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">speed</span><span class="p">)</span>
+</code></pre>
+<p>The share of their push at rest thrusters keep with the hull going <code>speed</code> units a second.</p>
+<p class="md"><a href="/meitou-mods/api/reference/HullThrust/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

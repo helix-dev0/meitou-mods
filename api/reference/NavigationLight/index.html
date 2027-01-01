@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NavigationLight · Meitou mods</title>
+<meta name="description" content="NavigationLight, a record of Vehicle Framework MP&#x27;s API. A navigation light of a vehicle (a ship&#x27;s red and green sidelights, its white masthead or stern light, an aircraft&#x27;s wing lights): a coloure"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/NavigationLight/index.md">
+<meta property="og:title" content="NavigationLight"><meta property="og:description" content="NavigationLight, a record of Vehicle Framework MP&#x27;s API. A navigation light of a vehicle (a ship&#x27;s red and green sidelights, its white masthead or stern light, an aircraft&#x27;s wing lights): a coloure"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="navigationlight">NavigationLight</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A navigation light of a vehicle (a ship's red and green sidelights, its white masthead or stern light, an aircraft's wing lights): a coloured glow shining at night while anybody is aboard (a seat or the deck), seen only within its arc (<code>Facing</code>, <code>Arc</code>; all round without one). It lights nothing round it (decided by the user: a real light coloured the deck). It is display only (decided by the user): it draws no electricity, ignores the lights row, and neither the save nor the state hash knows it. <code>PortSide</code>, <code>StarboardSide</code>, <code>Masthead</code> and <code>Stern</code> make the convention's lights of a power-driven vessel.</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">NavigationLight</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="n">Position</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">Colour</span><span class="p">)</span>
+</code></pre>
+<ul>
+<li><code>Position</code>: Where it shines from, in the vehicle's space: just outside its lens, so the lantern's own mesh hides no glow.</li>
+<li><code>Colour</code>: Its colour (each channel 0 to 1): <code>Port</code>, <code>Starboard</code>, <code>White</code> or any other.</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<h3 id="position">Position</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">Position</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Where it shines from, in the vehicle's space: just outside its lens, so the lantern's own mesh hides no glow.</p>
+<h3 id="colour">Colour</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">Colour</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its colour (each channel 0 to 1): <code>Port</code>, <code>Starboard</code>, <code>White</code> or any other.</p>
+<h3 id="glowsize">GlowSize</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">GlowSize</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its glow's size (units) and strength (a multiple of its colour, up to the engine's <code>ModEffects.MaxTint</code> of 4).</p>
+<h3 id="glow">Glow</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Glow</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="facing">Facing</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="o">?</span><span class="w"> </span><span class="n">Facing</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The middle of its arc, a way in the vehicle's space (its height is ignored); null: seen all round.</p>
+<h3 id="arc">Arc</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Arc</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its arc's full angle round <code>Facing</code> (radians; a full turn or more: all round).</p>
+<h2 id="fields">Fields</h2>
+<h3 id="port">Port</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">Port</span>
+</code></pre>
+<p>The convention's colours: red on the port side (the vehicle's left, +x), green on starboard (-x), white for a masthead or a stern light. The white is dimmed to about the green's brightness to the eye, or it outshone the sidelights.</p>
+<h3 id="starboard">Starboard</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">Starboard</span>
+</code></pre>
+<p>The convention's colours: red on the port side (the vehicle's left, +x), green on starboard (-x), white for a masthead or a stern light. The white is dimmed to about the green's brightness to the eye, or it outshone the sidelights.</p>
+<h3 id="white">White</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">White</span>
+</code></pre>
+<p>The convention's colours: red on the port side (the vehicle's left, +x), green on starboard (-x), white for a masthead or a stern light. The white is dimmed to about the green's brightness to the eye, or it outshone the sidelights.</p>
+<h3 id="relaxed">Relaxed</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Relaxed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5235988</span>
+</code></pre>
+<p>The arcs (full angles, radians), each the convention's and <code>Relaxed</code> more, half of it past each edge (decided by the user: cut off exactly, a light went out too soon for the eye): the convention's are a sidelight's from dead ahead to 22.5 degrees abaft the beam on its side, a masthead light's 225 degrees round ahead, a stern light's the 135 degrees round astern the sidelights leave. So both sidelights show from nearly ahead, and a sidelight and the stern light on the quarter.</p>
+<h3 id="sidearc">SideArc</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">SideArc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.4870942</span>
+</code></pre>
+<h3 id="mastheadarc">MastheadArc</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">MastheadArc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4.4505897</span>
+</code></pre>
+<h3 id="sternarc">SternArc</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">SternArc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.8797932</span>
+</code></pre>
+<h3 id="arcedge">ArcEdge</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">ArcEdge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.08726647</span>
+</code></pre>
+<p>The width of an arc's edge (radians), over which its glow fades out: a real lantern's cut-off.</p>
+<h2 id="methods">Methods</h2>
+<h3 id="portside">PortSide</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">NavigationLight</span><span class="w"> </span><span class="nf">PortSide</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="n">at</span><span class="p">)</span>
+</code></pre>
+<p>A red sidelight on the port side (+x) at <code>at</code>.</p>
+<h3 id="starboardside">StarboardSide</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">NavigationLight</span><span class="w"> </span><span class="nf">StarboardSide</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="n">at</span><span class="p">)</span>
+</code></pre>
+<p>A green sidelight on the starboard side (-x) at <code>at</code>.</p>
+<h3 id="masthead">Masthead</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">NavigationLight</span><span class="w"> </span><span class="nf">Masthead</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="n">at</span><span class="p">)</span>
+</code></pre>
+<p>A white masthead light at <code>at</code>, shining ahead.</p>
+<h3 id="stern">Stern</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">NavigationLight</span><span class="w"> </span><span class="nf">Stern</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="n">at</span><span class="p">)</span>
+</code></pre>
+<p>A white stern light at <code>at</code>, shining astern.</p>
+<h3 id="seen">Seen</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="nf">Seen</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="n">toward</span><span class="p">)</span>
+</code></pre>
+<p>How much of its glow is seen from <code>toward</code> (the way from the light to the eye, in the vehicle's space; its height ignored): 1 inside its arc, 0 outside, eased over <code>ArcEdge</code> across its edge. All round, or seen from straight over or under it, 1.</p>
+<p class="md"><a href="/meitou-mods/api/reference/NavigationLight/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

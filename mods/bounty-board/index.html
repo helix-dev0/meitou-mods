@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bounty Board · Meitou mods</title>
+<meta name="description" content="Bounty Board: Wanted Posters That Lead Somewhere. A mod for Kenshi under Meitou."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/mods/bounty-board/index.md">
+<meta property="og:title" content="Bounty Board"><meta property="og:description" content="Bounty Board: Wanted Posters That Lead Somewhere. A mod for Kenshi under Meitou."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/bounty-board/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods" aria-current="page">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Mods"><div><b>Mods</b><a href="/meitou-mods/mods/atlas/">Atlas</a><a href="/meitou-mods/mods/beeps-garage/">Beep&#x27;s Garage</a><a href="/meitou-mods/mods/bounty-board/" aria-current=page>Bounty Board</a><a href="/meitou-mods/mods/caravan-radio/">Caravan Radio</a><a href="/meitou-mods/mods/caravan-radio-songs/">Caravan Radio Songs</a><a href="/meitou-mods/mods/claim-ruins/">Claim Ruins</a><a href="/meitou-mods/mods/clan-pause/">Clan Pause</a><a href="/meitou-mods/mods/direct-control-mp/">Direct Control MP</a><a href="/meitou-mods/mods/hand-cart/">Hand Cart</a><a href="/meitou-mods/mods/latchkey/">Latchkey</a><a href="/meitou-mods/mods/loudmouths/">Loudmouths</a><a href="/meitou-mods/mods/party/">Party</a><a href="/meitou-mods/mods/shared-dialogue/">Shared Dialogue</a><a href="/meitou-mods/mods/foreman/">Straw Boss</a><a href="/meitou-mods/mods/vehicle-framework-mp/">Vehicle Framework MP</a><a href="/meitou-mods/mods/wallwright/">Wallwright</a></div></nav><div class="text"><img class="cover" src="/meitou-mods/mods/bounty-board/cover.jpg" alt="" width="660" height="660"><h1 id="bounty-board">Bounty Board</h1>
+<div class="go"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3865437073">Get it on the Workshop</a><a href="https://github.com/helix-dev0/meitou-mods/tree/master/mods/bounty-board">Source</a></div>
+<p><strong>Read a wanted poster, or run into someone with a price on their head, and they go into your clan's bounty board, a notebook of who you are hunting.</strong> It holds only what posters say and what your clan has seen for itself, so finding them is still up to you.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul>
+<li><strong>Read posters:</strong> right click a wanted poster in your character's inventory, with no shop or container open. You keep the poster.</li>
+<li><strong>People you run into:</strong> anyone with a bounty that one of you sees goes on the board, no poster needed. Named characters stay. Bandits and other ordinary people are listed below them, highest reward first (20 at most), and drop off when they die, lose their bounty, or a day after you last saw them.</li>
+<li><strong>One board per clan:</strong> everyone in the clan sees the same list. Other clans don't.</li>
+<li><strong>Before you find them:</strong> the name, the printed reward, and where the poster says they are, if it says at all.</li>
+<li><strong>Once one of you has seen them:</strong> the real reward, who pays it, where they were last seen, and a flag on the map at that spot.</li>
+<li><strong>No cheating:</strong> the flag doesn't follow them out of sight, and someone who dies far away stays Wanted until you find out.</li>
+</ul>
+<h2 id="how-to-use-it">How to use it</h2>
+<ul>
+<li>Open the board with the <strong>BNTY</strong> button, near MAP and WIKI, or press <strong>Ctrl+B</strong>.</li>
+<li>Click a row to read its poster and see where to hand them in, and what they pay alive or dead.</li>
+<li>The <strong>Pin</strong> box shows or hides the flag. Named targets get one by themselves; for ordinary people, tick it.</li>
+<li><strong>x</strong> takes a line off the board. A named target comes back when you read their poster; an ordinary person stays off.</li>
+<li>On the map, point at a flag to see who it is. Grey means dead or captured.</li>
+</ul>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong><a href="https://github.com/VlcekM/MeitouClient">Meitou</a> 0.54.0 or newer.</strong> This is a code mod for Meitou, the open-source rebuild of Kenshi's engine. It does nothing in the original game.</li>
+<li><strong>Multiplayer:</strong> the server and every player need it, in the same version. It works in single player too.</li>
+<li>The window needs the Meitou interface, not the Faithful one.</li>
+</ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Posters are not always right. The real reward can be higher or lower than the printed one.</li>
+<li>Players' characters are never listed, so the board can't be used to track anyone.</li>
+<li>In a big crowd your characters can miss someone.</li>
+<li>'Four-Teeth' Milton and the Butcher of Black Scratch have posters but are not in the game, so their lines never change.</li>
+<li>The board covers the game's own posters. It ignores new ones from other mods.</li>
+<li>You can remove the mod at any time. Your save still loads.</li>
+</ul>
+<h2 id="settings">Settings</h2>
+<p>Nothing to set.</p>
+<h2 id="keys">Keys</h2>
+<p>Change them under <strong>Settings &gt; Controls</strong>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bounty Board</td>
+<td><code>Ctrl+B</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="commands">Commands</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bounty</code></td>
+<td>Lists your clan's bounties</td>
+</tr>
+<tr>
+<td><code>bounty pin &lt;line&gt;</code></td>
+<td>Shows its flag on the map; <code>unpin</code> hides it</td>
+</tr>
+<tr>
+<td><code>bounty remove &lt;line&gt;</code></td>
+<td>Takes it off the board</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="versions-and-other-mods">Versions and other mods</h2>
+<ul>
+<li><strong>Version:</strong> 0.3.1, for Meitou 0.54.0 or newer</li>
+<li><strong>Install on:</strong> the server and every player, all in the same version</li>
+<li><strong>Mod id:</strong> <code>helix.bounty-board</code></li>
+<li><strong>For other mods:</strong> it has no API</li>
+</ul>
+<h2 id="changes">Changes</h2>
+<h3 id="0-3-1">0.3.1</h3>
+<p>2026-12-29</p>
+<ul>
+<li><strong>Changed:</strong> Also runs on Meitou 0.54.0 and newer. It needed 0.56.0 before.</li>
+</ul>
+<h3 id="0-3-0">0.3.0</h3>
+<p>2026-12-28</p>
+<ul>
+<li><strong>New:</strong> Anyone with a bounty that your clan sees goes on the board, no poster needed.</li>
+<li><strong>New:</strong> Click a line to see where to hand them in.</li>
+<li><strong>Changed:</strong> Named characters stay on the board. Ordinary people are listed by reward and drop off a day after you last saw them.</li>
+<li><strong>Changed:</strong> King Gurgler keeps his trophy value.</li>
+</ul>
+<h3 id="0-2-0">0.2.0</h3>
+<p>2026-12-28. First version on the Workshop.</p>
+<p class="md"><a href="/meitou-mods/mods/bounty-board/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

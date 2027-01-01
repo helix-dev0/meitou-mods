@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AnchorPhase · Meitou mods</title>
+<meta name="description" content="AnchorPhase, a enum of Vehicle Framework MP&#x27;s API. Where one of a hull&#x27;s anchors is (`VehicleAnchors`)."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/AnchorPhase/index.md">
+<meta property="og:title" content="AnchorPhase"><meta property="og:description" content="AnchorPhase, a enum of Vehicle Framework MP&#x27;s API. Where one of a hull&#x27;s anchors is (`VehicleAnchors`)."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="anchorphase">AnchorPhase</h1>
+<p>Enum in <code>VehicleFramework.Vehicles</code></p>
+<p>Where one of a hull's anchors is (<code>VehicleAnchors</code>).</p>
+<h2 id="values">Values</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Stowed = 0</code></td>
+<td>In its place on the hull (<a href="/meitou-mods/api/reference/AnchorPlace/"><code>AnchorPlace.Stowed</code></a>).</td>
+</tr>
+<tr>
+<td><code>Waiting = 1</code></td>
+<td>Still in its place, about to be let go (each anchor waits its own while after the order).</td>
+</tr>
+<tr>
+<td><code>Falling = 2</code></td>
+<td>Falling to the bed.</td>
+</tr>
+<tr>
+<td><code>Down = 3</code></td>
+<td>On the bed, dug in: its chain holds the hull.</td>
+</tr>
+<tr>
+<td><code>Hauling = 4</code></td>
+<td>Being hauled up to its place: hanging under the hawse on the line still out, then running into its place.</td>
+</tr>
+<tr>
+<td><code>Heaving = 5</code></td>
+<td>Still on the bed while its line is hauled in, until it breaks out (and is <code>Hauling</code>): the hull is free to go, and one that lies still is drawn over the anchor by the shortening line.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="md"><a href="/meitou-mods/api/reference/AnchorPhase/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

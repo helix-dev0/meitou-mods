@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Decks and ramps · Meitou mods</title>
+<meta name="description" content="A deck lets a vehicle of any kind carry people on their feet, buildings and other vehicles. A ramp lets them on: the deck is open while a ramp is down, and the vehicle drives only with every ramp up."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/decks-and-ramps/index.md">
+<meta property="og:title" content="Decks and ramps"><meta property="og:description" content="A deck lets a vehicle of any kind carry people on their feet, buildings and other vehicles. A ramp lets them on: the deck is open while a ramp is down, and the vehicle drives only with every ramp up."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/" aria-current=page>Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/">All types</a></div></nav><div class="text"><h1 id="decks-and-ramps">Decks and ramps</h1>
+<p>A deck lets a vehicle of any kind carry people on their feet, buildings and other vehicles. A ramp lets them on: the deck is open while a ramp is down, and the vehicle drives only with every ramp up.</p>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="nf">Carrier</span><span class="p">(</span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="n">truck</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">truck</span><span class="w"> </span><span class="k">with</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">44</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">120</span><span class="p">),</span><span class="w">                                </span><span class="c1">// the deck is the top of this box, at y 5</span>
+<span class="w">    </span><span class="n">Deck</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">DeckDefinition</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector2</span><span class="p">(</span><span class="o">-</span><span class="mi">21</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">59</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector2</span><span class="p">(</span><span class="mi">21</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">),</span><span class="w"> </span><span class="mi">5</span><span class="p">),</span>
+<span class="w">    </span><span class="n">Ramp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">RampDefinition</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">60</span><span class="p">),</span><span class="w"> </span><span class="mi">36</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Lowered</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.4f</span><span class="p">,</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_carrier_ramp.mesh"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="n">Boxes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">BodyBox</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="mi">45</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">28</span><span class="p">))],</span><span class="w">                 </span><span class="c1">// the cabin, ahead of the deck</span>
+<span class="w">    </span><span class="n">Mounts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">VehicleMount</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">VehicleMount</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="o">-</span><span class="mi">17</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">)],</span>
+<span class="p">};</span>
+</code></pre>
+<h2 id="the-deck">The deck</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Min</code>, <code>Max</code>, <code>Height</code></td>
+<td>Its rectangle (x and z) and how high it is in the vehicle's space.</td>
+</tr>
+<tr>
+<td><code>Levels</code></td>
+<td>Raised floors and the slopes up to them, inside the body box.</td>
+</tr>
+<tr>
+<td><code>Pockets</code></td>
+<td>Small bays outside its left or right edge, for a turret or a lookout.</td>
+</tr>
+<tr>
+<td><code>TiltLimit</code></td>
+<td>The tilt past which everybody standing on it is thrown.</td>
+</tr>
+<tr>
+<td><code>VehicleDefinition.Mounts</code></td>
+<td>Spots where the player can build a turret (or a light, with <code>NodeType = 5</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<p>The framework fences the deck round. Where two floors meet more than <code>Step</code> apart it puts a rail, so connect them with a sloped <code>DeckLevel</code>: its <code>Aft</code> and <code>Fore</code> are the floor's heights at its back and front end.</p>
+<h2 id="ramps">Ramps</h2>
+<p><code>Ramp</code> is the one ramp most vehicles have; <code>Ramps</code> takes several, each lowered on its own.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Hinge</code>, <code>Width</code>, <code>Length</code></td>
+<td>The middle of its hinge line, and its plate.</td>
+</tr>
+<tr>
+<td><code>Lowered</code>, <code>Raised</code></td>
+<td>How far it tilts down at most, and how it stands when it is up (radians).</td>
+</tr>
+<tr>
+<td><code>Side</code></td>
+<td><code>Back</code> (the default), <code>Front</code>, <code>Port</code> or <code>Starboard</code>.</td>
+</tr>
+<tr>
+<td><code>Name</code>, <code>Id</code></td>
+<td>The menu's text, and its id; two ramps on one side need ids of their own.</td>
+</tr>
+<tr>
+<td><code>Slides</code>, <code>Extension</code></td>
+<td>It is stowed flat in the body and slides out, in two sections if you like.</td>
+</tr>
+<tr>
+<td><code>Gate</code></td>
+<td>A gate that closes the opening while the ramp is stowed.</td>
+</tr>
+<tr>
+<td><code>Kneel</code></td>
+<td>The body sinks on its springs while the ramp is down.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three ramps on a barge, for example:</p>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">RampDefinition</span><span class="p">[]</span><span class="w"> </span><span class="n">BargeRamps</span><span class="w"> </span><span class="o">=</span>
+<span class="na">[</span>
+<span class="na">    new(new Vector3(0, 7, 120), 60, 60) { Side = RampSide.Front, Name = "Bow ramp", Mesh = "mycars_barge_ramp_bow.mesh" },</span>
+<span class="na">    new(new Vector3(40, 7, 0), 60, 50) { Side = RampSide.Port, Name = "Port ramp", Mesh = "mycars_barge_ramp_side.mesh" },</span>
+<span class="na">    new(new Vector3(-40, 7, 0), 60, 50) { Side = RampSide.Starboard, Name = "Starboard ramp", Mesh = "mycars_barge_ramp_side.mesh" },</span>
+<span class="na">]</span><span class="p">;</span>
+</code></pre>
+<h2 id="what-the-player-can-do-there">What the player can do there</h2>
+<ul>
+<li><strong>Characters</strong> walk on with a move order, stay on their feet while the vehicle drives, use beds, seats and turrets built there, and put captives in cages.</li>
+<li><strong>Buildings</strong> are built on the open deck and travel with the vehicle. Their power comes from <a href="/meitou-mods/api/fuel-and-electricity/#electricity">the vehicle</a>.</li>
+<li><strong>Vehicles</strong> ordered onto the deck wait their turn, drive up and park; ordered away, they leave by the ramp nearest their goal.</li>
+</ul>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+<li><strong>Make the ramp wide</strong>: the widest vehicle it should take, plus about half a metre each side.</li>
+<li><strong>Keep the way in clear.</strong> A body box right behind the ramp leaves no room to drive on.</li>
+<li><strong>A gentle ramp is a long one.</strong> Every vehicle has a steepest slope it climbs. If the deck is high, lengthen the plate, use <code>Slides</code> or let the body <code>Kneel</code>.</li>
+<li><strong>A side ramp</strong> needs a deck and must be hinged on the deck's edge at that side, within the deck's length.</li>
+<li><strong>At sea</strong> a ramp opens only on calm water, and with <a href="/meitou-mods/api/hulls/#anchors">anchors</a> only at anchor or aground. In the air it stays up.</li>
+<li><strong>A deck is no safe place.</strong> Water that washes over it, a hard crash or a big tilt throws whoever stands there.</li>
+<li><strong>Count the cargo in <code>DesignLoad</code>.</strong> People and vehicles on the deck weigh on the springs, or sink a hull deeper.</li>
+<li><strong>No carrier on a carrier</strong>: a vehicle with a deck of its own is not carried on another's.</li>
+</ul>
+<p class="md"><a href="/meitou-mods/api/decks-and-ramps/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PartInput · Meitou mods</title>
+<meta name="description" content="PartInput, a enum of Vehicle Framework MP&#x27;s API. What moves a `VehiclePart`."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/PartInput/index.md">
+<meta property="og:title" content="PartInput"><meta property="og:description" content="PartInput, a enum of Vehicle Framework MP&#x27;s API. What moves a `VehiclePart`."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="partinput">PartInput</h1>
+<p>Enum in <code>VehicleFramework.Vehicles</code></p>
+<p>What moves a <a href="/meitou-mods/api/reference/VehiclePart/"><code>VehiclePart</code></a>.</p>
+<h2 id="values">Values</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Steer = 0</code></td>
+<td>The steering, -1 (full lock left) to 1 (full lock right).</td>
+</tr>
+<tr>
+<td><code>Throttle = 1</code></td>
+<td>The throttle, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>Brake = 2</code></td>
+<td>The brake, 0 to 1.</td>
+</tr>
+<tr>
+<td><code>Ramp = 3</code></td>
+<td>The ramp, 0 (stowed) to 1 (down).</td>
+</tr>
+<tr>
+<td><code>Travel = 4</code></td>
+<td>The way travelled along the vehicle's length (units, growing ahead and falling astern, without end): what a propeller or a track's wheel turns by.</td>
+</tr>
+<tr>
+<td><code>Engine = 5</code></td>
+<td>The engine's turning (crank turns, growing without end while it runs, at the speed the engine is heard at): a fan, a flywheel.</td>
+</tr>
+<tr>
+<td><code>Screw = 6</code></td>
+<td>A hull's screw's shaft (turns, growing ahead and falling astern, without end): screw <a href="/meitou-mods/api/reference/PartMotion/"><code>PartMotion.Screw</code></a> turning as it works (<a href="/meitou-mods/api/reference/VehicleSnapshot/"><code>VehicleSnapshot.Screws</code></a>), at <a href="/meitou-mods/api/reference/PartMotion/"><code>PartMotion.Rpm</code></a> full ahead and no slower than its idle while in gear; standing with the engine stopped or out of gear, and running up and down rather than at once.</td>
+</tr>
+<tr>
+<td><code>Rudder = 7</code></td>
+<td>A hull's rudder (radians, a turn about the vehicle's up: positive takes its trailing edge toward -x): the angle it is at (<a href="/meitou-mods/api/reference/VehicleSnapshot/"><code>VehicleSnapshot.Rudder</code></a>), an outboard motor's or a long-tail's swing too.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="md"><a href="/meitou-mods/api/reference/PartInput/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

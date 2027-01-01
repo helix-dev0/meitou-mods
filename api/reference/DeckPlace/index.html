@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DeckPlace · Meitou mods</title>
+<meta name="description" content="DeckPlace, a class of Vehicle Framework MP&#x27;s API. Where a deck passenger stands on its vehicle&#x27;s deck (`Aboard`, `VehicleDecks`)."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/DeckPlace/index.md">
+<meta property="og:title" content="DeckPlace"><meta property="og:description" content="DeckPlace, a class of Vehicle Framework MP&#x27;s API. Where a deck passenger stands on its vehicle&#x27;s deck (`Aboard`, `VehicleDecks`)."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="deckplace">DeckPlace</h1>
+<p>Class in <code>VehicleFramework.Vehicles</code>, a <code>CarrierPlace</code></p>
+<p>Where a deck passenger stands on its vehicle's deck (<code>Aboard</code>, <code>VehicleDecks</code>).</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">DeckPlace</span><span class="p">(</span><span class="n">VehicleId</span><span class="w"> </span><span class="n">vehicle</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">local</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">yaw</span><span class="p">)</span>
+</code></pre>
+<h2 id="properties">Properties</h2>
+<h3 id="vehicle">Vehicle</h3>
+<pre><code class="language-csharp"><span class="n">VehicleId</span><span class="w"> </span><span class="n">Vehicle</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="local">Local</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">Local</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Where it stands in the vehicle's space (its feet, on the deck's height).</p>
+<h3 id="goal">Goal</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="o">?</span><span class="w"> </span><span class="n">Goal</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Where on the deck it walks to (the vehicle's space), or null when it stands.</p>
+<h3 id="yaw">Yaw</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Yaw</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The vehicle's yaw when it was last carried, so it turns with the vehicle.</p>
+<h3 id="pathgoal">PathGoal</h3>
+<pre><code class="language-csharp"><span class="n">Vector2</span><span class="o">?</span><span class="w"> </span><span class="n">PathGoal</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The world goal of its own walk (a job's, a task's) it walks to over the deck (<code>VehicleDecks</code>), or null.</p>
+<h3 id="cage">Cage</h3>
+<pre><code class="language-csharp"><span class="kt">string?</span><span class="w"> </span><span class="n">Cage</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The cage on the deck it takes the one it carries to, or goes to lock, by the player's order (<code>VehicleDecks</code>), or null. Not saved, as the order's walk.</p>
+<h3 id="lockwork">LockWork</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">LockWork</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The seconds it has worked at locking <code>Cage</code> (null: it puts the one it carries in).</p>
+<h3 id="thrown">Thrown</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Thrown</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether the tilt threw it and it is held at its place until its ragdoll starts (<code>VehicleDecks</code>).</p>
+<h3 id="fling">Fling</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="o">?</span><span class="w"> </span><span class="n">Fling</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The speed a crash flung it at (kept while it waits for its ragdoll; null: the deck's own speed there, as the tilt throws).</p>
+<h3 id="abed">Abed</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Abed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">set</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether it lies in a bed the vehicle carries: <code>Local</code> is where the bed has it, and it takes no step of its own.</p>
+<h3 id="covered">Covered</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">Covered</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The ticks it has stood under the water (<code>Covered</code>). Not saved, as a passenger's place is not.</p>
+<p class="md"><a href="/meitou-mods/api/reference/DeckPlace/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

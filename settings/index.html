@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Settings · Meitou mods</title>
+<meta name="description" content="How to change the mods&#x27; settings as a player or server owner, and what every setting does."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/settings/index.md">
+<meta property="og:title" content="Settings"><meta property="og:description" content="How to change the mods&#x27; settings as a player or server owner, and what every setting does."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/" aria-current="page">Settings</a><a href="/meitou-mods/api/">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="On this page"><div><a href="#in-the-game">In the game</a><a href="#on-a-server">On a server</a><a href="#in-the-settings-file">In the settings file</a><b>All settings</b><a href="#atlas">Atlas</a><a href="#beep-s-garage">Beep&#x27;s Garage</a><a href="#caravan-radio">Caravan Radio</a><a href="#claim-ruins">Claim Ruins</a><a href="#direct-control-mp">Direct Control MP</a><a href="#latchkey">Latchkey</a><a href="#loudmouths">Loudmouths</a><a href="#party">Party</a><a href="#shared-dialogue">Shared Dialogue</a><a href="#straw-boss">Straw Boss</a><a href="#vehicle-framework-mp">Vehicle Framework MP</a><a href="#wallwright">Wallwright</a></div></nav><div class="text"><h1 id="settings">Settings</h1>
+<p>Every setting of every mod, what it does, and how to change it as a player or a server owner.</p>
+<h2 id="in-the-game">In the game</h2>
+<ol>
+<li>Open <strong>Settings</strong>, then <strong>Mods</strong>.</li>
+<li>Find the mod in the list. Its settings are under its row.</li>
+<li>Change a value. It counts at once, unless the setting says otherwise.</li>
+</ol>
+<p>The defaults are in the tables below. Careful with <strong>Restore defaults</strong> at the bottom of the settings: it resets everything in Meitou, your controls too, not only one mod. Keys are on the <strong>Controls</strong> page.</p>
+<h2 id="on-a-server">On a server</h2>
+<p>Settings come in two kinds, and every table below says which is which.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Set by</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>You</strong></td>
+<td>Yours alone. Each player has their own value, also on a server.</td>
+</tr>
+<tr>
+<td><strong>Server</strong></td>
+<td>One value for everyone on the server. Other players see the row greyed out, tagged &quot;Overridden by host&quot;. Your own value comes back when you leave.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>As the server's host or an admin</strong> you change a <strong>Server</strong> setting in the game like any other, on <strong>Settings &gt; Mods</strong> while you play there. It goes to the server and counts for everyone at once.</p>
+<p>To become an admin, the server needs an admin password: <code>&quot;adminPassword&quot;</code> in its <code>meitou.server.json</code>, or the variable <code>MEITOU_ADMIN_PASSWORD</code>. Then press <strong>F10</strong> in the game and log in with it. Meitou's wiki has more on <a href="https://github.com/VlcekM/MeitouClient/wiki/Hosting-a-dedicated-server">hosting a server</a>.</p>
+<h2 id="in-the-settings-file">In the settings file</h2>
+<p>A server without a player can also be set up in its file, <code>meitou.user.json</code> in the server's data folder.</p>
+<ol>
+<li><strong>Stop the server first.</strong> It writes this file itself while it runs, and your change would be lost.</li>
+<li>Find <code>&quot;modSettings&quot;</code>. If a mod isn't in there, all its settings are at their defaults: add it.</li>
+<li>Write the mod's id, then the setting's <strong>name in the file</strong> and its value. Every value is in quotes, numbers and on/off too.</li>
+<li>Start the server.</li>
+</ol>
+<pre><code class="language-json"><span class="nt">"modSettings"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"helix.claim-ruins"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"Protected"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Unique loot only"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"MostPerClan"</span><span class="p">:</span><span class="w"> </span><span class="s2">"3"</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"helix.latchkey"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"RaidMetres"</span><span class="p">:</span><span class="w"> </span><span class="s2">"80"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<p>On and off are <code>&quot;true&quot;</code> and <code>&quot;false&quot;</code>. A number outside its range is moved to the nearest allowed one. A value the setting doesn't know is ignored, and the log says so.</p>
+<p><strong>Latchkey</strong> runs on the server only, so no player sees it on the Mods page: on a server, this file is the only way to set it.</p>
+<h2 id="all-settings">All settings</h2>
+<p>Mods that aren't listed here have nothing to set.</p>
+<h3 id="atlas">Atlas</h3>
+<p>Id in the file: <code>helix.atlas</code></p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Map zoom</td>
+<td>How much closer the map zooms than in the plain game</td>
+<td>5</td>
+<td>1 to 6</td>
+<td>You</td>
+<td><code>Zoom</code></td>
+</tr>
+<tr>
+<td>Buildings on the map</td>
+<td>Show buildings, walls and ruins when the map is zoomed in</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Structures</code></td>
+</tr>
+<tr>
+<td>Fog of war</td>
+<td>Show only the buildings in places someone of your faction has been to</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Fog</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h3 id="beep-s-garage">Beep's Garage</h3>
+<p>Id in the file: <code>BeepsGarage</code></p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bandits can steal vehicles</td>
+<td>In multiplayer bandits nearby may take a vehicle nobody looks after, and strip it at their lair</td>
+<td>On</td>
+<td>On, off</td>
+<td>Server</td>
+<td><code>BanditsSteal</code></td>
+</tr>
+<tr>
+<td>Days until a key part is back</td>
+<td>An Ancient engine or hover unit taken out of its ruin is there again after this many game days</td>
+<td>60</td>
+<td>0 to 180</td>
+<td>Server</td>
+<td><code>KeyPartDays</code></td>
+</tr>
+<tr>
+<td>Hours between rumours of a stolen vehicle</td>
+<td>Game hours, counted while a player of the owners is connected. 0: no rumours</td>
+<td>24</td>
+<td>0 to 240</td>
+<td>Server</td>
+<td><code>RumourHours</code></td>
+</tr>
+<tr>
+<td>Hours a garage takes to repair a vehicle</td>
+<td>Game hours from nearly wrecked to whole, while it stands in or beside your clan's Garage. 0: garages repair nothing</td>
+<td>24</td>
+<td>0 to 240</td>
+<td>Server</td>
+<td><code>GarageRepairHours</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<p>How vehicles are stolen and guarded is set in <a href="/meitou-mods/mods/vehicle-framework-mp/#settings">Vehicle Framework MP</a>, which this mod runs on.</p>
+<h3 id="caravan-radio">Caravan Radio</h3>
+<p>Id in the file: <code>helix.caravan-radio</code></p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shortest quiet time (minutes)</td>
+<td>Silence after a track, at least this long.</td>
+<td>4</td>
+<td>0 to 60</td>
+<td>Server</td>
+<td><code>QuietMin</code></td>
+</tr>
+<tr>
+<td>Longest quiet time (minutes)</td>
+<td>Silence after a track, at most this long.</td>
+<td>7</td>
+<td>0 to 60</td>
+<td>Server</td>
+<td><code>QuietMax</code></td>
+</tr>
+<tr>
+<td>Songs (%)</td>
+<td>How many of the tracks are whole songs; the rest are Kenshi's biome mixes.</td>
+<td>50</td>
+<td>0 to 100</td>
+<td>Server</td>
+<td><code>SongShare</code></td>
+</tr>
+<tr>
+<td>Longest song (minutes)</td>
+<td>Longer songs are never picked. Someone who joins during a song waits for the next track.</td>
+<td>8</td>
+<td>1 to 30</td>
+<td>Server</td>
+<td><code>LongestSong</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<p><strong>More music:</strong> set both quiet times to 0. <strong>Only Kenshi's own mixes:</strong> set Songs to 0.</p>
+<h3 id="claim-ruins">Claim Ruins</h3>
+<p>Id in the file: <code>helix.claim-ruins</code></p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ruins that can't be claimed</td>
+<td>A claimed ruin's chests don't refill. Good loot: unique items (AI Cores, science books, the best gear), special maps and documents</td>
+<td>All good loot</td>
+<td>All good loot, Unique loot only, Nothing</td>
+<td>Server</td>
+<td><code>Protected</code></td>
+</tr>
+<tr>
+<td>Most ruins per clan</td>
+<td>0: no limit. A clan that holds more already keeps them</td>
+<td>0</td>
+<td>0 to 20</td>
+<td>Server</td>
+<td><code>MostPerClan</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<p><strong>Which to choose:</strong> <em>All good loot</em> keeps every ruin that is worth looting open to all clans. <em>Unique loot only</em> lets clans claim more, and still protects what exists once. <em>Nothing</em> is for a server of friends.</p>
+<h3 id="direct-control-mp">Direct Control MP</h3>
+<p>Id in the file: <code>helix.directcontrol-mp</code></p>
+<h4 id="keys">Keys</h4>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+<th>Scheme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attack key</td>
+<td>One press, one swing at the enemy you point at (a key name such as E).</td>
+<td>E</td>
+<td>Text</td>
+<td>You</td>
+<td><code>AttackKey</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Block key</td>
+<td>Hold to guard; tap as a hit lands for a perfect block.</td>
+<td>F</td>
+<td>Text</td>
+<td>You</td>
+<td><code>BlockKey</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Dodge key</td>
+<td>Press as an attack comes in.</td>
+<td>Q</td>
+<td>Text</td>
+<td>You</td>
+<td><code>DodgeKey</code></td>
+<td>Direct Control</td>
+</tr>
+
+</tbody>
+</table></div>
+<h4 id="movement">Movement</h4>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cap WASD speed</td>
+<td>Keep WASD speed under the character's real top speed (injuries, loads, shackles).</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>SpeedCap</code></td>
+</tr>
+<tr>
+<td>WASD speed multiplier</td>
+<td>Scales WASD movement speed.</td>
+<td>1</td>
+<td>0.25 to 3</td>
+<td>You</td>
+<td><code>SpeedMult</code></td>
+</tr>
+<tr>
+<td>Camera faces character in inventory</td>
+<td>The camera turns to face your character while its inventory is open (not in combat); off: keep moving with WASD.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>InventoryFaceCam</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h4 id="manual-combat">Manual combat</h4>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+<th>Scheme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Character still blocks on their own</td>
+<td>In manual combat your character also blocks by itself.</td>
+<td>Off</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>AiBlocks</code></td>
+<td>Both</td>
+</tr>
+<tr>
+<td>Character still dodges on their own</td>
+<td>In manual combat your character also dodges by itself.</td>
+<td>Off</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>AiDodges</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Longest held block (ms)</td>
+<td>A held Block guards this long, then drops.</td>
+<td>1200</td>
+<td>200 to 5000</td>
+<td>You</td>
+<td><code>BlockHoldMs</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Block cooldown (ms)</td>
+<td>Wait before Block counts again.</td>
+<td>800</td>
+<td>0 to 3000</td>
+<td>You</td>
+<td><code>BlockCooldownMs</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Perfect-block window (ms)</td>
+<td>After a Block tap, hits from the front are stopped whatever the skill.</td>
+<td>1000</td>
+<td>100 to 3000</td>
+<td>You</td>
+<td><code>PerfectBlockWindowMs</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Perfect-block reward (ms)</td>
+<td>After a perfect block, how long the next press is free (blue glow).</td>
+<td>1200</td>
+<td>0 to 5000</td>
+<td>You</td>
+<td><code>PerfectBlockRewardMs</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Dodge window (ms)</td>
+<td>How long a Dodge press is remembered.</td>
+<td>600</td>
+<td>100 to 3000</td>
+<td>You</td>
+<td><code>DodgeWindowMs</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Dodge skill bonus</td>
+<td>Dodge skill added for a timed press.</td>
+<td>20</td>
+<td>0 to 100</td>
+<td>You</td>
+<td><code>DodgeSkillBonus</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Dodge cooldown (ms)</td>
+<td>Extra wait after a dodge.</td>
+<td>300</td>
+<td>0 to 3000</td>
+<td>You</td>
+<td><code>DodgeCooldownMs</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Attack window (ms)</td>
+<td>How long an Attack press is remembered.</td>
+<td>400</td>
+<td>100 to 3000</td>
+<td>You</td>
+<td><code>AttackWindowMs</code></td>
+<td>Both</td>
+</tr>
+<tr>
+<td>Attack step-in (ms)</td>
+<td>Step-in time for an out-of-reach attack.</td>
+<td>1500</td>
+<td>0 to 5000</td>
+<td>You</td>
+<td><code>AttackApproachMs</code></td>
+<td>Both</td>
+</tr>
+<tr>
+<td>Attack recovery (ms)</td>
+<td>Pause after a swing before the next Attack press counts.</td>
+<td>400</td>
+<td>0 to 3000</td>
+<td>You</td>
+<td><code>AttackRecoveryMs</code></td>
+<td>Both</td>
+</tr>
+<tr>
+<td>Dodge recovery (ms)</td>
+<td>Pause after a dodge before the next Dodge press counts.</td>
+<td>400</td>
+<td>0 to 3000</td>
+<td>You</td>
+<td><code>DodgeRecoveryMs</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Double-press guard (ms)</td>
+<td>Ignore presses closer together than this.</td>
+<td>250</td>
+<td>0 to 1000</td>
+<td>You</td>
+<td><code>InputRepeatGuardMs</code></td>
+<td>Both</td>
+</tr>
+<tr>
+<td>Crosshair target cone (degrees)</td>
+<td>First and third person: the enemy nearest the crosshair within this cone is the target.</td>
+<td>35</td>
+<td>5 to 90</td>
+<td>You</td>
+<td><code>AimConeDeg</code></td>
+<td>Both</td>
+</tr>
+<tr>
+<td>Target name and health bars</td>
+<td>Name and blood / head / chest / stomach bars over the target.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>AimNameTag</code></td>
+<td>Both</td>
+</tr>
+<tr>
+<td>Weapon glint</td>
+<td>An enemy's weapon glows while it swings at you.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>WeaponGlint</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Glint length (ms)</td>
+<td>How long a swing's glint lasts.</td>
+<td>700</td>
+<td>100 to 3000</td>
+<td>You</td>
+<td><code>GlintLeadMs</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Show direction arrows</td>
+<td>Show the mouse direction and the locked attack direction around the crosshair.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>ShowDirectionArrows</code></td>
+<td>Action RPG</td>
+</tr>
+<tr>
+<td>Combat focus HUD</td>
+<td>In V mode hide the squad, orders, shortcut, floor and build panels while the view is held.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>CombatFocusHud</code></td>
+<td>Action RPG</td>
+</tr>
+
+</tbody>
+</table></div>
+<h4 id="third-person">Third person</h4>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camera distance</td>
+<td>Third-person camera: distance behind the shoulder.</td>
+<td>20</td>
+<td>5 to 120</td>
+<td>You</td>
+<td><code>OtsDistance</code></td>
+</tr>
+<tr>
+<td>Camera height</td>
+<td>Third-person camera: height of the look point over the feet.</td>
+<td>15</td>
+<td>5 to 30</td>
+<td>You</td>
+<td><code>OtsHeight</code></td>
+</tr>
+<tr>
+<td>Camera side</td>
+<td>Third-person camera: how far to the side of the character.</td>
+<td>4</td>
+<td>0 to 15</td>
+<td>You</td>
+<td><code>OtsSide</code></td>
+</tr>
+<tr>
+<td>Third-person mouse sensitivity</td>
+<td>Mouse-look speed in the third-person camera.</td>
+<td>1</td>
+<td>0.1 to 5</td>
+<td>You</td>
+<td><code>OtsSensitivity</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h4 id="first-person">First person</h4>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mouse sensitivity</td>
+<td>First-person mouse-look speed.</td>
+<td>1</td>
+<td>0.1 to 5</td>
+<td>You</td>
+<td><code>Sensitivity</code></td>
+</tr>
+<tr>
+<td>Field of view</td>
+<td>First-person field of view in degrees.</td>
+<td>75</td>
+<td>50 to 110</td>
+<td>You</td>
+<td><code>Fov</code></td>
+</tr>
+<tr>
+<td>Clipping distance</td>
+<td>Lower shows more of your own body; higher keeps the view clear of it.</td>
+<td>1</td>
+<td>0.5 to 5</td>
+<td>You</td>
+<td><code>NearClip</code></td>
+</tr>
+<tr>
+<td>Hide your own head</td>
+<td>Hide your head, hair and headgear in first person.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>HideHead</code></td>
+</tr>
+<tr>
+<td>Body is solid from the inside</td>
+<td>Draw your own body and clothes two-sided in first person.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>BodySolidInside</code></td>
+</tr>
+<tr>
+<td>Grass range in first person</td>
+<td>Scales the grass draw range in first person (the original's GrassRangeMult).</td>
+<td>1</td>
+<td>0.25 to 2</td>
+<td>You</td>
+<td><code>GrassRangeMult</code></td>
+</tr>
+<tr>
+<td>Show floors below you in buildings</td>
+<td>First person: buildings show every storey, not only the viewed floor.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>RevealFloors</code></td>
+</tr>
+<tr>
+<td>Eye height</td>
+<td>Raise or lower the eye from the head bone.</td>
+<td>-0.2</td>
+<td>-5 to 5</td>
+<td>You</td>
+<td><code>EyeDrop</code></td>
+</tr>
+<tr>
+<td>Eye forward</td>
+<td>Move the eye forward of the head bone.</td>
+<td>0</td>
+<td>-3 to 5</td>
+<td>You</td>
+<td><code>EyeForward</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<p>The window shows only the rows of the scheme in use: Direct Control (keys for combat) or Action RPG (mouse for combat).</p>
+<h3 id="latchkey">Latchkey</h3>
+<p>Id in the file: <code>helix.latchkey</code></p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your people work your gates</td>
+<td>Off: gates behave as in the plain game</td>
+<td>On</td>
+<td>On, off</td>
+<td>Server</td>
+<td><code>Enabled</code></td>
+</tr>
+<tr>
+<td>Raid distance (m)</td>
+<td>A gate stays shut while an enemy is this near to it</td>
+<td>50</td>
+<td>10 to 200</td>
+<td>Server</td>
+<td><code>RaidMetres</code></td>
+</tr>
+<tr>
+<td>Closing delay (s)</td>
+<td>How long a gate waits after the last of your people is through</td>
+<td>3</td>
+<td>0 to 30</td>
+<td>Server</td>
+<td><code>ClearSeconds</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<p>On a server these can only be set in the <a href="/meitou-mods/settings/#in-the-settings-file">settings file</a>, because players don't have this mod. In a game of your own they are on the Mods page.</p>
+<h3 id="loudmouths">Loudmouths</h3>
+<p>Id in the file: <code>helix.loudmouths</code></p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voices</td>
+<td>Enemies say their lines out loud.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Enabled</code></td>
+</tr>
+<tr>
+<td>Volume (%)</td>
+<td>On top of the game's own effects volume.</td>
+<td>100</td>
+<td>0 to 200</td>
+<td>You</td>
+<td><code>Volume</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h3 id="party">Party</h3>
+<p>Id in the file: <code>helix.party</code></p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show the party window</td>
+<td>Also: Ctrl+P</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Open</code></td>
+</tr>
+<tr>
+<td>Collapse it to its title</td>
+<td>-</td>
+<td>Off</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Collapsed</code></td>
+</tr>
+<tr>
+<td>Squad bar: also show clanmates' private squads</td>
+<td>Off: only the squads you control. The party window shows your clanmates either way</td>
+<td>Off</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>OthersTabs</code></td>
+</tr>
+<tr>
+<td>Window place, across</td>
+<td>The classic interface's window; set by dragging it</td>
+<td>0</td>
+<td>-4000 to 4000</td>
+<td>You</td>
+<td><code>X</code></td>
+</tr>
+<tr>
+<td>Window place, down</td>
+<td>The classic interface's window; set by dragging it</td>
+<td>0</td>
+<td>-4000 to 4000</td>
+<td>You</td>
+<td><code>Y</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h3 id="shared-dialogue">Shared Dialogue</h3>
+<p>Id in the file: <code>helix.shared-dialogue</code></p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pause during conversations</td>
+<td>The world stands still while a clan member talks to someone</td>
+<td>On</td>
+<td>On, off</td>
+<td>Server</td>
+<td><code>Pause</code></td>
+</tr>
+<tr>
+<td>Resume after minutes without a reply</td>
+<td>0 waits until the conversation ends</td>
+<td>2</td>
+<td>0 to 60</td>
+<td>Server</td>
+<td><code>ResumeMinutes</code></td>
+</tr>
+<tr>
+<td>Move my camera to the conversation</td>
+<td>When a clanmate talks to someone; it returns when the conversation closes</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>MoveCamera</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<p><strong>On a server with several clans</strong> think about switching the pause off: every conversation stops the world for everyone.</p>
+<h3 id="straw-boss">Straw Boss</h3>
+<p>Straw Boss keeps its settings in its own window, behind the cog. They belong to your clan and are saved with the world, so they are not on the Mods page.</p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Harvest crews</td>
+<td>When a farm is ripe, others help with the harvest if there is enough of it</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Top up machines</td>
+<td>Empty machines get what they need carried from storage</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Backup stations</td>
+<td>People get further stations, for when theirs has nothing to do</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Keep outfits up</td>
+<td>Workers fetch better gear by themselves. Off: only the Equip buttons and Optimize</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Melt poor gear</td>
+<td>Clean up: poor weapons and metal armour are melted, poor clothing and leather burn with the body</td>
+<td>Off</td>
+</tr>
+
+</tbody>
+</table></div>
+<h3 id="vehicle-framework-mp">Vehicle Framework MP</h3>
+<p>Id in the file: <code>VehicleFrameworkMP</code></p>
+<h4 id="theft">Theft</h4>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Players can steal vehicles</td>
+<td>In multiplayer another clan's vehicle can be taken while nobody looks after it. Off: only its own clan uses it, and one already stolen can still be taken back.</td>
+<td>On</td>
+<td>On, off</td>
+<td>Server</td>
+<td><code>Stealing</code></td>
+</tr>
+<tr>
+<td>Guard radius (m)</td>
+<td>A vehicle is guarded while somebody of its clan sits in it or stands this near.</td>
+<td>50</td>
+<td>10 to 200</td>
+<td>Server</td>
+<td><code>GuardRadius</code></td>
+</tr>
+<tr>
+<td>Days until a stolen vehicle is the thief's</td>
+<td>Game days, counted only while a player of the owners is connected. 0: it is the thief's as soon as one is.</td>
+<td>10</td>
+<td>0 to 60</td>
+<td>Server</td>
+<td><code>TitleDays</code></td>
+</tr>
+<tr>
+<td>Hours between parts taken from a stolen vehicle</td>
+<td>Until it is the thief's, one part may be taken out for every this many game hours, counted as the days are.</td>
+<td>24</td>
+<td>0 to 72</td>
+<td>Server</td>
+<td><code>PartHours</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h4 id="behaviour">Behaviour</h4>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tree and rock collisions</td>
+<td>Trees, boulders and ruins stop vehicles. Off: only those the game itself gives a collision do. Takes effect after a restart of the game.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>TreeCollisions</code></td>
+</tr>
+<tr>
+<td>Route search limit (seconds)</td>
+<td>How long the search for a ground vehicle's way may take. After that the best way found so far is taken, or the order is given up.</td>
+<td>60</td>
+<td>10 to 120</td>
+<td>You</td>
+<td><code>SearchLimit</code></td>
+</tr>
+<tr>
+<td>Show current routes on the map</td>
+<td>The ways of the vehicles under way, as lines on the world map with a marker on each goal.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>MapRoutes</code></td>
+</tr>
+<tr>
+<td>Developer tools</td>
+<td>The Vehicles window that spawns vehicles and switches cheats, the test keys and the test commands. The same as vehicle-debug in the console.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>DeveloperTools</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h4 id="effects">Effects</h4>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tracks</td>
+<td>Tracks of tyres and belts and the footprints of walkers on soft ground. They need Ground trails in the graphics settings.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Tracks</code></td>
+</tr>
+<tr>
+<td>Dust</td>
+<td>Dust from wheels that spin or slide, and from the ground under a helicopter's rotor.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Dust</code></td>
+</tr>
+<tr>
+<td>Water spray</td>
+<td>Spray at the bow, waves breaking on the hull, and the water that side thrusters churn up.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>WaterSpray</code></td>
+</tr>
+<tr>
+<td>Wakes</td>
+<td>The foam a moving hull leaves on the water.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Wakes</code></td>
+</tr>
+<tr>
+<td>Exhaust smoke</td>
+<td>Smoke from the exhausts of running engines.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>ExhaustSmoke</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h4 id="sounds">Sounds</h4>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engines (%)</td>
+<td>Engines and rotors.</td>
+<td>100</td>
+<td>0 to 150</td>
+<td>You</td>
+<td><code>EngineVolume</code></td>
+</tr>
+<tr>
+<td>Weapons (%)</td>
+<td>Shots of the vehicles' own weapons. The game's turrets on a vehicle go by the game's volume.</td>
+<td>100</td>
+<td>0 to 150</td>
+<td>You</td>
+<td><code>WeaponVolume</code></td>
+</tr>
+<tr>
+<td>Explosions (%)</td>
+<td>Exploding vehicles and shells.</td>
+<td>100</td>
+<td>0 to 150</td>
+<td>You</td>
+<td><code>ExplosionVolume</code></td>
+</tr>
+<tr>
+<td>Other sounds (%)</td>
+<td>Horns, walkers' steps, reloading, turret motors and breakdowns.</td>
+<td>100</td>
+<td>0 to 150</td>
+<td>You</td>
+<td><code>OtherVolume</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<p><strong>No theft at all:</strong> switch <em>Players can steal vehicles</em> off here, and <em>Bandits can steal vehicles</em> in <a href="/meitou-mods/mods/beeps-garage/#settings">Beep's Garage</a>. <strong>Developer tools</strong> open a window that spawns vehicles: switch them off if you don't make mods. They work in your own game; someone who joined a server can't spawn or cheat with them there.</p>
+<h3 id="wallwright">Wallwright</h3>
+<p>Id in the file: <code>helix.wallwright</code></p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Level walls</td>
+<td>Off: walls follow the ground, as in the game. Also a key and a button in build mode</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Level</code></td>
+</tr>
+<tr>
+<td>Curved walls</td>
+<td>Click the start, click the end, bow the wall out with the mouse, click again</td>
+<td>Off</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Curve</code></td>
+</tr>
+<tr>
+<td>Join walls</td>
+<td>New walls snap to the ends of walls and gates nearby and to the sides of buildings, and ramps to any place along a wall</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Join</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<p class="md"><a href="/meitou-mods/settings/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

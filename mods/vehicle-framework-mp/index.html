@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vehicle Framework MP · Meitou mods</title>
+<meta name="description" content="Vehicle Framework MP: Vehicles for Multiplayer. A mod for Kenshi under Meitou."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/mods/vehicle-framework-mp/index.md">
+<meta property="og:title" content="Vehicle Framework MP"><meta property="og:description" content="Vehicle Framework MP: Vehicles for Multiplayer. A mod for Kenshi under Meitou."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods" aria-current="page">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Mods"><div><b>Mods</b><a href="/meitou-mods/mods/atlas/">Atlas</a><a href="/meitou-mods/mods/beeps-garage/">Beep&#x27;s Garage</a><a href="/meitou-mods/mods/bounty-board/">Bounty Board</a><a href="/meitou-mods/mods/caravan-radio/">Caravan Radio</a><a href="/meitou-mods/mods/caravan-radio-songs/">Caravan Radio Songs</a><a href="/meitou-mods/mods/claim-ruins/">Claim Ruins</a><a href="/meitou-mods/mods/clan-pause/">Clan Pause</a><a href="/meitou-mods/mods/direct-control-mp/">Direct Control MP</a><a href="/meitou-mods/mods/hand-cart/">Hand Cart</a><a href="/meitou-mods/mods/latchkey/">Latchkey</a><a href="/meitou-mods/mods/loudmouths/">Loudmouths</a><a href="/meitou-mods/mods/party/">Party</a><a href="/meitou-mods/mods/shared-dialogue/">Shared Dialogue</a><a href="/meitou-mods/mods/foreman/">Straw Boss</a><a href="/meitou-mods/mods/vehicle-framework-mp/" aria-current=page>Vehicle Framework MP</a><a href="/meitou-mods/mods/wallwright/">Wallwright</a></div></nav><div class="text"><img class="cover" src="/meitou-mods/mods/vehicle-framework-mp/cover.jpg" alt="" width="660" height="660"><h1 id="vehicle-framework-mp">Vehicle Framework MP</h1>
+<div class="go"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3868170120">Get it on the Workshop</a><a href="https://github.com/helix-dev0/meitou-mods/tree/master/mods/vehicle-framework-mp">Source</a></div>
+<p><strong>Early test version:</strong> expect faults, and keep a copy of your save.</p>
+<p><strong>The base that vehicle mods run on, made to work on multiplayer servers.</strong> It adds no vehicle of its own. Get one of the mods below for something to drive.</p>
+<h2 id="a-modified-version-of-deseven-s-mod">A modified version of deseven's mod</h2>
+<p>This is a changed copy of <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3851326722">deseven's Vehicle Framework</a>, used under its licence, the GNU AGPL v3. The physics, route finding, windows and nearly everything else are deseven's work. <strong>It is not deseven's release, so please don't report its problems there.</strong> The two can't be switched on together.</p>
+<h2 id="what-this-version-adds">What this version adds</h2>
+<ul>
+<li><strong>Multiplayer servers:</strong> the server runs the vehicles and everybody sees the same ones. Joined players drive, ride, load, refuel, repair and swap parts.</li>
+<li><strong>Clans own vehicles.</strong> Yours is used by your whole clan and by nobody else, unless it is stolen.</li>
+<li><strong>Theft.</strong> Another clan can take a vehicle nobody is guarding. You are told, and you can take it back.</li>
+<li><strong>New kinds of vehicles:</strong> carts pulled by a person, wagons drawn by a garru or a bull, and hovering ones.</li>
+<li><strong>Log out safely:</strong> vehicles, riders and cargo are kept when you leave or the server restarts.</li>
+</ul>
+<h2 id="stealing">Stealing</h2>
+<ul>
+<li>A vehicle is guarded while one of its clan sits in it or stands within 50 m.</li>
+<li>While your whole clan is offline, it is safe at your own outpost.</li>
+<li>A stolen vehicle becomes the thief's after 10 game days. Until then it can be taken back. Days count only while one of its owners is online.</li>
+<li>The server's settings change all of this, or switch theft off: <a href="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/#settings">what each one does</a>.</li>
+</ul>
+<h2 id="mods-that-use-it">Mods that use it</h2>
+<ul>
+<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3868170292">Hand Cart</a>: an early cart one person pulls</li>
+<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3868170532">Beep's Garage</a>: a wagon, cars, a motorcycle and a hover speeder</li>
+</ul>
+<p>Vehicle mods made for deseven's framework do not run on this one unless their author adds it.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong><a href="https://github.com/VlcekM/MeitouClient">Meitou</a> 0.61.0 or newer.</strong> This is a code mod for Meitou, the open-source rebuild of Kenshi's engine. It does nothing in the original game.</li>
+<li><strong>Multiplayer:</strong> the server and every player need it, in the same version.</li>
+<li>Load it above the mods that use it.</li>
+</ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>On a server only vehicles on wheels or tracks, drawn ones and hovering ones work. Boats, aircraft and walking machines are refused there.</li>
+<li>NPCs don't drive.</li>
+</ul>
+<h2 id="settings">Settings</h2>
+<p>On the <a href="/meitou-mods/settings/#in-the-game">Mods page of the settings</a>. In the <a href="/meitou-mods/settings/#in-the-settings-file">settings file</a> the mod's id is <code>VehicleFrameworkMP</code>.</p>
+<h3 id="theft">Theft</h3>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Players can steal vehicles</td>
+<td>In multiplayer another clan's vehicle can be taken while nobody looks after it. Off: only its own clan uses it, and one already stolen can still be taken back.</td>
+<td>On</td>
+<td>On, off</td>
+<td>Server</td>
+<td><code>Stealing</code></td>
+</tr>
+<tr>
+<td>Guard radius (m)</td>
+<td>A vehicle is guarded while somebody of its clan sits in it or stands this near.</td>
+<td>50</td>
+<td>10 to 200</td>
+<td>Server</td>
+<td><code>GuardRadius</code></td>
+</tr>
+<tr>
+<td>Days until a stolen vehicle is the thief's</td>
+<td>Game days, counted only while a player of the owners is connected. 0: it is the thief's as soon as one is.</td>
+<td>10</td>
+<td>0 to 60</td>
+<td>Server</td>
+<td><code>TitleDays</code></td>
+</tr>
+<tr>
+<td>Hours between parts taken from a stolen vehicle</td>
+<td>Until it is the thief's, one part may be taken out for every this many game hours, counted as the days are.</td>
+<td>24</td>
+<td>0 to 72</td>
+<td>Server</td>
+<td><code>PartHours</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h3 id="behaviour">Behaviour</h3>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tree and rock collisions</td>
+<td>Trees, boulders and ruins stop vehicles. Off: only those the game itself gives a collision do. Takes effect after a restart of the game.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>TreeCollisions</code></td>
+</tr>
+<tr>
+<td>Route search limit (seconds)</td>
+<td>How long the search for a ground vehicle's way may take. After that the best way found so far is taken, or the order is given up.</td>
+<td>60</td>
+<td>10 to 120</td>
+<td>You</td>
+<td><code>SearchLimit</code></td>
+</tr>
+<tr>
+<td>Show current routes on the map</td>
+<td>The ways of the vehicles under way, as lines on the world map with a marker on each goal.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>MapRoutes</code></td>
+</tr>
+<tr>
+<td>Developer tools</td>
+<td>The Vehicles window that spawns vehicles and switches cheats, the test keys and the test commands. The same as vehicle-debug in the console.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>DeveloperTools</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h3 id="effects">Effects</h3>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tracks</td>
+<td>Tracks of tyres and belts and the footprints of walkers on soft ground. They need Ground trails in the graphics settings.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Tracks</code></td>
+</tr>
+<tr>
+<td>Dust</td>
+<td>Dust from wheels that spin or slide, and from the ground under a helicopter's rotor.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Dust</code></td>
+</tr>
+<tr>
+<td>Water spray</td>
+<td>Spray at the bow, waves breaking on the hull, and the water that side thrusters churn up.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>WaterSpray</code></td>
+</tr>
+<tr>
+<td>Wakes</td>
+<td>The foam a moving hull leaves on the water.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Wakes</code></td>
+</tr>
+<tr>
+<td>Exhaust smoke</td>
+<td>Smoke from the exhausts of running engines.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>ExhaustSmoke</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h3 id="sounds">Sounds</h3>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Engines (%)</td>
+<td>Engines and rotors.</td>
+<td>100</td>
+<td>0 to 150</td>
+<td>You</td>
+<td><code>EngineVolume</code></td>
+</tr>
+<tr>
+<td>Weapons (%)</td>
+<td>Shots of the vehicles' own weapons. The game's turrets on a vehicle go by the game's volume.</td>
+<td>100</td>
+<td>0 to 150</td>
+<td>You</td>
+<td><code>WeaponVolume</code></td>
+</tr>
+<tr>
+<td>Explosions (%)</td>
+<td>Exploding vehicles and shells.</td>
+<td>100</td>
+<td>0 to 150</td>
+<td>You</td>
+<td><code>ExplosionVolume</code></td>
+</tr>
+<tr>
+<td>Other sounds (%)</td>
+<td>Horns, walkers' steps, reloading, turret motors and breakdowns.</td>
+<td>100</td>
+<td>0 to 150</td>
+<td>You</td>
+<td><code>OtherVolume</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<p><strong>No theft at all:</strong> switch <em>Players can steal vehicles</em> off here, and <em>Bandits can steal vehicles</em> in <a href="/meitou-mods/mods/beeps-garage/#settings">Beep's Garage</a>. <strong>Developer tools</strong> open a window that spawns vehicles: switch them off if you don't make mods. They work in your own game; someone who joined a server can't spawn or cheat with them there.</p>
+<h2 id="keys">Keys</h2>
+<p>Change them under <strong>Settings &gt; Controls</strong>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Selected people get into the vehicles</td>
+<td>None: set your own</td>
+</tr>
+<tr>
+<td>Selected people become drivers</td>
+<td>None: set your own</td>
+</tr>
+<tr>
+<td>Vehicles window (spawn, cheats)</td>
+<td><code>Ctrl+Shift+D</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="commands">Commands</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vehicles</code></td>
+<td>Lists every vehicle with its number and state</td>
+</tr>
+<tr>
+<td><code>vehicle-debug</code></td>
+<td>Switches the developer tools on or off</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="versions-and-other-mods">Versions and other mods</h2>
+<ul>
+<li><strong>Version:</strong> 0.2.0, for Meitou 0.61.0 or newer</li>
+<li><strong>Install on:</strong> the server and every player, all in the same version</li>
+<li><strong>Mod id:</strong> <code>VehicleFrameworkMP</code></li>
+<li><strong>Can't run together with:</strong> <code>VehicleFramework</code></li>
+<li><strong>Changes the game's own code</strong> (Harmony patches), so another mod that changes the same part can get in its way</li>
+<li><strong>For other mods:</strong> <a href="/meitou-mods/api/">guide and API reference</a></li>
+</ul>
+<h2 id="changes">Changes</h2>
+<h3 id="0-2-0">0.2.0</h3>
+<p>2027-01-01. First version, for testing. It adds no vehicle of its own: get Hand Cart or Beep's Garage to drive something.</p>
+<ul>
+<li><strong>New:</strong> The server runs the vehicles, and everybody sees the same ones.</li>
+<li><strong>New:</strong> Clans own vehicles, and another clan can steal one nobody guards.</li>
+<li><strong>New:</strong> Vehicles, riders and cargo are kept when you log out or the server restarts.</li>
+</ul>
+<p class="md"><a href="/meitou-mods/mods/vehicle-framework-mp/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

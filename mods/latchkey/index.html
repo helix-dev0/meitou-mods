@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Latchkey · Meitou mods</title>
+<meta name="description" content="Latchkey: Your People Unlock, Pass and Relock Your Own Gates. A mod for Kenshi under Meitou."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/mods/latchkey/index.md">
+<meta property="og:title" content="Latchkey"><meta property="og:description" content="Latchkey: Your People Unlock, Pass and Relock Your Own Gates. A mod for Kenshi under Meitou."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods" aria-current="page">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Mods"><div><b>Mods</b><a href="/meitou-mods/mods/atlas/">Atlas</a><a href="/meitou-mods/mods/beeps-garage/">Beep&#x27;s Garage</a><a href="/meitou-mods/mods/bounty-board/">Bounty Board</a><a href="/meitou-mods/mods/caravan-radio/">Caravan Radio</a><a href="/meitou-mods/mods/caravan-radio-songs/">Caravan Radio Songs</a><a href="/meitou-mods/mods/claim-ruins/">Claim Ruins</a><a href="/meitou-mods/mods/clan-pause/">Clan Pause</a><a href="/meitou-mods/mods/direct-control-mp/">Direct Control MP</a><a href="/meitou-mods/mods/hand-cart/">Hand Cart</a><a href="/meitou-mods/mods/latchkey/" aria-current=page>Latchkey</a><a href="/meitou-mods/mods/loudmouths/">Loudmouths</a><a href="/meitou-mods/mods/party/">Party</a><a href="/meitou-mods/mods/shared-dialogue/">Shared Dialogue</a><a href="/meitou-mods/mods/foreman/">Straw Boss</a><a href="/meitou-mods/mods/vehicle-framework-mp/">Vehicle Framework MP</a><a href="/meitou-mods/mods/wallwright/">Wallwright</a></div></nav><div class="text"><h1 id="latchkey">Latchkey</h1>
+<div class="go"><a href="https://github.com/helix-dev0/meitou-mods/releases">Download</a><a href="https://github.com/helix-dev0/meitou-mods/tree/master/mods/latchkey">Source</a></div>
+<p>Your people work your own gates. A clan's characters walk up to their clan's locked gate, unlock and open it, go through, and it shuts and locks again behind the last of them, on orders and on jobs alike. For <strong>Meitou 0.53.0 or newer</strong>; only the server needs it, players install nothing.</p>
+<ul>
+<li><strong>Raids:</strong> a gate never opens while an enemy is within 50 m, and an open one shuts at once when one comes near. Someone you ordered through waits at the gate, and you are told once; workers go through once it is safe.</li>
+<li><strong>Opened by hand:</strong> it stays open until an enemy comes near, then shuts and locks, and stays shut. Opened by hand with an enemy already near, it shuts once one of yours is through, or after 15 seconds.</li>
+<li><strong>Someone standing in the gateway:</strong> the gate waits up to a minute for them, then shuts and locks.</li>
+<li><strong>Leave a gate alone:</strong> set it to unlocked in its own window (Unlock Doors).</li>
+</ul>
+<h2 id="known-limits">Known limits</h2>
+<ul>
+<li>Meitou does not let the corpse jobs and scavenging pick a body on the other side of a shut gate, so those jobs do not open it.</li>
+<li>Animals cannot work a lock. They go through when someone opens it; one ordered through on its own is not let through.</li>
+<li>Jobs more than about 650 m away are never picked up. That is the game's own rule. An engineer who picks a building that turns out to be too far once
+they are at the gate goes back to other work, and leaves the buildings too far from that gate alone for 5 minutes.</li>
+</ul>
+<h2 id="settings">Settings</h2>
+<p>In the server's <a href="/meitou-mods/settings/#in-the-settings-file">settings file</a>, under <code>helix.latchkey</code>.</p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Your people work your gates</td>
+<td>Off: gates behave as in the plain game</td>
+<td>On</td>
+<td>On, off</td>
+<td>Server</td>
+<td><code>Enabled</code></td>
+</tr>
+<tr>
+<td>Raid distance (m)</td>
+<td>A gate stays shut while an enemy is this near to it</td>
+<td>50</td>
+<td>10 to 200</td>
+<td>Server</td>
+<td><code>RaidMetres</code></td>
+</tr>
+<tr>
+<td>Closing delay (s)</td>
+<td>How long a gate waits after the last of your people is through</td>
+<td>3</td>
+<td>0 to 30</td>
+<td>Server</td>
+<td><code>ClearSeconds</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<p>On a server these can only be set in the <a href="/meitou-mods/settings/#in-the-settings-file">settings file</a>, because players don't have this mod. In a game of your own they are on the Mods page.</p>
+<h2 id="versions-and-other-mods">Versions and other mods</h2>
+<ul>
+<li><strong>Version:</strong> 0.1.3, for Meitou 0.53.0 or newer</li>
+<li><strong>Install on:</strong> the server. Players need nothing</li>
+<li><strong>Mod id:</strong> <code>helix.latchkey</code></li>
+<li><strong>For other mods:</strong> it has no API</li>
+</ul>
+<h2 id="changes">Changes</h2>
+<h3 id="0-1-3">0.1.3</h3>
+<p>2026-12-30</p>
+<ul>
+<li><strong>Fixed:</strong> A gate shuts after 60 seconds even when someone is standing in it. People still walking through keep it open.</li>
+</ul>
+<h3 id="0-1-2">0.1.2</h3>
+<p>2026-12-28</p>
+<ul>
+<li><strong>Fixed:</strong> Engineers no longer walk back and forth between your base and the gate because of a damaged building that is too far away.</li>
+</ul>
+<h3 id="0-1-1">0.1.1</h3>
+<p>2026-12-27</p>
+<ul>
+<li><strong>Fixed:</strong> Your people no longer get stuck at your gate after an enemy scares them off. Once it is safe, they go on with what they were doing.</li>
+<li><strong>Changed:</strong> Works with Meitou 0.54.0.</li>
+</ul>
+<h3 id="0-1-0">0.1.0</h3>
+<p>2026-12-27. First version.</p>
+<p class="md"><a href="/meitou-mods/mods/latchkey/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

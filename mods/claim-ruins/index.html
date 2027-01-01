@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claim Ruins · Meitou mods</title>
+<meta name="description" content="Claim Ruins: Make an Abandoned Ruin Your Outpost. A mod for Kenshi under Meitou."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/mods/claim-ruins/index.md">
+<meta property="og:title" content="Claim Ruins"><meta property="og:description" content="Claim Ruins: Make an Abandoned Ruin Your Outpost. A mod for Kenshi under Meitou."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/claim-ruins/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods" aria-current="page">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Mods"><div><b>Mods</b><a href="/meitou-mods/mods/atlas/">Atlas</a><a href="/meitou-mods/mods/beeps-garage/">Beep&#x27;s Garage</a><a href="/meitou-mods/mods/bounty-board/">Bounty Board</a><a href="/meitou-mods/mods/caravan-radio/">Caravan Radio</a><a href="/meitou-mods/mods/caravan-radio-songs/">Caravan Radio Songs</a><a href="/meitou-mods/mods/claim-ruins/" aria-current=page>Claim Ruins</a><a href="/meitou-mods/mods/clan-pause/">Clan Pause</a><a href="/meitou-mods/mods/direct-control-mp/">Direct Control MP</a><a href="/meitou-mods/mods/hand-cart/">Hand Cart</a><a href="/meitou-mods/mods/latchkey/">Latchkey</a><a href="/meitou-mods/mods/loudmouths/">Loudmouths</a><a href="/meitou-mods/mods/party/">Party</a><a href="/meitou-mods/mods/shared-dialogue/">Shared Dialogue</a><a href="/meitou-mods/mods/foreman/">Straw Boss</a><a href="/meitou-mods/mods/vehicle-framework-mp/">Vehicle Framework MP</a><a href="/meitou-mods/mods/wallwright/">Wallwright</a></div></nav><div class="text"><img class="cover" src="/meitou-mods/mods/claim-ruins/cover.jpg" alt="" width="660" height="660"><h1 id="claim-ruins">Claim Ruins</h1>
+<div class="go"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3862733310">Get it on the Workshop</a><a href="https://github.com/helix-dev0/meitou-mods/tree/master/mods/claim-ruins">Source</a></div>
+<p><strong>Move into a ruin instead of building beside it.</strong> Click a building in an abandoned ruin, press Claim, and the whole place is your clan's, walls and gate included.</p>
+<h2 id="how-it-works">How it works</h2>
+<ol>
+<li>Bring a character to a ruin where nobody lives any more.</li>
+<li>Click any building in it and press <strong>Claim</strong>. It is free, and any player can do it.</li>
+<li>Repair the ruined buildings and the gate with Build and materials.</li>
+</ol>
+<p>If a ruin can't be claimed, a message says why. Passers-by count as somebody living there, so wait until they are gone or make them go.</p>
+<h2 id="what-you-get">What you get</h2>
+<ul>
+<li>Every building in the ruin belongs to your clan</li>
+<li>You can build on the open ground inside it, as at your own outpost. Other clans can't.</li>
+<li>Claims and repairs are saved with the world</li>
+<li><strong>Raids can target it</strong>, like any outpost</li>
+</ul>
+<h2 id="ruins-with-good-loot-stay-open-to-everyone">Ruins with good loot stay open to everyone</h2>
+<p>Chests in a claimed ruin don't refill. So ruins with unique items (AI Cores, science books, the best gear), special maps or documents can't be claimed unless you change it. That leaves 48 of the 111 ruins for you to live in.</p>
+<p>Two settings on the Mods page. In multiplayer the server's values count for everyone.</p>
+<ul>
+<li><strong>Ruins that can't be claimed</strong>: all good loot (default), unique loot only, or nothing.</li>
+<li><strong>Most ruins per clan</strong>: no limit by default.</li>
+</ul>
+<h2 id="for-server-admins">For server admins</h2>
+<p>On the server console or by RCON, to undo a claim or claim for somebody else:</p>
+<ul>
+<li><strong>claimruin &lt;town&gt; --list</strong>: the buildings, their owner and state. Changes nothing.</li>
+<li><strong>claimruin &lt;town&gt; &lt;player or clan&gt;</strong>: gives the ruin to that clan. Add --force if somebody lives in it or the settings protect it.</li>
+<li><strong>unclaimruin &lt;town&gt;</strong>: gives it back to its old faction. What was repaired is a ruin again. Refused while the ruin is a Fiefdom town: turn that off first.</li>
+</ul>
+<p>Put a name with spaces in quotes, or use the town's number from the towns command.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong><a href="https://github.com/VlcekM/MeitouClient">Meitou</a> 0.56.0 or newer.</strong> This is a code mod for Meitou, the open-source rebuild of Kenshi's engine. It does nothing in the original game.</li>
+<li><strong>Multiplayer:</strong> the server and every player need it, in the same version.</li>
+</ul>
+<h2 id="before-you-remove-the-mod">Before you remove the mod</h2>
+<p>Run unclaimruin on every claimed ruin first. Otherwise the walls and whatever wasn't repaired go back to the old faction, while your clan keeps the buildings it repaired.</p>
+<h2 id="settings">Settings</h2>
+<p>On the <a href="/meitou-mods/settings/#in-the-game">Mods page of the settings</a>. In the <a href="/meitou-mods/settings/#in-the-settings-file">settings file</a> the mod's id is <code>helix.claim-ruins</code>.</p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ruins that can't be claimed</td>
+<td>A claimed ruin's chests don't refill. Good loot: unique items (AI Cores, science books, the best gear), special maps and documents</td>
+<td>All good loot</td>
+<td>All good loot, Unique loot only, Nothing</td>
+<td>Server</td>
+<td><code>Protected</code></td>
+</tr>
+<tr>
+<td>Most ruins per clan</td>
+<td>0: no limit. A clan that holds more already keeps them</td>
+<td>0</td>
+<td>0 to 20</td>
+<td>Server</td>
+<td><code>MostPerClan</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<p><strong>Which to choose:</strong> <em>All good loot</em> keeps every ruin that is worth looting open to all clans. <em>Unique loot only</em> lets clans claim more, and still protects what exists once. <em>Nothing</em> is for a server of friends.</p>
+<h2 id="versions-and-other-mods">Versions and other mods</h2>
+<ul>
+<li><strong>Version:</strong> 0.3.0, for Meitou 0.56.0 or newer</li>
+<li><strong>Install on:</strong> the server and every player, all in the same version</li>
+<li><strong>Mod id:</strong> <code>helix.claim-ruins</code></li>
+<li><strong>Changes the game's own code</strong> (Harmony patches), so another mod that changes the same part can get in its way</li>
+<li><strong>For other mods:</strong> it has no API</li>
+</ul>
+<h2 id="changes">Changes</h2>
+<h3 id="0-3-0">0.3.0</h3>
+<p>2026-12-30</p>
+<ul>
+<li><strong>New:</strong> Ruins with good loot can no longer be claimed, unless the server's settings allow it.</li>
+<li><strong>New:</strong> A server setting for the most ruins one clan can claim.</li>
+<li><strong>Changed:</strong> The claim box now says that chests won't refill.</li>
+<li><strong>Changed:</strong> The unclaimruin command is refused while the ruin is a Fiefdom town.</li>
+</ul>
+<h3 id="0-2-4">0.2.4</h3>
+<p>2026-12-29</p>
+<ul>
+<li><strong>Fixed:</strong> A ruin given back with unclaimruin stays given back after a restart.</li>
+</ul>
+<h3 id="0-2-3">0.2.3</h3>
+<p>2026-12-27</p>
+<ul>
+<li><strong>Changed:</strong> Works with Meitou 0.54.0.</li>
+</ul>
+<h3 id="0-2-2">0.2.2</h3>
+<p>2026-12-26</p>
+<ul>
+<li><strong>Changed:</strong> Runs on Meitou 0.50 and newer.</li>
+</ul>
+<p class="md"><a href="/meitou-mods/mods/claim-ruins/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

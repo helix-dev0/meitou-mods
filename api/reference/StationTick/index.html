@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StationTick · Meitou mods</title>
+<meta name="description" content="StationTick, a class of Vehicle Framework MP&#x27;s API. A worked station in one tick, as its targeting and its weapons see it: the world, who works it and where it stands. Reused: keep nothing of "><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/StationTick/index.md">
+<meta property="og:title" content="StationTick"><meta property="og:description" content="StationTick, a class of Vehicle Framework MP&#x27;s API. A worked station in one tick, as its targeting and its weapons see it: the world, who works it and where it stands. Reused: keep nothing of "><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="stationtick">StationTick</h1>
+<p>Class in <code>VehicleFramework.Vehicles</code></p>
+<p>A worked station in one tick, as its targeting and its weapons see it: the world, who works it and where it stands. Reused: keep nothing of it past the call.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="world">World</h3>
+<pre><code class="language-csharp"><span class="n">World</span><span class="w"> </span><span class="n">World</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="vehicleid">VehicleId</h3>
+<pre><code class="language-csharp"><span class="n">VehicleId</span><span class="w"> </span><span class="n">VehicleId</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The vehicle (<a href="/meitou-mods/api/reference/VehicleSystem/"><code>VehicleSystem.View</code></a> gives its state) and the station on it.</p>
+<h3 id="station">Station</h3>
+<pre><code class="language-csharp"><span class="n">WeaponStation</span><span class="w"> </span><span class="n">Station</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="slot">Slot</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Slot</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The operator: its slot in the character table and its id.</p>
+<h3 id="operator">Operator</h3>
+<pre><code class="language-csharp"><span class="n">CharacterId</span><span class="w"> </span><span class="n">Operator</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="position">Position</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">Position</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Where the station stands in the world and the way it faces at rest (radians).</p>
+<h3 id="yaw">Yaw</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Yaw</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="frame">Frame</h3>
+<pre><code class="language-csharp"><span class="n">Matrix4x4</span><span class="w"> </span><span class="n">Frame</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The station's frame in the world, tilted as the vehicle is.</p>
+<h3 id="range">Range</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far its armed weapons reach (the furthest of them).</p>
+<h3 id="atwill">AtWill</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">AtWill</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether a weapon of it fires at will (<a href="/meitou-mods/api/reference/WeaponSwitch/"><code>WeaponSwitch.AtWill</code></a>; its operator takes targets of its own only then), and the target the player ordered it onto (-1: none).</p>
+<h3 id="ordered">Ordered</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Ordered</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="current">Current</h3>
+<pre><code class="language-csharp"><span class="n">CharacterId</span><span class="w"> </span><span class="n">Current</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The target it had last tick (none: none).</p>
+<h2 id="methods">Methods</h2>
+<h3 id="reaches">Reaches</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">Reaches</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="kt">float?</span><span class="w"> </span><span class="n">range</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
+</code></pre>
+<p>Whether the character in slot <code>target</code> is within <code>range</code> of the operator by the game's range rule (its height over the target counted); within the station's range when none is given.</p>
+<h3 id="canbear">CanBear</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">CanBear</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">target</span><span class="p">)</span>
+</code></pre>
+<p>Whether the station could bear on the character in slot <code>target</code> now: one of its weapons may shoot at it by the player's switches (<a href="/meitou-mods/api/reference/WeaponSwitch/"><code>WeaponSwitch</code></a>) and reaches it (<code>Reaches</code>, that weapon's range) and its carriage, settled on where that weapon would aim, points within that weapon's tolerance of it inside its limits (one of the game's turrets turns all round; a weapon that does not turn must already point at it). The question a target choice asks of a candidate; it does not turn the station.</p>
+<h3 id="canbear-2">CanBear</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">CanBear</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="p">)</span>
+</code></pre>
+<p>Whether weapon <code>index</code> of the station could bear on the character in slot <code>target</code> now (as <code>CanBear</code> for one weapon): its switches allow it, it reaches it and not too near, its carriage settled on its aim points within its tolerance, and the weapon would take it (<a href="/meitou-mods/api/reference/IVehicleWeapon/"><code>IVehicleWeapon.Takes</code></a>).</p>
+<h3 id="beyond">Beyond</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">Beyond</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">least</span><span class="p">)</span>
+</code></pre>
+<p>Whether the character in slot <code>target</code> stands at least <code>least</code> units from the station, measured level.</p>
+<h3 id="landing">Landing</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="nf">Landing</span><span class="p">(</span><span class="n">ShellDefinition</span><span class="w"> </span><span class="n">shell</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="k">from</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">point</span><span class="p">)</span>
+</code></pre>
+<p>Where <code>shell</code> launched from <code>from</code> at <code>point</code> bursts: the point, or the first building in its way (a roof over it), as the shells themselves have it.</p>
+<h3 id="crowd">Crowd</h3>
+<pre><code class="language-csharp"><span class="p">(</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="n">Crowd</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="n">point</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">reach</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">friendReach</span><span class="p">)</span>
+</code></pre>
+<p>Who stands round <code>point</code>: the live hostiles not down within <code>reach</code> (whom the operator takes for enemies, as the game's turret choice does: <code>CharacterFacts.RegardsEnemy</code>) that no building shelters from a burst there (as a shell's burst has it: <code>Burst</code>), and the operator's own side within <code>friendReach</code>, sheltered or not: its faction and the factions allied to it, whoever rides or stands on this vehicle, and the vehicle itself (its footprint). The question a weapon that hurts all round a point asks before it shoots there.</p>
+<h3 id="crowd-2">Crowd</h3>
+<pre><code class="language-csharp"><span class="p">(</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span><span class="w"> </span><span class="n">Crowd</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="n">point</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">burst</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">reach</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">friendReach</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">enough</span><span class="p">)</span>
+</code></pre>
+<p><code>Crowd</code> with the shelter looked at from <code>burst</code> (where a burst aimed at the point goes off: on a roof over it), the hostiles counted up to <code>enough</code> and the look over at the first friend when that is given: what a yes-or-no question needs, with no more shelter tests than that.</p>
+<p class="md"><a href="/meitou-mods/api/reference/StationTick/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

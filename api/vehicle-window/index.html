@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The vehicle window · Meitou mods</title>
+<meta name="description" content="Every vehicle has a window (Vehicle info in its menu) with a tab for each thing it has: its condition, weapons, inventories, fuel, drive, electricity and parts. All of it is filled in from the definit"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/vehicle-window/index.md">
+<meta property="og:title" content="The vehicle window"><meta property="og:description" content="Every vehicle has a window (Vehicle info in its menu) with a tab for each thing it has: its condition, weapons, inventories, fuel, drive, electricity and parts. All of it is filled in from the definit"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/" aria-current=page>The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/">All types</a></div></nav><div class="text"><h1 id="the-vehicle-window">The vehicle window</h1>
+<p>Every vehicle has a window (Vehicle info in its menu) with a tab for each thing it has: its condition, weapons, inventories, fuel, drive, electricity and parts. All of it is filled in from the definition. The one tab you lay out yourself is Parts, for a vehicle with <a href="/meitou-mods/api/components/">slots</a>: a picture of the vehicle with a block for each slot round it. Without a picture the blocks stand in plain rows, which is fine to start with.</p>
+<h2 id="the-picture">The picture</h2>
+<ul>
+<li>A PNG of the vehicle from above: nose up, its right side on the right, on a transparent background.</li>
+<li>Draw it with light lines: the panel behind it is the game's parchment.</li>
+<li>The vehicle's origin is in the middle of the picture. Note how much of the vehicle's space the picture covers, in units: every place on it is worked out of that.</li>
+</ul>
+<h2 id="the-layout">The layout</h2>
+<p>The room for the picture and its blocks is 660 by 500 pixels at interface scale 1, with a margin of 10 inside. A block is 48 high and at least 140 wide, wider when the longest slot name needs it. So a long vehicle takes a column of blocks either side, and a nearly square one rows over and under it.</p>
+<pre><code class="language-csharp"><span class="c1">// The buggy's picture: it covers 2.4 by 5 m and is shown 460 pixels high.</span>
+<span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">Vector2</span><span class="w"> </span><span class="n">Covers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">);</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Shown</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">460</span><span class="p">;</span>
+
+<span class="c1">// The point x across and z forward of the vehicle, on the picture.</span>
+<span class="k">static</span><span class="w"> </span><span class="n">Vector2</span><span class="w"> </span><span class="nf">On</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="p">.</span><span class="n">OnPicture</span><span class="p">(</span><span class="n">Covers</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="p">);</span>
+
+<span class="c1">// The middle of a block beside the picture, on its left (1) or right (-1), level with z: 20 pixels of gap and half a block out.</span>
+<span class="k">static</span><span class="w"> </span><span class="n">Vector2</span><span class="w"> </span><span class="nf">Beside</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">On</span><span class="p">(</span><span class="n">side</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">Covers</span><span class="p">.</span><span class="n">X</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">20</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">140</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">Covers</span><span class="p">.</span><span class="n">Y</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">Shown</span><span class="p">),</span><span class="w"> </span><span class="n">z</span><span class="p">);</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="nf">LaidOut</span><span class="p">(</span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="n">buggy</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">modFolder</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">buggy</span><span class="w"> </span><span class="k">with</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Picture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Path</span><span class="p">.</span><span class="n">Combine</span><span class="p">(</span><span class="n">modFolder</span><span class="p">,</span><span class="w"> </span><span class="s">"mycars_buggy_top.png"</span><span class="p">),</span>
+<span class="w">    </span><span class="n">PictureSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Shown</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Slots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[..</span><span class="w"> </span><span class="n">buggy</span><span class="p">.</span><span class="n">Slots</span><span class="p">.</span><span class="n">Select</span><span class="p">(</span><span class="n">slot</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">slot</span><span class="p">.</span><span class="n">Id</span><span class="w"> </span><span class="k">switch</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="s">"engine"</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">slot</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Point</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">On</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="p">},</span><span class="w">                               </span><span class="c1">// the block stands on the engine itself</span>
+<span class="w">        </span><span class="s">"tyres"</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">slot</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Point</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">On</span><span class="p">(</span><span class="o">-</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">),</span><span class="w"> </span><span class="n">Box</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Beside</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="p">},</span><span class="w">            </span><span class="c1">// beside it, a line leads to the front right wheel</span>
+<span class="w">        </span><span class="s">"bay"</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">slot</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Point</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">On</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">8</span><span class="p">),</span><span class="w"> </span><span class="n">Box</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Beside</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">_</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">slot</span><span class="p">,</span>
+<span class="w">    </span><span class="p">})],</span>
+<span class="p">};</span>
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VehicleDefinition.Picture</code></td>
+<td>The PNG's full path; <code>ModContext.Folder</code> is your mod's folder.</td>
+</tr>
+<tr>
+<td><code>VehicleDefinition.PictureSize</code></td>
+<td>Its long side in pixels.</td>
+</tr>
+<tr>
+<td><code>SlotDefinition.Point</code></td>
+<td>Where the part is on the picture: 0 to 1 from its left and from its top.</td>
+</tr>
+<tr>
+<td><code>SlotDefinition.Box</code></td>
+<td>Where the middle of the block stands, measured the same way; under 0 or over 1 is beside the picture.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+<li><strong>x is mirrored</strong>: +x is the vehicle's left, so it is on the left of the picture. <code>OnPicture</code> takes care of that; a figure worked out by hand often doesn't.</li>
+<li><strong>Keep blocks at least 6 pixels apart.</strong> The window pushes blocks apart when they meet, and back inside when they leave the room, so a crowded layout is not the one you drew. When it can't sort them out it shows rows.</li>
+<li><strong>Slot names are translated</strong>, and a longer name in another language makes every block of the vehicle wider. Leave some room.</li>
+<li><strong>Slots of a component</strong> (an engine's upgrades) need no place: they are shown in that component's own view.</li>
+</ul>
+<p class="md"><a href="/meitou-mods/api/vehicle-window/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

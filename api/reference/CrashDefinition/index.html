@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CrashDefinition · Meitou mods</title>
+<meta name="description" content="CrashDefinition, a record of Vehicle Framework MP&#x27;s API. How a vehicle takes its own crashes: the body&#x27;s average acceleration over 0.1 s that gravity does not explain, in g (the vertical part weigh"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/CrashDefinition/index.md">
+<meta property="og:title" content="CrashDefinition"><meta property="og:description" content="CrashDefinition, a record of Vehicle Framework MP&#x27;s API. How a vehicle takes its own crashes: the body&#x27;s average acceleration over 0.1 s that gravity does not explain, in g (the vertical part weigh"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="crashdefinition">CrashDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>How a vehicle takes its own crashes: the body's average acceleration over 0.1 s that gravity does not explain, in g (the vertical part weighed down), past <code>MinG</code> costs it a share of its health, the square of the excess velocity change over <code>BreakSpeed</code> (whatever its mass: a heavy vehicle is built to match), once per impact at its peak, and past <code>RiderMinG</code> may hurt and knock down those it carries, more often and harder toward <code>RiderFullG</code>. A wall at 25 km/h is about 7 g, at 80 km/h about 23 g.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="ming">MinG</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">MinG</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The jolt (g, averaged over 0.1 s) the body takes without harm: braking, cornering, bumps and a 2 m drop stay under it.</p>
+<h3 id="verticalshare">VerticalShare</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">VerticalShare</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How much of the jolt along the body's up counts (the frame, the tyres and the suspension are built for vertical loads: drops and bumps hurt less than a wall at the same speed).</p>
+<h3 id="breakspeed">BreakSpeed</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">BreakSpeed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The excess velocity change (m/s, past <code>MinG</code>'s over the window) that breaks it outright: an impact costs (excess / this)² of the damage that breaks it (<a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.BrokenAt</code></a> of its health).</p>
+<h3 id="riderming">RiderMinG</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">RiderMinG</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The jolt (g) from which its riders and deck passengers may be hurt and those standing knocked down.</p>
+<h3 id="riderfullg">RiderFullG</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">RiderFullG</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The jolt (g) at which every rider is hurt and every one standing knocked down.</p>
+<h3 id="riderblunt">RiderBlunt</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">RiderBlunt</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The blunt damage a rider takes at <code>RiderFullG</code>, spread over two body parts (scaled down toward <code>RiderMinG</code>, times a roll of 0.5 to 1.5).</p>
+<h3 id="thrownseconds">ThrownSeconds</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">ThrownSeconds</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How long a rider thrown out of an open seat (<a href="/meitou-mods/api/reference/SeatDefinition/"><code>SeatDefinition.Secured</code></a>) is down (s): its ragdoll tumbles on, then it gets up.</p>
+<p class="md"><a href="/meitou-mods/api/reference/CrashDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

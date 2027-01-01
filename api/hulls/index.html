@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hulls · Meitou mods</title>
+<meta name="description" content="Boats and ships: Medium = VehicleMedium.Water and a Hull, with no wheels. A hull is a shape in the water. It floats, rolls, turns and stops by its real size and weight, and rides the waves the game dr"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/hulls/index.md">
+<meta property="og:title" content="Hulls"><meta property="og:description" content="Boats and ships: Medium = VehicleMedium.Water and a Hull, with no wheels. A hull is a shape in the water. It floats, rolls, turns and stops by its real size and weight, and rides the waves the game dr"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/" aria-current=page>Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/">All types</a></div></nav><div class="text"><h1 id="hulls">Hulls</h1>
+<p>Boats and ships: <code>Medium = VehicleMedium.Water</code> and a <code>Hull</code>, with no wheels. A hull is a shape in the water. It floats, rolls, turns and stops by its real size and weight, and rides the waves the game draws.</p>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="nf">WorkBoat</span><span class="p">()</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="s">"mycars-workboat"</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Work boat"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Medium</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VehicleMedium</span><span class="p">.</span><span class="n">Water</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="mi">90</span><span class="p">),</span><span class="w">                                 </span><span class="c1">// 3 m wide, 9 m long</span>
+<span class="w">    </span><span class="n">Mass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7000</span><span class="p">,</span>
+<span class="w">    </span><span class="n">DesignLoad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">800</span><span class="p">,</span>
+<span class="w">    </span><span class="n">CentreOfMass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+<span class="w">    </span><span class="n">Power</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VehiclePower</span><span class="p">.</span><span class="n">Engine</span><span class="p">(</span><span class="mi">90000</span><span class="p">),</span>
+<span class="w">    </span><span class="n">Hull</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WaterHull</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Draft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">                                                  </span><span class="c1">// the box's bottom floats 0.6 m deep</span>
+<span class="w">        </span><span class="n">SideDrag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Class</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HullClass</span><span class="p">.</span><span class="n">Medium</span><span class="p">,</span>
+<span class="w">        </span><span class="n">ScrewDiameter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Form</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HullForm</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Deadrise</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2f</span><span class="p">,</span><span class="w"> </span><span class="n">Entrance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.35f</span><span class="p">,</span><span class="w"> </span><span class="n">BowRise</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.4f</span><span class="p">,</span><span class="w"> </span><span class="n">Transom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.9f</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">Anchors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AnchorGear</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Places</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">AnchorPlace</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">46</span><span class="p">))],</span>
+<span class="w">            </span><span class="n">Mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_anchor.mesh"</span><span class="p">,</span><span class="w"> </span><span class="n">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="n">Link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_chain_link.mesh"</span><span class="p">,</span><span class="w"> </span><span class="n">LinkPitch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="n">Parts</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="na">[</span>
+<span class="na">        new VehiclePart("mycars_workboat_body.mesh"),</span>
+<span class="na">        new VehiclePart("mycars_workboat_screw.mesh") { Offset = new Vector3(0, -6, -44), Motion = new PartMotion(PartInput.Screw) { Axis = Vector3.UnitZ, Rpm = 600, Blades = 3 } },</span>
+<span class="na">    ]</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Boxes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">BodyBox</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">10</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="mi">24</span><span class="p">))],</span>
+<span class="w">    </span><span class="n">Seats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">SeatDefinition</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">8</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Helm"</span><span class="p">,</span><span class="w"> </span><span class="n">Driver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">,</span><span class="w"> </span><span class="n">Exit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">14</span><span class="p">)</span><span class="w"> </span><span class="p">}],</span>
+<span class="w">    </span><span class="n">EngineSound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EngineSoundDefinition</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span><span class="w"> </span><span class="mi">2400</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EngineKind</span><span class="p">.</span><span class="n">DieselV6</span><span class="w"> </span><span class="p">},</span>
+<span class="p">};</span>
+</code></pre>
+<h2 id="getting-the-numbers-right">Getting the numbers right</h2>
+<p>The speed, the turning circle and the way a hull rides the waves come out of the figures you give, so give real ones and don't tune one figure to fix another.</p>
+<ol>
+<li>Take the volume of the body box under the waterline: width by length by <code>Draft</code>, in metres.</li>
+<li>Multiply it by 0.4 for a fine hull up to 0.8 for a barge. That many tonnes is what <code>Mass</code> and <code>DesignLoad</code> should add up to.</li>
+<li>Give the power such a boat really has. The top speed is worked out, and the vehicle window shows it.</li>
+</ol>
+<p>A heavy hull has a wall near its hull speed: more power hardly helps there. Only a light boat with a big engine gets past it and planes.</p>
+<h2 id="main-fields">Main fields</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field of <code>WaterHull</code></th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Draft</code></td>
+<td>How deep the bottom of the body box floats with the <code>DesignLoad</code>. It must be less than the box's height.</td>
+</tr>
+<tr>
+<td><code>Form</code></td>
+<td>The hull's shape: <code>Deadrise</code> (how much of a V), <code>Entrance</code> (how pointed), <code>BowRise</code>, <code>Transom</code> (how wide the stern).</td>
+</tr>
+<tr>
+<td><code>SideDrag</code></td>
+<td>How hard the water holds it sideways: about 40 for flat sides, 25 to 30 for a boat.</td>
+</tr>
+<tr>
+<td><code>TurnRate</code></td>
+<td>How fast the helmsman tries to turn. Physics decides what the hull manages.</td>
+</tr>
+<tr>
+<td><code>Screw</code>, <code>ScrewDiameter</code>, <code>ScrewPitch</code></td>
+<td>Where the screw is, how big, and the speed it is made for.</td>
+</tr>
+<tr>
+<td><code>MoreScrews</code></td>
+<td>Further screws. One each side of the middle lets the hull turn on the spot.</td>
+</tr>
+<tr>
+<td><code>Thrusters</code></td>
+<td>Side thrusters: the hull can slide sideways and hold its side against a shore.</td>
+</tr>
+<tr>
+<td><code>Class</code></td>
+<td>Its place in a sea convoy: <code>Small</code>, <code>Medium</code>, <code>Large</code> or <code>Carrier</code>.</td>
+</tr>
+<tr>
+<td><code>Beaches</code></td>
+<td>It may run its bow onto a shore, as a landing craft does.</td>
+</tr>
+<tr>
+<td><code>Anchors</code></td>
+<td>Its anchors; none by default.</td>
+</tr>
+<tr>
+<td><code>RampRoughness</code>, <code>SeaKeeping</code></td>
+<td>How calm the water must be to lower a ramp, and how carefully it is driven in a rough sea.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="anchors">Anchors</h2>
+<p>A hull drifts when nobody drives it. With <code>Anchors</code> the player can drop them from the menu, and the hull lies held on its chain.</p>
+<ul>
+<li><code>Places</code> has one entry for each anchor: its <code>Hawse</code> is where the chain leaves the hull. Give <code>Stowed</code> when the anchor hangs elsewhere while it is up.</li>
+<li>The anchor's mesh has its origin at the shackle and its shank along -y. A link's mesh has its origin in the middle and its length along z; every other link is drawn turned a quarter.</li>
+<li><code>ChainLength</code> is the deepest bed it holds on, <code>Leash</code> how far the hull may swing round it.</li>
+<li>With anchors, a <a href="/meitou-mods/api/decks-and-ramps/">ramp</a> opens only while the hull lies at anchor or touches the bottom.</li>
+</ul>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+<li><strong>A deck higher than the box</strong> needs <code>Form.Sheer</code>, the line of its edge. Otherwise a bow driven into a wave has no buoyancy up there and goes under.</li>
+<li><strong>Leave <code>Drag</code> at 1.</strong> It is meant for components, such as a fouled bottom or a racing skin.</li>
+<li><strong>A small screw on a big engine</strong> only churns the water. A ship needs one of a metre or two.</li>
+<li><strong>Small open boats are risky</strong> in waves: they roll, throw riders from open seats and can capsize. Test yours with the graphics' wave scale turned up.</li>
+<li><strong>A paddled boat</strong> has <code>Power = VehiclePower.Manual()</code>, and there <code>TopSpeed</code> is a real limit: the paddlers' pace.</li>
+</ul>
+<p class="md"><a href="/meitou-mods/api/hulls/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

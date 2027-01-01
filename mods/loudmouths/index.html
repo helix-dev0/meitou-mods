@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Loudmouths · Meitou mods</title>
+<meta name="description" content="Loudmouths: Voiced Speech Bubbles. A mod for Kenshi under Meitou."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/mods/loudmouths/index.md">
+<meta property="og:title" content="Loudmouths"><meta property="og:description" content="Loudmouths: Voiced Speech Bubbles. A mod for Kenshi under Meitou."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/loudmouths/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods" aria-current="page">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Mods"><div><b>Mods</b><a href="/meitou-mods/mods/atlas/">Atlas</a><a href="/meitou-mods/mods/beeps-garage/">Beep&#x27;s Garage</a><a href="/meitou-mods/mods/bounty-board/">Bounty Board</a><a href="/meitou-mods/mods/caravan-radio/">Caravan Radio</a><a href="/meitou-mods/mods/caravan-radio-songs/">Caravan Radio Songs</a><a href="/meitou-mods/mods/claim-ruins/">Claim Ruins</a><a href="/meitou-mods/mods/clan-pause/">Clan Pause</a><a href="/meitou-mods/mods/direct-control-mp/">Direct Control MP</a><a href="/meitou-mods/mods/hand-cart/">Hand Cart</a><a href="/meitou-mods/mods/latchkey/">Latchkey</a><a href="/meitou-mods/mods/loudmouths/" aria-current=page>Loudmouths</a><a href="/meitou-mods/mods/party/">Party</a><a href="/meitou-mods/mods/shared-dialogue/">Shared Dialogue</a><a href="/meitou-mods/mods/foreman/">Straw Boss</a><a href="/meitou-mods/mods/vehicle-framework-mp/">Vehicle Framework MP</a><a href="/meitou-mods/mods/wallwright/">Wallwright</a></div></nav><div class="text"><img class="cover" src="/meitou-mods/mods/loudmouths/cover.jpg" alt="" width="660" height="660"><h1 id="loudmouths">Loudmouths</h1>
+<div class="go"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3866137707">Get it on the Workshop</a><a href="https://github.com/helix-dev0/meitou-mods/tree/master/mods/loudmouths">Source</a></div>
+<p><strong>Kenshi's speech bubbles, spoken out loud by the people who say them.</strong> Threats, taunts, whining and a lot of swearing, in rough and silly voices. And yes, fogmen go REEEEE. Only the bubbles over people's heads are voiced, not the conversation window.</p>
+<h2 id="how-it-sounds">How it sounds</h2>
+<ul>
+<li><strong>Up close only:</strong> voices sit just above the noise of the fight and fade as you zoom out, like the game's own fighting sounds.</li>
+<li><strong>Follows the game speed:</strong> at 2x they talk twice as fast and twice as high. Above 2x they keep quiet. Pause holds them mid-word.</li>
+<li><strong>Walls count:</strong> inside a building a voice echoes. Through a wall it is dull and quiet.</li>
+<li><strong>Everyone has their own voice:</strong> several voices each for human men, human women and Shek men, all a little higher or lower from person to person. The same bandit sounds the same to every player.</li>
+<li><strong>No wall of noise:</strong> at most four talk at once, the nearest first.</li>
+</ul>
+<h2 id="done-so-far">Done so far</h2>
+<p>This is an early version. Many bubbles are still silent, most of all in towns. These people talk now:</p>
+<ul>
+<li><strong>Dust bandits and starving bandits:</strong> about 830 fight lines in over 6,000 recordings.</li>
+<li><strong>Fogmen:</strong> their scream. In Kenshi they only scream around a prisoner on a pole, not in a normal fight.</li>
+<li><strong>Other humans and Shek men,</strong> when they happen to say one of those lines.</li>
+</ul>
+<h2 id="still-to-do">Still to do</h2>
+<p>All other lines are silent for now. Next on the list:</p>
+<ul>
+<li><strong>The rest of the bandits' lines,</strong> such as hold-ups and getting up after a fight: about 1,000 lines.</li>
+<li><strong>People around the Hub,</strong> such as drifters and mercenaries: about 8,000 lines.</li>
+<li><strong>Hivers, skin bandits and Shek women:</strong> their voices are picked, their lines are not recorded yet.</li>
+<li><strong>Skeletons:</strong> still looking for the right voice.</li>
+<li><strong>Talk outside of fights,</strong> such as small talk, after the shouting is done.</li>
+</ul>
+<p>Tell me in the comments who you want to hear first.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong><a href="https://github.com/VlcekM/MeitouClient">Meitou</a> 0.53.0 or newer.</strong> This is a code mod for Meitou, the open-source rebuild of Kenshi's engine. It does nothing in the original game.</li>
+<li><strong>Multiplayer:</strong> the server and every player need it, in the same version. Each player hears the voices from their own camera and can turn them off.</li>
+</ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Player characters never speak, neither yours nor other players'.</li>
+<li>The swearing is spoken as Kenshi wrote it. Nothing is censored.</li>
+<li>Some lines have words the game swaps in, so now and then a voice says a slightly different word than the bubble.</li>
+<li>It changes nothing in the world and saves nothing. You can add or remove it at any time.</li>
+</ul>
+<h2 id="credits">Credits</h2>
+<p><strong>The voices are AI-made. Built with Fish Audio</strong> (Drama 3), acting in invented voices made with VoxCPM2 and Qwen3-TTS. No real person's voice was copied. Free, noncommercial fan work. The lines are Kenshi's own, by Lo-Fi Games.</p>
+<h2 id="settings">Settings</h2>
+<p>On the <a href="/meitou-mods/settings/#in-the-game">Mods page of the settings</a>. In the <a href="/meitou-mods/settings/#in-the-settings-file">settings file</a> the mod's id is <code>helix.loudmouths</code>.</p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voices</td>
+<td>Enemies say their lines out loud.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Enabled</code></td>
+</tr>
+<tr>
+<td>Volume (%)</td>
+<td>On top of the game's own effects volume.</td>
+<td>100</td>
+<td>0 to 200</td>
+<td>You</td>
+<td><code>Volume</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h2 id="versions-and-other-mods">Versions and other mods</h2>
+<ul>
+<li><strong>Version:</strong> 0.1.0, for Meitou 0.53.0 or newer</li>
+<li><strong>Install on:</strong> the server and every player, all in the same version</li>
+<li><strong>Mod id:</strong> <code>helix.loudmouths</code></li>
+<li><strong>For other mods:</strong> it has no API</li>
+</ul>
+<h2 id="changes">Changes</h2>
+<h3 id="0-1-0">0.1.0</h3>
+<p>2026-12-30. First version.</p>
+<ul>
+<li><strong>New:</strong> Dust bandits, starving bandits and fogmen say their lines out loud.</li>
+</ul>
+<p class="md"><a href="/meitou-mods/mods/loudmouths/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

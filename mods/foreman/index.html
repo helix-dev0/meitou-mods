@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Straw Boss · Meitou mods</title>
+<meta name="description" content="Straw Boss: Base Work and Outfits. A mod for Kenshi under Meitou."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/mods/foreman/index.md">
+<meta property="og:title" content="Straw Boss"><meta property="og:description" content="Straw Boss: Base Work and Outfits. A mod for Kenshi under Meitou."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/foreman/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods" aria-current="page">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Mods"><div><b>Mods</b><a href="/meitou-mods/mods/atlas/">Atlas</a><a href="/meitou-mods/mods/beeps-garage/">Beep&#x27;s Garage</a><a href="/meitou-mods/mods/bounty-board/">Bounty Board</a><a href="/meitou-mods/mods/caravan-radio/">Caravan Radio</a><a href="/meitou-mods/mods/caravan-radio-songs/">Caravan Radio Songs</a><a href="/meitou-mods/mods/claim-ruins/">Claim Ruins</a><a href="/meitou-mods/mods/clan-pause/">Clan Pause</a><a href="/meitou-mods/mods/direct-control-mp/">Direct Control MP</a><a href="/meitou-mods/mods/hand-cart/">Hand Cart</a><a href="/meitou-mods/mods/latchkey/">Latchkey</a><a href="/meitou-mods/mods/loudmouths/">Loudmouths</a><a href="/meitou-mods/mods/party/">Party</a><a href="/meitou-mods/mods/shared-dialogue/">Shared Dialogue</a><a href="/meitou-mods/mods/foreman/" aria-current=page>Straw Boss</a><a href="/meitou-mods/mods/vehicle-framework-mp/">Vehicle Framework MP</a><a href="/meitou-mods/mods/wallwright/">Wallwright</a></div></nav><div class="text"><img class="cover" src="/meitou-mods/mods/foreman/cover.jpg" alt="" width="660" height="660"><h1 id="straw-boss">Straw Boss</h1>
+<div class="go"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3865450097">Get it on the Workshop</a><a href="https://github.com/helix-dev0/meitou-mods/tree/master/mods/foreman">Source</a></div>
+<p><strong>Run your base from one window.</strong> A grid says who does which kind of work and how important it is. Outfits say what people wear. Your workers find the station and fetch the gear themselves.</p>
+<h2 id="work">Work</h2>
+<ul>
+<li><strong>Priority grid:</strong> people down the side, kinds of work across the top. 1 is done first, 4 last, empty never. Left click steps forward, right click back.</li>
+<li><strong>The right person at the right station:</strong> equal numbers go to whoever has the higher skill. Work moves on when a farm is ripe, a machine runs empty or a bench has made all you asked for.</li>
+<li><strong>Station rules:</strong> say who may work at a station, and how many.</li>
+<li><strong>What the base needs comes first:</strong> a station with nowhere to put its goods, or nothing to make them from, takes nobody. Among the rest, what you have least of is made first.</li>
+<li><strong>Hauling worth the walk:</strong> nobody crosses the base for a single ore. They wait for a load, a bigger one from further away.</li>
+<li><strong>They stay home:</strong> people work at the outpost they belong to, and in a walled outpost they stay inside the walls. A move order to another outpost moves them there.</li>
+<li><strong>Outside the walls, person by person:</strong> tick <strong>Out</strong> in someone's row and they may leave for ore, bodies and building. Everyone else stays in.</li>
+<li><strong>Guard the walls:</strong> a column of its own for turrets. 1 keeps someone at a turret all day; 2 to 4 lets them work and calls them to a turret when someone of yours at the outpost sees enemies.</li>
+<li><strong>Clean up after a raid:</strong> give someone a number in the Clean up column. They strip the dead bandits inside your outpost and just outside its gates, store the gear and burn the bodies in a Corpse Furnace. Optionally the worst gear is melted down for iron, a full furnace at a time.</li>
+<li><strong>Packs get emptied:</strong> leftover materials go to storage between jobs, so haulers have room for the next load.</li>
+<li><strong>Optimize:</strong> a switch. It hands out the numbers for the whole team, so every kind of work your base has goes to someone good at it, and looks again every game hour. Numbers you set yourself stay. When someone has nothing to do, a short line tells you why.</li>
+</ul>
+<h2 id="gear">Gear</h2>
+<ul>
+<li><strong>Outfits:</strong> each slot is one exact item, the best there is, or left alone. Give an outfit to a person or a whole squad.</li>
+<li><strong>Kept up from storage:</strong> people walk to your storages and swap when something clearly better turns up. You can close a storage to them.</li>
+<li><strong>Never touched:</strong> locked items, backpacks and gear on other people.</li>
+<li><strong>Optimize:</strong> sends your squads for the best gear in storage. Anyone without an outfit gets one that suits their skills.</li>
+</ul>
+<p>Both Optimize switches have an Undo beside them. For gear it puts back the outfit choices; pieces already swapped stay swapped.</p>
+<h2 id="how-to-start">How to start</h2>
+<ol>
+<li>Open the window with the <strong>BASE</strong> button, above the Floor and speed buttons.</li>
+<li>Tick a squad. Nobody is managed until you do.</li>
+<li>Change the numbers you don't like, or switch on Optimize.</li>
+</ol>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong><a href="https://github.com/VlcekM/MeitouClient">Meitou</a> 0.53.0 or newer.</strong> This is a code mod for Meitou, the open-source rebuild of Kenshi's engine. It does nothing in the original game.</li>
+<li><strong>Multiplayer:</strong> the server and every player need it, in the same version. You manage the squads you control; the server checks that.</li>
+<li>The window needs the Meitou interface, not the Faithful one.</li>
+</ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>This mod was called Foreman until version 0.3.0. Saves and settings carry over; tick Straw Boss in your mod list. The other Foreman on the Workshop is a different mod: use one of the two.</li>
+<li>Make a save before you try it on a big base.</li>
+<li>The game does not take materials for a machine out of a General Storage Chest. Keep them in the storage made for them.</li>
+<li>Untick a squad and everyone in it gets back the job list they had before. <strong>Before you remove the mod,</strong> press Release everyone behind the cog.</li>
+<li>Squads run by Squad Autonomy are left alone. Jobs from other mods are kept.</li>
+<li>Each person gets backup stations, so their job list in the game looks long.</li>
+</ul>
+<h2 id="credits">Credits</h2>
+<p>The work and gear rules are adapted from <a href="https://github.com/sivert-io/meitou-work-manager">Meitou Work Manager</a> and <a href="https://github.com/sivert-io/meitou-auto-equip">Meitou Auto Equip</a> by Sivert Gullberg Hansen, under the PolyForm Noncommercial License 1.0.0. The licence text is in the download, and this mod is for noncommercial use under the same terms.</p>
+<h2 id="settings">Settings</h2>
+<p>Straw Boss keeps its settings in its own window, behind the cog. They belong to your clan and are saved with the world, so they are not on the Mods page.</p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Harvest crews</td>
+<td>When a farm is ripe, others help with the harvest if there is enough of it</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Top up machines</td>
+<td>Empty machines get what they need carried from storage</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Backup stations</td>
+<td>People get further stations, for when theirs has nothing to do</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Keep outfits up</td>
+<td>Workers fetch better gear by themselves. Off: only the Equip buttons and Optimize</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Melt poor gear</td>
+<td>Clean up: poor weapons and metal armour are melted, poor clothing and leather burn with the body</td>
+<td>Off</td>
+</tr>
+
+</tbody>
+</table></div>
+<h2 id="keys">Keys</h2>
+<p>Change them under <strong>Settings &gt; Controls</strong>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open or close the window</td>
+<td>None: set your own</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="commands">Commands</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>foreman</code></td>
+<td>Lists who is managed</td>
+</tr>
+<tr>
+<td><code>foreman window</code></td>
+<td>Opens or closes the window</td>
+</tr>
+<tr>
+<td><code>foreman release</code></td>
+<td>Gives everyone their own jobs back; use it before you remove the mod</td>
+</tr>
+<tr>
+<td><code>foreman tick &lt;squad&gt;</code></td>
+<td>Manages a squad; <code>untick</code> stops it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="versions-and-other-mods">Versions and other mods</h2>
+<ul>
+<li><strong>Version:</strong> 0.4.1, for Meitou 0.53.0 or newer</li>
+<li><strong>Install on:</strong> the server and every player, all in the same version</li>
+<li><strong>Mod id:</strong> <code>helix.foreman</code></li>
+<li><strong>For other mods:</strong> it has no API</li>
+</ul>
+<h2 id="changes">Changes</h2>
+<h3 id="0-4-1">0.4.1</h3>
+<p>2026-12-31. Less running about.</p>
+<ul>
+<li><strong>Changed:</strong> With your storages full, stations keep working until they are full themselves. The goods stay in the station instead of filling your people's packs.</li>
+<li><strong>Changed:</strong> A storage set to Forbidden in the game is left alone.</li>
+<li><strong>Changed:</strong> People put left-overs away before walking off to a far mine, in one trip where one storage takes them.</li>
+<li><strong>Changed:</strong> Optimize gives the medic job to your best medic with a first aid kit.</li>
+<li><strong>Fixed:</strong> No more trips to a far mine that its own miner empties.</li>
+<li><strong>Fixed:</strong> Two people no longer go for one load.</li>
+</ul>
+<h3 id="0-4-0">0.4.0</h3>
+<p>2026-12-30</p>
+<ul>
+<li><strong>New:</strong> A Guard column. 1 keeps someone at a turret, 2 to 4 call them there when enemies are seen near the outpost.</li>
+<li><strong>New:</strong> The BASE button can be moved, scaled or hidden in HUD Edit Mode.</li>
+<li><strong>Changed:</strong> The Work page is calmer and easier to read.</li>
+</ul>
+<h3 id="0-3-3">0.3.3</h3>
+<p>2026-12-30</p>
+<ul>
+<li><strong>Fixed:</strong> Workers put ore and other materials from their packs into storage again, also between jobs and with Ditch items off.</li>
+<li><strong>New:</strong> The Stations page says when a crafting bill waits because of Unpause at.</li>
+<li><strong>Changed:</strong> People change to better hats, and to a better grade of what they wear.</li>
+</ul>
+<h3 id="0-3-2">0.3.2</h3>
+<p>2026-12-30. Works better with Claim Ruins and Fiefdom.</p>
+<ul>
+<li><strong>Fixed:</strong> A claimed ruin counts as one outpost, so people work and haul between its old houses and what you built in the open.</li>
+<li><strong>Fixed:</strong> Someone you settle in a Fiefdom town no longer gets their old jobs back.</li>
+</ul>
+<h3 id="0-3-1">0.3.1</h3>
+<p>2026-12-30. Foreman is now called Straw Boss, because another mod has the old name. Tick Straw Boss in your mod list; saves and settings carry over.</p>
+<ul>
+<li><strong>Changed:</strong> Works with Meitou 0.60.0.</li>
+</ul>
+<h3 id="0-3-0">0.3.0</h3>
+<p>2026-12-30</p>
+<ul>
+<li><strong>New:</strong> Optimize is a switch that looks again every game hour.</li>
+<li><strong>New:</strong> Choose person by person who may leave the walls.</li>
+<li><strong>New:</strong> When someone has nothing to do, a short line says why.</li>
+<li><strong>Changed:</strong> Haulers wait for a load worth the walk, and stations that are stuck or not needed no longer hold people.</li>
+<li><strong>Changed:</strong> The Item Furnace is filled before it is lit, and poor clothing burns with the body.</li>
+<li><strong>Changed:</strong> The Base button sits above the Floor and speed buttons, always in view.</li>
+</ul>
+<h3 id="0-2-0">0.2.0</h3>
+<p>2026-12-29</p>
+<ul>
+<li><strong>New:</strong> A Clean up column. People with a number in it strip the dead bandits at your outpost, store the gear and burn the bodies in a Corpse Furnace. Off until you set a number.</li>
+<li><strong>New:</strong> Poor gear can be melted for iron, if you switch it on.</li>
+</ul>
+<h3 id="0-1-2">0.1.2</h3>
+<p>2026-12-29</p>
+<ul>
+<li><strong>Changed:</strong> Also runs on Meitou 0.53.0 and newer. It needed 0.56.0 before.</li>
+</ul>
+<h3 id="0-1-1">0.1.1</h3>
+<p>2026-12-28</p>
+<ul>
+<li><strong>Changed:</strong> People stay at their own outpost and inside its walls, and dig the nearest ore first.</li>
+<li><strong>New:</strong> A switch for work outside the walls.</li>
+<li><strong>Fixed:</strong> Left-over materials in packs go to storage.</li>
+</ul>
+<h3 id="0-1-0">0.1.0</h3>
+<p>2026-12-28. First version.</p>
+<p class="md"><a href="/meitou-mods/mods/foreman/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

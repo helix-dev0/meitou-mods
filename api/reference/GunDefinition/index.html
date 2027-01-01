@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GunDefinition · Meitou mods</title>
+<meta name="description" content="GunDefinition, a record of Vehicle Framework MP&#x27;s API. A gun that shoots the game&#x27;s bolts (`GunWeapon`), as data: one shot every `Interval` while its station bears and the line is clear, each a s"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/GunDefinition/index.md">
+<meta property="og:title" content="GunDefinition"><meta property="og:description" content="GunDefinition, a record of Vehicle Framework MP&#x27;s API. A gun that shoots the game&#x27;s bolts (`GunWeapon`), as data: one shot every `Interval` while its station bears and the line is clear, each a s"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="gundefinition">GunDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A gun that shoots the game's bolts (<a href="/meitou-mods/api/reference/GunWeapon/"><code>GunWeapon</code></a>), as data: one shot every <code>Interval</code> while its station bears and the line is clear, each a shot of one of <code>Ammo</code> where it needs any; several on one station fire in turn, spread over the interval. An interval shorter than a tick fires as many shots a tick as it makes up, each a bolt, a roll and a round of its own. One that spins (<code>SpinUp</code>, a rotary gun) fires only at full spin.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="range">Range</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far it reaches (units) and how fast its shot flies (units a second).</p>
+<h3 id="shotspeed">ShotSpeed</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">ShotSpeed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="interval">Interval</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Interval</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The seconds between two shots.</p>
+<h3 id="damagemin">DamageMin</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">DamageMin</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>A shot's pierce damage, between the two by its roll: what the game's bolt carries (worn armour takes its flat pierce defence off it, up to 90 for the best plate a piece, and it bleeds twice as a cut does).</p>
+<h3 id="damagemax">DamageMax</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">DamageMax</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="spread">Spread</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Spread</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far a shot goes off the barrel at most (degrees): the gun's own <code>Spread</code>, whoever works it, and on top of it the operator's unsteadiness (<code>Unsteady</code>), <code>Deviation</code> at no Turrets skill and none at 100. The shots fill that cone evenly (uniform in its disc).</p>
+<h3 id="deviation">Deviation</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Deviation</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="tolerance">Tolerance</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Tolerance</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far off its aim its station may be and still shoot (degrees).</p>
+<h3 id="turnrate">TurnRate</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">TurnRate</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How fast it lets its carriage turn (radians a second; null: the carriage's own).</p>
+<h3 id="mesh">Mesh</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The mesh a shot shows in flight (empty: none).</p>
+<h3 id="tracerlength">TracerLength</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">TracerLength</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How long a shot's tracer is in flight (units; the engine's tracers option), a short streak for a bullet; null: the engine's, 0.2 s of its flight. Display only.</p>
+<h3 id="ammo">Ammo</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Ammo</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The items it can use, a shot each (their records' ids, in the order it takes them; none: it needs none): its weapon's <a href="/meitou-mods/api/reference/WeaponDefinition/"><code>WeaponDefinition.Ammo</code></a> (<a href="/meitou-mods/api/reference/WeaponTick/"><code>WeaponTick.TakeAmmo</code></a>).</p>
+<h3 id="spinup">SpinUp</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">SpinUp</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The seconds it takes to spin up from rest to full spin and to run down from full spin to rest (0 both: it does not spin, today's gun). It spins up while its station has a target it can bear on (<a href="/meitou-mods/api/reference/WeaponTick/"><code>WeaponTick.CanBear</code></a>: in its arc and reach, so it spins up while its carriage still turns, and not for a target in its dead zone), it is loaded and the station is worked; it runs down otherwise, also with nobody at it. It fires only at full spin.</p>
+<h3 id="spindown">SpinDown</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">SpinDown</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="spins">Spins</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Spins</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether it spins (<code>SpinUp</code>, <code>SpinDown</code>).</p>
+<h2 id="methods">Methods</h2>
+<h3 id="unsteady">Unsteady</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="nf">Unsteady</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">turrets</span><span class="p">)</span>
+</code></pre>
+<p>The operator's unsteadiness at <code>turrets</code> (its Turrets level, 0 to 100; degrees): <code>Deviation</code> times (1 - level / 100) squared, so a novice is about as wild as the game's crossbow rule makes it and the last levels still count, and none at 100.</p>
+<h3 id="off">Off</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="nf">Off</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">turrets</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">roll</span><span class="p">)</span>
+</code></pre>
+<p>How far off its barrel a shot goes (degrees) with <code>roll</code> (0 to 1): the cone of <code>Spread</code> and the operator's <code>Unsteady</code> at <code>turrets</code>, filled evenly over its disc (the square root of the roll).</p>
+<p class="md"><a href="/meitou-mods/api/reference/GunDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

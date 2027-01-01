@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RotorTone · Meitou mods</title>
+<meta name="description" content="RotorTone, a record of Vehicle Framework MP&#x27;s API. What a rotor&#x27;s beat is made of: the defaults are a light machine&#x27;s soft beat; a heavy two-blader&#x27;s whop is a lower thump that kicks (`Punch`"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/RotorTone/index.md">
+<meta property="og:title" content="RotorTone"><meta property="og:description" content="RotorTone, a record of Vehicle Framework MP&#x27;s API. What a rotor&#x27;s beat is made of: the defaults are a light machine&#x27;s soft beat; a heavy two-blader&#x27;s whop is a lower thump that kicks (`Punch`"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="rotortone">RotorTone</h1>
+<p>Record in <code>VehicleFramework.Audio</code></p>
+<p>What a rotor's beat is made of: the defaults are a light machine's soft beat; a heavy two-blader's whop is a lower thump that kicks (<code>Punch</code>), a brighter, louder slap and some <code>Drive</code>. The defaults are settled by ear: every try at a heavier, punchier one was rejected.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="thumplow">ThumpLow</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">ThumpLow</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The thump's tone at no and at full lift (Hz).</p>
+<h3 id="thumphigh">ThumpHigh</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">ThumpHigh</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="thump">Thump</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Thump</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The shares of the thump, the slap (the blade's crack of noise) and the rush of air.</p>
+<h3 id="slap">Slap</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Slap</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="rush">Rush</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Rush</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="slaphz">SlapHz</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">SlapHz</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Up to where the slap's noise reaches (Hz): higher is a sharper crack.</p>
+<h3 id="decay">Decay</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Decay</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How fast a pass dies away (per second, at no lift; under full lift 8 slower): lower rings longer into the next pass.</p>
+<h3 id="attack">Attack</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Attack</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The seconds the thump takes to come in (0: at once, with a click's worth of rumble under it and of brightness over it).</p>
+<h3 id="punch">Punch</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Punch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The thump's kick: it starts this many octaves over its tone and falls to it within <code>PunchSeconds</code>, as a drum's does (0: a steady tone).</p>
+<h3 id="punchseconds">PunchSeconds</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">PunchSeconds</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="pulse">Pulse</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Pulse</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The punch on top of the thump (what a recorded two-blader's beat is made of): in each pass one short clean pulse, a tone of <code>PulseHz</code> that starts <code>PulseFall</code> octaves up and falls to it within <code>PulseSeconds</code>, comes in over <code>PulseAttack</code> and dies at <code>PulseDecay</code> a second. Its share; 0: none.</p>
+<h3 id="pulsehz">PulseHz</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">PulseHz</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="pulsedecay">PulseDecay</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">PulseDecay</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="pulseattack">PulseAttack</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">PulseAttack</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="pulseseconds">PulseSeconds</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">PulseSeconds</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="pulsefall">PulseFall</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">PulseFall</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The octaves the pulse starts over its tone.</p>
+<h3 id="knock">Knock</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Knock</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>A second, higher note in each pass (its share, its tone in Hz and how fast it dies away a second): the blade's crack as a note instead of noise. 0: none.</p>
+<h3 id="knockhz">KnockHz</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">KnockHz</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="knockdecay">KnockDecay</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">KnockDecay</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="rumble">Rumble</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Rumble</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>A steady low rumble under the beat (its share): tones at twice and three times the beat. 0: none.</p>
+<h3 id="tail">Tail</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Tail</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The tail rotor's whine (its share, and its blades' passes a second at speed): steady notes at 6 to 11 times that, as a recorded two-blader's has them. 0: none.</p>
+<h3 id="tailhz">TailHz</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">TailHz</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="drive">Drive</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Drive</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How hard the beat is driven into a soft limit (0: not at all): fuller and louder at the same peak, the bass with overtones a small speaker still gives.</p>
+<p class="md"><a href="/meitou-mods/api/reference/RotorTone/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

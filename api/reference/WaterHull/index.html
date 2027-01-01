@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WaterHull · Meitou mods</title>
+<meta name="description" content="WaterHull, a record of Vehicle Framework MP&#x27;s API. A water vehicle&#x27;s hull: how deep it floats, how the water holds it and how fast it turns. Its shape is its `Form` made over the body box, or"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/WaterHull/index.md">
+<meta property="og:title" content="WaterHull"><meta property="og:description" content="WaterHull, a record of Vehicle Framework MP&#x27;s API. A water vehicle&#x27;s hull: how deep it floats, how the water holds it and how fast it turns. Its shape is its `Form` made over the body box, or"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="waterhull">WaterHull</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A water vehicle's hull: how deep it floats, how the water holds it and how fast it turns. Its shape is its <code>Form</code> made over the body box, or a mesh of the mod's own (<code>HullShape</code>).</p>
+<h2 id="properties">Properties</h2>
+<h3 id="draft">Draft</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Draft</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How deep the bottom of the body box floats below the water level at rest (units).</p>
+<h3 id="drag">Drag</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Drag</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How much harder the water resists it along than the resistance its mass, length and form give (<code>Resistance</code>; 1: a working hull of its form's): what a hull, or a component on it, adds or takes off (a rough bottom, a fouled screw, a smooth racing skin). Its speed is the model's outcome, not a figure this is fitted to.</p>
+<h3 id="sidedrag">SideDrag</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">SideDrag</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How hard its keel holds it across: the water's drag on its side (its length by its draft) times this over 40 (40: a flat side's full drag; less, a round hull that slides out in a turn).</p>
+<h3 id="turnrate">TurnRate</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">TurnRate</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The fastest its helmsman turns the hull (radians per second), with its way on or under the screw's wash; never lying still with the engine idle. Only a ceiling: what it makes is its rudder against the water and its inertia (<code>HullDynamics</code>).</p>
+<h3 id="turnlengths">TurnLengths</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">TurnLengths</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The radius of the tightest arc its helmsman asks for by its way through the water, in body lengths (the screw's wash turns it tighter).</p>
+<h3 id="wash">Wash</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Wash</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The share of <code>TurnRate</code> the screw's wash on the rudder gives while the engine pushes, whatever the hull's speed (0: it turns only by its way).</p>
+<h3 id="astern">Astern</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Astern</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The share of its drive's push the screw (or the paddles) gives astern: backing, and braking from way ahead, for which the screw is turned astern at once (way astern is braked with the whole push). Its speed astern follows from it.</p>
+<h3 id="class">Class</h3>
+<pre><code class="language-csharp"><span class="n">HullClass</span><span class="w"> </span><span class="n">Class</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its class, which gives it its place in a convoy.</p>
+<h3 id="beaches">Beaches</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Beaches</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether it runs onto the shore: a goal on land is driven on to past the last open water, and a move ends as soon as the hull touches the ground.</p>
+<h3 id="ramproughness">RampRoughness</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">RampRoughness</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The roughest sea it lowers its ramp in (<code>Roughness</code>: the root mean square of the waves' height under it, units): with its ramp down a hull lies calm, held still among the waves, so it is refused on a rougher sea (the waves are lower near a coast).</p>
+<h3 id="seakeeping">SeaKeeping</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">SeaKeeping</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How fast its driver takes it through a rough sea (<code>SeaFeel</code>): the Froude number it keeps under, at a sea's roughness as high as its waterline is long; with a roughness σ (<code>Roughness</code>) its speed is held under this times its length times √(g/σ), where the waves would throw it clear of the water, and it eases off further while they throw it about. Higher for a hull that takes the waves better, lower for a tender one; 0: its driver never eases off for the sea. The player steering by hand is never held.</p>
+<h3 id="screw">Screw</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="o">?</span><span class="w"> </span><span class="n">Screw</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Where its screw is, in the vehicle's space (null: the middle of the body box's bottom at its stern): where it pushes, and how deep it lies in the water decides how much it pushes (<code>Immersion</code>).</p>
+<h3 id="screwdiameter">ScrewDiameter</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">ScrewDiameter</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its screw's diameter (units; null: <a href="/meitou-mods/api/reference/HullScrew/"><code>HullScrew.DraftShare</code></a> of its draft, no less than <a href="/meitou-mods/api/reference/HullScrew/"><code>HullScrew.LeastDiameter</code></a>): what it pushes with from rest (its bollard pull, <a href="/meitou-mods/api/reference/HullScrew/"><code>HullScrew</code></a>) grows with its disc. A small screw on a big engine wastes power churning the water: it pulls weakly from rest and its hull reaches its speed slowly.</p>
+<h3 id="screwpitch">ScrewPitch</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">ScrewPitch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The speed its screw is pitched for (units per second; null: one matched to any speed): its push fades toward this speed, where it has none (<a href="/meitou-mods/api/reference/HullScrew/"><code>HullScrew</code></a>). A low pitch (a tug's) runs out early, a high one keeps pushing at speed.</p>
+<h3 id="response">Response</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">Response</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How long its screw takes from idle to full (seconds; null: by its size, <code>ResponseOf</code>: about a second for a skiff, ten and more for a ship). A throttle opens and closes at that rate, and the screw goes astern only once it is back at idle (its gear shifted there): a big hull is slow to start and slow to stop, as its engine is.</p>
+<h3 id="morescrews">MoreScrews</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">ScrewDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">MoreScrews</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its screws beside the main one (<code>Screw</code>, <code>ScrewDiameter</code>, <code>ScrewPitch</code>), each pushing at its own place; the engine's power is shared equally among all of them. Two screws off the middle line turn the hull on the spot, one ahead and one astern.</p>
+<h3 id="thrusters">Thrusters</h3>
+<pre><code class="language-csharp"><span class="n">HullThrusters</span><span class="o">?</span><span class="w"> </span><span class="n">Thrusters</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its side thrusters (null: none): what lets it go sideways, turn on the spot with no way on and hold its side against a shore. A component gives them.</p>
+<h3 id="form">Form</h3>
+<pre><code class="language-csharp"><span class="n">HullForm</span><span class="w"> </span><span class="n">Form</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The shape of the hull the water acts on (<code>HullShape</code>), made over the body box: what floats it, rights it, slows its motion through the water and lifts its bow.</p>
+<h3 id="anchors">Anchors</h3>
+<pre><code class="language-csharp"><span class="n">AnchorGear</span><span class="o">?</span><span class="w"> </span><span class="n">Anchors</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its anchors (null: none): what holds it at a spot of its player's choosing, and what a hull with a ramp needs down before it lowers it (<code>VehicleAnchors</code>).</p>
+<h2 id="fields">Fields</h2>
+<h3 id="defaultramproughness">DefaultRampRoughness</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">DefaultRampRoughness</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.2</span>
+</code></pre>
+<p>The default <code>RampRoughness</code> (units): at the default wave scale it lets a ramp down within a kilometre or so of a coast and on a lake, not out in the open sea.</p>
+<h3 id="defaultseakeeping">DefaultSeaKeeping</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">DefaultSeaKeeping</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.8</span>
+</code></pre>
+<p>The default <code>SeaKeeping</code>: a 5 m skiff is held to about 45 km/h where the sea's roughness is 1 m (a storm) and is never held at the default wave scale; a hull of 9 m or more never is at any.</p>
+<p class="md"><a href="/meitou-mods/api/reference/WaterHull/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

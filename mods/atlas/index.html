@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Atlas · Meitou mods</title>
+<meta name="description" content="Atlas: Detailed World Map with Buildings and Fog of War. A mod for Kenshi under Meitou."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/mods/atlas/index.md">
+<meta property="og:title" content="Atlas"><meta property="og:description" content="Atlas: Detailed World Map with Buildings and Fog of War. A mod for Kenshi under Meitou."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/atlas/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods" aria-current="page">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Mods"><div><b>Mods</b><a href="/meitou-mods/mods/atlas/" aria-current=page>Atlas</a><a href="/meitou-mods/mods/beeps-garage/">Beep&#x27;s Garage</a><a href="/meitou-mods/mods/bounty-board/">Bounty Board</a><a href="/meitou-mods/mods/caravan-radio/">Caravan Radio</a><a href="/meitou-mods/mods/caravan-radio-songs/">Caravan Radio Songs</a><a href="/meitou-mods/mods/claim-ruins/">Claim Ruins</a><a href="/meitou-mods/mods/clan-pause/">Clan Pause</a><a href="/meitou-mods/mods/direct-control-mp/">Direct Control MP</a><a href="/meitou-mods/mods/hand-cart/">Hand Cart</a><a href="/meitou-mods/mods/latchkey/">Latchkey</a><a href="/meitou-mods/mods/loudmouths/">Loudmouths</a><a href="/meitou-mods/mods/party/">Party</a><a href="/meitou-mods/mods/shared-dialogue/">Shared Dialogue</a><a href="/meitou-mods/mods/foreman/">Straw Boss</a><a href="/meitou-mods/mods/vehicle-framework-mp/">Vehicle Framework MP</a><a href="/meitou-mods/mods/wallwright/">Wallwright</a></div></nav><div class="text"><img class="cover" src="/meitou-mods/mods/atlas/cover.jpg" alt="" width="660" height="660"><h1 id="atlas">Atlas</h1>
+<div class="go"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3865341099">Get it on the Workshop</a><a href="https://github.com/helix-dev0/meitou-mods/tree/master/mods/atlas">Source</a></div>
+<p><strong>A world map worth exploring.</strong> Zoom in five times closer than before and see every ridge, every canyon, and every town your faction has visited, building by building.</p>
+<h2 id="what-you-get">What you get</h2>
+<ul>
+<li><strong>5x zoom:</strong> scroll from the whole continent down to a single town. The zoom glides instead of jumping.</li>
+<li><strong>Sharp all the way in:</strong> ridges, dunes and riverbeds appear where the plain map turns to blur, drawn from the game's own height and colour data.</li>
+<li><strong>Buildings:</strong> houses, town walls, gates, farms and ruins, in their real shape and place. Your own base too.</li>
+<li><strong>Fog of war:</strong> a town's buildings appear once someone of your faction has been there.</li>
+</ul>
+<h2 id="one-map-for-the-whole-faction">One map for the whole faction</h2>
+<p>Explore with friends and you fill in the map together. Whatever one of you finds, everyone in the faction has. The map is saved with the world, and whoever joins the faction later gets it too.</p>
+<p>Adding Atlas to a game you are already playing? Towns you have explored and your own outposts are there from the start.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong><a href="https://github.com/VlcekM/MeitouClient">Meitou</a> 0.52.0 or newer.</strong> This is a code mod for Meitou, the open-source rebuild of Kenshi's engine. It does nothing in the original game.</li>
+<li><strong>Multiplayer:</strong> the server and every player need it, in the same version.</li>
+</ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>The sharp picture and the buildings are for the Meitou interface. The Faithful interface gets the extra zoom.</li>
+<li>Markers, pins, roads and labels are the game's own, and towns you have not found stay unmarked.</li>
+<li>On a server, a ruin that someone repaired far away looks like a ruin until you or your squads are near it.</li>
+<li>The open map uses roughly 45 to 160 MB of graphics memory at 1440p. Most of it is given back shortly after you close it.</li>
+<li>You can remove the mod at any time. It changes nothing in the world.</li>
+</ul>
+<h2 id="settings">Settings</h2>
+<p>On the <a href="/meitou-mods/settings/#in-the-game">Mods page of the settings</a>. In the <a href="/meitou-mods/settings/#in-the-settings-file">settings file</a> the mod's id is <code>helix.atlas</code>.</p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Map zoom</td>
+<td>How much closer the map zooms than in the plain game</td>
+<td>5</td>
+<td>1 to 6</td>
+<td>You</td>
+<td><code>Zoom</code></td>
+</tr>
+<tr>
+<td>Buildings on the map</td>
+<td>Show buildings, walls and ruins when the map is zoomed in</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Structures</code></td>
+</tr>
+<tr>
+<td>Fog of war</td>
+<td>Show only the buildings in places someone of your faction has been to</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Fog</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h2 id="versions-and-other-mods">Versions and other mods</h2>
+<ul>
+<li><strong>Version:</strong> 0.1.1, for Meitou 0.52.0 or newer</li>
+<li><strong>Install on:</strong> the server and every player, all in the same version</li>
+<li><strong>Mod id:</strong> <code>helix.atlas</code></li>
+<li><strong>Changes the game's own code</strong> (Harmony patches), so another mod that changes the same part can get in its way</li>
+<li><strong>For other mods:</strong> it has no API</li>
+</ul>
+<h2 id="changes">Changes</h2>
+<h3 id="0-1-1">0.1.1</h3>
+<p>2026-12-29</p>
+<ul>
+<li><strong>Changed:</strong> Also runs on Meitou 0.52.0 and newer. It needed 0.56.0 before.</li>
+</ul>
+<h3 id="0-1-0">0.1.0</h3>
+<p>2026-12-28</p>
+<ul>
+<li><strong>New:</strong> Buildings, walls and ruins on the map when you zoom in.</li>
+<li><strong>New:</strong> A fog of war your faction shares. You see buildings only where one of you has been.</li>
+</ul>
+<h3 id="0-0-2">0.0.2</h3>
+<p>2026-12-28. First version.</p>
+<ul>
+<li><strong>New:</strong> The world map zooms in 5 times closer and stays sharp.</li>
+</ul>
+<p class="md"><a href="/meitou-mods/mods/atlas/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

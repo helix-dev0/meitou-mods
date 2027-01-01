@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TrackDefinition · Meitou mods</title>
+<meta name="description" content="TrackDefinition, a record of Vehicle Framework MP&#x27;s API. A track unit: a belt of `Links` links running round its `Wheels` as far as the wheel it stands for rolls. Drawn in that wheel&#x27;s space (its h"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/TrackDefinition/index.md">
+<meta property="og:title" content="TrackDefinition"><meta property="og:description" content="TrackDefinition, a record of Vehicle Framework MP&#x27;s API. A track unit: a belt of `Links` links running round its `Wheels` as far as the wheel it stands for rolls. Drawn in that wheel&#x27;s space (its h"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="trackdefinition">TrackDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A track unit: a belt of <code>Links</code> links running round its <code>Wheels</code> as far as the wheel it stands for rolls. Drawn in that wheel's space (its hub the origin, its axle along x); a mirrored wheel's unit is turned half round with its frame. A long belt (<code>Long</code>: some of its wheels ride other wheels of the vehicle) is the body's instead: drawn from its wheel's mount, neither steered, dropped nor turned round, with no frame (the body's parts have it), bending where the wheels it rides rise and drop.</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">TrackDefinition</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">Link</span><span class="p">)</span>
+</code></pre>
+<ul>
+<li><code>Link</code>: One link's mesh: its origin on the belt's line, its outer face toward its y, its length along its z.</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<h3 id="link">Link</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">Link</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>One link's mesh: its origin on the belt's line, its outer face toward its y, its length along its z.</p>
+<h3 id="wheels">Wheels</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">TrackWheel</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Wheels</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The wheels the belt runs round, in order round the unit (either way), each on the outside of the loop: a sprocket, the idlers.</p>
+<h3 id="links">Links</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Links</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How many links the belt has, spread evenly over its length.</p>
+<h3 id="lift">Lift</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Lift</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far outside the wheels' rims the links' origins run (units).</p>
+<h3 id="long">Long</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Long</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether the belt runs over several of the vehicle's wheels (<a href="/meitou-mods/api/reference/TrackWheel/"><code>TrackWheel.Rides</code></a>).</p>
+<p class="md"><a href="/meitou-mods/api/reference/TrackDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

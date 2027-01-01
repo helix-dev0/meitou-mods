@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>API reference · Meitou mods</title>
+<meta name="description" content="Every public type of Vehicle Framework MP, with one line on each."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/index.md">
+<meta property="og:title" content="API reference"><meta property="og:description" content="Every public type of Vehicle Framework MP, with one line on each."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><input id="find" type="search" placeholder="Find a type" aria-label="Find a type"><h1 id="api-reference">API reference</h1>
+<p>The public types of Vehicle Framework MP 0.2.0. Start with <code>VehicleFrameworkMod</code>, which registers your vehicles, and <code>VehicleDefinition</code>, which describes one.</p>
+<h2 id="vehicleframework">VehicleFramework</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Kind</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleFrameworkMod/"><code>VehicleFrameworkMod</code></a></td>
+<td>class</td>
+<td>Meitou's vehicle framework, a code mod.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="vehicleframework-audio">VehicleFramework.Audio</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Kind</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/meitou-mods/api/reference/EngineCycle/"><code>EngineCycle</code></a></td>
+<td>record struct</td>
+<td>An engine's working cycle as <code>EngineCylinder</code> runs it.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/EngineCylinderTone/"><code>EngineCylinderTone</code></a></td>
+<td>record struct</td>
+<td>One cylinder of an <code>EngineTone</code>.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/EngineRecording/"><code>EngineRecording</code></a></td>
+<td>record struct</td>
+<td>A recording of an engine running steadily at one speed.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/EngineTone/"><code>EngineTone</code></a></td>
+<td>record</td>
+<td>What makes <code>EngineSynth</code> sound like one engine or another.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/IEngineVoice/"><code>IEngineVoice</code></a></td>
+<td>interface</td>
+<td>An engine's sound a mod makes itself (<code>EngineSoundDefinition.Voice</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/IOneShot/"><code>IOneShot</code></a></td>
+<td>interface</td>
+<td>A sound a mod makes itself that is played once (a horn's beep, a breakdown, an explosion).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/IRotorVoice/"><code>IRotorVoice</code></a></td>
+<td>interface</td>
+<td>A rotor's sound a mod makes itself (<code>RotorSoundDefinition.Voice</code>); threads as <code>IEngineVoice</code>.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/ISpinVoice/"><code>ISpinVoice</code></a></td>
+<td>interface</td>
+<td>A spinning weapon's sound a mod makes itself (<code>SpinSoundDefinition.Voice</code>); threads as <code>IEngineVoice</code>.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RotorTone/"><code>RotorTone</code></a></td>
+<td>record</td>
+<td>What a rotor's beat is made of.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SampledEngine/"><code>SampledEngine</code></a></td>
+<td>class</td>
+<td>An engine voice (<code>EngineSoundDefinition.Voice</code>) that loops recordings of the engine.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/Samples/"><code>Samples</code></a></td>
+<td>static class</td>
+<td>Recorded sounds for a mod's own voices.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="vehicleframework-display">VehicleFramework.Display</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Kind</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/meitou-mods/api/reference/BlastEffect/"><code>BlastEffect</code></a></td>
+<td>record struct</td>
+<td>A blast the display is about to show (<code>VehicleFrameworkMod.AddBlastEffect</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="vehicleframework-vehicles">VehicleFramework.Vehicles</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Kind</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/meitou-mods/api/reference/AmmoStoreDefinition/"><code>AmmoStoreDefinition</code></a></td>
+<td>record</td>
+<td>The room for ammunition a weapon attachment brings to its vehicle (<code>ComponentDefinition.AmmoStore</code>; a chassis' own stations', <code>VehicleDefinition.AmmoStore</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/AnchorGear/"><code>AnchorGear</code></a></td>
+<td>record</td>
+<td>A hull's anchors (<code>WaterHull.Anchors</code>, <code>VehicleAnchors</code>), all alike.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/AnchorOrder/"><code>AnchorOrder</code></a></td>
+<td>record</td>
+<td>The driver's Drop anchor / Weigh anchor.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/AnchorPhase/"><code>AnchorPhase</code></a></td>
+<td>enum</td>
+<td>Where one of a hull's anchors is (<code>VehicleAnchors</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/AnchorPlace/"><code>AnchorPlace</code></a></td>
+<td>record</td>
+<td>Where one of a hull's anchors is (<code>AnchorGear.Places</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/AnchorView/"><code>AnchorView</code></a></td>
+<td>record struct</td>
+<td>One of a hull's anchors as the display draws it (<code>AnchorGear</code>), all in the world (units).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/BalanceDefinition/"><code>BalanceDefinition</code></a></td>
+<td>record</td>
+<td>A ground vehicle on wheels in one line (a motorcycle, a bicycle), which nothing but its rider keeps upright.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/BlastDefinition/"><code>BlastDefinition</code></a></td>
+<td>record</td>
+<td>A destroyed vehicle's explosion, or a shell's burst (<code>VehicleBlasts</code>, <code>ShellDefinition.Blast</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/BlastFloor/"><code>BlastFloor</code></a></td>
+<td>class</td>
+<td>The terrain's heights round a blast (the bed under water), sampled once on a square grid.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/BlownSite/"><code>BlownSite</code></a></td>
+<td>record struct</td>
+<td>A deck building destroyed with its vehicle.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/BoardCrewsOrder/"><code>BoardCrewsOrder</code></a></td>
+<td>record</td>
+<td>Everybody who has a seat of <code>Vehicles</code> as a job (<code>SeatJobOrder</code>) goes to it, whether their Jobs switch is on or off; one in another vehicle stays there.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/BoardOrder/"><code>BoardOrder</code></a></td>
+<td>record</td>
+<td>The right click on a vehicle: each character (the selection when none named) walks to it and takes a free seat in the seats' order; the first takes <code>SeatIndex</code> when it is free.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/BodyBox/"><code>BodyBox</code></a></td>
+<td>record</td>
+<td>A solid box of the body besides its main one (<code>VehicleDefinition.Size</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/BreakInOrder/"><code>BreakInOrder</code></a></td>
+<td>record</td>
+<td>On a server: the first of the characters (the selection when none named) that can walks to another faction's vehicle and breaks into it, which takes it (<code>VehicleBreakIns</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/BuiltInTank/"><code>BuiltInTank</code></a></td>
+<td>record</td>
+<td>One of the tanks a chassis' own regular fuel is split into (<code>VehicleDefinition.BuiltInTanks</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/BurstView/"><code>BurstView</code></a></td>
+<td>record</td>
+<td>A shell's burst as the display gets it (<code>VehicleViews.Bursts</code>, for a second after it).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/CarriageDefinition/"><code>CarriageDefinition</code></a></td>
+<td>record</td>
+<td>A mount that aims, as data: a turret of two joints, each within its limits and no faster than <code>TurnRate</code>.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/CharacterImpacts/"><code>CharacterImpacts</code></a></td>
+<td>record</td>
+<td>How a vehicle's body meets characters.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/ClaimEnd/"><code>ClaimEnd</code></a></td>
+<td>enum</td>
+<td>Why a mod no longer has a vehicle (<code>VehicleClaim.Ended</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/CombatStance/"><code>CombatStance</code></a></td>
+<td>enum</td>
+<td>What the player lets the combat AI do with a vehicle (<code>CombatStance</code>, <code>SetCombatStance</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/ComponentDefinition/"><code>ComponentDefinition</code></a></td>
+<td>record</td>
+<td>A component: a real item of the game (an ITEM record of the id <code>Id</code>, made from this definition by <code>VehicleComponents.AddRecords</code> in its mod's data phase) that is installed into a vehicle's <code>SlotDefinition</code> of its <code>Kind</code> and footprint.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/ComponentDetail/"><code>ComponentDetail</code></a></td>
+<td>record</td>
+<td>A row of a component's tooltip (<code>ComponentDefinition.Details</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/ComponentIcon/"><code>ComponentIcon</code></a></td>
+<td>record</td>
+<td>How a component's icon is rendered from its mesh, as the game's item records say it (<code>icon zoom</code>, <code>icon offset H</code> and so on).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/CrashDefinition/"><code>CrashDefinition</code></a></td>
+<td>record</td>
+<td>How a vehicle takes its own crashes.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/DamageCause/"><code>DamageCause</code></a></td>
+<td>enum</td>
+<td>What takes health from a vehicle (<code>PendingDamage.Cause</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/DamageVehicle/"><code>DamageVehicle</code></a></td>
+<td>record</td>
+<td>Damage dealt to a vehicle (a mod's explosion, the agent's test).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/DeckArea/"><code>DeckArea</code></a></td>
+<td>record</td>
+<td>A rectangle of a vehicle's space in x and z (<code>DeckDefinition.Pockets</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/DeckDefinition/"><code>DeckDefinition</code></a></td>
+<td>record</td>
+<td>The deck characters stand and walk on.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/DeckLevel/"><code>DeckLevel</code></a></td>
+<td>record</td>
+<td>A raised part of a deck (<code>DeckDefinition.Levels</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/DeckMount/"><code>DeckMount</code></a></td>
+<td>record</td>
+<td>Where a building carried on a vehicle's deck stands there (<code>Mount</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/DeckPlace/"><code>DeckPlace</code></a></td>
+<td>class</td>
+<td>Where a deck passenger stands on its vehicle's deck (<code>Aboard</code>, <code>VehicleDecks</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/DraughtDefinition/"><code>DraughtDefinition</code></a></td>
+<td>record</td>
+<td>The shafts of an animal-drawn vehicle (<code>VehicleDefinition.Draught</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/DrawnWaves/"><code>DrawnWaves</code></a></td>
+<td>class</td>
+<td>The drawn water under each hull, sampled by the display every frame (<code>Display/WaveSampler</code>) and read by the tick.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/DrivetrainDefinition/"><code>DrivetrainDefinition</code></a></td>
+<td>record</td>
+<td>A ground vehicle's drive axles, drawn only.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/EngineKind/"><code>EngineKind</code></a></td>
+<td>enum</td>
+<td>The engines the framework's synthesizer can sound like (<code>EngineSoundDefinition.Kind</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/EngineSoundDefinition/"><code>EngineSoundDefinition</code></a></td>
+<td>record</td>
+<td>How a vehicle's engine sounds: the engine's speed at idle and flat out (rpm), which the host's engine synthesizer runs between by the throttle and the speed, which engine it sounds like, whether a turbocharger is heard over it, how much louder or softer than the synthesizer's level it is heard (dB) and how far.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/EngineerJobOrder/"><code>EngineerJobOrder</code></a></td>
+<td>record</td>
+<td>The game's Engineer job given to each of the player's characters named (the selection when none named), as Shift with a build or a repair order gives it (the vehicle menu's Repair chosen with Shift held).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/ExhaustPipe/"><code>ExhaustPipe</code></a></td>
+<td>record</td>
+<td>An exhaust outlet: where its pipe ends in the vehicle's space and the way it points there (any length).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/ExhaustSmoke/"><code>ExhaustSmoke</code></a></td>
+<td>record</td>
+<td>How an engine's exhaust smokes.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/FlightDefinition/"><code>FlightDefinition</code></a></td>
+<td>record</td>
+<td>How an air vehicle flies. What lifts it is a rotor, unless it has <code>Gas</code>.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/FlightHeights/"><code>FlightHeights</code></a></td>
+<td>static class</td>
+<td>The heights over the ground an air vehicle may be set to fly at (<code>SetFlightHeight</code>, <code>CruiseHeight</code>); until it is set, it flies at its definition's (<code>FlightDefinition.CruiseHeight</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/FlightMode/"><code>FlightMode</code></a></td>
+<td>enum</td>
+<td>What an air vehicle does once it is where it was sent.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/FlightModeOrder/"><code>FlightModeOrder</code></a></td>
+<td>record</td>
+<td>Sets what an air vehicle does where it is sent.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/FlightPhase/"><code>FlightPhase</code></a></td>
+<td>enum</td>
+<td>Where an air vehicle is in its flight.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/FlightSteerOrder/"><code>FlightSteerOrder</code></a></td>
+<td>record</td>
+<td>Direct 3D steering for an air vehicle (a mod's keyboard or stick flight).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/FlightView/"><code>FlightView</code></a></td>
+<td>record</td>
+<td>An air vehicle's flight as published.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/FuelSlot/"><code>FuelSlot</code></a></td>
+<td>record</td>
+<td>A slot whose installed component is a tank (<code>VehicleDefinition.FuelSlots</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/FuelSwitch/"><code>FuelSwitch</code></a></td>
+<td>enum</td>
+<td>One of a tank's three switches (<code>FuelTap</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/FuelTap/"><code>FuelTap</code></a></td>
+<td>record struct</td>
+<td>A tank's three switches, set by the player per vehicle (<code>Taps</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/GasLift/"><code>GasLift</code></a></td>
+<td>record</td>
+<td>Gas that lifts an air vehicle in place of a rotor.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/Gearing/"><code>Gearing</code></a></td>
+<td>record</td>
+<td>A ground vehicle's gearing (a gearbox's).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/GroundGrip/"><code>GroundGrip</code></a></td>
+<td>record struct</td>
+<td>How a wheel fares on one ground type.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/GroundLimits/"><code>GroundLimits</code></a></td>
+<td>record</td>
+<td>What a ground vehicle's top speed is made of (<code>TopSpeeds.Limits</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/GroundResponse/"><code>GroundResponse</code></a></td>
+<td>class</td>
+<td>How each ground type slows and holds a vehicle's wheels.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/GunDefinition/"><code>GunDefinition</code></a></td>
+<td>record</td>
+<td>A gun that shoots the game's bolts (<code>GunWeapon</code>), as data.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/GunWeapon/"><code>GunWeapon</code></a></td>
+<td>class</td>
+<td>The framework's gun (<code>GunDefinition</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/HornDefinition/"><code>HornDefinition</code></a></td>
+<td>record</td>
+<td>How a vehicle's horn sounds: a beep of two buzzing notes, <code>Pitch</code> and <code>Pitch</code> times <code>Interval</code>, each with <code>Harmonics</code> harmonics; its loudness and how far it is heard.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/HoverDefinition/"><code>HoverDefinition</code></a></td>
+<td>record</td>
+<td>A ground vehicle that floats (<code>VehicleDefinition.Hover</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/HullClass/"><code>HullClass</code></a></td>
+<td>enum</td>
+<td>A water vehicle's class: what it is in a convoy, whatever its size.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/HullForm/"><code>HullForm</code></a></td>
+<td>record</td>
+<td>The shape of a hull as the water sees it (<code>HullShape</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/HullRoom/"><code>HullRoom</code></a></td>
+<td>static class</td>
+<td>How much room a hull has round it (<code>Room</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/HullScrew/"><code>HullScrew</code></a></td>
+<td>static class</td>
+<td>A hull's screw as an actuator disc (momentum theory).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/HullThrust/"><code>HullThrust</code></a></td>
+<td>static class</td>
+<td>A hull's side (tunnel) thrusters (<code>HullThrusters</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/HullThrusters/"><code>HullThrusters</code></a></td>
+<td>record</td>
+<td>A hull's side (tunnel) thrusters (<code>WaterHull.Thrusters</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/IHullWaves/"><code>IHullWaves</code></a></td>
+<td>interface</td>
+<td>The waves the hulls float on, as the simulation reads them (<code>Water</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/IVehicleListener/"><code>IVehicleListener</code></a></td>
+<td>interface</td>
+<td>What a mod is told about the vehicles (<code>VehicleFrameworkMod.AddListener</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/IVehicleWeapon/"><code>IVehicleWeapon</code></a></td>
+<td>interface</td>
+<td>What a weapon does. One object serves every weapon of its definition.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/IWeaponPose/"><code>IWeaponPose</code></a></td>
+<td>interface</td>
+<td>A weapon's own way of being drawn (<code>WeaponDefinition.Pose</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/IWeaponTargeting/"><code>IWeaponTargeting</code></a></td>
+<td>interface</td>
+<td>A station's choice of target (<code>WeaponStationDefinition.Targeting</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/InstallComponent/"><code>InstallComponent</code></a></td>
+<td>record</td>
+<td>Installs a component into <code>Slot</code> of a vehicle.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/InventoryDefinition/"><code>InventoryDefinition</code></a></td>
+<td>record</td>
+<td>A vehicle's own item storage: a grid of <code>Width</code> by <code>Height</code> cells, or <code>Count</code> such grids, each opened on its own; without <code>Stacks</code> every item takes a cell of its own.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/KneeBend/"><code>KneeBend</code></a></td>
+<td>enum</td>
+<td>Which way a leg's knee bends: forward as a person's, backward as a bird's, or up and out from the body as a spider's (for a leg that stands splayed, <code>LegDefinition.Splay</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/LaunchError/"><code>LaunchError</code></a></td>
+<td>record struct</td>
+<td>How far a shell leaves off the launch that lands it on its point (<code>ShellDefinition.Velocity</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/LeaveVehicleOrder/"><code>LeaveVehicleOrder</code></a></td>
+<td>record</td>
+<td>Exit vehicle: each character (the selection when none named) in a seat gets out beside its vehicle.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/LegDefinition/"><code>LegDefinition</code></a></td>
+<td>record</td>
+<td>One leg of a walker: a thigh from its hip to its knee, a shin from there to its ankle and a foot under it.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/LegView/"><code>LegView</code></a></td>
+<td>record struct</td>
+<td>A walker's foot as drawn: its sole's middle (world), its heading, its sole's up and whether it stands on the ground.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/MechanismSoundDefinition/"><code>MechanismSoundDefinition</code></a></td>
+<td>record</td>
+<td>A weapon's mechanism as it is heard (<code>WeaponDefinition.Mechanism</code>), the framework's synthesized sounds.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/MountedWeapon/"><code>MountedWeapon</code></a></td>
+<td>record</td>
+<td>A weapon on a station (<code>WeaponStation.Weapons</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/NavigationLight/"><code>NavigationLight</code></a></td>
+<td>record</td>
+<td>A navigation light of a vehicle (a ship's red and green sidelights, its white masthead or stern light, an aircraft's wing lights).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/PartInput/"><code>PartInput</code></a></td>
+<td>enum</td>
+<td>What moves a <code>VehiclePart</code>.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/PartMotion/"><code>PartMotion</code></a></td>
+<td>record</td>
+<td>A part's motion, drawn only: the part turns about <code>Axis</code> through <code>Pivot</code> by <code>Turn</code> for each unit of its <code>Input</code> and is moved by <code>Slide</code> for each.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/PendingDamage/"><code>PendingDamage</code></a></td>
+<td>struct</td>
+<td>Damage a vehicle is about to take (<code>IVehicleListener.Damaging</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/PickUpVehicleOrder/"><code>PickUpVehicleOrder</code></a></td>
+<td>record</td>
+<td>Pick up: <code>Character</code> walks to the vehicle and packs it back into its item (<code>VehicleDefinition.PackedItem</code>), which goes into its inventory.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/PlaceVehicle/"><code>PlaceVehicle</code></a></td>
+<td>record</td>
+<td>Puts a vehicle at <code>Position</code> (its origin) turned by <code>Rotation</code>, moving at <code>Velocity</code> (still by default; a mod's teleport; the agent's tip test).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/PowerSource/"><code>PowerSource</code></a></td>
+<td>enum</td>
+<td>Where a vehicle's drive power comes from.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RampDefinition/"><code>RampDefinition</code></a></td>
+<td>record</td>
+<td>A ramp: a plate hinged along the deck's edge at <code>Hinge</code> (its <code>Side</code>.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RampExtension/"><code>RampExtension</code></a></td>
+<td>record</td>
+<td>A sliding plate's two telescoping sections as drawn (<code>RampDefinition.Extension</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RampGate/"><code>RampGate</code></a></td>
+<td>record</td>
+<td>A ramp's gate: a wall across the ramp's whole width standing on its hinge line while the ramp is up, closing the deck's gap (a solid box the other vehicles meet); it sinks into the body before the plate moves and rises after it is stowed.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RampOrder/"><code>RampOrder</code></a></td>
+<td>record</td>
+<td>The driver's Lower ramp / Raise ramp.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RampSide/"><code>RampSide</code></a></td>
+<td>enum</td>
+<td>The side of a vehicle's deck a ramp is hinged at and lowered from (<code>RampDefinition.Side</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RampView/"><code>RampView</code></a></td>
+<td>record struct</td>
+<td>One of a vehicle's ramps as the display reads it.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/ReadVehicleNotice/"><code>ReadVehicleNotice</code></a></td>
+<td>record</td>
+<td>The player has read the framework's notice number <code>Number</code> (the welcome window's button).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RecoilDefinition/"><code>RecoilDefinition</code></a></td>
+<td>record</td>
+<td>How a weapon's shots shake what carries it (<code>WeaponDefinition.Recoil</code>), as drawn only.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RecoverVehicle/"><code>RecoverVehicle</code></a></td>
+<td>record</td>
+<td>Recover on a flipped vehicle without a deck.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RefitVehicle/"><code>RefitVehicle</code></a></td>
+<td>record</td>
+<td>Fits a vehicle with <code>Components</code> (component id by slot id, as <code>SpawnVehicle.Components</code>) in place of all it has.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RefuelJobOrder/"><code>RefuelJobOrder</code></a></td>
+<td>record</td>
+<td>The Refuelling job given to each of the player's characters named (the selection when none named; the vehicle menu's Refuel chosen with Shift held).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RefuelVehicleOrder/"><code>RefuelVehicleOrder</code></a></td>
+<td>record</td>
+<td>Refuel on a vehicle whose tanks lack fuel they take (<code>VehicleRefuels</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RemoveComponent/"><code>RemoveComponent</code></a></td>
+<td>record</td>
+<td>Takes the component out of <code>Slot</code> of a vehicle.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RemoveVehicle/"><code>RemoveVehicle</code></a></td>
+<td>record</td>
+<td>Takes a vehicle out of the world; its riders get out beside it.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RepairVehicleOrder/"><code>RepairVehicleOrder</code></a></td>
+<td>record</td>
+<td>Repair on a damaged vehicle: each character (the selection when none named) not seated walks to the vehicle and mends it (<code>VehicleRepairs</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RotorDefinition/"><code>RotorDefinition</code></a></td>
+<td>record</td>
+<td>A rotor drawn turning with an air vehicle.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RotorDrive/"><code>RotorDrive</code></a></td>
+<td>enum</td>
+<td>What turns a drawn rotor (<code>RotorDefinition.Drive</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/RotorSoundDefinition/"><code>RotorSoundDefinition</code></a></td>
+<td>record</td>
+<td>How an air vehicle's rotor sounds.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SceneHit/"><code>SceneHit</code></a></td>
+<td>record struct</td>
+<td>What a ray met first in the scene the vehicles collide with (<code>VehicleSystem.Raycast</code>), <code>Distance</code> units on.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/ScrewDefinition/"><code>ScrewDefinition</code></a></td>
+<td>record</td>
+<td>A hull's screw beside its main one (<code>WaterHull.MoreScrews</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SeatBodyOrder/"><code>SeatBodyOrder</code></a></td>
+<td>record</td>
+<td>A character carrying another (a person or an animal, awake or not) walks to the vehicle and puts it in <code>SeatIndex</code>.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SeatDefinition/"><code>SeatDefinition</code></a></td>
+<td>record</td>
+<td>A place for a character: where its feet go in the vehicle's space, its name and the clip it holds there.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SeatJobOrder/"><code>SeatJobOrder</code></a></td>
+<td>record</td>
+<td>A seat given as a job (a seat of the seat picker chosen with Shift held).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SetClockSpeed/"><code>SetClockSpeed</code></a></td>
+<td>record</td>
+<td>Tells how many seconds of game time pass in one of the player's (the game's speed, 1 the default).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SetCombatStance/"><code>SetCombatStance</code></a></td>
+<td>record</td>
+<td>Sets what the combat AI may do with a vehicle (<code>CombatStance</code>), in the middle of a fight too.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SetFlightHeight/"><code>SetFlightHeight</code></a></td>
+<td>record</td>
+<td>Sets the height an air vehicle flies at over the ground (<code>CruiseHeight</code>), <code>Metres</code> kept within <code>FlightHeights.Steps</code>; one in the air goes to it at once.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SetFuelTap/"><code>SetFuelTap</code></a></td>
+<td>record</td>
+<td>Switches one of a vehicle's fuel slot's tank's switches on or off (Use only on a regular tank) (<code>FuelTap</code>, <code>Taps</code>), or a built-in tank's (<code>Slot</code> its key, <code>built-in-0</code>..., <code>BuiltInTaps</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SetSpeedControl/"><code>SetSpeedControl</code></a></td>
+<td>record</td>
+<td>Sets whose speed settings the world's vehicles go by.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SetSpeedLimit/"><code>SetSpeedLimit</code></a></td>
+<td>record</td>
+<td>Sets how fast a vehicle is taken by the player's move orders (<code>SpeedLimit</code>; not under direct control, nor by the combat AI).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SetVehicleCheat/"><code>SetVehicleCheat</code></a></td>
+<td>record</td>
+<td>Switches a cheat on or off (the console's <code>vehicle-nodamage</code> and the others, the debug menu).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SetVehicleCombat/"><code>SetVehicleCombat</code></a></td>
+<td>record</td>
+<td>The combat AI's setting for a vehicle (the dev console's test).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SetVehicleFuel/"><code>SetVehicleFuel</code></a></td>
+<td>record</td>
+<td>Sets a vehicle's fuel to <code>Litres</code>.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SetWeaponSwitch/"><code>SetWeaponSwitch</code></a></td>
+<td>record</td>
+<td>Sets one of the player's switches of a vehicle's weapon (<code>WeaponSwitch</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/ShellDefinition/"><code>ShellDefinition</code></a></td>
+<td>record</td>
+<td>A projectile of the framework's own that flies an arc and bursts (<code>VehicleShells</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/ShellView/"><code>ShellView</code></a></td>
+<td>record</td>
+<td>A shell in flight as the display gets it (<code>VehicleViews.Shells</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/ShotKind/"><code>ShotKind</code></a></td>
+<td>enum</td>
+<td>How a shot sounds (<code>ShotSoundDefinition.Kind</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/ShotSoundDefinition/"><code>ShotSoundDefinition</code></a></td>
+<td>record</td>
+<td>A shot's sound (<code>WeaponDefinition.Sound</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/ShoveVehicle/"><code>ShoveVehicle</code></a></td>
+<td>record</td>
+<td>A blow to a vehicle (a mod's blast or ram, the agent's shove test).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SkidSteering/"><code>SkidSteering</code></a></td>
+<td>record</td>
+<td>Steering by the two sides' drive instead of turning wheels (a tracked vehicle's, a skid loader's).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SlotDefinition/"><code>SlotDefinition</code></a></td>
+<td>record</td>
+<td>A place on a vehicle that takes one component.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SlotView/"><code>SlotView</code></a></td>
+<td>record struct</td>
+<td>One of a vehicle's slots with the component installed in it (null.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SpawnVehicle/"><code>SpawnVehicle</code></a></td>
+<td>record</td>
+<td>Puts a vehicle of the registered definition <code>Definition</code> at <code>Position</code> facing <code>Yaw</code>.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SpeedLimit/"><code>SpeedLimit</code></a></td>
+<td>enum</td>
+<td>The player's limit on how fast a vehicle is taken by its orders (<code>SpeedLimit</code>, <code>SetSpeedLimit</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SpinSoundDefinition/"><code>SpinSoundDefinition</code></a></td>
+<td>record</td>
+<td>A spinning weapon's continuous sound (<code>WeaponDefinition.SpinSound</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/StationGauge/"><code>StationGauge</code></a></td>
+<td>record struct</td>
+<td>A weapon station's figures (<code>StationView</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/StationTick/"><code>StationTick</code></a></td>
+<td>class</td>
+<td>A worked station in one tick, as its targeting and its weapons see it.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/StationView/"><code>StationView</code></a></td>
+<td>record</td>
+<td>A weapon station as the display gets it (<code>VehicleSnapshot.Stations</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/SteeredCourse/"><code>SteeredCourse</code></a></td>
+<td>record struct</td>
+<td>The course of a vehicle under direct control, as its driver takes the point it is steered at (flat unit vectors in the world, X and Z).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/StopVehicle/"><code>StopVehicle</code></a></td>
+<td>record</td>
+<td>Ends a vehicle's move order as a stop to its driver does (nothing without one under way, <code>VehicleSnapshot.Ordered</code>); an air vehicle then does where it stops what its mode says (<code>FlightModeOrder</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/StoreView/"><code>StoreView</code></a></td>
+<td>record struct</td>
+<td>An inventory of a vehicle as the display gets it (<code>VehicleSnapshot.Stores</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/StowVehicleItems/"><code>StowVehicleItems</code></a></td>
+<td>record</td>
+<td>Puts <code>Count</code> items of <code>Record</code> into a vehicle as a hand does.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/TankView/"><code>TankView</code></a></td>
+<td>record struct</td>
+<td>One of a vehicle's tanks as the display reads it.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/TiltVehicle/"><code>TiltVehicle</code></a></td>
+<td>record</td>
+<td>A test (the agent's <code>order launch</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/TopSpeeds/"><code>TopSpeeds</code></a></td>
+<td>static class</td>
+<td>The one place a vehicle's speeds come from.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/TrackDefinition/"><code>TrackDefinition</code></a></td>
+<td>record</td>
+<td>A track unit: a belt of <code>Links</code> links running round its <code>Wheels</code> as far as the wheel it stands for rolls.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/TrackWheel/"><code>TrackWheel</code></a></td>
+<td>record</td>
+<td>One of the wheels a track's belt runs round.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/TurretWeapon/"><code>TurretWeapon</code></a></td>
+<td>class</td>
+<td>One of the game's turrets as a vehicle's weapon (<code>Of</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleAmmo/"><code>VehicleAmmo</code></a></td>
+<td>static class</td>
+<td>A vehicle's ammo store (<code>AmmoStore</code>, its size <code>VehicleDefinition.AmmoGrid</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleCheat/"><code>VehicleCheat</code></a></td>
+<td>enum</td>
+<td>The framework's cheats: switched for every vehicle of the world until it is left; not saved.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleClaim/"><code>VehicleClaim</code></a></td>
+<td>class</td>
+<td>A mod's hold on a vehicle (<code>VehicleSystem.Claim</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleComponents/"><code>VehicleComponents</code></a></td>
+<td>static class</td>
+<td>A vehicle's installed components as the game has them.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleDeckNav/"><code>VehicleDeckNav</code></a></td>
+<td>static class</td>
+<td>A parked deck in the navmesh: a vehicle with a deck and ramps, one of them fully lowered, is a building anyone walks onto, its shape the boxes of <code>Shape</code>.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition</code></a></td>
+<td>record</td>
+<td>A kind of vehicle a mod defines.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleGauge/"><code>VehicleGauge</code></a></td>
+<td>record</td>
+<td>A vehicle's figures, as <code>VehicleSnapshot</code> has them.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleGaugeSource/"><code>VehicleGaugeSource</code></a></td>
+<td>class</td>
+<td>Publishes the gauges of a server's vehicles (<code>VehicleGauges</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleGauges/"><code>VehicleGauges</code></a></td>
+<td>record</td>
+<td>The gauges, the third snapshot extra a server sends.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleId/"><code>VehicleId</code></a></td>
+<td>record struct</td>
+<td>A vehicle in the world: a running number of the world, 0 for none.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleInventories/"><code>VehicleInventories</code></a></td>
+<td>static class</td>
+<td>A vehicle's own item storage: the grids its definition gives (<code>InventoryDefinition</code>, one or <code>InventoryDefinition.Count</code>; without stacking every item a cell of its own, unless <code>InventoryDefinition.StackMult</code> gives a cell more; only the items of <code>InventoryDefinition.Only</code> where it names any), each opened as a container by its key (<code>Key</code>, resolved by <code>Find</code> as a ground bag's is.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleLight/"><code>VehicleLight</code></a></td>
+<td>record</td>
+<td>A fixed lamp of a vehicle: a spot at <code>Position</code> of the vehicle's space shining along <code>Direction</code>, drawn as the game's outdoor lamps are (only at night), while the vehicle's lights are on auto and its driver sits in it.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleLightsOrder/"><code>VehicleLightsOrder</code></a></td>
+<td>record</td>
+<td>Switches a vehicle's lights off, or back to auto.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleMedium/"><code>VehicleMedium</code></a></td>
+<td>enum</td>
+<td>Where a vehicle moves: on the ground, on water or through the air.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleMotion/"><code>VehicleMotion</code></a></td>
+<td>record struct</td>
+<td>What of a vehicle changes every tick it moves.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleMotionSource/"><code>VehicleMotionSource</code></a></td>
+<td>class</td>
+<td>Publishes the motions of a server's vehicles (<code>VehicleMotions</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleMotions/"><code>VehicleMotions</code></a></td>
+<td>record</td>
+<td>The motions, the second snapshot extra a server sends beside the roster (<code>VehicleViews</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleMount/"><code>VehicleMount</code></a></td>
+<td>record</td>
+<td>A snap node on a vehicle's deck.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehiclePart/"><code>VehiclePart</code></a></td>
+<td>record</td>
+<td>A mesh drawn with the vehicle's body (the chassis, a seat).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehiclePower/"><code>VehiclePower</code></a></td>
+<td>record</td>
+<td>A vehicle's drive power: an engine's watts, or the driver's by strength.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleRole/"><code>VehicleRole</code></a></td>
+<td>enum</td>
+<td>Where a snapshot's vehicles come from.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleSeat/"><code>VehicleSeat</code></a></td>
+<td>record</td>
+<td>A character's place in a vehicle (the framework's state of the character, <code>Mod``1</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleSiege/"><code>VehicleSiege</code></a></td>
+<td>record</td>
+<td>A besieger's vehicle (<code>VehicleSieges</code>), the framework's state of the character.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleSnapshot/"><code>VehicleSnapshot</code></a></td>
+<td>record</td>
+<td>A vehicle as a tick publishes it.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleSnapshots/"><code>VehicleSnapshots</code></a></td>
+<td>static class</td>
+<td>The vehicles' part of the engine's snapshots, in the framework's terms.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleState/"><code>VehicleState</code></a></td>
+<td>static class</td>
+<td>The vehicles in the engine's terms (docs/modding.md &quot;Carriers&quot;).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleSystem/"><code>VehicleSystem</code></a></td>
+<td>class</td>
+<td>The vehicles: Meitou's own, the original has none.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleTemplate/"><code>VehicleTemplate</code></a></td>
+<td>record</td>
+<td>A named set of components a vehicle is fitted with all at once (<code>VehicleDefinition.Templates</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleTheft/"><code>VehicleTheft</code></a></td>
+<td>enum</td>
+<td>What another faction can do with a vehicle of a server's (<code>VehicleSnapshot.Theft</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleViews/"><code>VehicleViews</code></a></td>
+<td>record</td>
+<td>The vehicles as the snapshot has them (<code>Extras</code>, published by <code>VehicleSystem</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/VehicleWalkers/"><code>VehicleWalkers</code></a></td>
+<td>class</td>
+<td>The riders of walking seats (<code>SeatDefinition.Walks</code>) put at their places before the tick's animation, each in its own partition.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WalkerDefinition/"><code>WalkerDefinition</code></a></td>
+<td>record</td>
+<td>A ground vehicle that walks on legs instead of rolling on wheels (<code>VehicleDefinition.Walker</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WaterHull/"><code>WaterHull</code></a></td>
+<td>record</td>
+<td>A water vehicle's hull: how deep it floats, how the water holds it and how fast it turns.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WeaponAiming/"><code>WeaponAiming</code></a></td>
+<td>static class</td>
+<td>The geometry of a carriage (<code>CarriageDefinition</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WeaponDefinition/"><code>WeaponDefinition</code></a></td>
+<td>record</td>
+<td>What makes a component a weapon (<code>ComponentDefinition.Weapon</code>), or a weapon built into a station (<code>WeaponPlace.Weapon</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WeaponFacts/"><code>WeaponFacts</code></a></td>
+<td>record struct</td>
+<td>What a weapon tells of itself each tick before its station aims (<code>IVehicleWeapon.Facts</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WeaponGauge/"><code>WeaponGauge</code></a></td>
+<td>record struct</td>
+<td>A weapon's (<code>WeaponView</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WeaponLook/"><code>WeaponLook</code></a></td>
+<td>record struct</td>
+<td>What the display shows of a weapon (<code>StationView.Looks</code>, from <code>IVehicleWeapon.Look</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WeaponOperator/"><code>WeaponOperator</code></a></td>
+<td>record struct</td>
+<td>Who works a weapon station (<code>WeaponStationDefinition.Operator</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WeaponPlace/"><code>WeaponPlace</code></a></td>
+<td>record</td>
+<td>A weapon's place on a station: in the frame of the station's carriage (its tilting frame's origin the elbow, +z the way it points), or in the station's space when the station has none (the weapon's own carriage stands there).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WeaponPosing/"><code>WeaponPosing</code></a></td>
+<td>struct</td>
+<td>What an <code>IWeaponPose</code> gets and may change of its station's carriage for a frame.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WeaponStation/"><code>WeaponStation</code></a></td>
+<td>record</td>
+<td>A station as a vehicle has it (<code>VehicleDefinition.Stations</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WeaponStationDefinition/"><code>WeaponStationDefinition</code></a></td>
+<td>record</td>
+<td>Something that aims, on a vehicle or on a component (<code>VehicleDefinition.Stations</code>, <code>ComponentDefinition.Weapons</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WeaponStatus/"><code>WeaponStatus</code></a></td>
+<td>enum</td>
+<td>Whether a weapon could fire now, else the first thing that keeps it from it (<code>WeaponView.Status</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WeaponSwitch/"><code>WeaponSwitch</code></a></td>
+<td>enum</td>
+<td>The player's switches of a weapon (<code>SetWeaponSwitch</code>), both on by default.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WeaponTargeting/"><code>WeaponTargeting</code></a></td>
+<td>static class</td>
+<td>The framework's choice of target for a station.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WeaponTick/"><code>WeaponTick</code></a></td>
+<td>class</td>
+<td>One weapon of a worked station in one tick (<code>IVehicleWeapon</code>).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WeaponView/"><code>WeaponView</code></a></td>
+<td>record struct</td>
+<td>A weapon of a station as the display gets it.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WheelDefinition/"><code>WheelDefinition</code></a></td>
+<td>record</td>
+<td>One wheel: a ray from its mount straight down the body holds the body up through a spring and a damper, and its tyre grips the ground it stands on.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WheelForces/"><code>WheelForces</code></a></td>
+<td>record struct</td>
+<td>A wheel's tyre at its last step, for the <code>vehicle wheels</code> diagnostics (world units.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WheelView/"><code>WheelView</code></a></td>
+<td>record struct</td>
+<td>A wheel as drawn: its steering turn (radians, positive toward the vehicle's +x), its roll about its axle (radians) and how far its centre sits below its mount (units).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/WorkshopAsk/"><code>WorkshopAsk</code></a></td>
+<td>record struct</td>
+<td>A part about to be moved by hand, as a mod's <code>VehicleFrameworkMod.WorkshopRule</code> is asked about it.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="md"><a href="/meitou-mods/api/reference/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

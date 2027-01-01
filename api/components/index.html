@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Components · Meitou mods</title>
+<meta name="description" content="A vehicle can be a chassis with slots, its engine, tyres and other parts being components: real items with a weight, a price and a size in inventory cells, which the player installs and takes out in t"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/components/index.md">
+<meta property="og:title" content="Components"><meta property="og:description" content="A vehicle can be a chassis with slots, its engine, tyres and other parts being components: real items with a weight, a price and a size in inventory cells, which the player installs and takes out in t"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/" aria-current=page>Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/">All types</a></div></nav><div class="text"><h1 id="components">Components</h1>
+<p>A vehicle can be a chassis with slots, its engine, tyres and other parts being components: real items with a weight, a price and a size in inventory cells, which the player installs and takes out in the vehicle window. A component fits any vehicle with a matching slot, another mod's too.</p>
+<pre><code class="language-csharp"><span class="c1">// One engine for every vehicle with a 4 by 4 engine bay.</span>
+<span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="w"> </span><span class="n">Twin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="s">"mycars-engine-twin"</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Twin 2-stroke"</span><span class="p">,</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"engine"</span><span class="p">,</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">55</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1500</span><span class="p">,</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_engine_twin.mesh"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Watts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16000</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Sound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EngineSoundDefinition</span><span class="p">(</span><span class="mi">2200</span><span class="p">,</span><span class="w"> </span><span class="mi">9500</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EngineKind</span><span class="p">.</span><span class="n">TwoStrokeTwin</span><span class="w"> </span><span class="p">},</span>
+<span class="p">};</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="w"> </span><span class="n">RoadTyres</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="s">"mycars-tyres-road"</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Road tires"</span><span class="p">,</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"tyres"</span><span class="p">,</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_tyre_road.mesh"</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="w"> </span><span class="n">Paddles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="s">"mycars-tyres-paddles"</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Sand paddles"</span><span class="p">,</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"tyres"</span><span class="p">,</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">80</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">900</span><span class="p">,</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_tyre_paddle.mesh"</span><span class="p">,</span>
+<span class="w">    </span><span class="c1">// What it does to any vehicle it is on.</span>
+<span class="w">    </span><span class="n">Apply</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">MaxSteer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">MaxSteer</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">0.85f</span><span class="p">,</span><span class="w"> </span><span class="n">Resistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">Resistance</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">1.2f</span><span class="w"> </span><span class="p">},</span>
+<span class="p">};</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="w"> </span><span class="n">Bench</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="s">"mycars-bay-bench"</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Bench seat"</span><span class="p">,</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"bay"</span><span class="p">,</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_bench.mesh"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Seats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">SeatDefinition</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SeatDefinition</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">))],</span>
+<span class="p">};</span>
+
+<span class="k">internal</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="p">[]</span><span class="w"> </span><span class="n">All</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">Twin</span><span class="p">,</span><span class="w"> </span><span class="n">RoadTyres</span><span class="p">,</span><span class="w"> </span><span class="n">Paddles</span><span class="p">,</span><span class="w"> </span><span class="n">Bench</span><span class="p">];</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="nf">OnSlots</span><span class="p">(</span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="n">buggy</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">buggy</span><span class="w"> </span><span class="k">with</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Mass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span><span class="w">                                                     </span><span class="c1">// the chassis alone</span>
+<span class="w">    </span><span class="n">Power</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VehiclePower</span><span class="p">.</span><span class="n">Engine</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span><span class="w">                                 </span><span class="c1">// the power comes from what is installed</span>
+<span class="w">    </span><span class="n">Resistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.05f</span><span class="p">,</span><span class="w">                                             </span><span class="c1">// what holds it back at speed</span>
+<span class="w">    </span><span class="n">EngineSound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Slots</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="na">[</span>
+<span class="na">        new SlotDefinition("engine")</span>
+<span class="na">        {</span>
+<span class="na">            Name = "Engine", Kind = "engine", Width = 4, Height = 4, Required = true, Stock = Twin,</span>
+<span class="na">            Mount = new Vector3(0, 2, -10),                         // where the engine's mesh is drawn</span>
+<span class="na">        },</span>
+<span class="na">        new SlotDefinition("tyres")</span>
+<span class="na">        {</span>
+<span class="na">            Name = "Tires", Kind = "tyres", Width = 4, Height = 4, Required = true, Stock = RoadTyres,</span>
+<span class="na">            Draws = false,                                          // shown as the wheels instead</span>
+<span class="na">            Empty = SlotDefinition.NoWheels,                        // without tyres it lies on its frame</span>
+<span class="na">            Fit = (d, tyres) =&gt; d with { Wheels = [.. d.Wheels.Select(w =&gt; w with { Mesh = tyres.Mesh })]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="k">new</span><span class="w"> </span><span class="nf">SlotDefinition</span><span class="p">(</span><span class="s">"bay"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Bay"</span><span class="p">,</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"bay"</span><span class="p">,</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">            </span><span class="c1">// The shared bench doesn't know this car: here are its seats and its look on it.</span>
+<span class="w">            </span><span class="n">Adapt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">part</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">part</span><span class="p">.</span><span class="n">Id</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Bench</span><span class="p">.</span><span class="n">Id</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">part</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">part</span><span class="w"> </span><span class="k">with</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Parts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">VehiclePart</span><span class="p">(</span><span class="s">"mycars_buggy_bench.mesh"</span><span class="p">)],</span>
+<span class="w">                </span><span class="n">Seats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">SeatDefinition</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">8</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Rear right"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SeatDefinition</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">8</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Rear left"</span><span class="p">,</span><span class="w"> </span><span class="n">Side</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}],</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="p">};</span>
+</code></pre>
+<h2 id="registering">Registering</h2>
+<p>Components are game items, so they need records, and those are made in the data phase, before <code>Initialize</code>. Keep the definitions in static fields (here in a class <code>Parts</code>), so both use the same ones:</p>
+<pre><code class="language-csharp"><span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">MyCarsMod</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IMod</span><span class="p">,</span><span class="w"> </span><span class="n">IModDataPhase</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">EditData</span><span class="p">(</span><span class="n">ModDataContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">VehicleComponents</span><span class="p">.</span><span class="n">AddRecords</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">Parts</span><span class="p">.</span><span class="n">All</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Initialize</span><span class="p">(</span><span class="n">ModContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">vehicles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">Dependency</span><span class="o">&lt;</span><span class="n">VehicleFrameworkMod</span><span class="o">&gt;</span><span class="p">(</span><span class="n">VehicleFrameworkMod</span><span class="p">.</span><span class="n">Id</span><span class="p">)</span>
+<span class="w">            </span><span class="o">??</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">InvalidOperationException</span><span class="p">(</span><span class="s">"VehicleFramework is not loaded."</span><span class="p">);</span>
+<span class="w">        </span><span class="k">foreach</span><span class="w"> </span><span class="p">(</span><span class="kt">var</span><span class="w"> </span><span class="n">component</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">Parts</span><span class="p">.</span><span class="n">All</span><span class="p">)</span><span class="w"> </span><span class="n">vehicles</span><span class="p">.</span><span class="n">AddComponent</span><span class="p">(</span><span class="n">component</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Translate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">Tr</span><span class="w"> </span><span class="p">});</span>
+<span class="w">        </span><span class="n">vehicles</span><span class="p">.</span><span class="n">AddVehicle</span><span class="p">(</span><span class="n">Parts</span><span class="p">.</span><span class="n">Buggy</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Translate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">Tr</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<p>Add every component to that list, upgrades for other components too; one that is not registered is no item in the game.</p>
+<p>A picture named <code>icons/&lt;component id&gt;.png</code> in your mod's folder becomes the item's icon: transparent background, 50 pixels a cell. Without one the game draws the <code>Mesh</code>, framed by <code>Icon</code>.</p>
+<p>To get one while testing, use the dev console's <code>give &quot;&lt;component id&gt;&quot;</code>.</p>
+<h2 id="a-component-s-fields">A component's fields</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Kind</code>, <code>Width</code>, <code>Height</code></td>
+<td>What slot it fits.</td>
+</tr>
+<tr>
+<td><code>Weight</code>, <code>Value</code>, <code>Description</code></td>
+<td>The item's; the weight is added to the vehicle's.</td>
+</tr>
+<tr>
+<td><code>Mesh</code>, <code>Parts</code></td>
+<td>The item on the ground and on the vehicle; <code>Parts</code> when it looks different installed.</td>
+</tr>
+<tr>
+<td><code>Watts</code>, <code>Sound</code>, <code>Burn</code>, <code>Gearing</code></td>
+<td>An engine's or a gearbox's. Several engines add up.</td>
+</tr>
+<tr>
+<td><code>Fuel</code>, <code>FuelCargo</code>, <code>Generates</code></td>
+<td>A tank or a generator (<a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a>).</td>
+</tr>
+<tr>
+<td><code>Seats</code>, <code>Inventory</code></td>
+<td>More seats, the storage (<a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a>).</td>
+</tr>
+<tr>
+<td><code>Weapon</code>, <code>Weapons</code>, <code>AmmoStore</code></td>
+<td>A gun, a mount for guns, room for ammunition (<a href="/meitou-mods/api/weapons/">Weapons</a>).</td>
+</tr>
+<tr>
+<td><code>Apply</code></td>
+<td>Any other change to the vehicle, whichever it is.</td>
+</tr>
+<tr>
+<td><code>DamagedItem</code></td>
+<td>The ITEM record the part is in a wreck, see <a href="#wrecks-and-stolen-vehicles">Wrecks and stolen vehicles</a>.</td>
+</tr>
+<tr>
+<td><code>StrippedLast</code></td>
+<td>Whether <code>VehicleSystem.Strip</code> takes the part out of a stolen vehicle after every other one (a rare part).</td>
+</tr>
+<tr>
+<td><code>Slots</code>, <code>Tune</code>, <code>Refuses</code></td>
+<td>Slots of its own, such as an engine's upgrades.</td>
+</tr>
+<tr>
+<td><code>Details</code>, <code>PickerCategory</code></td>
+<td>Your own rows in the item's tooltip; its group in the debug menu's item picker (<code>VehicleComponents.AddPickerCategories</code>).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-slot-s-fields">A slot's fields</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Kind</code>, <code>Width</code>, <code>Height</code>, <code>Smaller</code></td>
+<td>What fits: the same kind and exactly this size, or one of the smaller ones listed.</td>
+</tr>
+<tr>
+<td><code>Refuses</code></td>
+<td>A rule of your own: the reason why a component doesn't fit, or null.</td>
+</tr>
+<tr>
+<td><code>Required</code></td>
+<td>Without a component here the vehicle doesn't move.</td>
+</tr>
+<tr>
+<td><code>Stock</code></td>
+<td>What a new vehicle has in it.</td>
+</tr>
+<tr>
+<td><code>Mount</code>, <code>Rotation</code>, <code>Draws</code></td>
+<td>Where the component's mesh is drawn, or that it isn't.</td>
+</tr>
+<tr>
+<td><code>Adapt</code>, <code>AdaptBeside</code></td>
+<td>The component as this vehicle has it: its look, seats and weapon mounts here.</td>
+</tr>
+<tr>
+<td><code>Fit</code>, <code>Empty</code></td>
+<td>What this vehicle is like with the component, and with the slot empty.</td>
+</tr>
+<tr>
+<td><code>Point</code>, <code>Box</code></td>
+<td>Where the slot stands in <a href="/meitou-mods/api/vehicle-window/">the vehicle window</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>What a part does everywhere goes into the component's <code>Apply</code>; what it does on this chassis goes into the slot's <code>Fit</code> and <code>Adapt</code>.</p>
+<h2 id="slots-of-a-component">Slots of a component</h2>
+<p>A component's <code>Slots</code> become the vehicle's while it is installed, with the id <code>&lt;slot&gt;/&lt;its slot&gt;</code>. What is fitted there gives the vehicle its <code>Apply</code> only. To let upgrades change the engine itself, give the engine a <code>Tune</code>:</p>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="w"> </span><span class="n">Turbo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="s">"mycars-turbo"</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Turbo"</span><span class="p">,</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"engine-upgrade"</span><span class="p">,</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">Weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2000</span><span class="p">,</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_turbo.mesh"</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="w"> </span><span class="n">V8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="s">"mycars-engine-v8"</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"V8"</span><span class="p">,</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"engine"</span><span class="p">,</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">220</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6000</span><span class="p">,</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_engine_v8.mesh"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Watts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">90000</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Sound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EngineSoundDefinition</span><span class="p">(</span><span class="mi">700</span><span class="p">,</span><span class="w"> </span><span class="mi">5500</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EngineKind</span><span class="p">.</span><span class="n">V8</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="n">Slots</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">SlotDefinition</span><span class="p">(</span><span class="s">"upgrade"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Upgrade"</span><span class="p">,</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"engine-upgrade"</span><span class="p">,</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">}],</span>
+<span class="w">    </span><span class="n">Tune</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">engine</span><span class="p">,</span><span class="w"> </span><span class="n">fitted</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">engine</span><span class="w"> </span><span class="k">with</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">.</span><span class="n">Weight</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">fitted</span><span class="p">.</span><span class="n">Sum</span><span class="p">(</span><span class="n">f</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">Weight</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Watts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">engine</span><span class="p">.</span><span class="n">Watts</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">fitted</span><span class="p">.</span><span class="n">Any</span><span class="p">(</span><span class="n">f</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">Id</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">Turbo</span><span class="p">.</span><span class="n">Id</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mf">1.3f</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">),</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="p">};</span>
+</code></pre>
+<h2 id="templates">Templates</h2>
+<p><code>Templates</code> are named fits for testing: <code>vehicle-spawn buggy:racer</code> spawns one, <code>vehicle-template racer</code> refits the selected vehicle. Every vehicle also has <code>stock</code>, and <code>bare</code> when it has slots.</p>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">VehicleTemplate</span><span class="w"> </span><span class="n">Racer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="s">"racer"</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Components</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">[</span><span class="s">"engine"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">V8</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">"engine/upgrade"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Turbo</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="s">"tyres"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Paddles</span><span class="w"> </span><span class="p">},</span>
+<span class="p">};</span>
+</code></pre>
+<p>A template is the whole fit: a slot it doesn't name is empty. Its <code>Cargo</code> (item record ids and counts) is loaded into a vehicle spawned with it.</p>
+<h2 id="where-parts-may-be-changed">Where parts may be changed</h2>
+<p><code>WorkshopRule</code> on the framework limits where players change parts, say to a garage of your mod's. It is asked for every part put into a vehicle or taken out of it by hand, in single player and multiplayer, after the owner, the reach and the vehicle standing still.</p>
+<pre><code class="language-csharp"><span class="n">vehicles</span><span class="p">.</span><span class="n">WorkshopRule</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ask</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">AtGarage</span><span class="p">(</span><span class="n">ask</span><span class="p">.</span><span class="n">World</span><span class="p">,</span><span class="w"> </span><span class="n">ask</span><span class="p">.</span><span class="n">Position</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">null</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">Tr</span><span class="p">(</span><span class="s">"Parts can only be changed at a garage."</span><span class="p">);</span>
+</code></pre>
+<p>Return null to allow the move, else the reason in the player's language. <code>ask</code> has the <code>Vehicle</code>, its <code>Definition</code> id and <code>Position</code>, the <code>Actor</code> moving the part, the <code>Slot</code> and <code>TakesOut</code>. The rule runs in the simulation: read only the world. One that throws refuses the move and is logged once. There is one rule for all vehicles, so a mod that sets it should keep the one already there for the vehicles that are not its own.</p>
+<p>It is asked of a drag, of a click that takes an item and of <code>InstallComponent</code> and <code>RemoveComponent</code> that name a <code>Character</code> (a swap: once for the part that goes in, once for the one that comes out). It is not asked for a part taken out of a wreck.</p>
+<h2 id="wrecks-and-stolen-vehicles">Wrecks and stolen vehicles</h2>
+<p>A part with a <code>DamagedItem</code> becomes that item, in its slot, when its vehicle is destroyed, and can be taken out of the wreck anywhere. Make it an item record of your own with the part's footprint or a smaller one; do not register it as a component, so that no slot takes it. A part without one is gone with the wreck. The wreck stays fitted and drawn as it was destroyed.</p>
+<p><code>WreckItem</code> and <code>WreckCount</code> on <code>VehicleDefinition</code> are what an emptied wreck is picked up as (the menu's <strong>Pick up</strong>), by the clan that owns it or, owned by nobody, by anybody; a stolen one not until it is the thief's or back with its owner. The records are your mod's to add, as for <code>PackedItem</code>.</p>
+<p>In multiplayer the clan that holds a stolen vehicle takes one part out for every so many game hours it has held it (a server setting, 24), counted only while a player of the owners is connected. Installing into an empty slot is free; a swap takes a part out. Your mod strips one by the same rule with <code>Strip</code> (<a href="/meitou-mods/api/extending/#whose-a-vehicle-is-on-a-server">extending</a>): slots the vehicle moves without come first, then the <code>Required</code> ones, each by slot id.</p>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+<li><strong>The definition must hold up in every state.</strong> <code>AddVehicle</code> checks it with its stock parts, with each slot empty and with every template, and refuses it when one of these can't be built.</li>
+<li><strong>A part's code may not throw.</strong> When <code>Apply</code>, <code>Tune</code>, a slot's rule or the like throws for a combination, the part goes out beside the vehicle (a vehicle asked for with it gets its stock parts) and the log says why.</li>
+<li><strong>A part can't change</strong> the vehicle's <code>Medium</code>, its <code>Size</code> or its number of seats through <code>Apply</code> or <code>Fit</code>. Extra seats go into the component's <code>Seats</code>.</li>
+<li><strong>Sizes must match exactly</strong>, so agree on a few sizes for each kind and use them for all your vehicles.</li>
+<li><strong>Prefix the <code>Kind</code></strong> when your parts should not fit other mods' vehicles; share a plain one when they should.</li>
+</ul>
+<p class="md"><a href="/meitou-mods/api/components/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

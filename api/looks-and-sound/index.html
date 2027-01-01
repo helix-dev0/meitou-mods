@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Looks and sound · Meitou mods</title>
+<meta name="description" content="What makes a vehicle look and sound alive. Nothing here changes how it drives."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/looks-and-sound/index.md">
+<meta property="og:title" content="Looks and sound"><meta property="og:description" content="What makes a vehicle look and sound alive. Nothing here changes how it drives."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/" aria-current=page>Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/">All types</a></div></nav><div class="text"><h1 id="looks-and-sound">Looks and sound</h1>
+<p>What makes a vehicle look and sound alive. Nothing here changes how it drives.</p>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="nf">Dressed</span><span class="p">(</span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="n">buggy</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">buggy</span><span class="w"> </span><span class="k">with</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Parts</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="na">[</span>
+<span class="na">        .. buggy.Parts,</span>
+<span class="na">        // The steering wheel turns with the front wheels, about its own tilted column.</span>
+<span class="na">        new VehiclePart("mycars_buggy_steeringwheel.mesh") { Motion = new PartMotion(PartInput.Steer) { Pivot = new Vector3(-3, 3, 4), Axis = Vector3.Normalize(new Vector3(0, 1, -1)), Turn = 2.5f } },</span>
+<span class="na">        // The accelerator goes down.</span>
+<span class="na">        new VehiclePart("mycars_buggy_pedal.mesh") { Motion = new PartMotion(PartInput.Throttle) { Slide = new Vector3(0, -0.4f, 0.2f) } },</span>
+<span class="na">        // The fan runs with the engine.</span>
+<span class="na">        new VehiclePart("mycars_buggy_fan.mesh") { Motion = new PartMotion(PartInput.Engine) { Pivot = new Vector3(0, 0, -12), Axis = Vector3.UnitZ, Rpm = 1200, Blades = 5 } },</span>
+<span class="na">    ]</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Lights</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="na">[</span>
+<span class="na">        new VehicleLight(new Vector3(5, 1, 12), new Vector3(0, -0.1f, 1)),</span>
+<span class="na">        new VehicleLight(new Vector3(-5, 1, 12), new Vector3(0, -0.1f, 1)),</span>
+<span class="na">    ]</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Exhausts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">ExhaustPipe</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">12</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2f</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span><span class="p">))],</span>
+<span class="w">    </span><span class="n">WreckFire</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">9</span><span class="p">),</span>
+<span class="w">    </span><span class="n">EngineSound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EngineSoundDefinition</span><span class="p">(</span><span class="mi">900</span><span class="p">,</span><span class="w"> </span><span class="mi">6500</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EngineKind</span><span class="p">.</span><span class="n">Flat4</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="n">Horn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HornDefinition</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Pitch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span><span class="w"> </span><span class="p">},</span>
+<span class="p">};</span>
+</code></pre>
+<h2 id="moving-parts">Moving parts</h2>
+<p>A <code>VehiclePart</code> with a <code>Motion</code> moves with one input: <code>Steer</code>, <code>Throttle</code>, <code>Brake</code>, <code>Ramp</code>, <code>Travel</code> (the way driven), <code>Engine</code>, <code>Screw</code> or <code>Rudder</code>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field of <code>PartMotion</code></th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Pivot</code>, <code>Axis</code>, <code>Turn</code></td>
+<td>Turns about that line: <code>Turn</code> radians at the full input.</td>
+</tr>
+<tr>
+<td><code>Slide</code></td>
+<td>Moves by that much at the full input.</td>
+</tr>
+<tr>
+<td><code>Rpm</code>, <code>Blades</code></td>
+<td>For the inputs that go round; with blades, a fast rotor doesn't seem to stand still.</td>
+</tr>
+<tr>
+<td><code>Rate</code></td>
+<td>Follows slowly, as a heavy rudder does.</td>
+</tr>
+<tr>
+<td><code>Ramp</code>, <code>Screw</code></td>
+<td>Which ramp or screw, when there are several.</td>
+</tr>
+<tr>
+<td><code>Then</code></td>
+<td>A second motion on top: a screw on an outboard that also swings.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Model the mesh where it sits.</strong> <code>Pivot</code> is a point in the vehicle's space, and the mesh turns round it from the place it was modelled at.</li>
+<li><strong>Wheels, tracks, axles, rotors and legs move by themselves.</strong> See <code>Wheels</code>, <code>Drivetrain</code>, <code>Flight.Rotors</code> and <code>Walker</code>.</li>
+</ul>
+<h2 id="lights-smoke-and-fire">Lights, smoke and fire</h2>
+<ul>
+<li><code>Lights</code> are lamps lit at night while somebody drives. Give them a <code>Draw</code> when they are electric (<a href="/meitou-mods/api/fuel-and-electricity/#electricity">Fuel and electricity</a>).</li>
+<li><code>NavigationLights</code> are the coloured lights of ships and aircraft: <code>NavigationLight.PortSide(at)</code>, <code>StarboardSide</code>, <code>Masthead</code> and <code>Stern</code>. They glow, but light nothing round them.</li>
+<li><code>Exhausts</code> are the pipes' ends. The smoke follows the engine's kind, and <code>Smoke</code> changes it.</li>
+<li><code>WreckFire</code> is where the engine burns while the vehicle is broken, <code>WreckFireSize</code> how wide that is.</li>
+</ul>
+<h2 id="sound">Sound</h2>
+<p>The framework makes its sounds itself, so a mod needs no recordings:</p>
+<ul>
+<li><strong>Engine:</strong> <code>EngineSoundDefinition(idleRpm, maxRpm)</code> with a <code>Kind</code> (its cylinders) and <code>Turbo</code>. Tune it further with <code>Tone = EngineTone.For(kind) with { ... }</code>.</li>
+<li><strong>Horn:</strong> <code>Pitch</code> is the lower of its two notes, <code>Interval</code> the upper one's ratio to it, <code>Harmonics</code> how brassy it is. <code>Horn = null</code> is silent.</li>
+<li><strong>Others</strong> have fields of their own: <code>Flight.Sound</code> for rotors, <code>ShotSoundDefinition</code> for guns, <code>Walker.StepVoice</code> for feet.</li>
+</ul>
+<p>The framework's <code>tools/EngineSound</code> writes these sounds to WAV files, so you can tune them without starting the game.</p>
+<h3 id="your-own-sounds">Your own sounds</h3>
+<p>Every one of them also takes a <code>Voice</code> that replaces it. Recordings are the simple case, WAV files in your mod's folder:</p>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="nf">Recorded</span><span class="p">(</span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="n">buggy</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">modFolder</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">EngineRecording</span><span class="w"> </span><span class="nf">At</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">rpm</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">file</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="p">(</span><span class="n">pcm</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Samples</span><span class="p">.</span><span class="n">ReadWav</span><span class="p">(</span><span class="n">Path</span><span class="p">.</span><span class="n">Combine</span><span class="p">(</span><span class="n">modFolder</span><span class="p">,</span><span class="w"> </span><span class="n">file</span><span class="p">));</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">EngineRecording</span><span class="p">(</span><span class="n">pcm</span><span class="p">,</span><span class="w"> </span><span class="n">rate</span><span class="p">,</span><span class="w"> </span><span class="n">rpm</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="p">(</span><span class="n">horn</span><span class="p">,</span><span class="w"> </span><span class="n">hornRate</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Samples</span><span class="p">.</span><span class="n">ReadWav</span><span class="p">(</span><span class="n">Path</span><span class="p">.</span><span class="n">Combine</span><span class="p">(</span><span class="n">modFolder</span><span class="p">,</span><span class="w"> </span><span class="s">"horn.wav"</span><span class="p">));</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">buggy</span><span class="w"> </span><span class="k">with</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Loops recorded at steady engine speeds, blended between.</span>
+<span class="w">        </span><span class="n">EngineSound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EngineSoundDefinition</span><span class="p">(</span><span class="mi">800</span><span class="p">,</span><span class="w"> </span><span class="mi">6000</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Voice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SampledEngine</span><span class="p">.</span><span class="n">Of</span><span class="p">(</span><span class="n">At</span><span class="p">(</span><span class="mi">900</span><span class="p">,</span><span class="w"> </span><span class="s">"idle.wav"</span><span class="p">),</span><span class="w"> </span><span class="n">At</span><span class="p">(</span><span class="mi">3000</span><span class="p">,</span><span class="w"> </span><span class="s">"mid.wav"</span><span class="p">),</span><span class="w"> </span><span class="n">At</span><span class="p">(</span><span class="mi">5500</span><span class="p">,</span><span class="w"> </span><span class="s">"high.wav"</span><span class="p">))</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">Horn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">HornDefinition</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Voice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Samples</span><span class="p">.</span><span class="n">Once</span><span class="p">(</span><span class="n">horn</span><span class="p">,</span><span class="w"> </span><span class="n">hornRate</span><span class="p">)</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">}</span>
+</code></pre>
+<p>For a sound made by code, implement <code>IEngineVoice</code> (told its rpm and load), <code>IRotorVoice</code>, <code>ISpinVoice</code> or <code>IOneShot</code>.</p>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+<li><strong>A voice runs on the audio thread</strong>: don't load files or allocate there. One that throws goes silent, and the log says why.</li>
+<li><strong>A particle effect's end takes its particles with it.</strong> For one burst, give the emitter a <code>duration</code> and play the effect for as long as its particles live.</li>
+<li><strong>Record engine loops without gaps</strong>, a whole number of cycles long, or every loop clicks.</li>
+</ul>
+<p class="md"><a href="/meitou-mods/api/looks-and-sound/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WeaponDefinition · Meitou mods</title>
+<meta name="description" content="WeaponDefinition, a record of Vehicle Framework MP&#x27;s API. What makes a component a weapon (`ComponentDefinition.Weapon`), or a weapon built into a station (`WeaponPlace.Weapon`): what it does (`Beha"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/WeaponDefinition/index.md">
+<meta property="og:title" content="WeaponDefinition"><meta property="og:description" content="WeaponDefinition, a record of Vehicle Framework MP&#x27;s API. What makes a component a weapon (`ComponentDefinition.Weapon`), or a weapon built into a station (`WeaponPlace.Weapon`): what it does (`Beha"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="weapondefinition">WeaponDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>What makes a component a weapon (<a href="/meitou-mods/api/reference/ComponentDefinition/"><code>ComponentDefinition.Weapon</code></a>), or a weapon built into a station (<a href="/meitou-mods/api/reference/WeaponPlace/"><code>WeaponPlace.Weapon</code></a>): what it does (<code>Behaviour</code>), how it stands by itself and what it looks like. The framework's own: <a href="/meitou-mods/api/reference/TurretWeapon/"><code>TurretWeapon.Of</code></a> (one of the game's turrets) and <a href="/meitou-mods/api/reference/GunWeapon/"><code>GunWeapon.Of</code></a> (a gun that shoots bolts); a mod's own behaviour is an <a href="/meitou-mods/api/reference/IVehicleWeapon/"><code>IVehicleWeapon</code></a>.</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">WeaponDefinition</span><span class="p">(</span><span class="n">IVehicleWeapon</span><span class="w"> </span><span class="n">Behaviour</span><span class="p">)</span>
+</code></pre>
+<h2 id="properties">Properties</h2>
+<h3 id="behaviour">Behaviour</h3>
+<pre><code class="language-csharp"><span class="n">IVehicleWeapon</span><span class="w"> </span><span class="n">Behaviour</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="draw">Draw</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Draw</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The electricity it draws while it is worked, in the game's power units (0: none). A station gets all its armed weapons ask for or none.</p>
+<h3 id="building">Building</h3>
+<pre><code class="language-csharp"><span class="kt">string?</span><span class="w"> </span><span class="n">Building</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>One of the game's turrets (null: none): the BUILDING record whose <code>gun turret</code> it is. Its carriage and its look are that building's, turned as the game turns them; it stands only on a plain mount.</p>
+<h3 id="carriage">Carriage</h3>
+<pre><code class="language-csharp"><span class="n">CarriageDefinition</span><span class="o">?</span><span class="w"> </span><span class="n">Carriage</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The carriage it stands on by itself, on a plain mount (null with no <code>Building</code>: it does not turn there).</p>
+<h3 id="parts">Parts</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">VehiclePart</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Parts</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The weapon itself as it is drawn where it stands: its origin its place, +z along the barrel.</p>
+<h3 id="muzzle">Muzzle</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">Muzzle</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Where its shots leave, in its own space.</p>
+<h3 id="memory">Memory</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Memory</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The numbers of its own it keeps between ticks (<a href="/meitou-mods/api/reference/WeaponTick/"><code>WeaponTick.Memory</code></a>): saved and hashed by the framework.</p>
+<h3 id="sound">Sound</h3>
+<pre><code class="language-csharp"><span class="n">ShotSoundDefinition</span><span class="o">?</span><span class="w"> </span><span class="n">Sound</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What a shot sounds like (null: silent; one of the game's turrets has the game's own sound). A weapon with a <code>SpinSound</code> plays none of it.</p>
+<h3 id="spinsound">SpinSound</h3>
+<pre><code class="language-csharp"><span class="n">SpinSoundDefinition</span><span class="o">?</span><span class="w"> </span><span class="n">SpinSound</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The continuous sound of a weapon that spins (a rotary gun: its motor, and its shots as one buzz while it fires), heard while it spins or fires (<a href="/meitou-mods/api/reference/WeaponLook/"><code>WeaponLook</code></a>) instead of a sound a shot (null: none).</p>
+<h3 id="flash">Flash</h3>
+<pre><code class="language-csharp"><span class="kt">string?</span><span class="w"> </span><span class="n">Flash</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The particle effect a shot shows at the muzzle (a <code>.pu</code> system's name; null: none), and for how long (seconds).</p>
+<h3 id="flashseconds">FlashSeconds</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">FlashSeconds</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="flashgap">FlashGap</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">FlashGap</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The least time between two flashes of this weapon (real seconds; 0: one each tick it fires): a gun firing many shots a second shows a flash every so often, not a burst of particles a shot.</p>
+<h3 id="spinning">Spinning</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">VehiclePart</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Spinning</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What of it turns about its barrel's axis with its spin (<a href="/meitou-mods/api/reference/WeaponLook/"><code>WeaponLook.Spin</code></a>; a rotary gun's barrels): drawn in its own space turned about the axis along +z through <code>SpinAxis</code>, at <code>SpinRate</code> radians a second at full spin.</p>
+<h3 id="spinaxis">SpinAxis</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">SpinAxis</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="spinrate">SpinRate</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">SpinRate</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="pose">Pose</h3>
+<pre><code class="language-csharp"><span class="n">IWeaponPose</span><span class="o">?</span><span class="w"> </span><span class="n">Pose</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The mod's own way of drawing it and its station's carriage, from a number its behaviour gives (<a href="/meitou-mods/api/reference/WeaponLook/"><code>WeaponLook.Pose</code></a>): one that folds, sinks or opens (null: drawn as the station's angles have it). The first of a station's weapons that has one poses it.</p>
+<h3 id="mechanism">Mechanism</h3>
+<pre><code class="language-csharp"><span class="n">MechanismSoundDefinition</span><span class="o">?</span><span class="w"> </span><span class="n">Mechanism</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The sounds of its mechanism (null: none): a round loaded as its <a href="/meitou-mods/api/reference/WeaponLook/"><code>WeaponLook.Loads</code></a> rises, and a motor's hum while its <a href="/meitou-mods/api/reference/WeaponLook/"><code>WeaponLook.Pose</code></a> moves.</p>
+<h3 id="recoil">Recoil</h3>
+<pre><code class="language-csharp"><span class="n">RecoilDefinition</span><span class="o">?</span><span class="w"> </span><span class="n">Recoil</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How its shots shake its station and the vehicle's body as they are drawn (null: not at all). Display only.</p>
+<h3 id="shells">Shells</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">ShellDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Shells</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The shells it may launch (<a href="/meitou-mods/api/reference/WeaponTick/"><code>WeaponTick.Launch</code></a>): a shell is known by its id to the save only as one of a registered weapon's.</p>
+<h3 id="ammo">Ammo</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Ammo</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The items it uses as ammunition, by record id, in the order it takes them (none: it needs none). They come from the vehicle's ammo store (<a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.AmmoGrid</code></a>, <a href="/meitou-mods/api/reference/WeaponTick/"><code>WeaponTick.TakeAmmo</code></a>), which takes these items and the game's crossbow bolts and nothing else; worked from a seat whose rider loads them (<a href="/meitou-mods/api/reference/SeatDefinition/"><code>SeatDefinition.LoadsWeapons</code></a>), first from what that one carries.</p>
+<p class="md"><a href="/meitou-mods/api/reference/WeaponDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

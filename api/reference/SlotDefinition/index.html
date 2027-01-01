@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SlotDefinition · Meitou mods</title>
+<meta name="description" content="SlotDefinition, a record of Vehicle Framework MP&#x27;s API. A place on a vehicle that takes one component: its `Kind` and its size in inventory cells are the whole rule of what fits (the component&#x27;s m"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/SlotDefinition/index.md">
+<meta property="og:title" content="SlotDefinition"><meta property="og:description" content="SlotDefinition, a record of Vehicle Framework MP&#x27;s API. A place on a vehicle that takes one component: its `Kind` and its size in inventory cells are the whole rule of what fits (the component&#x27;s m"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="slotdefinition">SlotDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A place on a vehicle that takes one component: its <code>Kind</code> and its size in inventory cells are the whole rule of what fits (the component's must be the same; <code>Refuses</code> adds a rule of the mod's own). A vehicle works only with every <code>Required</code> slot filled. A new vehicle has each slot's <code>Stock</code> component.</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">SlotDefinition</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">Id</span><span class="p">)</span>
+</code></pre>
+<ul>
+<li><code>Id</code>: Its id among the vehicle's slots: a save names it, and it is the name of its section in the vehicle's components inventory.</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<h3 id="id">Id</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">Id</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its id among the vehicle's slots: a save names it, and it is the name of its section in the vehicle's components inventory.</p>
+<h3 id="name">Name</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The name the interface shows (English, translated through <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Translate</code></a>; empty: the id).</p>
+<h3 id="kind">Kind</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The kind of component it takes (<a href="/meitou-mods/api/reference/ComponentDefinition/"><code>ComponentDefinition.Kind</code></a>).</p>
+<h3 id="width">Width</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its size in inventory cells: the footprint of the components it takes.</p>
+<h3 id="height">Height</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="smaller">Smaller</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="p">(</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Smaller</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The smaller footprints it also takes (none: only its own), each within its size: a bigger slot that takes the smaller kits of its kind too.</p>
+<h3 id="required">Required</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Required</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether the vehicle is inoperable without a component here (<a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Operable</code></a>).</p>
+<h3 id="stock">Stock</h3>
+<pre><code class="language-csharp"><span class="n">ComponentDefinition</span><span class="o">?</span><span class="w"> </span><span class="n">Stock</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The component a new vehicle has here (null: the slot starts empty).</p>
+<h3 id="mount">Mount</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">Mount</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Where its component sits in the vehicle's space and how it is turned there: its mesh's origin, the origin of its seats and parts, and where a blast throws it from.</p>
+<h3 id="rotation">Rotation</h3>
+<pre><code class="language-csharp"><span class="n">Quaternion</span><span class="w"> </span><span class="n">Rotation</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="draws">Draws</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Draws</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether the component's mesh is drawn at the mount (false: <code>Fit</code> shows it its own way: as the wheels, as a turning rotor).</p>
+<h3 id="point">Point</h3>
+<pre><code class="language-csharp"><span class="n">Vector2</span><span class="o">?</span><span class="w"> </span><span class="n">Point</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The slot's install point: where its part is on the vehicle's picture (<a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Picture</code></a>), 0 to 1 across from the picture's left and down from its top (<a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.OnPicture</code></a> gives it for a point of the vehicle). The vehicle window centres the slot's box on it unless <code>Box</code> says where the box stands. Null with no <code>Box</code>: the box is set out in a row under the picture.</p>
+<h3 id="box">Box</h3>
+<pre><code class="language-csharp"><span class="n">Vector2</span><span class="o">?</span><span class="w"> </span><span class="n">Box</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Where the middle of the slot's box stands in the vehicle window, measured as <code>Point</code> is, so it may lie beside the picture (under 0 or over 1); null: on the install point. A box that does not cover its install point gets a leader line from it. The window moves a box only to keep the boxes apart and inside it: a box is 48 layout pixels high and at least 140 wide (wider for a long slot name), and they stay 6 apart.</p>
+<h3 id="refuses">Refuses</h3>
+<pre><code class="language-csharp"><span class="n">Func</span><span class="o">&lt;</span><span class="n">ComponentDefinition</span><span class="p">,</span><span class="w"> </span><span class="kt">string?</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">Refuses</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The mod's own rule on top of kind and size (null: none): why this slot does not take the component (English, shown through the vehicle's translations), or null when it does.</p>
+<h3 id="adapt">Adapt</h3>
+<pre><code class="language-csharp"><span class="n">Func</span><span class="o">&lt;</span><span class="n">ComponentDefinition</span><span class="p">,</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">Adapt</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The component as this vehicle has it (null: as it is): a shared component knows nothing of the vehicles it fits, so the slot gives it what it looks like here (<a href="/meitou-mods/api/reference/ComponentDefinition/"><code>ComponentDefinition.Parts</code></a>) and where its seats are, each with its name and its weapons' stations (<a href="/meitou-mods/api/reference/ComponentDefinition/"><code>ComponentDefinition.Seats</code></a>, <a href="/meitou-mods/api/reference/ComponentDefinition/"><code>ComponentDefinition.Weapons</code></a>). The vehicle is made with what this returns; the component itself stays what is installed.</p>
+<h3 id="adaptbeside">AdaptBeside</h3>
+<pre><code class="language-csharp"><span class="n">Func</span><span class="o">&lt;</span><span class="n">ComponentDefinition</span><span class="p">,</span><span class="w"> </span><span class="n">IReadOnlyDictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">AdaptBeside</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The component as this vehicle has it beside the rest of what is installed (null: as <code>Adapt</code> leaves it), given those by slot id as installed: for a part whose shape here depends on another's (an arm held out as far as the legs fitted ask). After <code>Adapt</code>, with the same reach.</p>
+<h3 id="fit">Fit</h3>
+<pre><code class="language-csharp"><span class="n">Func</span><span class="o">&lt;</span><span class="n">VehicleDefinition</span><span class="p">,</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="p">,</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">Fit</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What a component here changes of this vehicle only (null: nothing), after the component's own <a href="/meitou-mods/api/reference/ComponentDefinition/"><code>ComponentDefinition.Apply</code></a>: the wheel meshes a set of tyres gives this chassis, the box its rotor sweeps.</p>
+<h3 id="empty">Empty</h3>
+<pre><code class="language-csharp"><span class="n">Func</span><span class="o">&lt;</span><span class="n">VehicleDefinition</span><span class="p">,</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">Empty</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What the vehicle is like while the slot is empty (null: as the mod defined it): <code>NoWheels</code> for the tyres' and the suspension's.</p>
+<h3 id="host">Host</h3>
+<pre><code class="language-csharp"><span class="kt">string?</span><span class="w"> </span><span class="n">Host</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The vehicle's slot whose component brings this one (<a href="/meitou-mods/api/reference/ComponentDefinition/"><code>ComponentDefinition.Slots</code></a>, <code>Fitted</code>); null: one of the vehicle's own.</p>
+<h2 id="methods">Methods</h2>
+<h3 id="fittedid">FittedId</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">FittedId</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">host</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">slot</span><span class="p">)</span>
+</code></pre>
+<p>The id in the vehicle of <code>slot</code> of the component in its slot <code>host</code>.</p>
+<h3 id="fitted">Fitted</h3>
+<pre><code class="language-csharp"><span class="n">SlotDefinition</span><span class="w"> </span><span class="nf">Fitted</span><span class="p">(</span><span class="n">SlotDefinition</span><span class="w"> </span><span class="n">slot</span><span class="p">)</span>
+</code></pre>
+<p><code>slot</code>, one of the own slots of the component installed here, as a slot of the vehicle: its id <code>FittedId</code>, at this slot's mount, its box laid out beside this one's (no place of its own on the picture), not drawn.</p>
+<h3 id="nowheels">NoWheels</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="nf">NoWheels</span><span class="p">(</span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="n">d</span><span class="p">)</span>
+</code></pre>
+<p>For <code>Empty</code>: the vehicle without its wheels (nor what needs them: a drivetrain, a balance, skid steering). It rests on its body.</p>
+<h3 id="fits">Fits</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">Fits</span><span class="p">(</span><span class="n">ComponentDefinition</span><span class="w"> </span><span class="n">component</span><span class="p">)</span>
+</code></pre>
+<p>Whether <code>component</code> is of this slot's kind and of its size or one of its <code>Smaller</code> ones.</p>
+<h3 id="takes">Takes</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">Takes</span><span class="p">(</span><span class="n">ComponentDefinition</span><span class="w"> </span><span class="n">component</span><span class="p">)</span>
+</code></pre>
+<p>Whether the slot takes <code>component</code>: it fits, and the mod's own rule (<code>Refuses</code>) lets it.</p>
+<p class="md"><a href="/meitou-mods/api/reference/SlotDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

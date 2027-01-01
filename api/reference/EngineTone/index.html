@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EngineTone · Meitou mods</title>
+<meta name="description" content="EngineTone, a record of Vehicle Framework MP&#x27;s API. What makes `EngineSynth` sound like one engine or another: the cycle, the cylinders and their firing order, the exhaust&#x27;s pipes and the mix."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/EngineTone/index.md">
+<meta property="og:title" content="EngineTone"><meta property="og:description" content="EngineTone, a record of Vehicle Framework MP&#x27;s API. What makes `EngineSynth` sound like one engine or another: the cycle, the cylinders and their firing order, the exhaust&#x27;s pipes and the mix."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="enginetone">EngineTone</h1>
+<p>Record in <code>VehicleFramework.Audio</code></p>
+<p>What makes <code>EngineSynth</code> sound like one engine or another: the cycle, the cylinders and their firing order, the exhaust's pipes and the mix. The defaults are enginesound's default preset, which <a href="/meitou-mods/api/reference/EngineKind/"><code>EngineKind.Inline4</code></a> is; the other kinds are Meitou's tunings of the same model.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="cycle">Cycle</h3>
+<pre><code class="language-csharp"><span class="n">EngineCycle</span><span class="w"> </span><span class="n">Cycle</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="cylinders">Cylinders</h3>
+<pre><code class="language-csharp"><span class="n">required</span><span class="w"> </span><span class="n">EngineCylinderTone</span><span class="p">[]</span><span class="w"> </span><span class="n">Cylinders</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="bankpipes">BankPipes</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="p">[]</span><span class="w"> </span><span class="n">BankPipes</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The straight pipe from each exhaust bank's collector to the muffler (seconds of sound): banks with pipes of their own lengths keep their own uneven pulses apart, a V engine's burble.</p>
+<h3 id="muffler">Muffler</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="p">[]</span><span class="w"> </span><span class="n">Muffler</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The muffler's chambers (seconds of sound).</p>
+<h3 id="exhaustend">ExhaustEnd</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">ExhaustEnd</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The reflection at the far end of a cylinder's exhaust pipe: stronger rings more (a two-stroke's chamber).</p>
+<h3 id="mix">Mix</h3>
+<pre><code class="language-csharp"><span class="p">(</span><span class="kt">float</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="p">)</span><span class="w"> </span><span class="n">Mix</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The levels of the intake, the exhaust and the block's vibration in the mix.</p>
+<h3 id="intakenoise">IntakeNoise</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">IntakeNoise</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="vibrationcutoff">VibrationCutoff</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">VibrationCutoff</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The cutoff of the block's vibration (Hz): higher lets the knock through.</p>
+<h3 id="cutoff">Cutoff</h3>
+<pre><code class="language-csharp"><span class="p">(</span><span class="kt">float</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="p">)</span><span class="w"> </span><span class="n">Cutoff</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The cutoff of a low-pass over the whole mix at idle and at the top speed (Hz, moving between them by the speed; 0: none): a big engine's dull roar, or a small one's single firings rounded off where they are heard one by one.</p>
+<h3 id="drive">Drive</h3>
+<pre><code class="language-csharp"><span class="p">(</span><span class="kt">float</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="p">)</span><span class="w"> </span><span class="n">Drive</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How strongly the piston's motion and the combustion push into the pipes, and how long the combustion takes (share of a cycle).</p>
+<h3 id="crankfluctuation">CrankFluctuation</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">CrankFluctuation</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How much the crank's place wanders (share of a cycle, of low-passed noise).</p>
+<h3 id="misfire">Misfire</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Misfire</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The chance a cylinder's combustion is weak at no load, falling to none at full: a two-stroke's stutter off the throttle.</p>
+<h3 id="idleloudness">IdleLoudness</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">IdleLoudness</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The loudness at no load, as a share of full load's.</p>
+<h3 id="gain">Gain</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Gain</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The level that brings this tone's loudness to about <a href="/meitou-mods/api/reference/EngineKind/"><code>EngineKind.Inline4</code></a>'s (measured with tools/EngineSound).</p>
+<h3 id="revseconds">RevSeconds</h3>
+<pre><code class="language-csharp"><span class="p">(</span><span class="kt">float</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="p">)</span><span class="w"> </span><span class="n">RevSeconds</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The seconds the engine takes to rev from idle to the top, and to fall back.</p>
+<h2 id="methods">Methods</h2>
+<h3 id="for">For</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">EngineTone</span><span class="w"> </span><span class="nf">For</span><span class="p">(</span><span class="n">EngineKind</span><span class="w"> </span><span class="n">kind</span><span class="p">)</span>
+</code></pre>
+<h3 id="dieselv">DieselV</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">EngineTone</span><span class="w"> </span><span class="nf">DieselV</span><span class="p">(</span><span class="n">EngineCylinderTone</span><span class="p">[]</span><span class="w"> </span><span class="n">cylinders</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="p">[]</span><span class="w"> </span><span class="n">bankPipes</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">crankFluctuation</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">gain</span><span class="p">)</span>
+</code></pre>
+<p>A V diesel of <code>cylinders</code> blowing into a pipe a bank: the layout's firing pattern with a diesel's knock, dull mix and slow revs.</p>
+<h3 id="even">Even</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">EngineCylinderTone</span><span class="p">[]</span><span class="w"> </span><span class="nf">Even</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">count</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">banks</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">size</span><span class="p">)</span>
+</code></pre>
+<p><code>count</code> cylinders fired evenly, on <code>banks</code> banks in turn, their pipes <code>size</code> times the default's.</p>
+<h3 id="fired">Fired</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">EngineCylinderTone</span><span class="p">[]</span><span class="w"> </span><span class="nf">Fired</span><span class="p">(</span><span class="kt">float</span><span class="p">[]</span><span class="w"> </span><span class="n">offsets</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="p">[]</span><span class="w"> </span><span class="n">banks</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">size</span><span class="p">)</span>
+</code></pre>
+<p>Cylinders at <code>offsets</code> in the cycle on <code>banks</code>, their pipes <code>size</code> times the default's.</p>
+<p class="md"><a href="/meitou-mods/api/reference/EngineTone/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

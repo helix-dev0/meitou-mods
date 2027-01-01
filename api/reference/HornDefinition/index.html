@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HornDefinition · Meitou mods</title>
+<meta name="description" content="HornDefinition, a record of Vehicle Framework MP&#x27;s API. How a vehicle&#x27;s horn sounds: a beep of two buzzing notes, `Pitch` and `Pitch` times `Interval`, each with `Harmonics` harmonics; its loudnes"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/HornDefinition/index.md">
+<meta property="og:title" content="HornDefinition"><meta property="og:description" content="HornDefinition, a record of Vehicle Framework MP&#x27;s API. How a vehicle&#x27;s horn sounds: a beep of two buzzing notes, `Pitch` and `Pitch` times `Interval`, each with `Harmonics` harmonics; its loudnes"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="horndefinition">HornDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>How a vehicle's horn sounds: a beep of two buzzing notes, <code>Pitch</code> and <code>Pitch</code> times <code>Interval</code>, each with <code>Harmonics</code> harmonics; its loudness and how far it is heard. The default is a car's twin horn.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="pitch">Pitch</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Pitch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The lower note (Hz): a ship's horn low, a small car's high.</p>
+<h3 id="interval">Interval</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Interval</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The upper note over the lower (1: one note; 1.25 a major third, as a car's twin horn; 1.5 a fifth).</p>
+<h3 id="harmonics">Harmonics</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Harmonics</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How many harmonics each note has (the k-th at 1 / k): more is brassier, fewer purer (1: a sine).</p>
+<h3 id="voice">Voice</h3>
+<pre><code class="language-csharp"><span class="n">Func</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">IOneShot</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">Voice</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The mod's own beep instead of the synthesizer's (null: the synthesizer), made for the sample rate it is given; silence once it is over (<a href="/meitou-mods/api/reference/Samples/"><code>Samples.Once</code></a> for a recorded one).</p>
+<h3 id="volumedb">VolumeDb</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">VolumeDb</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its loudness against the synthesizer's level (dB; 0 as made).</p>
+<h3 id="reach">Reach</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Reach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far it is heard (units; full at the vehicle, falling linearly to silence there).</p>
+<p class="md"><a href="/meitou-mods/api/reference/HornDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

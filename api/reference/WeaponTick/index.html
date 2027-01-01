@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WeaponTick · Meitou mods</title>
+<meta name="description" content="WeaponTick, a class of Vehicle Framework MP&#x27;s API. One weapon of a worked station in one tick (`IVehicleWeapon`): where it points, what its station aims at, its own numbers and what it may do"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/WeaponTick/index.md">
+<meta property="og:title" content="WeaponTick"><meta property="og:description" content="WeaponTick, a class of Vehicle Framework MP&#x27;s API. One weapon of a worked station in one tick (`IVehicleWeapon`): where it points, what its station aims at, its own numbers and what it may do"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="weapontick">WeaponTick</h1>
+<p>Class in <code>VehicleFramework.Vehicles</code></p>
+<p>One weapon of a worked station in one tick (<a href="/meitou-mods/api/reference/IVehicleWeapon/"><code>IVehicleWeapon</code></a>): where it points, what its station aims at, its own numbers and what it may do. Reused: keep nothing of it past the call.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="station">Station</h3>
+<pre><code class="language-csharp"><span class="n">StationTick</span><span class="w"> </span><span class="n">Station</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="world">World</h3>
+<pre><code class="language-csharp"><span class="n">World</span><span class="w"> </span><span class="n">World</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="weapon">Weapon</h3>
+<pre><code class="language-csharp"><span class="n">MountedWeapon</span><span class="w"> </span><span class="n">Weapon</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What it is, and its place on the station.</p>
+<h3 id="index">Index</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Index</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its number among its station's weapons (from 0), and how many those are.</p>
+<h3 id="count">Count</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Count</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="turret">Turret</h3>
+<pre><code class="language-csharp"><span class="n">TurretGun</span><span class="o">?</span><span class="w"> </span><span class="n">Turret</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The game's turret it is (<a href="/meitou-mods/api/reference/WeaponDefinition/"><code>WeaponDefinition.Building</code></a>), as the game's data has it; null for any other weapon.</p>
+<h3 id="seconds">Seconds</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Seconds</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The seconds this tick lasts.</p>
+<h3 id="operator">Operator</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Operator</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The operator's slot in the character table.</p>
+<h3 id="target">Target</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Target</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The slot of the character its station aims at (-1: none, or one this weapon may not shoot at: it does not fire at will and is not ordered onto it), the point it aims for, and whether this weapon bears on it: its station within the weapon's tolerance of the aim and the target within the weapon's own range (<a href="/meitou-mods/api/reference/WeaponFacts/"><code>WeaponFacts</code></a>). Not yet known in <a href="/meitou-mods/api/reference/IVehicleWeapon/"><code>IVehicleWeapon.Facts</code></a>.</p>
+<h3 id="aim">Aim</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="o">?</span><span class="w"> </span><span class="n">Aim</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="bears">Bears</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Bears</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="canbear">CanBear</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">CanBear</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether it could bear on its station's target once its carriage is round (<a href="/meitou-mods/api/reference/StationTick/"><code>StationTick.CanBear</code></a>): in its arc and reach, whatever the carriage points at now. A gun that spins up gets ready on it while the carriage turns.</p>
+<h3 id="muzzle">Muzzle</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">Muzzle</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Where its shots leave and the way they go (unit length), in the world.</p>
+<h3 id="forward">Forward</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">Forward</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="memory">Memory</h3>
+<pre><code class="language-csharp"><span class="n">Span</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Memory</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its own numbers (<a href="/meitou-mods/api/reference/WeaponDefinition/"><code>WeaponDefinition.Memory</code></a> of them, all 0 when it is installed): saved and hashed.</p>
+<h3 id="shots">Shots</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Shots</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The shots it has fired (<code>Fired</code>).</p>
+<h2 id="methods">Methods</h2>
+<h3 id="toworld">ToWorld</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="nf">ToWorld</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="n">local</span><span class="p">)</span>
+</code></pre>
+<p>A point of the weapon's own space (its origin its place, +z along the barrel) in the world, as it stands now.</p>
+<h3 id="skill">Skill</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="nf">Skill</span><span class="p">(</span><span class="n">StatsEnumerated</span><span class="w"> </span><span class="n">stat</span><span class="p">)</span>
+</code></pre>
+<p>The operator's level in <code>stat</code> as it is now (its injuries and gear counted).</p>
+<h3 id="roll">Roll</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="nf">Roll</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">which</span><span class="p">)</span>
+</code></pre>
+<p>A number from 0 to 1 of this weapon's own, the same for the same shot count and <code>which</code> in every run.</p>
+<h3 id="lineclear">LineClear</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">LineClear</span><span class="p">()</span>
+</code></pre>
+<p>Whether a shot from the muzzle at the station's aim may go, by the game's fire decision (no friend first on the line, no building before the target).</p>
+<h3 id="shoot">Shoot</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">Shoot</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">speed</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">range</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">damage</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">mesh</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">degrees</span><span class="p">,</span><span class="w"> </span><span class="kt">int?</span><span class="w"> </span><span class="n">gameSound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
+</code></pre>
+<p>Fires a bolt of the game's from the muzzle the way the weapon points, turned off it by <code>degrees</code> in a direction of its own roll: the operator's shot, as a turret's harpoon is (its Turrets level, its crimes, the target's alert), flown and landed by the game. <code>mesh</code> is shown in flight (empty: nothing); <code>gameSound</code> is one of the game's turret shot sounds to play (null: the weapon's own, <a href="/meitou-mods/api/reference/WeaponDefinition/"><code>WeaponDefinition.Sound</code></a>). Counts as a shot (<code>Fired</code>). False when nothing was fired (no target).</p>
+<h3 id="shoot-2">Shoot</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">Shoot</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">speed</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">range</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">damage</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">mesh</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">degrees</span><span class="p">,</span><span class="w"> </span><span class="kt">int?</span><span class="w"> </span><span class="n">gameSound</span><span class="p">,</span><span class="w"> </span><span class="kt">float?</span><span class="w"> </span><span class="n">tracerLength</span><span class="p">)</span>
+</code></pre>
+<p><code>Shoot</code> with the length of the shot's tracer in units (<code>tracerLength</code>, <a href="/meitou-mods/api/reference/GunDefinition/"><code>GunDefinition.TracerLength</code></a>; null: the engine's).</p>
+<h3 id="launch">Launch</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">Launch</span><span class="p">(</span><span class="n">ShellDefinition</span><span class="w"> </span><span class="n">shell</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">point</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="o">?</span><span class="w"> </span><span class="k">from</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">)</span>
+</code></pre>
+<p>Launches <code>shell</code> (one of its weapon's <a href="/meitou-mods/api/reference/WeaponDefinition/"><code>WeaponDefinition.Shells</code></a>) from <code>from</code> (null: the muzzle) to land at <code>point</code>, in the operator's name: it leaves at the shell's elevation on the point's bearing at the speed that brings it there (<a href="/meitou-mods/api/reference/ShellDefinition/"><code>ShellDefinition.Elevation</code></a>), flies under the shell's gravity and bursts where it meets the ground (<code>VehicleShells</code>). Counts as a shot (<code>Fired</code>); takes no ammunition. False when nothing was launched (a shell its weapon does not name, a point it cannot reach at that elevation).</p>
+<h3 id="launch-2">Launch</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">Launch</span><span class="p">(</span><span class="n">ShellDefinition</span><span class="w"> </span><span class="n">shell</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="w"> </span><span class="n">point</span><span class="p">,</span><span class="w"> </span><span class="n">Vector3</span><span class="o">?</span><span class="w"> </span><span class="k">from</span><span class="p">,</span><span class="w"> </span><span class="n">LaunchError</span><span class="w"> </span><span class="n">error</span><span class="p">)</span>
+</code></pre>
+<p><code>Launch</code>, the shell leaving off its solution by <code>error</code> (its own dispersion, <a href="/meitou-mods/api/reference/LaunchError/"><code>LaunchError</code></a>).</p>
+<h3 id="fired">Fired</h3>
+<pre><code class="language-csharp"><span class="k">void</span><span class="w"> </span><span class="nf">Fired</span><span class="p">()</span>
+</code></pre>
+<p>A shot was fired: its sound and its flash are shown (<a href="/meitou-mods/api/reference/WeaponDefinition/"><code>WeaponDefinition.Sound</code></a>, <a href="/meitou-mods/api/reference/WeaponDefinition/"><code>WeaponDefinition.Flash</code></a>), and the rolls move on.</p>
+<h3 id="reloadxp">ReloadXp</h3>
+<pre><code class="language-csharp"><span class="k">void</span><span class="w"> </span><span class="nf">ReloadXp</span><span class="p">()</span>
+</code></pre>
+<p>The operator's XP for <code>Seconds</code> of reloading, as a turret's gunner earns it.</p>
+<h3 id="ammo">Ammo</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="nf">Ammo</span><span class="p">()</span>
+</code></pre>
+<p>How many shots of its own ammunition (<a href="/meitou-mods/api/reference/WeaponDefinition/"><code>WeaponDefinition.Ammo</code></a>) there are for it, as the game counts a crossbow's bolts (an item's charges, a plain item one): in the vehicle's ammo store and, where its operator's seat has it load by hand (<a href="/meitou-mods/api/reference/SeatDefinition/"><code>SeatDefinition.LoadsWeapons</code></a>), on its operator. With <a href="/meitou-mods/api/reference/VehicleCheat/"><code>VehicleCheat.FreeAmmo</code></a> always plenty.</p>
+<h3 id="ammo-2">Ammo</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="nf">Ammo</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">item</span><span class="p">)</span>
+</code></pre>
+<p>How many shots of the item <code>item</code> (its record's id) there are for it, as <code>Ammo</code>.</p>
+<h3 id="takeammo">TakeAmmo</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">TakeAmmo</span><span class="p">()</span>
+</code></pre>
+<p>Takes one shot of its own ammunition as the game takes a bolt (a charge, the item gone with its last): where its operator loads by hand, first from what that one carries, the first kind in its list it has; then from the vehicle's ammo store, a started item first, else a fresh one of the first kind it holds (<a href="/meitou-mods/api/reference/VehicleAmmo/"><code>VehicleAmmo.Next</code></a>). False when there is none. With <a href="/meitou-mods/api/reference/VehicleCheat/"><code>VehicleCheat.FreeAmmo</code></a> nothing is taken, and it is true.</p>
+<h3 id="takeammo-2">TakeAmmo</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">TakeAmmo</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">item</span><span class="p">)</span>
+</code></pre>
+<p>Takes one shot of <code>item</code>, as <code>TakeAmmo</code>.</p>
+<p class="md"><a href="/meitou-mods/api/reference/WeaponTick/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

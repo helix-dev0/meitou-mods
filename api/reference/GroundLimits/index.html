@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GroundLimits · Meitou mods</title>
+<meta name="description" content="GroundLimits, a record of Vehicle Framework MP&#x27;s API. What a ground vehicle&#x27;s top speed is made of (`TopSpeeds.Limits`): speeds in units per second."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/GroundLimits/index.md">
+<meta property="og:title" content="GroundLimits"><meta property="og:description" content="GroundLimits, a record of Vehicle Framework MP&#x27;s API. What a ground vehicle&#x27;s top speed is made of (`TopSpeeds.Limits`): speeds in units per second."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="groundlimits">GroundLimits</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>What a ground vehicle's top speed is made of (<a href="/meitou-mods/api/reference/TopSpeeds/"><code>TopSpeeds.Limits</code></a>): speeds in units per second.</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">GroundLimits</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">Power</span><span class="p">,</span><span class="w"> </span><span class="kt">float?</span><span class="w"> </span><span class="n">Gearbox</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Drag</span><span class="p">)</span>
+</code></pre>
+<ul>
+<li><code>Power</code>: What its power alone gives against its rolling and its resistance, laden with its design load and full tanks.</li>
+<li><code>Gearbox</code>: Its gearing's top speed (<a href="/meitou-mods/api/reference/Gearing/"><code>Gearing.TopSpeed</code></a>) or a walker's pace (<a href="/meitou-mods/api/reference/WalkerDefinition/"><code>WalkerDefinition.Pace</code></a>), the lower, or null without either.</li>
+<li><code>Drag</code>: Its <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Resistance</code></a> as fitted over the bare chassis' (1: as the chassis has it).</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<h3 id="power">Power</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Power</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What its power alone gives against its rolling and its resistance, laden with its design load and full tanks.</p>
+<h3 id="gearbox">Gearbox</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">Gearbox</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its gearing's top speed (<a href="/meitou-mods/api/reference/Gearing/"><code>Gearing.TopSpeed</code></a>) or a walker's pace (<a href="/meitou-mods/api/reference/WalkerDefinition/"><code>WalkerDefinition.Pace</code></a>), the lower, or null without either.</p>
+<h3 id="drag">Drag</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Drag</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Resistance</code></a> as fitted over the bare chassis' (1: as the chassis has it).</p>
+<h3 id="bygearbox">ByGearbox</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">ByGearbox</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether the gearing, not the power, sets the top speed.</p>
+<h3 id="speed">Speed</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Speed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The top speed: the lower of the two.</p>
+<p class="md"><a href="/meitou-mods/api/reference/GroundLimits/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

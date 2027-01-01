@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fuel and electricity · Meitou mods</title>
+<meta name="description" content="Both are optional. A vehicle whose engine has no Burn never needs fuel, and one without a generator simply has no electricity."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/fuel-and-electricity/index.md">
+<meta property="og:title" content="Fuel and electricity"><meta property="og:description" content="Both are optional. A vehicle whose engine has no Burn never needs fuel, and one without a generator simply has no electricity."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/" aria-current=page>Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/">All types</a></div></nav><div class="text"><h1 id="fuel-and-electricity">Fuel and electricity</h1>
+<p>Both are optional. A vehicle whose engine has no <code>Burn</code> never needs fuel, and one without a generator simply has no electricity.</p>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="w"> </span><span class="n">Diesel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="s">"mycars-engine-diesel"</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Diesel"</span><span class="p">,</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"engine"</span><span class="p">,</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4000</span><span class="p">,</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_engine_diesel.mesh"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Watts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60000</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Burn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w">                                                      </span><span class="c1">// litres an hour at full power, as a real engine's</span>
+<span class="w">    </span><span class="n">Generates</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w">                                                  </span><span class="c1">// the game's power units, while the engine runs</span>
+<span class="w">    </span><span class="n">Sound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EngineSoundDefinition</span><span class="p">(</span><span class="mi">650</span><span class="p">,</span><span class="w"> </span><span class="mi">2600</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EngineKind</span><span class="p">.</span><span class="n">Diesel</span><span class="w"> </span><span class="p">},</span>
+<span class="p">};</span>
+
+<span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">ComponentDefinition</span><span class="w"> </span><span class="n">Tank</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="s">"mycars-tank"</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Fuel tank"</span><span class="p">,</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"tank"</span><span class="p">,</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">Weight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_tank.mesh"</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Fuel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="nf">Fuelled</span><span class="p">(</span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="n">truck</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">truck</span><span class="w"> </span><span class="k">with</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Power</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VehiclePower</span><span class="p">.</span><span class="n">Engine</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span>
+<span class="w">    </span><span class="n">Resistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2f</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FuelCapacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w">                                              </span><span class="c1">// the chassis' own tanks</span>
+<span class="w">    </span><span class="n">BuiltInTanks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">BuiltInTank</span><span class="p">(</span><span class="s">"Left tank"</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">BuiltInTank</span><span class="p">(</span><span class="s">"Right tank"</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="o">-</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">))],</span>
+<span class="w">    </span><span class="n">Slots</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="na">[</span>
+<span class="na">        new SlotDefinition("engine") { Name = "Engine", Kind = "engine", Width = 4, Height = 4, Required = true, Stock = Diesel, Mount = new Vector3(0, 2, 20) },</span>
+<span class="na">        new SlotDefinition("tank") { Name = "Spare tank", Kind = "tank", Width = 3, Height = 3, Mount = new Vector3(0, 0, -22) },</span>
+<span class="na">    ]</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Lights</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">VehicleLight</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">25</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">0.1f</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Draw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}],</span>
+<span class="p">};</span>
+</code></pre>
+<h2 id="fuel">Fuel</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Burn</code></td>
+<td>The litres an hour an engine burns at full power, on the component or on the chassis.</td>
+</tr>
+<tr>
+<td><code>FuelUse</code></td>
+<td>A factor on the burn for the whole chassis.</td>
+</tr>
+<tr>
+<td><code>Fuel</code></td>
+<td>The litres a tank component holds.</td>
+</tr>
+<tr>
+<td><code>FuelCargo</code></td>
+<td>The same for a transport tank: a load to deliver, never burnt by the vehicle itself.</td>
+</tr>
+<tr>
+<td><code>FuelCapacity</code>, <code>FuelCargoCapacity</code></td>
+<td>The chassis' own tanks.</td>
+</tr>
+<tr>
+<td><code>BuiltInTanks</code></td>
+<td>Names the chassis' own tanks one by one; their litres add up to <code>FuelCapacity</code>.</td>
+</tr>
+<tr>
+<td><code>FuelUsed</code>, <code>FuelGives</code>, <code>FuelTakes</code></td>
+<td>How a tank's three switches in the window stand at first.</td>
+</tr>
+<tr>
+<td><code>FuelShared</code></td>
+<td>Lets several characters work at the tank at once, each twice as fast as at a regular one. On the chassis it counts for its own tanks, <code>FuelCargoShared</code> for its transport tank.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>The hour is the one of km/h</strong>: 3600 seconds of game time, not an hour of the game's clock. So a real engine's figure gives real litres per 100 km.</li>
+<li><strong>An engine burns by the power it uses</strong>, not by its throttle: a tenth of <code>Burn</code> idling, all of it at full load. A vehicle held at its gearbox's top speed uses only what its weight and drag take there, and a helicopter takes less to hover than for its top speed.</li>
+<li><strong>A tank component keeps its fuel</strong> wherever its item goes: taken out, carried or fitted to another vehicle.</li>
+<li><strong>Characters refuel</strong> from the game's Fuel item, a litre each, or from <a href="/meitou-mods/api/extending/#fuels">a fuel of yours</a>. A character carries about six litres at a time, so size the tanks by the trips it takes to fill them, or give the vehicle room for fuel in its storage.</li>
+<li><strong>Fuel weighs</strong> 0.8 kg a litre. The springs and the top speed already count full tanks, so leave that out of <code>DesignLoad</code>; a transport tank's fuel is ordinary load.</li>
+<li><strong>A new vehicle</strong> comes with full tanks, its transport tanks empty.</li>
+</ul>
+<h2 id="electricity">Electricity</h2>
+<p>One unit is the game's own power unit, the one its buildings are given in, and takes 1 kW off the engine's drive (<code>VehiclePower.UnitWatts</code>).</p>
+<ul>
+<li><strong>What makes it:</strong> <code>Generates</code> on a component, or on the chassis' <code>Power</code>, while the engine runs. Generators and batteries built on a <a href="/meitou-mods/api/decks-and-ramps/">deck</a> help.</li>
+<li><strong>What draws on it</strong>, first to last: the lamps at night (<code>VehicleLight.Draw</code>), the <a href="/meitou-mods/api/weapons/">weapons</a> somebody works (<code>WeaponDefinition.Draw</code>), the powered buildings on the deck.</li>
+<li><strong>When it runs short</strong>, the last in that order go without. The window says which.</li>
+<li><strong>With no generator</strong> only lamps and weapons that draw nothing work, so leave <code>Draw</code> at 0 for a lantern or a hand-worked turret.</li>
+<li>Worked weapons and the deck's buildings keep a parked vehicle's engine running, and so burning fuel. While a driver is aboard, lamps and batteries still charging do too.</li>
+</ul>
+<p class="md"><a href="/meitou-mods/api/fuel-and-electricity/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

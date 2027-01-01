@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DeckDefinition · Meitou mods</title>
+<meta name="description" content="DeckDefinition, a record of Vehicle Framework MP&#x27;s API. The deck characters stand and walk on: a rectangle of the vehicle&#x27;s space at `Height`, fenced round but for the ramps&#x27; gaps, with raised par"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/DeckDefinition/index.md">
+<meta property="og:title" content="DeckDefinition"><meta property="og:description" content="DeckDefinition, a record of Vehicle Framework MP&#x27;s API. The deck characters stand and walk on: a rectangle of the vehicle&#x27;s space at `Height`, fenced round but for the ramps&#x27; gaps, with raised par"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="deckdefinition">DeckDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>The deck characters stand and walk on: a rectangle of the vehicle's space at <code>Height</code>, fenced round but for the ramps' gaps, with raised parts of its own (<code>Levels</code>). Body boxes standing on it (a cabin) are kept clear.</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">DeckDefinition</span><span class="p">(</span><span class="n">Vector2</span><span class="w"> </span><span class="n">Min</span><span class="p">,</span><span class="w"> </span><span class="n">Vector2</span><span class="w"> </span><span class="n">Max</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Height</span><span class="p">)</span>
+</code></pre>
+<ul>
+<li><code>Min</code>: The rectangle's least x and z (units).</li>
+<li><code>Max</code>: The rectangle's greatest x and z (units).</li>
+<li><code>Height</code>: The deck's height in the vehicle's space (where feet go).</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<h3 id="min">Min</h3>
+<pre><code class="language-csharp"><span class="n">Vector2</span><span class="w"> </span><span class="n">Min</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The rectangle's least x and z (units).</p>
+<h3 id="max">Max</h3>
+<pre><code class="language-csharp"><span class="n">Vector2</span><span class="w"> </span><span class="n">Max</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The rectangle's greatest x and z (units).</p>
+<h3 id="height">Height</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The deck's height in the vehicle's space (where feet go).</p>
+<h3 id="tiltlimit">TiltLimit</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">TiltLimit</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The tilt (radians from upright) past which everyone on the closed deck is knocked out and thrown.</p>
+<h3 id="knockoutseconds">KnockOutSeconds</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">KnockOutSeconds</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How long those the tilt throws stay knocked out at least (seconds).</p>
+<h3 id="pockets">Pockets</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">DeckArea</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Pockets</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Pockets out of the deck's sides at its height: rectangles of x and z (Min, Max) each touching the rectangle's left (its Max.X its Min.X) or right side (its Min.X its Max.X); the side's fence opens onto each, and each is fenced round.</p>
+<h3 id="levels">Levels</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">DeckLevel</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Levels</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The deck's raised parts and the slopes up to them (empty: one flat deck at <code>Height</code>). Each replaces the floor under it (a later one the earlier ones); together with the rectangle and the pockets they are the deck. A vehicle ordered onto a raised part drives up the slope when it fits there (<code>VehicleDeckRoutes</code>).</p>
+<h3 id="step">Step</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Step</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The largest step between neighbouring floors walked and driven over without a rail (units).</p>
+<h2 id="methods">Methods</h2>
+<h3 id="holds">Holds</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">Holds</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="n">local</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">reach</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">)</span>
+</code></pre>
+<p>Whether the point <code>local</code> of the vehicle's space stands on the deck: within its rectangle or one of its pockets and within <code>reach</code> of its height.</p>
+<h3 id="floorat">FloorAt</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">FloorAt</span><span class="p">(</span><span class="n">Vector2</span><span class="w"> </span><span class="n">xz</span><span class="p">)</span>
+</code></pre>
+<p>The floor's height at the point (x, z) of the vehicle's space: the last level holding it, else <code>Height</code> in the rectangle or a pocket; null off the deck.</p>
+<h3 id="sideof">SideOf</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="nf">SideOf</span><span class="p">(</span><span class="n">DeckArea</span><span class="w"> </span><span class="n">pocket</span><span class="p">)</span>
+</code></pre>
+<p>Whether <code>pocket</code> touches the rectangle's side: -1 its left, 1 its right, 0 neither.</p>
+<p class="md"><a href="/meitou-mods/api/reference/DeckDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

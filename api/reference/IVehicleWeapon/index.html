@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IVehicleWeapon · Meitou mods</title>
+<meta name="description" content="IVehicleWeapon, a interface of Vehicle Framework MP&#x27;s API. What a weapon does. One object serves every weapon of its definition: what it keeps of one lies in `WeaponTick.Memory`. Simulation code: det"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/IVehicleWeapon/index.md">
+<meta property="og:title" content="IVehicleWeapon"><meta property="og:description" content="IVehicleWeapon, a interface of Vehicle Framework MP&#x27;s API. What a weapon does. One object serves every weapon of its definition: what it keeps of one lies in `WeaponTick.Memory`. Simulation code: det"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="ivehicleweapon">IVehicleWeapon</h1>
+<p>Interface in <code>VehicleFramework.Vehicles</code></p>
+<p>What a weapon does. One object serves every weapon of its definition: what it keeps of one lies in <a href="/meitou-mods/api/reference/WeaponTick/"><code>WeaponTick.Memory</code></a>. Simulation code: deterministic (its randomness from <a href="/meitou-mods/api/reference/WeaponTick/"><code>WeaponTick.Roll</code></a>), reading nothing of the display.</p>
+<h2 id="methods">Methods</h2>
+<h3 id="facts">Facts</h3>
+<pre><code class="language-csharp"><span class="n">WeaponFacts</span><span class="w"> </span><span class="nf">Facts</span><span class="p">(</span><span class="n">WeaponTick</span><span class="w"> </span><span class="n">tick</span><span class="p">)</span>
+</code></pre>
+<p>What it is like now, asked each tick its station is worked, before the station takes its target and aims.</p>
+<h3 id="work">Work</h3>
+<pre><code class="language-csharp"><span class="k">void</span><span class="w"> </span><span class="nf">Work</span><span class="p">(</span><span class="n">WeaponTick</span><span class="w"> </span><span class="n">tick</span><span class="p">)</span>
+</code></pre>
+<p>One tick of a worked station, after it aimed: reload, and shoot when it wants to (<a href="/meitou-mods/api/reference/WeaponTick/"><code>WeaponTick.Bears</code></a>).</p>
+<h3 id="unworked">Unworked</h3>
+<pre><code class="language-csharp"><span class="k">void</span><span class="w"> </span><span class="nf">Unworked</span><span class="p">(</span><span class="n">Span</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">memory</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">seconds</span><span class="p">)</span>
+</code></pre>
+<p>One tick of a weapon nobody works (no operator, no electricity, disarmed, a wreck) for its own <code>memory</code>: what runs down by itself (a spin). Nothing by default.</p>
+<h3 id="takes">Takes</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="nf">Takes</span><span class="p">(</span><span class="n">WeaponTick</span><span class="w"> </span><span class="n">tick</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">target</span><span class="p">)</span>
+</code></pre>
+<p>Whether it would shoot at the character in slot <code>target</code> once it bears, beyond reach and aim (a launcher's crowd rule): the question its operator's shared choice of target asks of each candidate (<a href="/meitou-mods/api/reference/StationTick/"><code>StationTick.CanBear</code></a>). True by default.</p>
+<h3 id="look">Look</h3>
+<pre><code class="language-csharp"><span class="n">WeaponLook</span><span class="w"> </span><span class="nf">Look</span><span class="p">(</span><span class="n">ReadOnlySpan</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">memory</span><span class="p">)</span>
+</code></pre>
+<p>What the display shows of it (<a href="/meitou-mods/api/reference/WeaponLook/"><code>WeaponLook</code></a>), from its own numbers. At rest by default.</p>
+<p class="md"><a href="/meitou-mods/api/reference/IVehicleWeapon/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Direct Control MP · Meitou mods</title>
+<meta name="description" content="Direct Control MP: WASD Movement for Multiplayer. A mod for Kenshi under Meitou."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/mods/direct-control-mp/index.md">
+<meta property="og:title" content="Direct Control MP"><meta property="og:description" content="Direct Control MP: WASD Movement for Multiplayer. A mod for Kenshi under Meitou."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/direct-control-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods" aria-current="page">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Mods"><div><b>Mods</b><a href="/meitou-mods/mods/atlas/">Atlas</a><a href="/meitou-mods/mods/beeps-garage/">Beep&#x27;s Garage</a><a href="/meitou-mods/mods/bounty-board/">Bounty Board</a><a href="/meitou-mods/mods/caravan-radio/">Caravan Radio</a><a href="/meitou-mods/mods/caravan-radio-songs/">Caravan Radio Songs</a><a href="/meitou-mods/mods/claim-ruins/">Claim Ruins</a><a href="/meitou-mods/mods/clan-pause/">Clan Pause</a><a href="/meitou-mods/mods/direct-control-mp/" aria-current=page>Direct Control MP</a><a href="/meitou-mods/mods/hand-cart/">Hand Cart</a><a href="/meitou-mods/mods/latchkey/">Latchkey</a><a href="/meitou-mods/mods/loudmouths/">Loudmouths</a><a href="/meitou-mods/mods/party/">Party</a><a href="/meitou-mods/mods/shared-dialogue/">Shared Dialogue</a><a href="/meitou-mods/mods/foreman/">Straw Boss</a><a href="/meitou-mods/mods/vehicle-framework-mp/">Vehicle Framework MP</a><a href="/meitou-mods/mods/wallwright/">Wallwright</a></div></nav><div class="text"><img class="cover" src="/meitou-mods/mods/direct-control-mp/cover.jpg" alt="" width="660" height="660"><h1 id="direct-control-mp">Direct Control MP</h1>
+<div class="go"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3865401575">Get it on the Workshop</a><a href="https://github.com/helix-dev0/meitou-mods/tree/master/mods/direct-control-mp">Source</a></div>
+<p><strong>Walk your character with WASD, in first person or over the shoulder, on a multiplayer server.</strong> Everyone on the server can drive their own character at the same time.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul>
+<li><strong>WASD:</strong> take over one character and walk it yourself. Let go of the keys and it stops.</li>
+<li><strong>Three views:</strong> the normal camera, over the shoulder, or first person.</li>
+<li><strong>Manual combat:</strong> attack, block and dodge with your own key presses. A well-timed block stops the blow and lights up your weapon.</li>
+<li><strong>Made for servers:</strong> the server checks that you may control the character. In a clan you can drive each other's characters where squad control allows it.</li>
+</ul>
+<h2 id="keys">Keys</h2>
+<ul>
+<li><strong>Shift+V</strong>: take over the selected character, or let go</li>
+<li><strong>Shift+X</strong>: walk, jog or run</li>
+<li><strong>Shift+O</strong>: first person</li>
+<li><strong>U</strong>: over the shoulder, <strong>N</strong>: other shoulder</li>
+<li><strong>Shift+C</strong>: sneak, <strong>G</strong>: take over your character under the pointer</li>
+<li><strong>Z</strong>: manual combat on or off, then <strong>E</strong> attack, <strong>F</strong> block, <strong>Q</strong> dodge</li>
+</ul>
+<p>You can change the keys under Settings, Controls, and the combat keys on the mod's own settings page.</p>
+<p><strong>If you use LEAF:</strong> it already uses Shift+O, so first person has no key at the start. Pick one under Settings, Controls.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong><a href="https://github.com/VlcekM/MeitouClient">Meitou</a> 0.52.0 or newer.</strong> This is a code mod for Meitou, the open-source rebuild of Kenshi's engine. It does nothing in the original game.</li>
+<li><strong>Multiplayer:</strong> the server and every player need it, in the same version. It works in single player too.</li>
+<li>Use only one mod of this kind. Turn off dxseba's Direct Control Port and Action RPG, and other WASD mods.</li>
+</ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>Right after joining, your character stands still for up to half a minute while the server loads the area. That is Meitou, not this mod.</li>
+<li>In first person your shadow has no head.</li>
+<li>It changes nothing in your save, so you can remove it at any time.</li>
+</ul>
+<h2 id="credits">Credits</h2>
+<p>This is a fork of <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3845650498">Direct Control Port</a> by dxseba, itself a port of <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3737240806">Direct Control</a> by smokefoolius. The controls, views and combat are theirs; the multiplayer part is new. Licence: GPLv3. The source code is in the download (source.zip).</p>
+<h2 id="settings">Settings</h2>
+<p>On the <a href="/meitou-mods/settings/#in-the-game">Mods page of the settings</a>. In the <a href="/meitou-mods/settings/#in-the-settings-file">settings file</a> the mod's id is <code>helix.directcontrol-mp</code>.</p>
+<h3 id="keys-2">Keys</h3>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+<th>Scheme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attack key</td>
+<td>One press, one swing at the enemy you point at (a key name such as E).</td>
+<td>E</td>
+<td>Text</td>
+<td>You</td>
+<td><code>AttackKey</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Block key</td>
+<td>Hold to guard; tap as a hit lands for a perfect block.</td>
+<td>F</td>
+<td>Text</td>
+<td>You</td>
+<td><code>BlockKey</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Dodge key</td>
+<td>Press as an attack comes in.</td>
+<td>Q</td>
+<td>Text</td>
+<td>You</td>
+<td><code>DodgeKey</code></td>
+<td>Direct Control</td>
+</tr>
+
+</tbody>
+</table></div>
+<h3 id="movement">Movement</h3>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cap WASD speed</td>
+<td>Keep WASD speed under the character's real top speed (injuries, loads, shackles).</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>SpeedCap</code></td>
+</tr>
+<tr>
+<td>WASD speed multiplier</td>
+<td>Scales WASD movement speed.</td>
+<td>1</td>
+<td>0.25 to 3</td>
+<td>You</td>
+<td><code>SpeedMult</code></td>
+</tr>
+<tr>
+<td>Camera faces character in inventory</td>
+<td>The camera turns to face your character while its inventory is open (not in combat); off: keep moving with WASD.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>InventoryFaceCam</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h3 id="manual-combat">Manual combat</h3>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+<th>Scheme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Character still blocks on their own</td>
+<td>In manual combat your character also blocks by itself.</td>
+<td>Off</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>AiBlocks</code></td>
+<td>Both</td>
+</tr>
+<tr>
+<td>Character still dodges on their own</td>
+<td>In manual combat your character also dodges by itself.</td>
+<td>Off</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>AiDodges</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Longest held block (ms)</td>
+<td>A held Block guards this long, then drops.</td>
+<td>1200</td>
+<td>200 to 5000</td>
+<td>You</td>
+<td><code>BlockHoldMs</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Block cooldown (ms)</td>
+<td>Wait before Block counts again.</td>
+<td>800</td>
+<td>0 to 3000</td>
+<td>You</td>
+<td><code>BlockCooldownMs</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Perfect-block window (ms)</td>
+<td>After a Block tap, hits from the front are stopped whatever the skill.</td>
+<td>1000</td>
+<td>100 to 3000</td>
+<td>You</td>
+<td><code>PerfectBlockWindowMs</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Perfect-block reward (ms)</td>
+<td>After a perfect block, how long the next press is free (blue glow).</td>
+<td>1200</td>
+<td>0 to 5000</td>
+<td>You</td>
+<td><code>PerfectBlockRewardMs</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Dodge window (ms)</td>
+<td>How long a Dodge press is remembered.</td>
+<td>600</td>
+<td>100 to 3000</td>
+<td>You</td>
+<td><code>DodgeWindowMs</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Dodge skill bonus</td>
+<td>Dodge skill added for a timed press.</td>
+<td>20</td>
+<td>0 to 100</td>
+<td>You</td>
+<td><code>DodgeSkillBonus</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Dodge cooldown (ms)</td>
+<td>Extra wait after a dodge.</td>
+<td>300</td>
+<td>0 to 3000</td>
+<td>You</td>
+<td><code>DodgeCooldownMs</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Attack window (ms)</td>
+<td>How long an Attack press is remembered.</td>
+<td>400</td>
+<td>100 to 3000</td>
+<td>You</td>
+<td><code>AttackWindowMs</code></td>
+<td>Both</td>
+</tr>
+<tr>
+<td>Attack step-in (ms)</td>
+<td>Step-in time for an out-of-reach attack.</td>
+<td>1500</td>
+<td>0 to 5000</td>
+<td>You</td>
+<td><code>AttackApproachMs</code></td>
+<td>Both</td>
+</tr>
+<tr>
+<td>Attack recovery (ms)</td>
+<td>Pause after a swing before the next Attack press counts.</td>
+<td>400</td>
+<td>0 to 3000</td>
+<td>You</td>
+<td><code>AttackRecoveryMs</code></td>
+<td>Both</td>
+</tr>
+<tr>
+<td>Dodge recovery (ms)</td>
+<td>Pause after a dodge before the next Dodge press counts.</td>
+<td>400</td>
+<td>0 to 3000</td>
+<td>You</td>
+<td><code>DodgeRecoveryMs</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Double-press guard (ms)</td>
+<td>Ignore presses closer together than this.</td>
+<td>250</td>
+<td>0 to 1000</td>
+<td>You</td>
+<td><code>InputRepeatGuardMs</code></td>
+<td>Both</td>
+</tr>
+<tr>
+<td>Crosshair target cone (degrees)</td>
+<td>First and third person: the enemy nearest the crosshair within this cone is the target.</td>
+<td>35</td>
+<td>5 to 90</td>
+<td>You</td>
+<td><code>AimConeDeg</code></td>
+<td>Both</td>
+</tr>
+<tr>
+<td>Target name and health bars</td>
+<td>Name and blood / head / chest / stomach bars over the target.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>AimNameTag</code></td>
+<td>Both</td>
+</tr>
+<tr>
+<td>Weapon glint</td>
+<td>An enemy's weapon glows while it swings at you.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>WeaponGlint</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Glint length (ms)</td>
+<td>How long a swing's glint lasts.</td>
+<td>700</td>
+<td>100 to 3000</td>
+<td>You</td>
+<td><code>GlintLeadMs</code></td>
+<td>Direct Control</td>
+</tr>
+<tr>
+<td>Show direction arrows</td>
+<td>Show the mouse direction and the locked attack direction around the crosshair.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>ShowDirectionArrows</code></td>
+<td>Action RPG</td>
+</tr>
+<tr>
+<td>Combat focus HUD</td>
+<td>In V mode hide the squad, orders, shortcut, floor and build panels while the view is held.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>CombatFocusHud</code></td>
+<td>Action RPG</td>
+</tr>
+
+</tbody>
+</table></div>
+<h3 id="third-person">Third person</h3>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camera distance</td>
+<td>Third-person camera: distance behind the shoulder.</td>
+<td>20</td>
+<td>5 to 120</td>
+<td>You</td>
+<td><code>OtsDistance</code></td>
+</tr>
+<tr>
+<td>Camera height</td>
+<td>Third-person camera: height of the look point over the feet.</td>
+<td>15</td>
+<td>5 to 30</td>
+<td>You</td>
+<td><code>OtsHeight</code></td>
+</tr>
+<tr>
+<td>Camera side</td>
+<td>Third-person camera: how far to the side of the character.</td>
+<td>4</td>
+<td>0 to 15</td>
+<td>You</td>
+<td><code>OtsSide</code></td>
+</tr>
+<tr>
+<td>Third-person mouse sensitivity</td>
+<td>Mouse-look speed in the third-person camera.</td>
+<td>1</td>
+<td>0.1 to 5</td>
+<td>You</td>
+<td><code>OtsSensitivity</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h3 id="first-person">First person</h3>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mouse sensitivity</td>
+<td>First-person mouse-look speed.</td>
+<td>1</td>
+<td>0.1 to 5</td>
+<td>You</td>
+<td><code>Sensitivity</code></td>
+</tr>
+<tr>
+<td>Field of view</td>
+<td>First-person field of view in degrees.</td>
+<td>75</td>
+<td>50 to 110</td>
+<td>You</td>
+<td><code>Fov</code></td>
+</tr>
+<tr>
+<td>Clipping distance</td>
+<td>Lower shows more of your own body; higher keeps the view clear of it.</td>
+<td>1</td>
+<td>0.5 to 5</td>
+<td>You</td>
+<td><code>NearClip</code></td>
+</tr>
+<tr>
+<td>Hide your own head</td>
+<td>Hide your head, hair and headgear in first person.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>HideHead</code></td>
+</tr>
+<tr>
+<td>Body is solid from the inside</td>
+<td>Draw your own body and clothes two-sided in first person.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>BodySolidInside</code></td>
+</tr>
+<tr>
+<td>Grass range in first person</td>
+<td>Scales the grass draw range in first person (the original's GrassRangeMult).</td>
+<td>1</td>
+<td>0.25 to 2</td>
+<td>You</td>
+<td><code>GrassRangeMult</code></td>
+</tr>
+<tr>
+<td>Show floors below you in buildings</td>
+<td>First person: buildings show every storey, not only the viewed floor.</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>RevealFloors</code></td>
+</tr>
+<tr>
+<td>Eye height</td>
+<td>Raise or lower the eye from the head bone.</td>
+<td>-0.2</td>
+<td>-5 to 5</td>
+<td>You</td>
+<td><code>EyeDrop</code></td>
+</tr>
+<tr>
+<td>Eye forward</td>
+<td>Move the eye forward of the head bone.</td>
+<td>0</td>
+<td>-3 to 5</td>
+<td>You</td>
+<td><code>EyeForward</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<p>The window shows only the rows of the scheme in use: Direct Control (keys for combat) or Action RPG (mouse for combat).</p>
+<h2 id="all-keys">All keys</h2>
+<p>Change them under <strong>Settings &gt; Controls</strong>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direct control on or off</td>
+<td><code>Shift+V</code></td>
+</tr>
+<tr>
+<td>Cycle speed</td>
+<td><code>Shift+X</code></td>
+</tr>
+<tr>
+<td>Control the character under the cursor</td>
+<td><code>G</code></td>
+</tr>
+<tr>
+<td>First-person view</td>
+<td><code>Shift+O</code></td>
+</tr>
+<tr>
+<td>Third-person action camera</td>
+<td><code>U</code></td>
+</tr>
+<tr>
+<td>Swap camera shoulder</td>
+<td><code>N</code></td>
+</tr>
+<tr>
+<td>Toggle sneak</td>
+<td><code>Shift+C</code></td>
+</tr>
+<tr>
+<td>Manual combat on / off</td>
+<td><code>Z</code></td>
+</tr>
+<tr>
+<td>Run lock (Action RPG)</td>
+<td>None: set your own</td>
+</tr>
+<tr>
+<td>Lock attack direction</td>
+<td><code>Ctrl+L</code></td>
+</tr>
+<tr>
+<td>Squad follows you (Action RPG)</td>
+<td><code>Ctrl+F1</code></td>
+</tr>
+<tr>
+<td>Squad moves to the crosshair (Action RPG)</td>
+<td><code>Ctrl+F2</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="versions-and-other-mods">Versions and other mods</h2>
+<ul>
+<li><strong>Version:</strong> 0.2.3, for Meitou 0.52.0 or newer</li>
+<li><strong>Install on:</strong> the server and every player, all in the same version</li>
+<li><strong>Mod id:</strong> <code>helix.directcontrol-mp</code></li>
+<li><strong>Can't run together with:</strong> <code>dxseba.directcontrol</code>, <code>dxseba.actionrpg</code></li>
+<li><strong>Changes the game's own code</strong> (Harmony patches), so another mod that changes the same part can get in its way</li>
+<li><strong>For other mods:</strong> it has no API</li>
+</ul>
+<h2 id="changes">Changes</h2>
+<h3 id="0-2-3">0.2.3</h3>
+<p>2026-12-30</p>
+<ul>
+<li><strong>Fixed:</strong> A double click on a clanmate you do not control now takes the camera there and turns direct control off. Before, the camera snapped straight back.</li>
+</ul>
+<h3 id="0-2-2">0.2.2</h3>
+<p>2026-12-29</p>
+<ul>
+<li><strong>Changed:</strong> Also runs on Meitou 0.52.0 and newer. It needed 0.56.0 before.</li>
+</ul>
+<h3 id="0-2-1">0.2.1</h3>
+<p>2026-12-28</p>
+<ul>
+<li><strong>Fixed:</strong> First person hides your own head again.</li>
+<li><strong>Fixed:</strong> Your portrait keeps its head.</li>
+</ul>
+<p class="md"><a href="/meitou-mods/mods/direct-control-mp/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

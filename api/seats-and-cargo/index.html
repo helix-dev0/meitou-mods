@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seats and cargo · Meitou mods</title>
+<meta name="description" content="Where a vehicle&#x27;s crew sits, how safe it is there, and the vehicle&#x27;s storage. Standing room, buildings and carried vehicles are in Decks and ramps."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/seats-and-cargo/index.md">
+<meta property="og:title" content="Seats and cargo"><meta property="og:description" content="Where a vehicle&#x27;s crew sits, how safe it is there, and the vehicle&#x27;s storage. Standing room, buildings and carried vehicles are in Decks and ramps."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/" aria-current=page>Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/">All types</a></div></nav><div class="text"><h1 id="seats-and-cargo">Seats and cargo</h1>
+<p>Where a vehicle's crew sits, how safe it is there, and the vehicle's storage. Standing room, buildings and carried vehicles are in <a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a>.</p>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">SeatDefinition</span><span class="p">[]</span><span class="w"> </span><span class="n">TruckSeats</span><span class="w"> </span><span class="o">=</span>
+<span class="na">[</span>
+<span class="na">    // A closed cabin.</span>
+<span class="na">    new SeatDefinition(new Vector3(-5, -3, 16)) { Name = "Driver", Driver = true, MovingClip = "mycars drive" },</span>
+<span class="na">    new SeatDefinition(new Vector3(5, -3, 16)) { Name = "Passenger", Side = 1 },</span>
+<span class="na">    // Two on the open bed, facing back, who climb down over the tail.</span>
+<span class="na">    new SeatDefinition(new Vector3(-4, 1, -20)) { Name = "Bed right", Secured = false, Yaw = MathF.PI, Exit = new Vector3(-4, -8, -34) },</span>
+<span class="na">    new SeatDefinition(new Vector3(4, 1, -20)) { Name = "Bed left", Secured = false, Yaw = MathF.PI, Exit = new Vector3(4, -8, -34) },</span>
+<span class="na">]</span><span class="p">;</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="nf">Truck</span><span class="p">(</span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="n">chassis</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">chassis</span><span class="w"> </span><span class="k">with</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Seats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TruckSeats</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Boxes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">BodyBox</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">14</span><span class="p">))],</span>
+<span class="w">    </span><span class="n">Inventory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">InventoryDefinition</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">14</span><span class="p">),</span>
+<span class="p">};</span>
+</code></pre>
+<h2 id="seats">Seats</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Position</code></td>
+<td>Where the rider's <strong>feet</strong> go, in the vehicle's space.</td>
+</tr>
+<tr>
+<td><code>Driver</code></td>
+<td>The seat that drives. Exactly one seat has it.</td>
+</tr>
+<tr>
+<td><code>Clip</code>, <code>MovingClip</code></td>
+<td>The animation held while seated, and another one while the vehicle moves.</td>
+</tr>
+<tr>
+<td><code>Yaw</code>, <code>Pitch</code></td>
+<td>Turns and tilts the rider: a gunner facing back, a rider leaning back.</td>
+</tr>
+<tr>
+<td><code>Secured</code></td>
+<td>Held in by a cabin or belts (the default), or an open seat.</td>
+</tr>
+<tr>
+<td><code>Sheltered</code></td>
+<td>Out of the weather; follows <code>Secured</code> unless set.</td>
+</tr>
+<tr>
+<td><code>Animals</code></td>
+<td>Whether an animal may sit here; by default only on open seats. A seat in <a href="/meitou-mods/api/ground-vehicles/#drawn-by-animals">the shafts</a> takes only animals whatever it says.</td>
+</tr>
+<tr>
+<td><code>Cushion</code></td>
+<td>How high over <code>Position</code> the cushion is, 4.5 units unless set. Only animals with <a href="#animals">a pose of their own</a> sit by it.</td>
+</tr>
+<tr>
+<td><code>Side</code>, <code>Exit</code></td>
+<td>The side to board from (-1 right, 1 left), or the exact spot to get out at.</td>
+</tr>
+<tr>
+<td><code>LoadsWeapons</code></td>
+<td>For a gunner at the gun: the rounds it carries count too (<a href="/meitou-mods/api/weapons/">Weapons</a>).</td>
+</tr>
+<tr>
+<td><code>Walks</code></td>
+<td>The rider walks along and pushes or pulls (<a href="/meitou-mods/api/ground-vehicles/#moved-by-muscle">Ground vehicles</a>); on a vehicle with a <code>Draught</code> it is a place in <a href="/meitou-mods/api/ground-vehicles/#drawn-by-animals">the shafts</a>.</td>
+</tr>
+<tr>
+<td><code>Grip</code></td>
+<td>For a walking rider: the middle of the bar it holds. Its arms are turned so that each hand holds the bar in line with its shoulder, over the gait, as the cart's pitch has the bar; without it they swing.</td>
+</tr>
+<tr>
+<td><code>OnlyDown</code></td>
+<td>Only for one who can't walk (out cold or crippled), put there by whoever carries it: nobody boards it or has it as a job. Who comes to in it stays.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Secured or open is a real choice.</strong> A held rider can't be thrown out or struck, but fights with a crossbow only. An open one can be thrown by a jolt or a roll, struck over the side and washed off by water, and strikes back.</li>
+<li><strong>Place the feet, not the hips.</strong> With the game's chair pose the seat's cushion is about 4.5 units over the feet.</li>
+<li><strong>Give an <code>Exit</code></strong> where the side of the body is no place to get out: a tall truck's bed, a helicopter, a boat's wheelhouse.</li>
+<li><strong>Names are shown</strong> in the seat picker, so give every seat one when there are several.</li>
+<li><strong>More seats from a part.</strong> A component's <code>Seats</code> come after the vehicle's own (<a href="/meitou-mods/api/components/">Components</a>).</li>
+</ul>
+<h2 id="poses-of-your-own">Poses of your own</h2>
+<p>The default <code>Clip</code> is the game's <code>sitting chair</code>. For hands on a wheel or handlebars, ship a clip of your own. MadBeep's <code>Poses.cs</code> is a complete example of these steps:</p>
+<ol>
+<li>Put the clips into a skeleton file for each sex, on the game's own human skeletons.</li>
+<li>In the data phase (<code>EditData</code>), add one <code>ANIMATION_FILE</code> record naming the two files and one <code>ANIMATION</code> record for each clip. Copying the record of <code>sitting chair</code> and changing its <code>anim name</code> is the easiest way.</li>
+<li>In <code>EditLateData</code>, add the file to every human race's <code>animation files</code>. The late pass also catches races that other mods add. Leave the animals' races out: they have other skeletons and <a href="#animals">clips of their own</a>.</li>
+<li>Name the <code>ANIMATION</code> record in the seat's <code>Clip</code>.</li>
+</ol>
+<p>A <code>Walks</code> seat plays the game's walk and ignores its clips; <code>Grip</code> is what puts its hands on something.</p>
+<h3 id="animals">Animals</h3>
+<p>An animal can't play a seat's <code>Clip</code>. It stands in its idles with its feet at the seat's <code>Position</code>, unless its own data has a riding clip, which it then plays on every seat of every vehicle mod. MadBeep brings one for dogs and goats. To add one for another animal:</p>
+<ol>
+<li>Make the clip on the animal's own skeleton, in a file for each body. Its origin is on the cushion right before the backrest, so put the rump at z 0 and let the body sink a little below y 0: animals grow, and a clip made this way fits a pup and a grown one.</li>
+<li>In <code>EditData</code>, add an <code>ANIMATION_FILE</code> naming that file as its <code>male animation</code>, and an <code>ANIMAL_ANIMATION</code> record named <code>SeatDefinition.AnimalClip</code> with the clip's <code>anim name</code>, <code>loop</code> on and a <code>play speed</code> of 1.</li>
+<li>In <code>EditLateData</code>, add the file to the race's <code>animation files</code> and the record to the <code>animations</code> of its <code>ANIMAL_CHARACTER</code>s.</li>
+</ol>
+<p>One that is knocked out lies on the cushion in the game's own clip.</p>
+<h2 id="storage">Storage</h2>
+<p><code>Inventory</code> is a grid of cells that opens from the vehicle's menu and its window, like a container. A component can bring one too.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Width</code>, <code>Height</code></td>
+<td>The grid's size in cells.</td>
+</tr>
+<tr>
+<td><code>Count</code></td>
+<td>Several grids of that size, for a big hold that would not fit on the screen as one.</td>
+</tr>
+<tr>
+<td><code>Stacks</code>, <code>StackMult</code></td>
+<td>Whether items stack, and how much more a cell holds than usual.</td>
+</tr>
+<tr>
+<td><code>Only</code></td>
+<td>The only items it takes, by record id: a rack for one kind of goods.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A destroyed vehicle throws out what survives its blast. One with nothing to blow up (a vehicle moved by muscle with no <code>Blast</code> of its own) drops every stack whole.</p>
+<p>What is stored weighs on the vehicle, so set <code>DesignLoad</code> to an ordinary load: the springs, brakes and buoyancy are made for it. Ammunition for mounted guns has a store of its own (<a href="/meitou-mods/api/weapons/#ammunition">Weapons</a>).</p>
+<h2 id="packing-into-an-item">Packing into an item</h2>
+<p><code>PackedItem</code> on <code>VehicleDefinition</code> names an ITEM record the vehicle can be packed into. Its menu then has <strong>Pick up</strong>: the nearest selected character walks over, the item goes into its inventory and the vehicle leaves the world, both in one tick. The vehicle must be undamaged, have nobody at it and be empty: no items in its storage, ammo store or slots, and nothing on its deck. A wreck is picked up as its <code>WreckItem</code> instead (<a href="/meitou-mods/api/components/#wrecks-and-stolen-vehicles">Components</a>). On a server only its owner's clan picks it up, or anybody while nobody owns it, and nobody while it is stolen.</p>
+<p>Declare the item yourself (in <code>EditData</code>) and place the vehicle from it with your own code: call <code>VehicleSystem.Spawn</code>, and on a server <code>VehicleSystem.SetOwner</code> for the clan of whoever set it down. What differs between two vehicles of one definition, such as installed components, does not stay with the item.</p>
+<p class="md"><a href="/meitou-mods/api/seats-and-cargo/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

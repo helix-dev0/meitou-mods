@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FlightPhase · Meitou mods</title>
+<meta name="description" content="FlightPhase, a enum of Vehicle Framework MP&#x27;s API. Where an air vehicle is in its flight."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/FlightPhase/index.md">
+<meta property="og:title" content="FlightPhase"><meta property="og:description" content="FlightPhase, a enum of Vehicle Framework MP&#x27;s API. Where an air vehicle is in its flight."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="flightphase">FlightPhase</h1>
+<p>Enum in <code>VehicleFramework.Vehicles</code></p>
+<p>Where an air vehicle is in its flight.</p>
+<h2 id="values">Values</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Parked = 0</code></td>
+<td>Down, its rotor not lifting.</td>
+</tr>
+<tr>
+<td><code>Spool = 1</code></td>
+<td>On the ground while its rotor comes up to speed.</td>
+</tr>
+<tr>
+<td><code>Climb = 2</code></td>
+<td>Rising straight up from where it stood.</td>
+</tr>
+<tr>
+<td><code>Cruise = 3</code></td>
+<td>On its way to its goal.</td>
+</tr>
+<tr>
+<td><code>Hover = 4</code></td>
+<td>Staying where it is in the air (also while it looks for a landing spot and moves over it).</td>
+</tr>
+<tr>
+<td><code>Descend = 5</code></td>
+<td>Coming down onto its landing spot.</td>
+</tr>
+<tr>
+<td><code>Falling = 6</code></td>
+<td>In the air without lift: broken, or nobody at its controls.</td>
+</tr>
+<tr>
+<td><code>Emergency = 7</code></td>
+<td>Broken in the air, its pilot still at the controls: coming down where it can stop, as softly as its failing engine lets it.</td>
+</tr>
+<tr>
+<td><code>Adrift = 8</code></td>
+<td>In the air on its gas with nobody at its controls (<a href="/meitou-mods/api/reference/GasLift/"><code>GasLift</code></a>): it hangs where it is, or sinks if it is broken.</td>
+</tr>
+</tbody>
+</table></div>
+<p class="md"><a href="/meitou-mods/api/reference/FlightPhase/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

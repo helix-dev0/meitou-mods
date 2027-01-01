@@ -1,0 +1,58 @@
+# Helix's Meitou mods
+
+> Mods for Kenshi under Meitou (the open-source C# rebuild of Kenshi's engine), and the documentation of Vehicle Framework MP, the API that vehicle mods build on.
+
+Every page is Markdown. The framework is a modified version of deseven's Vehicle Framework; its id in meitou.json is `VehicleFrameworkMP`. The other mods have no API.
+
+## Vehicle Framework MP: guide
+
+- [Your first vehicle](https://helix-dev0.github.io/meitou-mods/api/start/index.md): A guide for mod authors: the smallest mod that adds one simple car, then what else a vehicle can have and where to read about it. For a complete mod with vehicles of every kind, see MadBeep.
+- [Ground vehicles](https://helix-dev0.github.io/meitou-mods/api/ground-vehicles/index.md): How a vehicle on wheels, tracks or lift pads is powered, stands, steers and drives. The buggy in USING_FRAMEWORK.md is the simplest one; this page is about the choices beyond it. Machines on legs have
+- [Seats and cargo](https://helix-dev0.github.io/meitou-mods/api/seats-and-cargo/index.md): Where a vehicle's crew sits, how safe it is there, and the vehicle's storage. Standing room, buildings and carried vehicles are in Decks and ramps.
+- [Components](https://helix-dev0.github.io/meitou-mods/api/components/index.md): A vehicle can be a chassis with slots, its engine, tyres and other parts being components: real items with a weight, a price and a size in inventory cells, which the player installs and takes out in t
+- [Fuel and electricity](https://helix-dev0.github.io/meitou-mods/api/fuel-and-electricity/index.md): Both are optional. A vehicle whose engine has no Burn never needs fuel, and one without a generator simply has no electricity.
+- [Weapons](https://helix-dev0.github.io/meitou-mods/api/weapons/index.md): A gun on a vehicle has three parts to it:
+- [Weapons of your own](https://helix-dev0.github.io/meitou-mods/api/own-weapons/index.md): When the framework's gun (GunWeapon) and the game's turrets (TurretWeapon) are not enough, write the weapon's behaviour yourself: a mortar, a rocket launcher, a flamethrower. Read Weapons first: stati
+- [Looks and sound](https://helix-dev0.github.io/meitou-mods/api/looks-and-sound/index.md): What makes a vehicle look and sound alive. Nothing here changes how it drives.
+- [The vehicle window](https://helix-dev0.github.io/meitou-mods/api/vehicle-window/index.md): Every vehicle has a window (Vehicle info in its menu) with a tab for each thing it has: its condition, weapons, inventories, fuel, drive, electricity and parts. All of it is filled in from the definit
+- [Extending](https://helix-dev0.github.io/meitou-mods/api/extending/index.md): How your own code hears about vehicles, acts on them, drives them and reads their state. To replace how a weapon behaves, see Weapons of your own; for sounds, Looks and sound.
+- [Multiplayer](https://helix-dev0.github.io/meitou-mods/api/multiplayer/index.md): What a vehicle mod needs to know to work on a server. In single player none of this applies: nobody owns a vehicle there, and every kind of vehicle runs.
+- [Walkers](https://helix-dev0.github.io/meitou-mods/api/walkers/index.md): Machines on legs, experimental. A walker is a ground vehicle with a Walker instead of wheels: the framework steps its legs, balances it and lets it fall when it is hit too hard.
+- [Decks and ramps](https://helix-dev0.github.io/meitou-mods/api/decks-and-ramps/index.md): A deck lets a vehicle of any kind carry people on their feet, buildings and other vehicles. A ramp lets them on: the deck is open while a ramp is down, and the vehicle drives only with every ramp up.
+- [Hulls](https://helix-dev0.github.io/meitou-mods/api/hulls/index.md): Boats and ships: Medium = VehicleMedium.Water and a Hull, with no wheels. A hull is a shape in the water. It floats, rolls, turns and stops by its real size and weight, and rides the waves the game dr
+- [Aircraft](https://helix-dev0.github.io/meitou-mods/api/aircraft/index.md): Helicopters and airships: Medium = VehicleMedium.Air and a Flight. A pilot takes off by itself when it is ordered somewhere, flies straight there and lands, or hovers if the player chose that.
+- [For developers](https://helix-dev0.github.io/meitou-mods/api/index.md): The vehicle framework's guide and API reference, and every page as Markdown for coding agents.
+
+## Vehicle Framework MP: reference
+
+- [API reference](https://helix-dev0.github.io/meitou-mods/api/reference/index.md): Every public type of Vehicle Framework MP, with one line on each.
+- [Reference as JSON](https://helix-dev0.github.io/meitou-mods/api/reference.json): every type and member with its signature and comment
+
+## Mods
+
+- [Atlas](https://helix-dev0.github.io/meitou-mods/mods/atlas/index.md): Atlas: Detailed World Map with Buildings and Fog of War. A mod for Kenshi under Meitou.
+- [Beep's Garage](https://helix-dev0.github.io/meitou-mods/mods/beeps-garage/index.md): Beep's Garage: Wagons, Cars and a Hover Speeder. A mod for Kenshi under Meitou.
+- [Bounty Board](https://helix-dev0.github.io/meitou-mods/mods/bounty-board/index.md): Bounty Board: Wanted Posters That Lead Somewhere. A mod for Kenshi under Meitou.
+- [Caravan Radio](https://helix-dev0.github.io/meitou-mods/mods/caravan-radio/index.md): Caravan Radio: Synced Music for Your Server. A mod for Kenshi under Meitou.
+- [Caravan Radio Songs](https://helix-dev0.github.io/meitou-mods/mods/caravan-radio-songs/index.md): Caravan Radio Songs: 47 Track Pack. A mod for Kenshi under Meitou.
+- [Claim Ruins](https://helix-dev0.github.io/meitou-mods/mods/claim-ruins/index.md): Claim Ruins: Make an Abandoned Ruin Your Outpost. A mod for Kenshi under Meitou.
+- [Clan Pause](https://helix-dev0.github.io/meitou-mods/mods/clan-pause/index.md): Clan Pause: Any Player Can Pause. A mod for Kenshi under Meitou.
+- [Direct Control MP](https://helix-dev0.github.io/meitou-mods/mods/direct-control-mp/index.md): Direct Control MP: WASD Movement for Multiplayer. A mod for Kenshi under Meitou.
+- [Hand Cart](https://helix-dev0.github.io/meitou-mods/mods/hand-cart/index.md): Hand Cart: Pull Your Loot Home. A mod for Kenshi under Meitou.
+- [Latchkey](https://helix-dev0.github.io/meitou-mods/mods/latchkey/index.md): Latchkey: Your People Unlock, Pass and Relock Your Own Gates. A mod for Kenshi under Meitou.
+- [Loudmouths](https://helix-dev0.github.io/meitou-mods/mods/loudmouths/index.md): Loudmouths: Voiced Speech Bubbles. A mod for Kenshi under Meitou.
+- [Party](https://helix-dev0.github.io/meitou-mods/mods/party/index.md): Party: Clan HUD and Squad Control. A mod for Kenshi under Meitou.
+- [Shared Dialogue](https://helix-dev0.github.io/meitou-mods/mods/shared-dialogue/index.md): Shared Dialogue: Conversations for the Whole Clan. A mod for Kenshi under Meitou.
+- [Straw Boss](https://helix-dev0.github.io/meitou-mods/mods/foreman/index.md): Straw Boss: Base Work and Outfits. A mod for Kenshi under Meitou.
+- [Vehicle Framework MP](https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/index.md): Vehicle Framework MP: Vehicles for Multiplayer. A mod for Kenshi under Meitou.
+- [Wallwright](https://helix-dev0.github.io/meitou-mods/mods/wallwright/index.md): Wallwright: Level, Curved and Joined Walls. A mod for Kenshi under Meitou.
+- [All mods as JSON](https://helix-dev0.github.io/meitou-mods/mods.json): ids, versions, settings, keys, changes
+
+## Settings
+
+- [Settings](https://helix-dev0.github.io/meitou-mods/settings/index.md): How to change the mods' settings as a player or server owner, and what every setting does.
+
+## Optional
+
+- [Everything but the reference in one file](https://helix-dev0.github.io/meitou-mods/llms-full.txt)
+- [Meitou's modding API](https://raw.githubusercontent.com/VlcekM/MeitouClient/master/docs/modding.md): hooks, manifests, settings, UI

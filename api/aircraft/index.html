@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aircraft · Meitou mods</title>
+<meta name="description" content="Helicopters and airships: Medium = VehicleMedium.Air and a Flight. A pilot takes off by itself when it is ordered somewhere, flies straight there and lands, or hovers if the player chose that."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/aircraft/index.md">
+<meta property="og:title" content="Aircraft"><meta property="og:description" content="Helicopters and airships: Medium = VehicleMedium.Air and a Flight. A pilot takes off by itself when it is ordered somewhere, flies straight there and lands, or hovers if the player chose that."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/" aria-current=page>Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/">All types</a></div></nav><div class="text"><h1 id="aircraft">Aircraft</h1>
+<p>Helicopters and airships: <code>Medium = VehicleMedium.Air</code> and a <code>Flight</code>. A pilot takes off by itself when it is ordered somewhere, flies straight there and lands, or hovers if the player chose that.</p>
+<h2 id="helicopters">Helicopters</h2>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="nf">Hopper</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="c1">// Skids: short wheels without a mesh, the feet it lands on.</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">WheelDefinition</span><span class="w"> </span><span class="nf">Skid</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">z</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="k">new</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Travel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">Frequency</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.5f</span><span class="p">,</span><span class="w"> </span><span class="n">Damping</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.6f</span><span class="w"> </span><span class="p">};</span>
+
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">VehicleDefinition</span><span class="p">(</span><span class="s">"mycars-hopper"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Hopper"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Medium</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VehicleMedium</span><span class="p">.</span><span class="n">Air</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="mi">40</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Mass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">420</span><span class="p">,</span>
+<span class="w">        </span><span class="n">DesignLoad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">160</span><span class="p">,</span><span class="w">                                           </span><span class="c1">// the pilot and a passenger it must lift</span>
+<span class="w">        </span><span class="n">Power</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VehiclePower</span><span class="p">.</span><span class="n">Engine</span><span class="p">(</span><span class="mi">110000</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Resistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.11f</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Drag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.11f</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Wheels</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">Skid</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">),</span><span class="w"> </span><span class="n">Skid</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">),</span><span class="w"> </span><span class="n">Skid</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">12</span><span class="p">),</span><span class="w"> </span><span class="n">Skid</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">12</span><span class="p">)],</span>
+<span class="w">        </span><span class="n">Parts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">VehiclePart</span><span class="p">(</span><span class="s">"mycars_hopper_body.mesh"</span><span class="p">)],</span>
+<span class="w">        </span><span class="n">Boxes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">BodyBox</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">67</span><span class="p">,</span><span class="w"> </span><span class="mf">1.2f</span><span class="p">,</span><span class="w"> </span><span class="mi">67</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Carries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="w"> </span><span class="p">}],</span><span class="w">     </span><span class="c1">// the blades, a square inside their circle</span>
+<span class="w">        </span><span class="n">Flight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FlightDefinition</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">RotorRadius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">48</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Hub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+<span class="w">            </span><span class="n">Rotors</span><span class="w"> </span><span class="o">=</span>
+<span class="w">            </span><span class="na">[</span>
+<span class="na">                new RotorDefinition("mycars_hopper_rotor.mesh", new Vector3(0, 15, 0), Vector3.UnitY) { Rpm = 300, Blades = 2 },</span>
+<span class="na">                new RotorDefinition("mycars_hopper_tailrotor.mesh", new Vector3(2, 6, -44), Vector3.UnitX) { Rpm = 1400, Blades = 2 },</span>
+<span class="na">            ]</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Sound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">RotorSoundDefinition</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Blades</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">Rpm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">300</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="n">Seats</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="na">[</span>
+<span class="na">            new SeatDefinition(new Vector3(-3.5f, -5, 8)) { Name = "Pilot", Driver = true },</span>
+<span class="na">            new SeatDefinition(new Vector3(3.5f, -5, 8)) { Name = "Passenger", Side = 1 },</span>
+<span class="na">        ]</span><span class="p">,</span>
+<span class="w">        </span><span class="n">EngineSound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EngineSoundDefinition</span><span class="p">(</span><span class="mi">900</span><span class="p">,</span><span class="w"> </span><span class="mi">2700</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EngineKind</span><span class="p">.</span><span class="n">Flat4</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">}</span>
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field of <code>FlightDefinition</code></th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RotorRadius</code>, <code>Efficiency</code></td>
+<td>What the rotor lifts for its power, and the room it needs.</td>
+</tr>
+<tr>
+<td><code>Rotors</code></td>
+<td>The rotors as drawn.</td>
+</tr>
+<tr>
+<td><code>Hub</code></td>
+<td>Where the lift takes hold of the body.</td>
+</tr>
+<tr>
+<td><code>CruiseHeight</code></td>
+<td>The height it flies at to start with; the player can change it.</td>
+</tr>
+<tr>
+<td><code>MaxTilt</code>, <code>TurnRate</code></td>
+<td>How far it leans and how fast it turns.</td>
+</tr>
+<tr>
+<td><code>MaxClimb</code>, <code>DescentRate</code>, <code>SinkRate</code>, <code>TouchRate</code></td>
+<td>Its speeds up and down, under way and at the ground.</td>
+</tr>
+<tr>
+<td><code>SpotSlope</code>, <code>Wade</code></td>
+<td>How uneven a landing spot may be, and how deep in water.</td>
+</tr>
+<tr>
+<td><code>Gusts</code>, <code>Wander</code>, <code>Steadiness</code></td>
+<td>How unsteady it is in the air.</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>It must lift its <code>DesignLoad</code>.</strong> A machine whose power doesn't lift <code>Mass</code>, <code>DesignLoad</code>, full tanks and all its parts has no top speed and refuses to fly. <code>FlightDefinition.TakesOff(watts, mass)</code> tells you.</li>
+<li><strong>A bigger rotor lifts more</strong> for the same power, so reach for that before a bigger engine.</li>
+<li><strong>It breaks down in the air at half its health</strong>, and its pilot then makes an emergency landing. Give it <code>Health</code> for that and look at <code>Crashes</code>: a hard landing is a crash.</li>
+</ul>
+<h2 id="airships">Airships</h2>
+<p>An airship has a <code>Gas</code> in its <code>Flight</code>: its bag carries it whatever the engine does, and the engine only pushes and turns it. It is slow, steady and may carry a <a href="/meitou-mods/api/decks-and-ramps/">deck</a>.</p>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="k">readonly</span><span class="w"> </span><span class="n">FlightDefinition</span><span class="w"> </span><span class="n">Blimp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Gas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">GasLift</span><span class="p">(</span><span class="mi">6500</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Spare</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1500</span><span class="p">,</span><span class="w"> </span><span class="n">Radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">250</span><span class="p">,</span><span class="w"> </span><span class="n">PropellerRadius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">14</span><span class="w"> </span><span class="p">},</span><span class="w">   </span><span class="c1">// kg it lifts, how much over its own mass, half the bag's length</span>
+<span class="w">    </span><span class="n">Hub</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">43</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+<span class="w">    </span><span class="n">MaxClimb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">    </span><span class="n">TurnRate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.25f</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Gusts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Steadiness</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.85f</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Rotors</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="na">[</span>
+<span class="na">        new RotorDefinition("mycars_blimp_propeller.mesh", new Vector3(0, 26, -180), Vector3.UnitZ) { Rpm = 420, Drive = RotorDrive.Thrust },</span>
+<span class="na">        new RotorDefinition("mycars_blimp_thruster.mesh", new Vector3(0, 20, 180), Vector3.UnitX) { Rpm = 640, Drive = RotorDrive.Turn },</span>
+<span class="na">    ]</span><span class="p">,</span>
+<span class="p">};</span>
+</code></pre>
+<ul>
+<li><strong>Its speed</strong> comes from the engine's power against <code>Drag</code>, and a bag has a lot of it: MadBeep's 50 m airship has 5.9 and makes 30 km/h.</li>
+<li><strong>It needs a wide, level place to land</strong>, its bag's length across. Lower <code>SpotSlope</code> for a long body.</li>
+</ul>
+<h2 id="pitfalls-for-both">Pitfalls for both</h2>
+<ul>
+<li><strong>An aircraft needs at least three wheels</strong>, or skids made of them, and no <code>Drivetrain</code>.</li>
+<li><strong>Give the bag and the blades a box</strong> with <code>Carries = false</code>: solid for the vehicle, but nothing characters stand on.</li>
+<li><strong>Riders leaving in the air fall.</strong> Give seats an <code>Exit</code> clear of the rotor and the skids.</li>
+</ul>
+<p class="md"><a href="/meitou-mods/api/aircraft/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

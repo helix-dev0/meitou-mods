@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GroundResponse · Meitou mods</title>
+<meta name="description" content="GroundResponse, a class of Vehicle Framework MP&#x27;s API. How each ground type slows and holds a vehicle&#x27;s wheels. The original has no vehicles and its ground types only pick the footstep sounds, so"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/GroundResponse/index.md">
+<meta property="og:title" content="GroundResponse"><meta property="og:description" content="GroundResponse, a class of Vehicle Framework MP&#x27;s API. How each ground type slows and holds a vehicle&#x27;s wheels. The original has no vehicles and its ground types only pick the footstep sounds, so"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="groundresponse">GroundResponse</h1>
+<p>Class in <code>VehicleFramework.Vehicles</code></p>
+<p>How each ground type slows and holds a vehicle's wheels. The original has no vehicles and its ground types only pick the footstep sounds, so these numbers are Meitou's (engine choice): rolling resistance and tyre grip of road tyres on each surface.</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">GroundResponse</span><span class="p">(</span><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">GroundGrip</span><span class="o">&gt;</span><span class="w"> </span><span class="n">byType</span><span class="p">)</span>
+</code></pre>
+<p>A table from one value per ground type, in <code>GroundType</code> order (Sand .. Dirt).</p>
+<h2 id="properties">Properties</h2>
+<h3 id="default">Default</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">GroundResponse</span><span class="w"> </span><span class="n">Default</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Road tyres: soft sand costs the most, concrete and metal floors roll freely. The original's Mud and Snow are mostly dry ground: its biomes type cracked mud flats, tar flats and gritty mud rock as Mud and ash slopes as Snow (the Ashlands' floor, its type 9, is taken as Snow too: <code>AshGround</code>), so they hold as hard earth and ash.</p>
+<h3 id="item">Item</h3>
+<pre><code class="language-csharp"><span class="n">GroundGrip</span><span class="w"> </span><span class="k">this</span><span class="p">[</span><span class="n">GroundType</span><span class="w"> </span><span class="n">type</span><span class="p">]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The values for <code>type</code> (an unknown type counts as dirt).</p>
+<h2 id="fields">Fields</h2>
+<h3 id="count">Count</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span>
+</code></pre>
+<p class="md"><a href="/meitou-mods/api/reference/GroundResponse/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

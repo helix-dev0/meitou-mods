@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>For developers · Meitou mods</title>
+<meta name="description" content="The vehicle framework&#x27;s guide and API reference, and every page as Markdown for coding agents."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/index.md">
+<meta property="og:title" content="For developers"><meta property="og:description" content="The vehicle framework&#x27;s guide and API reference, and every page as Markdown for coding agents."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/" aria-current=page>Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/">All types</a></div></nav><div class="text"><h1 id="for-developers">For developers</h1>
+<p>What another mod can build on, and the same documentation as plain files for coding agents.</p>
+<h2 id="vehicle-framework-mp">Vehicle Framework MP</h2>
+<p>The one mod here with an API. Describe a vehicle as a <code>VehicleDefinition</code>, register it, and the framework does the driving, the models, the windows, the saving and the multiplayer part. It is a modified version of <a href="https://github.com/deseven/MeitouVehicleFramework">deseven's Vehicle Framework</a>, and most of this guide is deseven's work.</p>
+<p>This is an early test version (0.2.0): the API can still change between versions, so give your dependency an upper limit.</p>
+<ul>
+<li><a href="/meitou-mods/api/start/"><strong>Your first vehicle</strong></a>: the smallest mod that adds a car</li>
+<li><a href="/meitou-mods/api/multiplayer/"><strong>Multiplayer</strong></a>: what runs on a server, who owns a vehicle, theft</li>
+<li><a href="/meitou-mods/api/reference/"><strong>API reference</strong></a>: every public type and member</li>
+<li><a href="https://github.com/helix-dev0/meitou-mods/tree/master/mods/hand-cart"><strong>Hand Cart's source</strong></a>: a complete small vehicle mod to copy from</li>
+</ul>
+<h3 id="guides">Guides</h3>
+<ul>
+<li><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a>: How a vehicle on wheels, tracks or lift pads is powered, stands, steers and drives.</li>
+<li><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a>: Where a vehicle's crew sits, how safe it is there, and the vehicle's storage.</li>
+<li><a href="/meitou-mods/api/components/">Components</a>: A vehicle can be a chassis with slots, its engine, tyres and other parts being components.</li>
+<li><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a>: Both are optional. A vehicle whose engine has no Burn never needs fuel, and one without a generator simply has no electricity.</li>
+<li><a href="/meitou-mods/api/weapons/">Weapons</a>: A gun on a vehicle has three parts to it.</li>
+<li><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a>: When the framework's gun (GunWeapon) and the game's turrets (TurretWeapon) are not enough, write the weapon's behaviour yourself.</li>
+<li><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a>: What makes a vehicle look and sound alive.</li>
+<li><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a>: Every vehicle has a window (Vehicle info in its menu) with a tab for each thing it has.</li>
+<li><a href="/meitou-mods/api/extending/">Extending</a>: How your own code hears about vehicles, acts on them, drives them and reads their state.</li>
+<li><a href="/meitou-mods/api/multiplayer/">Multiplayer</a>: What a vehicle mod needs to know to work on a server.</li>
+<li><a href="/meitou-mods/api/walkers/">Walkers</a>: Machines on legs, experimental.</li>
+<li><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a>: A deck lets a vehicle of any kind carry people on their feet, buildings and other vehicles.</li>
+<li><a href="/meitou-mods/api/hulls/">Hulls</a>: Boats and ships: Medium = VehicleMedium.Water and a Hull, with no wheels.</li>
+<li><a href="/meitou-mods/api/aircraft/">Aircraft</a>: Helicopters and airships: Medium = VehicleMedium.Air and a Flight.</li>
+</ul>
+<h2 id="the-other-mods">The other mods</h2>
+<p>They have no API: nothing in their code is meant to be called by another mod, and it changes without notice. What you can do:</p>
+<ul>
+<li><strong>Add songs to Caravan Radio</strong> with a <a href="/meitou-mods/mods/caravan-radio/#track-packs">track pack</a>, which needs no code.</li>
+<li><strong>Check whether one is there</strong> before you patch the same part of the game. Its id has to be in your <code>meitou.json</code>, as an optional dependency:</li>
+</ul>
+<pre><code class="language-json"><span class="nt">"dependencies"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"helix.wallwright"</span><span class="p">,</span><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&gt;=0.2.0"</span><span class="p">,</span><span class="w"> </span><span class="nt">"optional"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}]</span>
+</code></pre>
+<pre><code class="language-csharp"><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">context</span><span class="p">.</span><span class="n">HasDependency</span><span class="p">(</span><span class="s">"helix.wallwright"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* leave the wall tool alone */</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<ul>
+<li><strong>Read the source.</strong> All of it is on <a href="https://github.com/helix-dev0/meitou-mods">GitHub</a>. Mind the licence of the mod you copy from: most are GPL-3.0, the vehicle mods AGPL-3.0, Straw Boss is for noncommercial use.</li>
+</ul>
+<p>The ids, versions and settings of all mods are in <a href="/meitou-mods/mods.json">mods.json</a>.</p>
+<h2 id="for-coding-agents">For coding agents</h2>
+<p>Every page here is also a Markdown file: add <code>index.md</code> to its address. Start with one of these:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/meitou-mods/llms.txt">llms.txt</a></td>
+<td>The table of contents, with a link to every Markdown page</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/llms-full.txt">llms-full.txt</a></td>
+<td>All guides, mod pages and settings in one file, without the API reference</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference/index.md">api/reference/index.md</a></td>
+<td>All public types, one line each, with links</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/reference.json">api/reference.json</a></td>
+<td>The whole API reference as data</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/mods.json">mods.json</a></td>
+<td>Every mod: id, version, Meitou version, settings, keys</td>
+</tr>
+</tbody>
+</table></div>
+<p>To give your agent the framework's documentation, put this in your project's <code>AGENTS.md</code> or <code>CLAUDE.md</code>:</p>
+<pre><code class="language-text">The vehicle API we build on is documented at /meitou-mods/llms.txt. Read the page for the
+part you work on before writing code, and look members up in /meitou-mods/api/reference/index.md
+instead of guessing them.
+</code></pre>
+<p>Meitou's own modding API is documented in <a href="https://github.com/VlcekM/MeitouClient/blob/master/docs/modding.md">Meitou's repository</a>.</p>
+<p class="md"><a href="/meitou-mods/api/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

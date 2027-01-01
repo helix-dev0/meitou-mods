@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your first vehicle · Meitou mods</title>
+<meta name="description" content="A guide for mod authors: the smallest mod that adds one simple car, then what else a vehicle can have and where to read about it. For a complete mod with vehicles of every kind, see MadBeep."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/start/index.md">
+<meta property="og:title" content="Your first vehicle"><meta property="og:description" content="A guide for mod authors: the smallest mod that adds one simple car, then what else a vehicle can have and where to read about it. For a complete mod with vehicles of every kind, see MadBeep."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/" aria-current=page>Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/">All types</a></div></nav><div class="text"><h1 id="using-vehicle-framework-mp">Using Vehicle Framework MP</h1>
+<p>A guide for mod authors: the smallest mod that adds one simple car, then what else a vehicle can have and where to read about it. For a complete mod with vehicles of every kind, see <a href="https://github.com/deseven/MeitouMadBeep">MadBeep</a>.</p>
+<p>The pages in <code>docs/</code> show how to do a thing. The exact meaning, unit and default of every field is in the doc comments of the public types, most of them in <code>src/VehicleFramework/Vehicles/</code>.</p>
+<h2 id="what-you-need">What you need</h2>
+<ul>
+<li>A working build setup for Meitou code mods: the <a href="https://dotnet.microsoft.com/download">.NET 11 SDK</a> and a built checkout of <a href="https://github.com/VlcekM/MeitouClient">MeitouClient</a>. Its <code>docs/modding.md</code> describes code mods in general.</li>
+<li><code>VehicleFramework.dll</code> from this mod's folder: your mod compiles against it. The same folder has <code>source.zip</code>, the complete source, with these pages and the doc comments.</li>
+<li>Meshes for the body and the wheels in the game's format (Ogre <code>.mesh</code> with a <code>.material</code>). Without them the car works but is invisible.</li>
+</ul>
+<h2 id="the-mod">The mod</h2>
+<p>A code mod is a folder in <code>&lt;Kenshi&gt;/mods/</code>:</p>
+<pre><code>mods/MyCars/
+  MyCars.mod        the data mod, may hold no records
+  meitou.json       the code mod's manifest
+  MyCars.dll        your code
+  mycars_buggy_body.mesh, mycars_buggy_wheel.mesh, mycars_buggy.material
+</code></pre>
+<p><code>meitou.json</code> names the framework as a dependency, so it is loaded first and the game refuses your mod without it:</p>
+<pre><code class="language-json"><span class="p">{</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MyCars"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"apiVersion"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"gameVersion"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&gt;=0.61.0"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"assemblies"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"MyCars.dll"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"entry"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MyCars.MyCarsMod"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"dependencies"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"VehicleFrameworkMP"</span><span class="p">,</span><span class="w"> </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"&gt;=0.2.0 &lt;0.3.0"</span><span class="w"> </span><span class="p">}]</span>
+<span class="p">}</span>
+</code></pre>
+<p>The project references the engine's assemblies and the framework's with <code>&lt;Private&gt;false&lt;/Private&gt;</code>, so none of them is copied to the output: the game supplies them.</p>
+<p>The smallest complete example is the Hand Cart mod: one vehicle with its item, recipe and models. Its <code>source.zip</code> has the project file to copy.</p>
+<h2 id="a-simple-car">A simple car</h2>
+<p>The entry class asks for the framework and registers a definition. Everything not set has a workable default.</p>
+<pre><code class="language-csharp"><span class="k">using</span><span class="w"> </span><span class="nn">System.Numerics</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">Meitou.Modding</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">VehicleFramework</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="nn">VehicleFramework.Vehicles</span><span class="p">;</span>
+
+<span class="k">namespace</span><span class="w"> </span><span class="nn">MyCars</span><span class="p">;</span>
+
+<span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">MyCarsMod</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">IMod</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Initialize</span><span class="p">(</span><span class="n">ModContext</span><span class="w"> </span><span class="n">context</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">var</span><span class="w"> </span><span class="n">vehicles</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">Dependency</span><span class="o">&lt;</span><span class="n">VehicleFrameworkMod</span><span class="o">&gt;</span><span class="p">(</span><span class="n">VehicleFrameworkMod</span><span class="p">.</span><span class="n">Id</span><span class="p">)</span>
+<span class="w">            </span><span class="o">??</span><span class="w"> </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">InvalidOperationException</span><span class="p">(</span><span class="s">"VehicleFramework is not loaded."</span><span class="p">);</span>
+<span class="w">        </span><span class="n">vehicles</span><span class="p">.</span><span class="n">AddVehicle</span><span class="p">(</span><span class="n">Buggy</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="nf">Buggy</span><span class="p">()</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Wheels: 0.63 m either side of the middle, 0.76 m ahead of and behind it, mounted 0.3 m under it, 0.3 m in radius.</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">6.3f</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">7.6f</span><span class="p">,</span><span class="w"> </span><span class="n">radius</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">wheel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_buggy_wheel.mesh"</span><span class="p">;</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">VehicleDefinition</span><span class="p">(</span><span class="s">"mycars-buggy"</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Buggy"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">15</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">24</span><span class="p">),</span><span class="w">              </span><span class="c1">// the physics box: 1.5 m wide, 0.6 m tall, 2.4 m long</span>
+<span class="w">            </span><span class="n">Mass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w">                                 </span><span class="c1">// kg, empty</span>
+<span class="w">            </span><span class="n">DesignLoad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w">                           </span><span class="c1">// kg the springs and brakes are set for</span>
+<span class="w">            </span><span class="n">Power</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VehiclePower</span><span class="p">.</span><span class="n">Engine</span><span class="p">(</span><span class="mi">30000</span><span class="p">),</span><span class="w">         </span><span class="c1">// watts</span>
+<span class="w">            </span><span class="n">TopSpeed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">80</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.36f</span><span class="p">,</span><span class="w">                      </span><span class="c1">// 80 km/h in units per second</span>
+<span class="w">            </span><span class="n">Impacts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">CharacterImpacts</span><span class="p">(),</span><span class="w">           </span><span class="c1">// it hits characters; without this it passes through them</span>
+<span class="w">            </span><span class="n">Parts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">VehiclePart</span><span class="p">(</span><span class="s">"mycars_buggy_body.mesh"</span><span class="p">)],</span>
+<span class="w">            </span><span class="n">Wheels</span><span class="w"> </span><span class="o">=</span>
+<span class="w">            </span><span class="na">[</span>
+<span class="na">                new WheelDefinition(new Vector3(x, y, z), radius) { Steers = true, Mesh = wheel },</span>
+<span class="na">                new WheelDefinition(new Vector3(-x, y, z), radius) { Steers = true, Mesh = wheel, Mirrored = true },</span>
+<span class="na">                new WheelDefinition(new Vector3(x, y, -z), radius) { Driven = true, Mesh = wheel },</span>
+<span class="na">                new WheelDefinition(new Vector3(-x, y, -z), radius) { Driven = true, Mesh = wheel, Mirrored = true },</span>
+<span class="na">            ]</span><span class="p">,</span>
+<span class="w">            </span><span class="n">Seats</span><span class="w"> </span><span class="o">=</span>
+<span class="w">            </span><span class="na">[</span>
+<span class="na">                new SeatDefinition(new Vector3(-3, -4.5f, -3)) { Name = "Driver", Driver = true },</span>
+<span class="na">                new SeatDefinition(new Vector3(3, -4.5f, -3)) { Name = "Passenger", Side = 1 },</span>
+<span class="na">            ]</span><span class="p">,</span>
+<span class="w">            </span><span class="n">EngineSound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EngineSoundDefinition</span><span class="p">(</span><span class="mi">800</span><span class="p">,</span><span class="w"> </span><span class="mi">6000</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EngineKind</span><span class="p">.</span><span class="n">Inline4</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="p">};</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre>
+<p><code>AddVehicle</code> throws when a definition can't be built (no driver's seat, a mass of zero, an id that is taken) and says why: the game then refuses the mod with that message.</p>
+<h2 id="trying-it">Trying it</h2>
+<p>The framework itself gives players no way to build or buy a vehicle: that is for your mod to add. While you work on it, use the dev tools.</p>
+<ul>
+<li>Ctrl+Shift+D opens a window that lists every registered vehicle by the way it moves, with its templates, and has the cheats.</li>
+<li><code>vehicle-spawn buggy</code> puts one at the middle of the view; <code>vehicle-spawn</code> alone lists every registered vehicle.</li>
+<li>Select a character and right-click the car to board it; a move order to the driver drives it.</li>
+<li><code>vehicles</code> lists every vehicle with its number and state, <code>vehicle-recover</code> moves the selected one upright to the middle of the view, <code>vehicle-clone</code> puts a copy of it there.</li>
+<li><code>vehicle-despawn</code> takes the selected one out of the world for good, with its parts and cargo.</li>
+</ul>
+<h2 id="what-a-vehicle-can-have">What a vehicle can have</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a></td>
+<td>Power and top speed, wheels, tracks, motorcycles, hovering, hand carts, wagons, hitting characters.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a></td>
+<td>Seats, open and closed cabins, the riders' poses, storage, packing into an item.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/components/">Components</a></td>
+<td>Slots and the parts that fit them: engines, tyres, benches as real items; templates.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a></td>
+<td>The picture of the vehicle and where its slots stand on it.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a></td>
+<td>Tanks, consumption, generators and what draws on them.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/weapons/">Weapons</a></td>
+<td>Turrets and guns, who works them, ammunition.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a></td>
+<td>Weapon behaviour in code, shells, choosing targets.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/hulls/">Hulls</a></td>
+<td>Boats and ships, their screws, thrusters and anchors.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/walkers/">Walkers</a></td>
+<td>Machines on legs (experimental).</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/aircraft/">Aircraft</a></td>
+<td>Helicopters and airships.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a></td>
+<td>Carrying characters, buildings and other vehicles.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a></td>
+<td>Moving parts, lights, smoke, engine and horn sounds, voices of your own.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/multiplayer/">Multiplayer</a></td>
+<td>What runs on a server, owners, theft, commands from joined players.</td>
+</tr>
+<tr>
+<td><a href="/meitou-mods/api/extending/">Extending</a></td>
+<td>Events, commands and state for your own code, driving a vehicle from it, custom explosions.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A few things need no page: <code>Health</code> and <code>BreaksUnder</code> (when it breaks down), <code>Crashes</code> (what a crash does to it and its riders) and <code>Blast</code> (its explosion) are on <code>VehicleDefinition</code>.</p>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li><strong>Units</strong> are the game's: 10 to a metre, so a speed in units per second is km/h divided by 0.36.</li>
+<li><strong>Vehicle space</strong> is x across, y up, z forward, with the origin at the middle of the physics box. Facing forward, +x is the left side and -x the right.</li>
+<li><strong>Prefix your names.</strong> Ids of vehicles and components, and names of meshes, materials, textures and particle systems, share one namespace with the game and every other mod.</li>
+<li><strong>Never rename an id</strong> once players have saves. A save knows a vehicle and its components by their ids: a vehicle whose id is gone is left out when the save loads and its buildings on its deck are cleared, though the save keeps the vehicle, its storage with it, for when the id is back; a component's slot is left empty.</li>
+<li><strong>A model may change after that.</strong> A vehicle saved before it got taller wheels or a higher deck is lifted onto them when the save loads, with everybody and everything on its deck.</li>
+<li><strong>Texts are written in English</strong> and shown through the definition's <code>Translate</code>. Set it to your <code>ModContext.Tr</code> to have them translated.</li>
+<li><strong>Make changed copies with <code>with</code>.</strong> Definitions are immutable records, so a variant of a vehicle is <code>Buggy() with { ... }</code> under another id.</li>
+<li><strong>A solid cabin needs a box.</strong> <code>Size</code> is only the main physics box: add <code>Boxes</code> for a cabin or anything else that stands out of it, or it passes through what it hits.</li>
+<li><strong>On a server</strong> only ground vehicles run, and each belongs to a clan: see <a href="/meitou-mods/api/multiplayer/">Multiplayer</a>.</li>
+<li><strong>Balance against what exists.</strong> MadBeep's vehicles are the reference for masses, powers, health and prices.</li>
+</ul>
+<p class="md"><a href="/meitou-mods/api/start/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WeaponStation · Meitou mods</title>
+<meta name="description" content="WeaponStation, a record of Vehicle Framework MP&#x27;s API. A station as a vehicle has it (`VehicleDefinition.Stations`): its definition in the vehicle&#x27;s space, its id among the vehicle&#x27;s stations, it"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/WeaponStation/index.md">
+<meta property="og:title" content="WeaponStation"><meta property="og:description" content="WeaponStation, a record of Vehicle Framework MP&#x27;s API. A station as a vehicle has it (`VehicleDefinition.Stations`): its definition in the vehicle&#x27;s space, its id among the vehicle&#x27;s stations, it"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="weaponstation">WeaponStation</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A station as a vehicle has it (<a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Stations</code></a>): its definition in the vehicle's space, its id among the vehicle's stations, its operator's seat among the vehicle's and the weapons that stand on it now.</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">WeaponStation</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">WeaponStationDefinition</span><span class="w"> </span><span class="n">Definition</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">Seat</span><span class="p">,</span><span class="w"> </span><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">MountedWeapon</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Weapons</span><span class="p">)</span>
+</code></pre>
+<ul>
+<li><code>Id</code>: Its id in the vehicle: its definition's, after its component's slot and a '/' for a component's.</li>
+<li><code>Definition</code>: The station, placed in the vehicle's space.</li>
+<li><code>Seat</code>: Its operator's seat among the vehicle's seats; -1: the driver.</li>
+<li><code>Weapons</code>: The weapons on it, in its places' order (an empty place has none).</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<h3 id="id">Id</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">Id</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its id in the vehicle: its definition's, after its component's slot and a '/' for a component's.</p>
+<h3 id="definition">Definition</h3>
+<pre><code class="language-csharp"><span class="n">WeaponStationDefinition</span><span class="w"> </span><span class="n">Definition</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The station, placed in the vehicle's space.</p>
+<h3 id="seat">Seat</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Seat</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its operator's seat among the vehicle's seats; -1: the driver.</p>
+<h3 id="weapons">Weapons</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">MountedWeapon</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Weapons</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The weapons on it, in its places' order (an empty place has none).</p>
+<h3 id="carriage">Carriage</h3>
+<pre><code class="language-csharp"><span class="n">CarriageDefinition</span><span class="o">?</span><span class="w"> </span><span class="n">Carriage</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The carriage that aims it: its own, else its one weapon's (null: it does not turn, or it is one of the game's turrets).</p>
+<h3 id="building">Building</h3>
+<pre><code class="language-csharp"><span class="kt">string?</span><span class="w"> </span><span class="n">Building</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The game's turret it is (a plain mount with such a weapon), else null.</p>
+<h3 id="draw">Draw</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Draw</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The electricity it asks for while it is worked with every weapon armed.</p>
+<p class="md"><a href="/meitou-mods/api/reference/WeaponStation/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

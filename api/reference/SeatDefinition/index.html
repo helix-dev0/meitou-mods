@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SeatDefinition · Meitou mods</title>
+<meta name="description" content="SeatDefinition, a record of Vehicle Framework MP&#x27;s API. A place for a character: where its feet go in the vehicle&#x27;s space, its name and the clip it holds there. One seat of a vehicle is the driver"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/SeatDefinition/index.md">
+<meta property="og:title" content="SeatDefinition"><meta property="og:description" content="SeatDefinition, a record of Vehicle Framework MP&#x27;s API. A place for a character: where its feet go in the vehicle&#x27;s space, its name and the clip it holds there. One seat of a vehicle is the driver"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="seatdefinition">SeatDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A place for a character: where its feet go in the vehicle's space, its name and the clip it holds there. One seat of a vehicle is the driver's; a vehicle's seats are taken in their order.</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">SeatDefinition</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="n">Position</span><span class="p">)</span>
+</code></pre>
+<h2 id="properties">Properties</h2>
+<h3 id="position">Position</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">Position</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="name">Name</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The seat's name the interface shows (English, translated through <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Translate</code></a>; empty: &quot;Seat&quot; and its number).</p>
+<h3 id="driver">Driver</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Driver</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether the character here drives.</p>
+<h3 id="clip">Clip</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">Clip</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The ANIMATION record the character holds while seated: one of the game's, or one the mod's data adds.</p>
+<h3 id="movingclip">MovingClip</h3>
+<pre><code class="language-csharp"><span class="kt">string?</span><span class="w"> </span><span class="n">MovingClip</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The clip held instead while the vehicle moves (null: <code>Clip</code> always): a driver's hands on the wheel, a paddler's stroke.</p>
+<h3 id="cushion">Cushion</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Cushion</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How high over <code>Position</code> the cushion's top is (units; the game's chair pose sits 4.5 over its feet): where an animal with an <code>AnimalClip</code> sits.</p>
+<h3 id="yaw">Yaw</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Yaw</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Which way its rider faces, turned from straight ahead about the vehicle's up (radians; a bench along a side: a quarter turn). A gunner's too: give it its station's yaw for one who faces along the gun.</p>
+<h3 id="pitch">Pitch</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Pitch</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far its rider leans forward, the way it faces (radians; a motorcycle's rider over the tank): the whole pose is tilted about the seat's point.</p>
+<h3 id="secured">Secured</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Secured</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether its rider is held in, by a cabin or belts (an open seat: false, a buggy's): an open seat's rider is thrown out as a ragdoll once the vehicle rolls past its side, or by a hard jolt; a held one stays in until the vehicle stops. What holds it in shuts it in: attackers strike the vehicle and not a held seat's rider, who fights from its seat with a crossbow only (a driver not at all while it drives); an open seat's rider is struck over the side and strikes back.</p>
+<h3 id="sheltered">Sheltered</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Sheltered</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether its rider is out of the weather (a closed cabin): no dust, acid rain, gas or fire reaches it while it sits here. As <code>Secured</code> unless set.</p>
+<h3 id="animals">Animals</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Animals</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether an animal may have this seat: it gets in or is put in as anyone, but drives nothing and works no weapon from it. An open seat takes one and a held one does not (not <code>Secured</code>), unless set.</p>
+<h3 id="loadsweapons">LoadsWeapons</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">LoadsWeapons</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether its rider loads the weapons it works from here by hand (a gunner's seat at the gun): whatever they are, they take their ammunition from its own inventory first and only then from the vehicle's ammo store. Off (the default), as for a pilot who fires them from afar, they have the ammo store alone. It is the seat's to say, never the weapon's or its station's (decided by the user).</p>
+<h3 id="side">Side</h3>
+<pre><code class="language-csharp"><span class="kt">int</span><span class="w"> </span><span class="n">Side</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The side a character gets in and out on: -1 the body's -x side (starboard, its right), 1 its +x side (port, its left).</p>
+<h3 id="exit">Exit</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="o">?</span><span class="w"> </span><span class="n">Exit</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Where its rider gets out, in the vehicle's space (its feet; a deck beside a cabin), or null for beside the body on <code>Side</code>.</p>
+<h3 id="walks">Walks</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Walks</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether its rider walks along on the ground at the seat's point instead of sitting: one who pushes a hand cart by its bar. It plays the game's gait for the vehicle's speed (no <code>Clip</code>: a mod's clip replaces the whole body's, so its arms can't be posed over the gait), stands upright and is not the vehicle's load.</p>
+<h3 id="grip">Grip</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="o">?</span><span class="w"> </span><span class="n">Grip</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>For a seat that <code>Walks</code>: the middle of the bar its rider holds, in the vehicle's space. Each hand reaches for it in line with its shoulder. Null (the default): the arms swing as the gait has them.</p>
+<h3 id="onlydown">OnlyDown</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">OnlyDown</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether it is only for one who can't walk (out cold or crippled), put there by whoever carries it: nobody boards it or has it as a job. Who comes to in it stays.</p>
+<h2 id="fields">Fields</h2>
+<h3 id="animalclip">AnimalClip</h3>
+<pre><code class="language-csharp"><span class="k">const</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="n">AnimalClip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"vehicle ride"</span>
+</code></pre>
+<p>The ANIMAL_ANIMATION record an animal holds while seated, when its own <code>animations</code> list has one of this name: a clip a mod's data adds (docs/seats-and-cargo.md &quot;Animals&quot;), its origin on the cushion against the backrest. An animal without one stands in its idles, its feet at <code>Position</code>.</p>
+<p class="md"><a href="/meitou-mods/api/reference/SeatDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

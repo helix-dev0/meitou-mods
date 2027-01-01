@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CarriageDefinition · Meitou mods</title>
+<meta name="description" content="CarriageDefinition, a record of Vehicle Framework MP&#x27;s API. A mount that aims, as data: a turret of two joints, each within its limits and no faster than `TurnRate`: it turns about the up axis through"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/CarriageDefinition/index.md">
+<meta property="og:title" content="CarriageDefinition"><meta property="og:description" content="CarriageDefinition, a record of Vehicle Framework MP&#x27;s API. A mount that aims, as data: a turret of two joints, each within its limits and no faster than `TurnRate`: it turns about the up axis through"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="carriagedefinition">CarriageDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A mount that aims, as data: a turret of two joints, each within its limits and no faster than <code>TurnRate</code>: it turns about the up axis through <code>Pivot</code> and then tilts about the axis across through <code>Elbow</code>. What stands on it rides the tilting frame. A station's own (an arm that carries guns, <a href="/meitou-mods/api/reference/WeaponStationDefinition/"><code>WeaponStationDefinition.Carriage</code></a>) or a weapon's (the pintle it stands on by itself, <a href="/meitou-mods/api/reference/WeaponDefinition/"><code>WeaponDefinition.Carriage</code></a>). Its limits are its dead zones: a target outside them is not shot at.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="pivot">Pivot</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">Pivot</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The point the first joint's axis goes through, in the station's space (units; the station's own point: zero).</p>
+<h3 id="elbow">Elbow</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">Elbow</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The point the second joint's axis goes through, from <code>Pivot</code> in the first joint's frame: the origin of what rides the carriage.</p>
+<h3 id="left">Left</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Left</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far it turns from the way the station faces, to the left (toward -x) and to the right (radians, each 0 to pi; pi both: all round).</p>
+<h3 id="right">Right</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Right</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="down">Down</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Down</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far it tilts down and up from level (radians, each 0 to half pi).</p>
+<h3 id="up">Up</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Up</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="turnrate">TurnRate</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">TurnRate</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The fastest it turns and tilts (radians a second). A weapon may say its own (<a href="/meitou-mods/api/reference/WeaponFacts/"><code>WeaponFacts.TurnRate</code></a>).</p>
+<h3 id="fixed">Fixed</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">VehiclePart</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Fixed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>What is drawn of it: fixed in the station's space, moving with its turn and moving with its tilt, each with its joint's frame (the first joint's origin the <code>Pivot</code>, the second's the <code>Elbow</code>): its turning parts at the pivot and its tilting ones, carried by them, at the elbow. A part's <a href="/meitou-mods/api/reference/VehiclePart/"><code>VehiclePart.Motion</code></a> is not read here.</p>
+<h3 id="turning">Turning</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">VehiclePart</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Turning</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="tilting">Tilting</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">VehiclePart</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Tilting</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p class="md"><a href="/meitou-mods/api/reference/CarriageDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

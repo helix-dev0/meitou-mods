@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Walkers · Meitou mods</title>
+<meta name="description" content="Machines on legs, experimental. A walker is a ground vehicle with a Walker instead of wheels: the framework steps its legs, balances it and lets it fall when it is hit too hard."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/walkers/index.md">
+<meta property="og:title" content="Walkers"><meta property="og:description" content="Machines on legs, experimental. A walker is a ground vehicle with a Walker instead of wheels: the framework steps its legs, balances it and lets it fall when it is hit too hard."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/" aria-current=page>Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/">All types</a></div></nav><div class="text"><h1 id="walkers">Walkers</h1>
+<p>Machines on legs, experimental. A walker is a ground vehicle with a <code>Walker</code> instead of wheels: the framework steps its legs, balances it and lets it fall when it is hit too hard.</p>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">VehicleDefinition</span><span class="w"> </span><span class="nf">Strider</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">hipX</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="n">hipY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">16</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">var</span><span class="w"> </span><span class="n">leg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">LegDefinition</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="n">hipX</span><span class="p">,</span><span class="w"> </span><span class="n">hipY</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Thigh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span><span class="w"> </span><span class="n">Shin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">26</span><span class="p">,</span><span class="w"> </span><span class="n">Ankle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="n">Sole</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector2</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">),</span><span class="w"> </span><span class="n">SoleAhead</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">        </span><span class="n">ThighMesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_strider_thigh.mesh"</span><span class="p">,</span><span class="w"> </span><span class="n">ShinMesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_strider_shin.mesh"</span><span class="p">,</span><span class="w"> </span><span class="n">FootMesh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"mycars_strider_foot.mesh"</span><span class="p">,</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="nf">VehicleDefinition</span><span class="p">(</span><span class="s">"mycars-strider"</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Strider"</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">36</span><span class="p">,</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">),</span><span class="w">                             </span><span class="c1">// the body alone, without its legs</span>
+<span class="w">        </span><span class="n">MassSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">36</span><span class="p">,</span><span class="w"> </span><span class="mi">50</span><span class="p">,</span><span class="w"> </span><span class="mi">30</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Mass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10000</span><span class="p">,</span>
+<span class="w">        </span><span class="n">DesignLoad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span>
+<span class="w">        </span><span class="n">CentreOfMass</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Power</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">VehiclePower</span><span class="p">.</span><span class="n">Engine</span><span class="p">(</span><span class="mi">400000</span><span class="p">),</span>
+<span class="w">        </span><span class="n">Drag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.6f</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Resistance</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">4.7f</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6000</span><span class="p">,</span>
+<span class="w">        </span><span class="n">Impacts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">CharacterImpacts</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Blunt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">160</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="n">Parts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">VehiclePart</span><span class="p">(</span><span class="s">"mycars_strider_body.mesh"</span><span class="p">)],</span>
+<span class="w">        </span><span class="n">Walker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">WalkerDefinition</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="n">Legs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="n">leg</span><span class="p">,</span><span class="w"> </span><span class="n">leg</span><span class="w"> </span><span class="k">with</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Hip</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="o">-</span><span class="n">hipX</span><span class="p">,</span><span class="w"> </span><span class="n">hipY</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="n">Group</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}],</span>
+<span class="w">            </span><span class="n">StepHeight</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="n">Seats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="k">new</span><span class="w"> </span><span class="n">SeatDefinition</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">Vector3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Pilot"</span><span class="p">,</span><span class="w"> </span><span class="n">Driver</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="w"> </span><span class="p">}],</span>
+<span class="w">        </span><span class="n">EngineSound</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EngineSoundDefinition</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span><span class="w"> </span><span class="mi">2500</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EngineKind</span><span class="p">.</span><span class="n">DieselV12</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">};</span>
+<span class="p">}</span>
+</code></pre>
+<h2 id="legs">Legs</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field of <code>LegDefinition</code></th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Hip</code></td>
+<td>Where the leg is hinged to the body.</td>
+</tr>
+<tr>
+<td><code>Thigh</code>, <code>Shin</code>, <code>Ankle</code></td>
+<td>The lengths of its parts, down to the ground.</td>
+</tr>
+<tr>
+<td><code>Sole</code>, <code>SoleAhead</code></td>
+<td>The foot's width and length, and how far ahead of the ankle its middle is.</td>
+</tr>
+<tr>
+<td><code>Group</code></td>
+<td>Which legs step together.</td>
+</tr>
+<tr>
+<td><code>Knee</code></td>
+<td>Bends <code>Forward</code>, <code>Backward</code> or <code>Outward</code>.</td>
+</tr>
+<tr>
+<td><code>Splay</code>, <code>Toes</code></td>
+<td>Puts the foot out from under the hip and turns it: a spider's stance.</td>
+</tr>
+<tr>
+<td><code>ThighMesh</code>, <code>ShinMesh</code>, <code>FootMesh</code></td>
+<td>The parts, drawn by the framework between hip and ground.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Groups are numbered from 0 without gaps, and there must be at least two:</p>
+<ul>
+<li><strong>Two legs:</strong> one group each.</li>
+<li><strong>Four legs that trot or pace:</strong> two groups, each a front leg and the hind leg diagonal to it, or the two legs of one side.</li>
+<li><strong>Four legs that crawl:</strong> four groups, one foot at a time. Slower and steadier.</li>
+</ul>
+<h2 id="the-walk">The walk</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field of <code>WalkerDefinition</code></th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Stand</code></td>
+<td>How straight the legs are when it stands, as a share of their length.</td>
+</tr>
+<tr>
+<td><code>StepHeight</code></td>
+<td>How high a foot is lifted: what it can step over.</td>
+</tr>
+<tr>
+<td><code>TurnRate</code>, <code>Acceleration</code></td>
+<td>How fast it turns and gathers speed.</td>
+</tr>
+<tr>
+<td><code>AnkleTilt</code>, <code>Dig</code></td>
+<td>How steep a slope its feet hold on (see below).</td>
+</tr>
+<tr>
+<td><code>RunFrom</code></td>
+<td>The speed its steps start to quicken into a run at. An infinite one never runs.</td>
+</tr>
+<tr>
+<td><code>Flight</code></td>
+<td>The share of a running step with no foot on the ground, from 0 (one foot is always down) to under 1. The more, the faster its legs can carry it: <code>Paced(speed)</code>, called last, caps that.</td>
+</tr>
+<tr>
+<td><code>KnockSpeed</code>, <code>Recovery</code></td>
+<td>How hard a blow must be to upset it, and how soon it steadies again.</td>
+</tr>
+<tr>
+<td><code>FallTilt</code>, <code>RiseSeconds</code></td>
+<td>When it is down, and how long it takes to stand up from its belly by itself (0: never). From another side it rolls onto it first.</td>
+</tr>
+<tr>
+<td><code>Collapses</code></td>
+<td>For a low, wide machine: its legs give way under it instead of it falling over.</td>
+</tr>
+<tr>
+<td><code>Lean</code></td>
+<td>How much the body leans and nods with its steps.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Leave the step times and running speeds unset at first. They follow from the length of the legs, and figures set by hand easily look twice too quick for a big machine.</p>
+<p><strong>Running</strong>, a machine on two legs, or on four in two groups, is heaved from leg to leg: its body sinks on the foot that comes down and is pushed off again, each foot finds its own ground, and it keeps the speed it has over steps, crests and edges. That needs legs of one length with their hips at one height, knees that bend <code>Forward</code> or <code>Backward</code> and no <code>Splay</code>; such a machine leaves the ground only for a moment, whatever its <code>Flight</code>. Any other quickens its walk and leaps as far as <code>Flight</code> says. A machine on two legs lands on its feet from about the height of its legs, one on four from about twice that.</p>
+<h2 id="slopes-and-rough-ground">Slopes and rough ground</h2>
+<p>A foot holds on a slope as far as its ankle tilts (<code>AnkleTilt</code>) and its sole grips (the vehicle's <code>Ground</code>, as tyres), and beyond that by digging in: <code>Dig</code> is how much steeper, as rise over run. All of it counts on earth, grass and mud, half on sand and ash, none on concrete, wood and metal. On anything steeper the machine slides, slowly at first. After a fall it gets up by itself on slopes up to about half as steep.</p>
+<ul>
+<li><strong>Two legs</strong> balance: a trip, a slide or a step down deeper than the knees bend costs them balance, and they fall. With the default ankles and <code>Dig</code> they hold on about 38° of earth.</li>
+<li><strong>Four legs or more</strong> stand by themselves: the feet look for good ground near where they step, the body lies along the slope and crouches as it steepens, and the machine falls only when its weight comes out from between its feet. A low body on wide legs climbs best: a six-legged spider with ankles of 45° and a <code>Dig</code> of 0.9 walks on 60° of earth, while a tall machine on four legs tips over near 47° whatever its feet hold.</li>
+</ul>
+<p>An order to a place is planned over ground the feet hold with a margin (for the example's two legs up to 27° of earth, for such a spider up to 51°) and round anything steeper; the nearer the ground comes to that, the slower it is taken. Under direct control nothing slows the machine or keeps it off ground it falls on.</p>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+<li><strong>The physics box is the body only.</strong> The origin stands high over the ground: with the example's legs about 6 m.</li>
+<li><strong>No wheels</strong>, <code>Drivetrain</code>, <code>Skid</code> or <code>Balance</code> beside a <code>Walker</code>.</li>
+<li><strong>Leave room between the feet.</strong> Legs behind one another in different groups shorten each other's steps, so a cramped machine walks and turns slowly.</li>
+<li><strong><code>MassSize</code> counts the legs.</strong> Without it the machine is as easy to turn over as its body alone.</li>
+<li><strong>Legs as a <a href="/meitou-mods/api/components/">component</a>:</strong> give their slot <code>Draws = false</code> and add the <code>Walker</code> in its <code>Fit</code>. With the slot empty the machine is no walker and lies on its body.</li>
+<li><strong>Two legs fall more easily.</strong> On rough ground prefer four or more.</li>
+</ul>
+<p class="md"><a href="/meitou-mods/api/walkers/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

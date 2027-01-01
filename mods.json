@@ -1,0 +1,2415 @@
+[
+ {
+  "mod": "atlas",
+  "name": "Atlas",
+  "line": "Detailed World Map with Buildings and Fog of War",
+  "id": "helix.atlas",
+  "version": "0.1.1",
+  "meitou": "0.52.0",
+  "install": "server and every player",
+  "early": false,
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3865341099",
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/atlas",
+  "dependencies": [],
+  "incompatible": [],
+  "settings": [
+   {
+    "label": "Map zoom",
+    "key": "Zoom",
+    "hint": "How much closer the map zooms than in the plain game",
+    "kind": "number",
+    "default": "5",
+    "options": [],
+    "min": "1",
+    "max": "6",
+    "step": "0.5",
+    "server": false,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Buildings on the map",
+    "key": "Structures",
+    "hint": "Show buildings, walls and ruins when the map is zoomed in",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Fog of war",
+    "key": "Fog",
+    "hint": "Show only the buildings in places someone of your faction has been to",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "",
+    "scheme": ""
+   }
+  ],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/atlas/index.md",
+  "keys": [],
+  "commands": [],
+  "changes": [
+   {
+    "version": "0.1.1",
+    "date": "2026-12-29",
+    "line": "",
+    "points": [
+     {
+      "kind": "Changed",
+      "text": "Also runs on Meitou 0.52.0 and newer. It needed 0.56.0 before."
+     }
+    ]
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-12-28",
+    "line": "",
+    "points": [
+     {
+      "kind": "New",
+      "text": "Buildings, walls and ruins on the map when you zoom in."
+     },
+     {
+      "kind": "New",
+      "text": "A fog of war your faction shares. You see buildings only where one of you has been."
+     }
+    ]
+   },
+   {
+    "version": "0.0.2",
+    "date": "2026-12-28",
+    "line": "First version.",
+    "points": [
+     {
+      "kind": "New",
+      "text": "The world map zooms in 5 times closer and stays sharp."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "mod": "beeps-garage",
+  "name": "Beep's Garage",
+  "line": "Wagons, Cars and a Hover Speeder",
+  "id": "BeepsGarage",
+  "version": "0.1.0",
+  "meitou": "0.61.0",
+  "install": "server and every player",
+  "early": true,
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3868170532",
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/beeps-garage",
+  "dependencies": [
+   {
+    "id": "VehicleFrameworkMP",
+    "version": ">=0.2.0 <0.3.0"
+   }
+  ],
+  "incompatible": [],
+  "settings": [
+   {
+    "label": "Bandits can steal vehicles",
+    "key": "BanditsSteal",
+    "hint": "In multiplayer bandits nearby may take a vehicle nobody looks after, and strip it at their lair",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": true,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Days until a key part is back",
+    "key": "KeyPartDays",
+    "hint": "An Ancient engine or hover unit taken out of its ruin is there again after this many game days",
+    "kind": "number",
+    "default": "60",
+    "options": [],
+    "min": "0",
+    "max": "180",
+    "step": "1",
+    "server": true,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Hours between rumours of a stolen vehicle",
+    "key": "RumourHours",
+    "hint": "Game hours, counted while a player of the owners is connected. 0: no rumours",
+    "kind": "number",
+    "default": "24",
+    "options": [],
+    "min": "0",
+    "max": "240",
+    "step": "1",
+    "server": true,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Hours a garage takes to repair a vehicle",
+    "key": "GarageRepairHours",
+    "hint": "Game hours from nearly wrecked to whole, while it stands in or beside your clan's Garage. 0: garages repair nothing",
+    "kind": "number",
+    "default": "24",
+    "options": [],
+    "min": "0",
+    "max": "240",
+    "step": "1",
+    "server": true,
+    "group": "",
+    "scheme": ""
+   }
+  ],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/beeps-garage/index.md",
+  "keys": [],
+  "commands": [],
+  "changes": [
+   {
+    "version": "0.1.0",
+    "date": "2027-01-01",
+    "line": "First version, for testing.",
+    "points": [
+     {
+      "kind": "New",
+      "text": "A wagon pulled by a garru or a bull, no fuel needed."
+     },
+     {
+      "kind": "New",
+      "text": "The Rat, Puma and Halo cars and the Bones motorcycle, from deseven's Mad Beep."
+     },
+     {
+      "kind": "New",
+      "text": "A hover speeder, the fastest and the hardest to get."
+     },
+     {
+      "kind": "New",
+      "text": "A Garage to put them together in. Damaged vehicles parked there slowly repair themselves."
+     },
+     {
+      "kind": "New",
+      "text": "Bandits and other clans can steal a vehicle nobody guards, and you can get it back."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "mod": "bounty-board",
+  "name": "Bounty Board",
+  "line": "Wanted Posters That Lead Somewhere",
+  "id": "helix.bounty-board",
+  "version": "0.3.1",
+  "meitou": "0.54.0",
+  "install": "server and every player",
+  "early": false,
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3865437073",
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/bounty-board",
+  "dependencies": [],
+  "incompatible": [],
+  "settings": [],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/bounty-board/index.md",
+  "keys": [
+   {
+    "action": "Bounty Board",
+    "key": "Ctrl+B"
+   }
+  ],
+  "commands": [
+   {
+    "command": "bounty",
+    "about": "Lists your clan's bounties"
+   },
+   {
+    "command": "bounty pin <line>",
+    "about": "Shows its flag on the map; `unpin` hides it"
+   },
+   {
+    "command": "bounty remove <line>",
+    "about": "Takes it off the board"
+   }
+  ],
+  "changes": [
+   {
+    "version": "0.3.1",
+    "date": "2026-12-29",
+    "line": "",
+    "points": [
+     {
+      "kind": "Changed",
+      "text": "Also runs on Meitou 0.54.0 and newer. It needed 0.56.0 before."
+     }
+    ]
+   },
+   {
+    "version": "0.3.0",
+    "date": "2026-12-28",
+    "line": "",
+    "points": [
+     {
+      "kind": "New",
+      "text": "Anyone with a bounty that your clan sees goes on the board, no poster needed."
+     },
+     {
+      "kind": "New",
+      "text": "Click a line to see where to hand them in."
+     },
+     {
+      "kind": "Changed",
+      "text": "Named characters stay on the board. Ordinary people are listed by reward and drop off a day after you last saw them."
+     },
+     {
+      "kind": "Changed",
+      "text": "King Gurgler keeps his trophy value."
+     }
+    ]
+   },
+   {
+    "version": "0.2.0",
+    "date": "2026-12-28",
+    "line": "First version on the Workshop.",
+    "points": []
+   }
+  ]
+ },
+ {
+  "mod": "caravan-radio",
+  "name": "Caravan Radio",
+  "line": "Synced Music for Your Server",
+  "id": "helix.caravan-radio",
+  "version": "0.2.0",
+  "meitou": "0.53.0",
+  "install": "server and every player",
+  "early": false,
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3864085219",
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/caravan-radio",
+  "dependencies": [],
+  "incompatible": [],
+  "settings": [
+   {
+    "label": "Shortest quiet time (minutes)",
+    "key": "QuietMin",
+    "hint": "Silence after a track, at least this long.",
+    "kind": "number",
+    "default": "4",
+    "options": [],
+    "min": "0",
+    "max": "60",
+    "step": "0.5",
+    "server": true,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Longest quiet time (minutes)",
+    "key": "QuietMax",
+    "hint": "Silence after a track, at most this long.",
+    "kind": "number",
+    "default": "7",
+    "options": [],
+    "min": "0",
+    "max": "60",
+    "step": "0.5",
+    "server": true,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Songs (%)",
+    "key": "SongShare",
+    "hint": "How many of the tracks are whole songs; the rest are Kenshi's biome mixes.",
+    "kind": "number",
+    "default": "50",
+    "options": [],
+    "min": "0",
+    "max": "100",
+    "step": "5",
+    "server": true,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Longest song (minutes)",
+    "key": "LongestSong",
+    "hint": "Longer songs are never picked. Someone who joins during a song waits for the next track.",
+    "kind": "number",
+    "default": "8",
+    "options": [],
+    "min": "1",
+    "max": "30",
+    "step": "0.5",
+    "server": true,
+    "group": "",
+    "scheme": ""
+   }
+  ],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/caravan-radio/index.md",
+  "keys": [],
+  "commands": [
+   {
+    "command": "/skip",
+    "about": "In the chat: ends the music for everyone, in every land"
+   }
+  ],
+  "changes": [
+   {
+    "version": "0.2.0",
+    "date": "2026-12-27",
+    "line": "Update Caravan Radio Songs too.",
+    "points": [
+     {
+      "kind": "New",
+      "text": "Music by biome. Regions without music of their own get the best fit."
+     }
+    ]
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-12-26",
+    "line": "First version.",
+    "points": []
+   }
+  ]
+ },
+ {
+  "mod": "caravan-radio-songs",
+  "name": "Caravan Radio Songs",
+  "line": "47 Track Pack",
+  "id": null,
+  "version": "0.2.0",
+  "meitou": "0.53.0",
+  "install": "server and every player",
+  "early": false,
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3864126233",
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/caravan-radio-songs",
+  "dependencies": [],
+  "incompatible": [],
+  "settings": [],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/caravan-radio-songs/index.md",
+  "keys": [],
+  "commands": [],
+  "changes": [
+   {
+    "version": "0.2.0",
+    "date": "2026-12-27",
+    "line": "Needs Caravan Radio 0.2.",
+    "points": [
+     {
+      "kind": "New",
+      "text": "31 more songs."
+     },
+     {
+      "kind": "Changed",
+      "text": "Each song has its biome."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "mod": "claim-ruins",
+  "name": "Claim Ruins",
+  "line": "Make an Abandoned Ruin Your Outpost",
+  "id": "helix.claim-ruins",
+  "version": "0.3.0",
+  "meitou": "0.56.0",
+  "install": "server and every player",
+  "early": false,
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3862733310",
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/claim-ruins",
+  "dependencies": [],
+  "incompatible": [],
+  "settings": [
+   {
+    "label": "Ruins that can't be claimed",
+    "key": "Protected",
+    "hint": "A claimed ruin's chests don't refill. Good loot: unique items (AI Cores, science books, the best gear), special maps and documents",
+    "kind": "list",
+    "default": "All good loot",
+    "options": [
+     "All good loot",
+     "Unique loot only",
+     "Nothing"
+    ],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": true,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Most ruins per clan",
+    "key": "MostPerClan",
+    "hint": "0: no limit. A clan that holds more already keeps them",
+    "kind": "number",
+    "default": "0",
+    "options": [],
+    "min": "0",
+    "max": "20",
+    "step": null,
+    "server": true,
+    "group": "",
+    "scheme": ""
+   }
+  ],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/claim-ruins/index.md",
+  "keys": [],
+  "commands": [],
+  "changes": [
+   {
+    "version": "0.3.0",
+    "date": "2026-12-30",
+    "line": "",
+    "points": [
+     {
+      "kind": "New",
+      "text": "Ruins with good loot can no longer be claimed, unless the server's settings allow it."
+     },
+     {
+      "kind": "New",
+      "text": "A server setting for the most ruins one clan can claim."
+     },
+     {
+      "kind": "Changed",
+      "text": "The claim box now says that chests won't refill."
+     },
+     {
+      "kind": "Changed",
+      "text": "The unclaimruin command is refused while the ruin is a Fiefdom town."
+     }
+    ]
+   },
+   {
+    "version": "0.2.4",
+    "date": "2026-12-29",
+    "line": "",
+    "points": [
+     {
+      "kind": "Fixed",
+      "text": "A ruin given back with unclaimruin stays given back after a restart."
+     }
+    ]
+   },
+   {
+    "version": "0.2.3",
+    "date": "2026-12-27",
+    "line": "",
+    "points": [
+     {
+      "kind": "Changed",
+      "text": "Works with Meitou 0.54.0."
+     }
+    ]
+   },
+   {
+    "version": "0.2.2",
+    "date": "2026-12-26",
+    "line": "",
+    "points": [
+     {
+      "kind": "Changed",
+      "text": "Runs on Meitou 0.50 and newer."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "mod": "clan-pause",
+  "name": "Clan Pause",
+  "line": "Any Player Can Pause",
+  "id": "helix.clan-pause",
+  "version": "0.1.3",
+  "meitou": "0.50.0",
+  "install": "server and every player",
+  "early": false,
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3861764507",
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/clan-pause",
+  "dependencies": [],
+  "incompatible": [],
+  "settings": [],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/clan-pause/index.md",
+  "keys": [],
+  "commands": [],
+  "changes": [
+   {
+    "version": "0.1.3",
+    "date": "2026-12-26",
+    "line": "",
+    "points": [
+     {
+      "kind": "Changed",
+      "text": "Runs on Meitou 0.50 and newer."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "mod": "direct-control-mp",
+  "name": "Direct Control MP",
+  "line": "WASD Movement for Multiplayer",
+  "id": "helix.directcontrol-mp",
+  "version": "0.2.3",
+  "meitou": "0.52.0",
+  "install": "server and every player",
+  "early": false,
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3865401575",
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/direct-control-mp",
+  "dependencies": [],
+  "incompatible": [
+   "dxseba.directcontrol",
+   "dxseba.actionrpg"
+  ],
+  "settings": [
+   {
+    "label": "Attack key",
+    "key": "AttackKey",
+    "hint": "One press, one swing at the enemy you point at (a key name such as E).",
+    "kind": "text",
+    "default": "E",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Keys",
+    "scheme": "Direct Control"
+   },
+   {
+    "label": "Block key",
+    "key": "BlockKey",
+    "hint": "Hold to guard; tap as a hit lands for a perfect block.",
+    "kind": "text",
+    "default": "F",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Keys",
+    "scheme": "Direct Control"
+   },
+   {
+    "label": "Dodge key",
+    "key": "DodgeKey",
+    "hint": "Press as an attack comes in.",
+    "kind": "text",
+    "default": "Q",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Keys",
+    "scheme": "Direct Control"
+   },
+   {
+    "label": "Cap WASD speed",
+    "key": "SpeedCap",
+    "hint": "Keep WASD speed under the character's real top speed (injuries, loads, shackles).",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Movement",
+    "scheme": ""
+   },
+   {
+    "label": "WASD speed multiplier",
+    "key": "SpeedMult",
+    "hint": "Scales WASD movement speed.",
+    "kind": "number",
+    "default": "1",
+    "options": [],
+    "min": "0.25",
+    "max": "3",
+    "step": "0.05",
+    "server": false,
+    "group": "Movement",
+    "scheme": ""
+   },
+   {
+    "label": "Camera faces character in inventory",
+    "key": "InventoryFaceCam",
+    "hint": "The camera turns to face your character while its inventory is open (not in combat); off: keep moving with WASD.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Movement",
+    "scheme": ""
+   },
+   {
+    "label": "Character still blocks on their own",
+    "key": "AiBlocks",
+    "hint": "In manual combat your character also blocks by itself.",
+    "kind": "switch",
+    "default": "Off",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Manual combat",
+    "scheme": ""
+   },
+   {
+    "label": "Character still dodges on their own",
+    "key": "AiDodges",
+    "hint": "In manual combat your character also dodges by itself.",
+    "kind": "switch",
+    "default": "Off",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Manual combat",
+    "scheme": "Direct Control"
+   },
+   {
+    "label": "Longest held block (ms)",
+    "key": "BlockHoldMs",
+    "hint": "A held Block guards this long, then drops.",
+    "kind": "number",
+    "default": "1200",
+    "options": [],
+    "min": "200",
+    "max": "5000",
+    "step": "50",
+    "server": false,
+    "group": "Manual combat",
+    "scheme": "Direct Control"
+   },
+   {
+    "label": "Block cooldown (ms)",
+    "key": "BlockCooldownMs",
+    "hint": "Wait before Block counts again.",
+    "kind": "number",
+    "default": "800",
+    "options": [],
+    "min": "0",
+    "max": "3000",
+    "step": "50",
+    "server": false,
+    "group": "Manual combat",
+    "scheme": "Direct Control"
+   },
+   {
+    "label": "Perfect-block window (ms)",
+    "key": "PerfectBlockWindowMs",
+    "hint": "After a Block tap, hits from the front are stopped whatever the skill.",
+    "kind": "number",
+    "default": "1000",
+    "options": [],
+    "min": "100",
+    "max": "3000",
+    "step": "50",
+    "server": false,
+    "group": "Manual combat",
+    "scheme": "Direct Control"
+   },
+   {
+    "label": "Perfect-block reward (ms)",
+    "key": "PerfectBlockRewardMs",
+    "hint": "After a perfect block, how long the next press is free (blue glow).",
+    "kind": "number",
+    "default": "1200",
+    "options": [],
+    "min": "0",
+    "max": "5000",
+    "step": "50",
+    "server": false,
+    "group": "Manual combat",
+    "scheme": "Direct Control"
+   },
+   {
+    "label": "Dodge window (ms)",
+    "key": "DodgeWindowMs",
+    "hint": "How long a Dodge press is remembered.",
+    "kind": "number",
+    "default": "600",
+    "options": [],
+    "min": "100",
+    "max": "3000",
+    "step": "50",
+    "server": false,
+    "group": "Manual combat",
+    "scheme": "Direct Control"
+   },
+   {
+    "label": "Dodge skill bonus",
+    "key": "DodgeSkillBonus",
+    "hint": "Dodge skill added for a timed press.",
+    "kind": "number",
+    "default": "20",
+    "options": [],
+    "min": "0",
+    "max": "100",
+    "step": "1",
+    "server": false,
+    "group": "Manual combat",
+    "scheme": "Direct Control"
+   },
+   {
+    "label": "Dodge cooldown (ms)",
+    "key": "DodgeCooldownMs",
+    "hint": "Extra wait after a dodge.",
+    "kind": "number",
+    "default": "300",
+    "options": [],
+    "min": "0",
+    "max": "3000",
+    "step": "50",
+    "server": false,
+    "group": "Manual combat",
+    "scheme": "Direct Control"
+   },
+   {
+    "label": "Attack window (ms)",
+    "key": "AttackWindowMs",
+    "hint": "How long an Attack press is remembered.",
+    "kind": "number",
+    "default": "400",
+    "options": [],
+    "min": "100",
+    "max": "3000",
+    "step": "50",
+    "server": false,
+    "group": "Manual combat",
+    "scheme": ""
+   },
+   {
+    "label": "Attack step-in (ms)",
+    "key": "AttackApproachMs",
+    "hint": "Step-in time for an out-of-reach attack.",
+    "kind": "number",
+    "default": "1500",
+    "options": [],
+    "min": "0",
+    "max": "5000",
+    "step": "50",
+    "server": false,
+    "group": "Manual combat",
+    "scheme": ""
+   },
+   {
+    "label": "Attack recovery (ms)",
+    "key": "AttackRecoveryMs",
+    "hint": "Pause after a swing before the next Attack press counts.",
+    "kind": "number",
+    "default": "400",
+    "options": [],
+    "min": "0",
+    "max": "3000",
+    "step": "50",
+    "server": false,
+    "group": "Manual combat",
+    "scheme": ""
+   },
+   {
+    "label": "Dodge recovery (ms)",
+    "key": "DodgeRecoveryMs",
+    "hint": "Pause after a dodge before the next Dodge press counts.",
+    "kind": "number",
+    "default": "400",
+    "options": [],
+    "min": "0",
+    "max": "3000",
+    "step": "50",
+    "server": false,
+    "group": "Manual combat",
+    "scheme": "Direct Control"
+   },
+   {
+    "label": "Double-press guard (ms)",
+    "key": "InputRepeatGuardMs",
+    "hint": "Ignore presses closer together than this.",
+    "kind": "number",
+    "default": "250",
+    "options": [],
+    "min": "0",
+    "max": "1000",
+    "step": "10",
+    "server": false,
+    "group": "Manual combat",
+    "scheme": ""
+   },
+   {
+    "label": "Crosshair target cone (degrees)",
+    "key": "AimConeDeg",
+    "hint": "First and third person: the enemy nearest the crosshair within this cone is the target.",
+    "kind": "number",
+    "default": "35",
+    "options": [],
+    "min": "5",
+    "max": "90",
+    "step": "1",
+    "server": false,
+    "group": "Manual combat",
+    "scheme": ""
+   },
+   {
+    "label": "Target name and health bars",
+    "key": "AimNameTag",
+    "hint": "Name and blood / head / chest / stomach bars over the target.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Manual combat",
+    "scheme": ""
+   },
+   {
+    "label": "Weapon glint",
+    "key": "WeaponGlint",
+    "hint": "An enemy's weapon glows while it swings at you.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Manual combat",
+    "scheme": "Direct Control"
+   },
+   {
+    "label": "Glint length (ms)",
+    "key": "GlintLeadMs",
+    "hint": "How long a swing's glint lasts.",
+    "kind": "number",
+    "default": "700",
+    "options": [],
+    "min": "100",
+    "max": "3000",
+    "step": "50",
+    "server": false,
+    "group": "Manual combat",
+    "scheme": "Direct Control"
+   },
+   {
+    "label": "Camera distance",
+    "key": "OtsDistance",
+    "hint": "Third-person camera: distance behind the shoulder.",
+    "kind": "number",
+    "default": "20",
+    "options": [],
+    "min": "5",
+    "max": "120",
+    "step": "1",
+    "server": false,
+    "group": "Third person",
+    "scheme": ""
+   },
+   {
+    "label": "Camera height",
+    "key": "OtsHeight",
+    "hint": "Third-person camera: height of the look point over the feet.",
+    "kind": "number",
+    "default": "15",
+    "options": [],
+    "min": "5",
+    "max": "30",
+    "step": "0.5",
+    "server": false,
+    "group": "Third person",
+    "scheme": ""
+   },
+   {
+    "label": "Camera side",
+    "key": "OtsSide",
+    "hint": "Third-person camera: how far to the side of the character.",
+    "kind": "number",
+    "default": "4",
+    "options": [],
+    "min": "0",
+    "max": "15",
+    "step": "0.5",
+    "server": false,
+    "group": "Third person",
+    "scheme": ""
+   },
+   {
+    "label": "Third-person mouse sensitivity",
+    "key": "OtsSensitivity",
+    "hint": "Mouse-look speed in the third-person camera.",
+    "kind": "number",
+    "default": "1",
+    "options": [],
+    "min": "0.1",
+    "max": "5",
+    "step": "0.05",
+    "server": false,
+    "group": "Third person",
+    "scheme": ""
+   },
+   {
+    "label": "Mouse sensitivity",
+    "key": "Sensitivity",
+    "hint": "First-person mouse-look speed.",
+    "kind": "number",
+    "default": "1",
+    "options": [],
+    "min": "0.1",
+    "max": "5",
+    "step": "0.05",
+    "server": false,
+    "group": "First person",
+    "scheme": ""
+   },
+   {
+    "label": "Field of view",
+    "key": "Fov",
+    "hint": "First-person field of view in degrees.",
+    "kind": "number",
+    "default": "75",
+    "options": [],
+    "min": "50",
+    "max": "110",
+    "step": "1",
+    "server": false,
+    "group": "First person",
+    "scheme": ""
+   },
+   {
+    "label": "Clipping distance",
+    "key": "NearClip",
+    "hint": "Lower shows more of your own body; higher keeps the view clear of it.",
+    "kind": "number",
+    "default": "1",
+    "options": [],
+    "min": "0.5",
+    "max": "5",
+    "step": "0.05",
+    "server": false,
+    "group": "First person",
+    "scheme": ""
+   },
+   {
+    "label": "Hide your own head",
+    "key": "HideHead",
+    "hint": "Hide your head, hair and headgear in first person.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "First person",
+    "scheme": ""
+   },
+   {
+    "label": "Body is solid from the inside",
+    "key": "BodySolidInside",
+    "hint": "Draw your own body and clothes two-sided in first person.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "First person",
+    "scheme": ""
+   },
+   {
+    "label": "Grass range in first person",
+    "key": "GrassRangeMult",
+    "hint": "Scales the grass draw range in first person (the original's GrassRangeMult).",
+    "kind": "number",
+    "default": "1",
+    "options": [],
+    "min": "0.25",
+    "max": "2",
+    "step": "0.05",
+    "server": false,
+    "group": "First person",
+    "scheme": ""
+   },
+   {
+    "label": "Show floors below you in buildings",
+    "key": "RevealFloors",
+    "hint": "First person: buildings show every storey, not only the viewed floor.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "First person",
+    "scheme": ""
+   },
+   {
+    "label": "Show direction arrows",
+    "key": "ShowDirectionArrows",
+    "hint": "Show the mouse direction and the locked attack direction around the crosshair.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Manual combat",
+    "scheme": "Action RPG"
+   },
+   {
+    "label": "Combat focus HUD",
+    "key": "CombatFocusHud",
+    "hint": "In V mode hide the squad, orders, shortcut, floor and build panels while the view is held.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Manual combat",
+    "scheme": "Action RPG"
+   },
+   {
+    "label": "Eye height",
+    "key": "EyeDrop",
+    "hint": "Raise or lower the eye from the head bone.",
+    "kind": "number",
+    "default": "-0.2",
+    "options": [],
+    "min": "-5",
+    "max": "5",
+    "step": "0.1",
+    "server": false,
+    "group": "First person",
+    "scheme": ""
+   },
+   {
+    "label": "Eye forward",
+    "key": "EyeForward",
+    "hint": "Move the eye forward of the head bone.",
+    "kind": "number",
+    "default": "0",
+    "options": [],
+    "min": "-3",
+    "max": "5",
+    "step": "0.1",
+    "server": false,
+    "group": "First person",
+    "scheme": ""
+   }
+  ],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/direct-control-mp/index.md",
+  "keys": [
+   {
+    "action": "Direct control on or off",
+    "key": "Shift+V"
+   },
+   {
+    "action": "Cycle speed",
+    "key": "Shift+X"
+   },
+   {
+    "action": "Control the character under the cursor",
+    "key": "G"
+   },
+   {
+    "action": "First-person view",
+    "key": "Shift+O"
+   },
+   {
+    "action": "Third-person action camera",
+    "key": "U"
+   },
+   {
+    "action": "Swap camera shoulder",
+    "key": "N"
+   },
+   {
+    "action": "Toggle sneak",
+    "key": "Shift+C"
+   },
+   {
+    "action": "Manual combat on / off",
+    "key": "Z"
+   },
+   {
+    "action": "Run lock",
+    "key": null
+   },
+   {
+    "action": "Lock attack direction",
+    "key": "Ctrl+L"
+   },
+   {
+    "action": "Squad follows you",
+    "key": "Ctrl+F1"
+   },
+   {
+    "action": "Squad moves to the crosshair",
+    "key": "Ctrl+F2"
+   }
+  ],
+  "commands": [],
+  "changes": [
+   {
+    "version": "0.2.3",
+    "date": "2026-12-30",
+    "line": "",
+    "points": [
+     {
+      "kind": "Fixed",
+      "text": "A double click on a clanmate you do not control now takes the camera there and turns direct control off. Before, the camera snapped straight back."
+     }
+    ]
+   },
+   {
+    "version": "0.2.2",
+    "date": "2026-12-29",
+    "line": "",
+    "points": [
+     {
+      "kind": "Changed",
+      "text": "Also runs on Meitou 0.52.0 and newer. It needed 0.56.0 before."
+     }
+    ]
+   },
+   {
+    "version": "0.2.1",
+    "date": "2026-12-28",
+    "line": "",
+    "points": [
+     {
+      "kind": "Fixed",
+      "text": "First person hides your own head again."
+     },
+     {
+      "kind": "Fixed",
+      "text": "Your portrait keeps its head."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "mod": "hand-cart",
+  "name": "Hand Cart",
+  "line": "Pull Your Loot Home",
+  "id": "HandCart",
+  "version": "0.2.0",
+  "meitou": "0.61.0",
+  "install": "server and every player",
+  "early": true,
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3868170292",
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/hand-cart",
+  "dependencies": [
+   {
+    "id": "VehicleFrameworkMP",
+    "version": ">=0.2.0 <0.3.0"
+   }
+  ],
+  "incompatible": [],
+  "settings": [],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/hand-cart/index.md",
+  "keys": [],
+  "commands": [],
+  "changes": [
+   {
+    "version": "0.2.0",
+    "date": "2027-01-01",
+    "line": "First version, for testing.",
+    "points": [
+     {
+      "kind": "New",
+      "text": "A cart that one person pulls, for loot and for the wounded."
+     },
+     {
+      "kind": "New",
+      "text": "It belongs to your clan. Another clan can steal it while nobody of yours is within 50 m, and you can take it back."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "mod": "latchkey",
+  "name": "Latchkey",
+  "line": "Your People Unlock, Pass and Relock Your Own Gates",
+  "id": "helix.latchkey",
+  "version": "0.1.3",
+  "meitou": "0.53.0",
+  "install": "server",
+  "early": false,
+  "workshop": null,
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/latchkey",
+  "dependencies": [],
+  "incompatible": [],
+  "settings": [
+   {
+    "label": "Your people work your gates",
+    "key": "Enabled",
+    "hint": "Off: gates behave as in the plain game",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": true,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Raid distance (m)",
+    "key": "RaidMetres",
+    "hint": "A gate stays shut while an enemy is this near to it",
+    "kind": "number",
+    "default": "50",
+    "options": [],
+    "min": "10",
+    "max": "200",
+    "step": "5",
+    "server": true,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Closing delay (s)",
+    "key": "ClearSeconds",
+    "hint": "How long a gate waits after the last of your people is through",
+    "kind": "number",
+    "default": "3",
+    "options": [],
+    "min": "0",
+    "max": "30",
+    "step": "1",
+    "server": true,
+    "group": "",
+    "scheme": ""
+   }
+  ],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/latchkey/index.md",
+  "keys": [],
+  "commands": [],
+  "changes": [
+   {
+    "version": "0.1.3",
+    "date": "2026-12-30",
+    "line": "",
+    "points": [
+     {
+      "kind": "Fixed",
+      "text": "A gate shuts after 60 seconds even when someone is standing in it. People still walking through keep it open."
+     }
+    ]
+   },
+   {
+    "version": "0.1.2",
+    "date": "2026-12-28",
+    "line": "",
+    "points": [
+     {
+      "kind": "Fixed",
+      "text": "Engineers no longer walk back and forth between your base and the gate because of a damaged building that is too far away."
+     }
+    ]
+   },
+   {
+    "version": "0.1.1",
+    "date": "2026-12-27",
+    "line": "",
+    "points": [
+     {
+      "kind": "Fixed",
+      "text": "Your people no longer get stuck at your gate after an enemy scares them off. Once it is safe, they go on with what they were doing."
+     },
+     {
+      "kind": "Changed",
+      "text": "Works with Meitou 0.54.0."
+     }
+    ]
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-12-27",
+    "line": "First version.",
+    "points": []
+   }
+  ]
+ },
+ {
+  "mod": "loudmouths",
+  "name": "Loudmouths",
+  "line": "Voiced Speech Bubbles",
+  "id": "helix.loudmouths",
+  "version": "0.1.0",
+  "meitou": "0.53.0",
+  "install": "server and every player",
+  "early": false,
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3866137707",
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/loudmouths",
+  "dependencies": [],
+  "incompatible": [],
+  "settings": [
+   {
+    "label": "Voices",
+    "key": "Enabled",
+    "hint": "Enemies say their lines out loud.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Volume (%)",
+    "key": "Volume",
+    "hint": "On top of the game's own effects volume.",
+    "kind": "number",
+    "default": "100",
+    "options": [],
+    "min": "0",
+    "max": "200",
+    "step": "10",
+    "server": false,
+    "group": "",
+    "scheme": ""
+   }
+  ],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/loudmouths/index.md",
+  "keys": [],
+  "commands": [],
+  "changes": [
+   {
+    "version": "0.1.0",
+    "date": "2026-12-30",
+    "line": "First version.",
+    "points": [
+     {
+      "kind": "New",
+      "text": "Dust bandits, starving bandits and fogmen say their lines out loud."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "mod": "party",
+  "name": "Party",
+  "line": "Clan HUD and Squad Control",
+  "id": "helix.party",
+  "version": "0.4.6",
+  "meitou": "0.52.0",
+  "install": "server and every player",
+  "early": false,
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3861778571",
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/party",
+  "dependencies": [],
+  "incompatible": [],
+  "settings": [
+   {
+    "label": "Show the party window",
+    "key": "Open",
+    "hint": "Also: Ctrl+P",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Collapse it to its title",
+    "key": "Collapsed",
+    "hint": "",
+    "kind": "switch",
+    "default": "Off",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Squad bar: also show clanmates' private squads",
+    "key": "OthersTabs",
+    "hint": "Off: only the squads you control. The party window shows your clanmates either way",
+    "kind": "switch",
+    "default": "Off",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Window place, across",
+    "key": "X",
+    "hint": "The classic interface's window; set by dragging it",
+    "kind": "number",
+    "default": "0",
+    "options": [],
+    "min": "-4000",
+    "max": "4000",
+    "step": null,
+    "server": false,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Window place, down",
+    "key": "Y",
+    "hint": "The classic interface's window; set by dragging it",
+    "kind": "number",
+    "default": "0",
+    "options": [],
+    "min": "-4000",
+    "max": "4000",
+    "step": null,
+    "server": false,
+    "group": "",
+    "scheme": ""
+   }
+  ],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/party/index.md",
+  "keys": [
+   {
+    "action": "Party window",
+    "key": "Ctrl+P"
+   }
+  ],
+  "commands": [
+   {
+    "command": "party",
+    "about": "Lists the clan and its squads"
+   },
+   {
+    "command": "party window",
+    "about": "Opens or closes the window"
+   },
+   {
+    "command": "party private <squad>",
+    "about": "Makes a squad private; `shared` shares it"
+   }
+  ],
+  "changes": [
+   {
+    "version": "0.4.6",
+    "date": "2026-12-31",
+    "line": "Private squads stay private on newer Meitou.",
+    "points": [
+     {
+      "kind": "Fixed",
+      "text": "A Leader can use Meitou's own ticks only on a squad they control."
+     },
+     {
+      "kind": "Fixed",
+      "text": "Your private squad leaves the world when you log off, even if one of the clan owner's characters is in it."
+     }
+    ]
+   },
+   {
+    "version": "0.4.5",
+    "date": "2026-12-30",
+    "line": "For clans of three or more.",
+    "points": [
+     {
+      "kind": "Fixed",
+      "text": "The owner no longer loses a squad by ticking or unticking someone else in Meitou's own Squads tab."
+     },
+     {
+      "kind": "Fixed",
+      "text": "A clanmate's private squad stays private."
+     }
+    ]
+   },
+   {
+    "version": "0.4.4",
+    "date": "2026-12-30",
+    "line": "",
+    "points": [
+     {
+      "kind": "Fixed",
+      "text": "Following a clanmate works on Meitou 0.60.0 too."
+     }
+    ]
+   },
+   {
+    "version": "0.4.3",
+    "date": "2026-12-30",
+    "line": "",
+    "points": [
+     {
+      "kind": "Fixed",
+      "text": "If the clan's owner steps back from a squad in Meitou's own Squads tab, the party window shows it."
+     },
+     {
+      "kind": "Fixed",
+      "text": "A clanmate can then give the squad back with Shared or the owner's tick."
+     }
+    ]
+   },
+   {
+    "version": "0.4.2",
+    "date": "2026-12-29",
+    "line": "",
+    "points": [
+     {
+      "kind": "Changed",
+      "text": "Also runs on Meitou 0.52.0 and newer. It needed 0.56.0 before."
+     }
+    ]
+   },
+   {
+    "version": "0.4.1",
+    "date": "2026-12-28",
+    "line": "",
+    "points": [
+     {
+      "kind": "Changed",
+      "text": "The button now reads PRTY, so it fits."
+     }
+    ]
+   },
+   {
+    "version": "0.4.0",
+    "date": "2026-12-27",
+    "line": "",
+    "points": [
+     {
+      "kind": "New",
+      "text": "A >> button beside each clanmate has the characters you selected follow them."
+     },
+     {
+      "kind": "Fixed",
+      "text": "The scrollbar of a long list works again."
+     }
+    ]
+   },
+   {
+    "version": "0.3.2",
+    "date": "2026-12-26",
+    "line": "",
+    "points": [
+     {
+      "kind": "Fixed",
+      "text": "The party dock is back on Meitou 0.51 and 0.52."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "mod": "shared-dialogue",
+  "name": "Shared Dialogue",
+  "line": "Conversations for the Whole Clan",
+  "id": "helix.shared-dialogue",
+  "version": "0.1.5",
+  "meitou": "0.53.0",
+  "install": "server and every player",
+  "early": false,
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3864053668",
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/shared-dialogue",
+  "dependencies": [],
+  "incompatible": [],
+  "settings": [
+   {
+    "label": "Pause during conversations",
+    "key": "Pause",
+    "hint": "The world stands still while a clan member talks to someone",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": true,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Resume after minutes without a reply",
+    "key": "ResumeMinutes",
+    "hint": "0 waits until the conversation ends",
+    "kind": "number",
+    "default": "2",
+    "options": [],
+    "min": "0",
+    "max": "60",
+    "step": null,
+    "server": true,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Move my camera to the conversation",
+    "key": "MoveCamera",
+    "hint": "When a clanmate talks to someone; it returns when the conversation closes",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "",
+    "scheme": ""
+   }
+  ],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/shared-dialogue/index.md",
+  "keys": [],
+  "commands": [],
+  "changes": [
+   {
+    "version": "0.1.5",
+    "date": "2026-12-30",
+    "line": "",
+    "points": [
+     {
+      "kind": "Fixed",
+      "text": "Runs on Meitou 0.60.0 too, where 0.1.4 stopped the game."
+     }
+    ]
+   },
+   {
+    "version": "0.1.4",
+    "date": "2026-12-29",
+    "line": "",
+    "points": [
+     {
+      "kind": "Changed",
+      "text": "Also runs on Meitou 0.53.0 and newer. It needed 0.56.0 before."
+     }
+    ]
+   },
+   {
+    "version": "0.1.3",
+    "date": "2026-12-28",
+    "line": "",
+    "points": [
+     {
+      "kind": "Changed",
+      "text": "Conversations with plastic surgeons are no longer shared and do not pause the world."
+     }
+    ]
+   },
+   {
+    "version": "0.1.2",
+    "date": "2026-12-27",
+    "line": "",
+    "points": [
+     {
+      "kind": "Fixed",
+      "text": "When an NPC walks up to a character of a private squad, the player who controls that squad answers, not whoever has the nearest camera."
+     },
+     {
+      "kind": "Changed",
+      "text": "Conversations about shopping are not shared and do not pause the world."
+     }
+    ]
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-12-26",
+    "line": "First version.",
+    "points": []
+   }
+  ]
+ },
+ {
+  "mod": "foreman",
+  "name": "Straw Boss",
+  "line": "Base Work and Outfits",
+  "id": "helix.foreman",
+  "version": "0.4.1",
+  "meitou": "0.53.0",
+  "install": "server and every player",
+  "early": false,
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3865450097",
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/foreman",
+  "dependencies": [],
+  "incompatible": [],
+  "settings": [],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/foreman/index.md",
+  "keys": [
+   {
+    "action": "Open or close the window",
+    "key": null
+   }
+  ],
+  "commands": [
+   {
+    "command": "foreman",
+    "about": "Lists who is managed"
+   },
+   {
+    "command": "foreman window",
+    "about": "Opens or closes the window"
+   },
+   {
+    "command": "foreman release",
+    "about": "Gives everyone their own jobs back; use it before you remove the mod"
+   },
+   {
+    "command": "foreman tick <squad>",
+    "about": "Manages a squad; `untick` stops it"
+   }
+  ],
+  "changes": [
+   {
+    "version": "0.4.1",
+    "date": "2026-12-31",
+    "line": "Less running about.",
+    "points": [
+     {
+      "kind": "Changed",
+      "text": "With your storages full, stations keep working until they are full themselves. The goods stay in the station instead of filling your people's packs."
+     },
+     {
+      "kind": "Changed",
+      "text": "A storage set to Forbidden in the game is left alone."
+     },
+     {
+      "kind": "Changed",
+      "text": "People put left-overs away before walking off to a far mine, in one trip where one storage takes them."
+     },
+     {
+      "kind": "Changed",
+      "text": "Optimize gives the medic job to your best medic with a first aid kit."
+     },
+     {
+      "kind": "Fixed",
+      "text": "No more trips to a far mine that its own miner empties."
+     },
+     {
+      "kind": "Fixed",
+      "text": "Two people no longer go for one load."
+     }
+    ]
+   },
+   {
+    "version": "0.4.0",
+    "date": "2026-12-30",
+    "line": "",
+    "points": [
+     {
+      "kind": "New",
+      "text": "A Guard column. 1 keeps someone at a turret, 2 to 4 call them there when enemies are seen near the outpost."
+     },
+     {
+      "kind": "New",
+      "text": "The BASE button can be moved, scaled or hidden in HUD Edit Mode."
+     },
+     {
+      "kind": "Changed",
+      "text": "The Work page is calmer and easier to read."
+     }
+    ]
+   },
+   {
+    "version": "0.3.3",
+    "date": "2026-12-30",
+    "line": "",
+    "points": [
+     {
+      "kind": "Fixed",
+      "text": "Workers put ore and other materials from their packs into storage again, also between jobs and with Ditch items off."
+     },
+     {
+      "kind": "New",
+      "text": "The Stations page says when a crafting bill waits because of Unpause at."
+     },
+     {
+      "kind": "Changed",
+      "text": "People change to better hats, and to a better grade of what they wear."
+     }
+    ]
+   },
+   {
+    "version": "0.3.2",
+    "date": "2026-12-30",
+    "line": "Works better with Claim Ruins and Fiefdom.",
+    "points": [
+     {
+      "kind": "Fixed",
+      "text": "A claimed ruin counts as one outpost, so people work and haul between its old houses and what you built in the open."
+     },
+     {
+      "kind": "Fixed",
+      "text": "Someone you settle in a Fiefdom town no longer gets their old jobs back."
+     }
+    ]
+   },
+   {
+    "version": "0.3.1",
+    "date": "2026-12-30",
+    "line": "Foreman is now called Straw Boss, because another mod has the old name. Tick Straw Boss in your mod list; saves and settings carry over.",
+    "points": [
+     {
+      "kind": "Changed",
+      "text": "Works with Meitou 0.60.0."
+     }
+    ]
+   },
+   {
+    "version": "0.3.0",
+    "date": "2026-12-30",
+    "line": "",
+    "points": [
+     {
+      "kind": "New",
+      "text": "Optimize is a switch that looks again every game hour."
+     },
+     {
+      "kind": "New",
+      "text": "Choose person by person who may leave the walls."
+     },
+     {
+      "kind": "New",
+      "text": "When someone has nothing to do, a short line says why."
+     },
+     {
+      "kind": "Changed",
+      "text": "Haulers wait for a load worth the walk, and stations that are stuck or not needed no longer hold people."
+     },
+     {
+      "kind": "Changed",
+      "text": "The Item Furnace is filled before it is lit, and poor clothing burns with the body."
+     },
+     {
+      "kind": "Changed",
+      "text": "The Base button sits above the Floor and speed buttons, always in view."
+     }
+    ]
+   },
+   {
+    "version": "0.2.0",
+    "date": "2026-12-29",
+    "line": "",
+    "points": [
+     {
+      "kind": "New",
+      "text": "A Clean up column. People with a number in it strip the dead bandits at your outpost, store the gear and burn the bodies in a Corpse Furnace. Off until you set a number."
+     },
+     {
+      "kind": "New",
+      "text": "Poor gear can be melted for iron, if you switch it on."
+     }
+    ]
+   },
+   {
+    "version": "0.1.2",
+    "date": "2026-12-29",
+    "line": "",
+    "points": [
+     {
+      "kind": "Changed",
+      "text": "Also runs on Meitou 0.53.0 and newer. It needed 0.56.0 before."
+     }
+    ]
+   },
+   {
+    "version": "0.1.1",
+    "date": "2026-12-28",
+    "line": "",
+    "points": [
+     {
+      "kind": "Changed",
+      "text": "People stay at their own outpost and inside its walls, and dig the nearest ore first."
+     },
+     {
+      "kind": "New",
+      "text": "A switch for work outside the walls."
+     },
+     {
+      "kind": "Fixed",
+      "text": "Left-over materials in packs go to storage."
+     }
+    ]
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-12-28",
+    "line": "First version.",
+    "points": []
+   }
+  ]
+ },
+ {
+  "mod": "vehicle-framework-mp",
+  "name": "Vehicle Framework MP",
+  "line": "Vehicles for Multiplayer",
+  "id": "VehicleFrameworkMP",
+  "version": "0.2.0",
+  "meitou": "0.61.0",
+  "install": "server and every player",
+  "early": true,
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3868170120",
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/vehicle-framework-mp",
+  "dependencies": [],
+  "incompatible": [
+   "VehicleFramework"
+  ],
+  "settings": [
+   {
+    "label": "Players can steal vehicles",
+    "key": "Stealing",
+    "hint": "In multiplayer another clan's vehicle can be taken while nobody looks after it. Off: only its own clan uses it, and one already stolen can still be taken back.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": true,
+    "group": "Theft",
+    "scheme": ""
+   },
+   {
+    "label": "Guard radius (m)",
+    "key": "GuardRadius",
+    "hint": "A vehicle is guarded while somebody of its clan sits in it or stands this near.",
+    "kind": "number",
+    "default": "50",
+    "options": [],
+    "min": "10",
+    "max": "200",
+    "step": "5",
+    "server": true,
+    "group": "Theft",
+    "scheme": ""
+   },
+   {
+    "label": "Days until a stolen vehicle is the thief's",
+    "key": "TitleDays",
+    "hint": "Game days, counted only while a player of the owners is connected. 0: it is the thief's as soon as one is.",
+    "kind": "number",
+    "default": "10",
+    "options": [],
+    "min": "0",
+    "max": "60",
+    "step": "0.1",
+    "server": true,
+    "group": "Theft",
+    "scheme": ""
+   },
+   {
+    "label": "Hours between parts taken from a stolen vehicle",
+    "key": "PartHours",
+    "hint": "Until it is the thief's, one part may be taken out for every this many game hours, counted as the days are.",
+    "kind": "number",
+    "default": "24",
+    "options": [],
+    "min": "0",
+    "max": "72",
+    "step": "0.1",
+    "server": true,
+    "group": "Theft",
+    "scheme": ""
+   },
+   {
+    "label": "Tree and rock collisions",
+    "key": "TreeCollisions",
+    "hint": "Trees, boulders and ruins stop vehicles. Off: only those the game itself gives a collision do. Takes effect after a restart of the game.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Behaviour",
+    "scheme": ""
+   },
+   {
+    "label": "Route search limit (seconds)",
+    "key": "SearchLimit",
+    "hint": "How long the search for a ground vehicle's way may take. After that the best way found so far is taken, or the order is given up.",
+    "kind": "number",
+    "default": "60",
+    "options": [],
+    "min": "10",
+    "max": "120",
+    "step": "5",
+    "server": false,
+    "group": "Behaviour",
+    "scheme": ""
+   },
+   {
+    "label": "Show current routes on the map",
+    "key": "MapRoutes",
+    "hint": "The ways of the vehicles under way, as lines on the world map with a marker on each goal.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Behaviour",
+    "scheme": ""
+   },
+   {
+    "label": "Developer tools",
+    "key": "DeveloperTools",
+    "hint": "The Vehicles window that spawns vehicles and switches cheats, the test keys and the test commands. The same as vehicle-debug in the console.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Behaviour",
+    "scheme": ""
+   },
+   {
+    "label": "Tracks",
+    "key": "Tracks",
+    "hint": "Tracks of tyres and belts and the footprints of walkers on soft ground. They need Ground trails in the graphics settings.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Effects",
+    "scheme": ""
+   },
+   {
+    "label": "Dust",
+    "key": "Dust",
+    "hint": "Dust from wheels that spin or slide, and from the ground under a helicopter's rotor.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Effects",
+    "scheme": ""
+   },
+   {
+    "label": "Water spray",
+    "key": "WaterSpray",
+    "hint": "Spray at the bow, waves breaking on the hull, and the water that side thrusters churn up.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Effects",
+    "scheme": ""
+   },
+   {
+    "label": "Wakes",
+    "key": "Wakes",
+    "hint": "The foam a moving hull leaves on the water.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Effects",
+    "scheme": ""
+   },
+   {
+    "label": "Exhaust smoke",
+    "key": "ExhaustSmoke",
+    "hint": "Smoke from the exhausts of running engines.",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "Effects",
+    "scheme": ""
+   },
+   {
+    "label": "Engines (%)",
+    "key": "EngineVolume",
+    "hint": "Engines and rotors.",
+    "kind": "number",
+    "default": "100",
+    "options": [],
+    "min": "0",
+    "max": "150",
+    "step": "5",
+    "server": false,
+    "group": "Sounds",
+    "scheme": ""
+   },
+   {
+    "label": "Weapons (%)",
+    "key": "WeaponVolume",
+    "hint": "Shots of the vehicles' own weapons. The game's turrets on a vehicle go by the game's volume.",
+    "kind": "number",
+    "default": "100",
+    "options": [],
+    "min": "0",
+    "max": "150",
+    "step": "5",
+    "server": false,
+    "group": "Sounds",
+    "scheme": ""
+   },
+   {
+    "label": "Explosions (%)",
+    "key": "ExplosionVolume",
+    "hint": "Exploding vehicles and shells.",
+    "kind": "number",
+    "default": "100",
+    "options": [],
+    "min": "0",
+    "max": "150",
+    "step": "5",
+    "server": false,
+    "group": "Sounds",
+    "scheme": ""
+   },
+   {
+    "label": "Other sounds (%)",
+    "key": "OtherVolume",
+    "hint": "Horns, walkers' steps, reloading, turret motors and breakdowns.",
+    "kind": "number",
+    "default": "100",
+    "options": [],
+    "min": "0",
+    "max": "150",
+    "step": "5",
+    "server": false,
+    "group": "Sounds",
+    "scheme": ""
+   }
+  ],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/index.md",
+  "keys": [
+   {
+    "action": "Selected people get into the vehicles",
+    "key": null
+   },
+   {
+    "action": "Selected people become drivers",
+    "key": null
+   },
+   {
+    "action": "Vehicles window (spawn, cheats)",
+    "key": "Ctrl+Shift+D"
+   }
+  ],
+  "commands": [
+   {
+    "command": "vehicles",
+    "about": "Lists every vehicle with its number and state"
+   },
+   {
+    "command": "vehicle-debug",
+    "about": "Switches the developer tools on or off"
+   }
+  ],
+  "changes": [
+   {
+    "version": "0.2.0",
+    "date": "2027-01-01",
+    "line": "First version, for testing. It adds no vehicle of its own: get Hand Cart or Beep's Garage to drive something.",
+    "points": [
+     {
+      "kind": "New",
+      "text": "The server runs the vehicles, and everybody sees the same ones."
+     },
+     {
+      "kind": "New",
+      "text": "Clans own vehicles, and another clan can steal one nobody guards."
+     },
+     {
+      "kind": "New",
+      "text": "Vehicles, riders and cargo are kept when you log out or the server restarts."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "mod": "wallwright",
+  "name": "Wallwright",
+  "line": "Level, Curved and Joined Walls",
+  "id": "helix.wallwright",
+  "version": "0.2.1",
+  "meitou": "0.52.0",
+  "install": "server and every player",
+  "early": false,
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3864080917",
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/wallwright",
+  "dependencies": [],
+  "incompatible": [],
+  "settings": [
+   {
+    "label": "Level walls",
+    "key": "Level",
+    "hint": "Off: walls follow the ground, as in the game. Also a key and a button in build mode",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Curved walls",
+    "key": "Curve",
+    "hint": "Click the start, click the end, bow the wall out with the mouse, click again",
+    "kind": "switch",
+    "default": "Off",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Join walls",
+    "key": "Join",
+    "hint": "New walls snap to the ends of walls and gates nearby and to the sides of buildings, and ramps to any place along a wall",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "",
+    "scheme": ""
+   }
+  ],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/wallwright/index.md",
+  "keys": [
+   {
+    "action": "Build mode: level walls",
+    "key": "Shift+G"
+   },
+   {
+    "action": "Build mode: curved walls",
+    "key": "Shift+U"
+   },
+   {
+    "action": "Build mode: join walls",
+    "key": "Shift+N"
+   },
+   {
+    "action": "Build mode: hold the wall by its other end",
+    "key": "Shift+K"
+   }
+  ],
+  "commands": [],
+  "changes": [
+   {
+    "version": "0.2.1",
+    "date": "2026-12-29",
+    "line": "",
+    "points": [
+     {
+      "kind": "Changed",
+      "text": "Also runs on Meitou 0.52.0 and newer. 0.2.0 needed 0.57.0."
+     }
+    ]
+   },
+   {
+    "version": "0.2.0",
+    "date": "2026-12-29",
+    "line": "",
+    "points": [
+     {
+      "kind": "New",
+      "text": "Walls attach to the sides of towers and houses, at either end. Point at the end of a wall itself to join it."
+     },
+     {
+      "kind": "New",
+      "text": "Shift+K holds the wall by its other end, or turns a started line to face the other way."
+     },
+     {
+      "kind": "Fixed",
+      "text": "A gap of up to 2 m under a level wall no longer adds a second row. The wall goes down instead."
+     },
+     {
+      "kind": "Fixed",
+      "text": "The cost no longer stays on the screen after a cancelled wall."
+     }
+    ]
+   },
+   {
+    "version": "0.1.1",
+    "date": "2026-12-27",
+    "line": "Corners built with 0.1.0 have to be dismantled and drawn again.",
+    "points": [
+     {
+      "kind": "Fixed",
+      "text": "Corners no longer show a gap when a wall was drawn backwards."
+     },
+     {
+      "kind": "New",
+      "text": "A hint after setting the end of a curve."
+     },
+     {
+      "kind": "Changed",
+      "text": "The keys are now Shift+G, Shift+U and Shift+N, as other mods use the plain ones."
+     }
+    ]
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-12-26",
+    "line": "First version.",
+    "points": []
+   }
+  ]
+ }
+]

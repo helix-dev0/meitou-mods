@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RampDefinition · Meitou mods</title>
+<meta name="description" content="RampDefinition, a record of Vehicle Framework MP&#x27;s API. A ramp: a plate hinged along the deck&#x27;s edge at `Hinge` (its `Side`: the back by default), standing up over the deck&#x27;s edge when raised and "><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/RampDefinition/index.md">
+<meta property="og:title" content="RampDefinition"><meta property="og:description" content="RampDefinition, a record of Vehicle Framework MP&#x27;s API. A ramp: a plate hinged along the deck&#x27;s edge at `Hinge` (its `Side`: the back by default), standing up over the deck&#x27;s edge when raised and "><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="rampdefinition">RampDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A ramp: a plate hinged along the deck's edge at <code>Hinge</code> (its <code>Side</code>: the back by default), standing up over the deck's edge when raised and sloping down outwards at <code>Lowered</code> when lowered, made longer then until both of its free corners reach the ground (the one over the deeper ground on it, the other a little into the ground; it stays a rectangle). With <code>Slides</code> it is stowed flat inside the body instead and slides out before it tilts down; a <code>Gate</code> closes the deck's gap while it is stowed, and with <code>Kneel</code> the body sinks on its springs as it lowers. Its driver raises and lowers it; the vehicle drives only with all of its ramps fully raised, and a ramp lowers only while the vehicle stands. Its geometry is a back ramp's turned about its hinge by <code>Yaw</code>.</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">RampDefinition</span><span class="p">(</span><span class="n">Vector3</span><span class="w"> </span><span class="n">Hinge</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Width</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">Length</span><span class="p">)</span>
+</code></pre>
+<ul>
+<li><code>Hinge</code>: The middle of the hinge line in the vehicle's space (on the deck's edge at its side).</li>
+<li><code>Width</code>: The plate's width along its hinge (units): give it the widest vehicle that is to take it and about half a metre each side (one without <code>SideGap</code> each side doesn't fit).</li>
+<li><code>Length</code>: The plate's length from the hinge to its free edge (units): before it is made longer to reach the ground, or a sliding plate's whole length.</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<h3 id="hinge">Hinge</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">Hinge</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The middle of the hinge line in the vehicle's space (on the deck's edge at its side).</p>
+<h3 id="width">Width</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Width</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The plate's width along its hinge (units): give it the widest vehicle that is to take it and about half a metre each side (one without <code>SideGap</code> each side doesn't fit).</p>
+<h3 id="length">Length</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Length</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The plate's length from the hinge to its free edge (units): before it is made longer to reach the ground, or a sliding plate's whole length.</p>
+<h3 id="lowered">Lowered</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Lowered</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The plate's angle below the deck when lowered (radians; it slopes down outwards); a sliding plate's steepest (it tilts only as far as the ground needs).</p>
+<h3 id="raised">Raised</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Raised</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The plate's angle above the deck when raised (radians; a half turn up stands it upright; a sliding plate lies flat instead).</p>
+<h3 id="seconds">Seconds</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Seconds</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The seconds the plate takes from raised to lowered or back (its gate's and its slide's included).</p>
+<h3 id="mesh">Mesh</h3>
+<pre><code class="language-csharp"><span class="kt">string?</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The mesh drawn as the plate, its origin on the hinge line's middle, lying along -z when flat, <code>Length</code> long (null: none drawn; turned to the ramp's side). With an <code>Extension</code>, the outer section only.</p>
+<h3 id="side">Side</h3>
+<pre><code class="language-csharp"><span class="n">RampSide</span><span class="w"> </span><span class="n">Side</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The side of the deck it is at.</p>
+<h3 id="atfront">AtFront</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">AtFront</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether the ramp is at the front (<a href="/meitou-mods/api/reference/RampSide/"><code>RampSide.Front</code></a>): kept for mods written before <code>Side</code>; setting it true sets the side to the front.</p>
+<h3 id="id">Id</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">Id</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The ramp's id among the vehicle's, used by orders, the console and saves' readers (null or empty: its side's name in lower case, <code>back</code>, <code>front</code>, <code>port</code> or <code>starboard</code>).</p>
+<h3 id="name">Name</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">Name</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its name as the player sees it, in English (shown through <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Text</code></a>): the menu's verbs name it. Empty: the plain Lower ramp / Raise ramp of a vehicle with one ramp.</p>
+<h3 id="slides">Slides</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Slides</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether the plate is stowed flat inside the body, its free edge at the hinge (raised: <code>Raised</code> unused), slides out its whole <code>Length</code> and then tilts down about the hinge until its free edge reaches the ground (at most <code>Lowered</code>): a long, gentle ramp that does not stand up over the vehicle. Its mesh is drawn at its own length.</p>
+<h3 id="extension">Extension</h3>
+<pre><code class="language-csharp"><span class="n">RampExtension</span><span class="o">?</span><span class="w"> </span><span class="n">Extension</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>A sliding plate drawn in two telescoping sections (null: drawn whole by <code>Mesh</code>). Drawn only: the simulated plate stays one box of its whole length.</p>
+<h3 id="gate">Gate</h3>
+<pre><code class="language-csharp"><span class="n">RampGate</span><span class="o">?</span><span class="w"> </span><span class="n">Gate</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The gate closing the deck's gap at the hinge while the ramp is up (null: none); it sinks into the body before the plate moves.</p>
+<h3 id="kneel">Kneel</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Kneel</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far the body sinks on its springs while the ramp lowers (units; 0: not at all), before the plate tilts: the deck nearer the ground, a gentler ramp. It rises again as the ramp is raised.</p>
+<h3 id="out">Out</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Out</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The way along the vehicle's z the plate lies from its hinge when flat: -1 at the back, +1 at the front, 0 at a side (use <code>Outward</code>).</p>
+<h3 id="yaw">Yaw</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Yaw</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The turn about y (radians) from a back ramp's frame to this one's: back 0, front a half turn, port -π/2, starboard +π/2.</p>
+<h3 id="outward">Outward</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">Outward</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The unit vector in the vehicle's space the flat plate lies along from its hinge (outwards).</p>
+<h3 id="across">Across</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="n">Across</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The unit vector along its hinge line: a back ramp's +x turned with it (<code>Across</code> × <code>Outward</code> is up).</p>
+<h3 id="gateend">GateEnd</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">GateEnd</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The share of the ramp's travel (0 raised, 1 lowered) by which its gate has sunk.</p>
+<h3 id="tiltstart">TiltStart</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">TiltStart</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The share of the ramp's travel at which the plate starts tilting: after its gate and its slide.</p>
+<h2 id="methods">Methods</h2>
+<h3 id="idof">IdOf</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="kt">string</span><span class="w"> </span><span class="nf">IdOf</span><span class="p">(</span><span class="n">RampSide</span><span class="w"> </span><span class="n">side</span><span class="p">)</span>
+</code></pre>
+<p>The default <code>Id</code> of a ramp at <code>side</code>.</p>
+<h3 id="extended">Extended</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="nf">Extended</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">lowered</span><span class="p">)</span>
+</code></pre>
+<p>How far a sliding plate has slid out at <code>lowered</code> (units, 0 stowed to <code>Length</code>); a plate that only tilts is always out.</p>
+<h3 id="kneeled">Kneeled</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="nf">Kneeled</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">lowered</span><span class="p">)</span>
+</code></pre>
+<p>How far the body has sunk at <code>lowered</code> (units): <code>Kneel</code> by the time the plate starts tilting (over the first half for a ramp that only tilts).</p>
+<h3 id="plate">Plate</h3>
+<pre><code class="language-csharp"><span class="p">(</span><span class="n">Vector3</span><span class="p">,</span><span class="w"> </span><span class="n">Quaternion</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="p">)</span><span class="w"> </span><span class="n">Plate</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">lowered</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">fit</span><span class="p">)</span>
+</code></pre>
+<p>The plate at <code>lowered</code> (0 raised, 1 lowered) for its fit (<code>fit</code>: a plate that only tilts, its length as a share of <code>Length</code> when lowered; a sliding one, its lowered angle): its origin (the hinge's end of it, vehicle space), its turn (positive about x tips its free edge up; then turned to its side, <code>Facing</code>) and its length now.</p>
+<h3 id="edge">Edge</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="w"> </span><span class="nf">Edge</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">lowered</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">fit</span><span class="p">)</span>
+</code></pre>
+<p>The plate's free edge (its middle) in the vehicle's space for <code>lowered</code> and <code>fit</code>.</p>
+<h3 id="gateat">GateAt</h3>
+<pre><code class="language-csharp"><span class="n">Vector3</span><span class="o">?</span><span class="w"> </span><span class="n">GateAt</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">lowered</span><span class="p">)</span>
+</code></pre>
+<p>The gate's origin (its bottom's middle, vehicle space) at <code>lowered</code>: standing on the hinge line just outside it, sunk by <a href="/meitou-mods/api/reference/RampGate/"><code>RampGate.Sink</code></a> once the ramp has gone <code>GateEnd</code> of its way; null without a gate.</p>
+<p class="md"><a href="/meitou-mods/api/reference/RampDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

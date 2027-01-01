@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DrivetrainDefinition · Meitou mods</title>
+<meta name="description" content="DrivetrainDefinition, a record of Vehicle Framework MP&#x27;s API. A ground vehicle&#x27;s drive axles, drawn only: from the centreline (x 0, `Height`, the wheel&#x27;s z) to each wheel&#x27;s centre, following the wheel&#x27;s"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/DrivetrainDefinition/index.md">
+<meta property="og:title" content="DrivetrainDefinition"><meta property="og:description" content="DrivetrainDefinition, a record of Vehicle Framework MP&#x27;s API. A ground vehicle&#x27;s drive axles, drawn only: from the centreline (x 0, `Height`, the wheel&#x27;s z) to each wheel&#x27;s centre, following the wheel&#x27;s"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="drivetraindefinition">DrivetrainDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A ground vehicle's drive axles, drawn only: from the centreline (x 0, <code>Height</code>, the wheel's z) to each wheel's centre, following the wheel's drop (none to a wheel without a mesh or a track unit of its own); each is <code>Mesh</code> stretched between its ends. The shaft and the differentials they start from are the mod's own body meshes.</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">DrivetrainDefinition</span><span class="p">(</span><span class="kt">string</span><span class="w"> </span><span class="n">Mesh</span><span class="p">)</span>
+</code></pre>
+<ul>
+<li><code>Mesh</code>: A rod of radius 1 along z from 0 to 1.</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<h3 id="mesh">Mesh</h3>
+<pre><code class="language-csharp"><span class="kt">string</span><span class="w"> </span><span class="n">Mesh</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>A rod of radius 1 along z from 0 to 1.</p>
+<h3 id="height">Height</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">Height</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The axles' inner ends' height in the vehicle's space (null: the body box's bottom).</p>
+<h3 id="radius">Radius</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Radius</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The rods' radius (units).</p>
+<p class="md"><a href="/meitou-mods/api/reference/DrivetrainDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

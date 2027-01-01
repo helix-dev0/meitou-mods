@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WeaponFacts · Meitou mods</title>
+<meta name="description" content="WeaponFacts, a record struct of Vehicle Framework MP&#x27;s API. What a weapon tells of itself each tick before its station aims (`IVehicleWeapon.Facts`)."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/WeaponFacts/index.md">
+<meta property="og:title" content="WeaponFacts"><meta property="og:description" content="WeaponFacts, a record struct of Vehicle Framework MP&#x27;s API. What a weapon tells of itself each tick before its station aims (`IVehicleWeapon.Facts`)."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="weaponfacts">WeaponFacts</h1>
+<p>Record struct in <code>VehicleFramework.Vehicles</code></p>
+<p>What a weapon tells of itself each tick before its station aims (<a href="/meitou-mods/api/reference/IVehicleWeapon/"><code>IVehicleWeapon.Facts</code></a>).</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">WeaponFacts</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">Range</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">ShotSpeed</span><span class="p">)</span>
+</code></pre>
+<ul>
+<li><code>Range</code>: How far it reaches (units): its station takes no target further off, and the combat AI keeps its distance by it.</li>
+<li><code>ShotSpeed</code>: How fast its shot flies (units a second): the station leads its target by it.</li>
+</ul>
+<h2 id="properties">Properties</h2>
+<h3 id="range">Range</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Range</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far it reaches (units): its station takes no target further off, and the combat AI keeps its distance by it.</p>
+<h3 id="shotspeed">ShotSpeed</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">ShotSpeed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How fast its shot flies (units a second): the station leads its target by it.</p>
+<h3 id="ready">Ready</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Ready</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether it could shoot now if it bore (loaded, with ammunition): one that is not is no reason to take a target or to stay in a fight.</p>
+<h3 id="turnrate">TurnRate</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">TurnRate</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How fast it lets its carriage turn (radians a second; null: the carriage's own).</p>
+<h3 id="tolerance">Tolerance</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Tolerance</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far off its aim it may be and still bear (degrees).</p>
+<h3 id="elevation">Elevation</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">Elevation</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How it is aimed (radians up from the station's level; null: along the line to the target): lofted, its station turns to the target's bearing and holds this elevation, and bears by that (<a href="/meitou-mods/api/reference/WeaponAiming/"><code>WeaponAiming.Lofted</code></a>), as a launcher of shells that fly an arc does. The carriage's <a href="/meitou-mods/api/reference/CarriageDefinition/"><code>CarriageDefinition.Up</code></a> must reach it, or it never bears.</p>
+<h3 id="minrange">MinRange</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">MinRange</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The nearest it shoots at (units, level from its station): a nearer target is not borne on.</p>
+<p class="md"><a href="/meitou-mods/api/reference/WeaponFacts/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

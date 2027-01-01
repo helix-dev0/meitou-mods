@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EngineSoundDefinition · Meitou mods</title>
+<meta name="description" content="EngineSoundDefinition, a record of Vehicle Framework MP&#x27;s API. How a vehicle&#x27;s engine sounds: the engine&#x27;s speed at idle and flat out (rpm), which the host&#x27;s engine synthesizer runs between by the thrott"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/EngineSoundDefinition/index.md">
+<meta property="og:title" content="EngineSoundDefinition"><meta property="og:description" content="EngineSoundDefinition, a record of Vehicle Framework MP&#x27;s API. How a vehicle&#x27;s engine sounds: the engine&#x27;s speed at idle and flat out (rpm), which the host&#x27;s engine synthesizer runs between by the thrott"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="enginesounddefinition">EngineSoundDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>How a vehicle's engine sounds: the engine's speed at idle and flat out (rpm), which the host's engine synthesizer runs between by the throttle and the speed, which engine it sounds like, whether a turbocharger is heard over it, how much louder or softer than the synthesizer's level it is heard (dB) and how far.</p>
+<h2 id="constructor">Constructor</h2>
+<pre><code class="language-csharp"><span class="n">EngineSoundDefinition</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">IdleRpm</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">MaxRpm</span><span class="p">)</span>
+</code></pre>
+<h2 id="properties">Properties</h2>
+<h3 id="idlerpm">IdleRpm</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">IdleRpm</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="maxrpm">MaxRpm</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">MaxRpm</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="kind">Kind</h3>
+<pre><code class="language-csharp"><span class="n">EngineKind</span><span class="w"> </span><span class="n">Kind</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The engine it sounds like.</p>
+<h3 id="tone">Tone</h3>
+<pre><code class="language-csharp"><span class="n">EngineTone</span><span class="o">?</span><span class="w"> </span><span class="n">Tone</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The synthesizer's settings instead of <code>Kind</code>'s (null: the kind's): a mod's own engine, made from scratch or from a kind's (<a href="/meitou-mods/api/reference/EngineTone/"><code>EngineTone.For</code></a><code>with { ... }</code>).</p>
+<h3 id="voice">Voice</h3>
+<pre><code class="language-csharp"><span class="n">Func</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">IEngineVoice</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">Voice</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The mod's own sound instead of the synthesizer's (null: the synthesizer), made for the sample rate it is given: generated, or recorded (<a href="/meitou-mods/api/reference/SampledEngine/"><code>SampledEngine</code></a>).</p>
+<h3 id="turbo">Turbo</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Turbo</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether a turbocharger is heard over it: a whistle that spins up with the engine, loudest at the top of its speed under load.</p>
+<h3 id="volumedb">VolumeDb</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">VolumeDb</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Its loudness against the synthesizer's level (dB; 0 as made).</p>
+<h3 id="reach">Reach</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Reach</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far it is heard (units; full at the vehicle, falling linearly to silence there): a big engine carries farther.</p>
+<p class="md"><a href="/meitou-mods/api/reference/EngineSoundDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

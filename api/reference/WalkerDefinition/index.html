@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WalkerDefinition · Meitou mods</title>
+<meta name="description" content="WalkerDefinition, a record of Vehicle Framework MP&#x27;s API. A ground vehicle that walks on legs instead of rolling on wheels (`VehicleDefinition.Walker`). Standing, its body is carried on rails: it go"><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/api/reference/WalkerDefinition/index.md">
+<meta property="og:title" content="WalkerDefinition"><meta property="og:description" content="WalkerDefinition, a record of Vehicle Framework MP&#x27;s API. A ground vehicle that walks on legs instead of rolling on wheels (`VehicleDefinition.Walker`). Standing, its body is carried on rails: it go"><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/" aria-current="page">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Developers"><div><a href="/meitou-mods/api/">Overview</a><a href="/meitou-mods/api/start/">Your first vehicle</a><b>Guides</b><a href="/meitou-mods/api/ground-vehicles/">Ground vehicles</a><a href="/meitou-mods/api/seats-and-cargo/">Seats and cargo</a><a href="/meitou-mods/api/components/">Components</a><a href="/meitou-mods/api/fuel-and-electricity/">Fuel and electricity</a><a href="/meitou-mods/api/weapons/">Weapons</a><a href="/meitou-mods/api/own-weapons/">Weapons of your own</a><a href="/meitou-mods/api/looks-and-sound/">Looks and sound</a><a href="/meitou-mods/api/vehicle-window/">The vehicle window</a><a href="/meitou-mods/api/extending/">Extending</a><a href="/meitou-mods/api/multiplayer/">Multiplayer</a><a href="/meitou-mods/api/walkers/">Walkers</a><a href="/meitou-mods/api/decks-and-ramps/">Decks and ramps</a><a href="/meitou-mods/api/hulls/">Hulls</a><a href="/meitou-mods/api/aircraft/">Aircraft</a><b>Reference</b><a href="/meitou-mods/api/reference/" aria-current=page>All types</a></div></nav><div class="text"><h1 id="walkerdefinition">WalkerDefinition</h1>
+<p>Record in <code>VehicleFramework.Vehicles</code></p>
+<p>A ground vehicle that walks on legs instead of rolling on wheels (<a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Walker</code></a>). Standing, its body is carried on rails: it goes as fast as asked within its power and pace, at the height its legs carry it over the ground, leaning with the ground and with what it does, while its feet step by themselves under it. What happens to it (a hit, a crash, a blast, walking into something) makes it stagger: it is thrown aside and leans, and its feet step to catch it. Each such knock costs it balance, which comes back with time; with none left it falls as a body about its feet, its legs giving way, and past <code>FallTilt</code> it lies with its legs loose until it gets up or is recovered.</p>
+<p>On two legs or three it balances over its feet: each bad footing costs it balance too (a trip on what it doesn't step over, a foot put down high or low, a step into nothing, a slide). On four or more it stands by itself: its feet look for good ground round where they step, and whatever they meet, it falls only when its weight comes out from between them. On ground steeper than its feet hold on (<code>AnkleTilt</code>, their grip, <code>Dig</code>) either kind slides.</p>
+<h2 id="properties">Properties</h2>
+<h3 id="legs">Legs</h3>
+<pre><code class="language-csharp"><span class="n">IReadOnlyList</span><span class="o">&lt;</span><span class="n">LegDefinition</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Legs</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The legs, at least two. The legs of one <a href="/meitou-mods/api/reference/LegDefinition/"><code>LegDefinition.Group</code></a> step together, the groups in turn.</p>
+<h3 id="stand">Stand</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Stand</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far its legs are stretched standing: the hip's height over the ankle as a share of the leg's full length (the rest is the stride's reach).</p>
+<h3 id="stepheight">StepHeight</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">StepHeight</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How high a foot is lifted in its step (units): what it steps over and onto.</p>
+<h3 id="stomp">Stomp</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Stomp</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How a foot comes down at the end of its step, 0 to 1: 0 glides in, lifted early and carried on low as its knee straightens, 1 stomps, coming straight down from high up.</p>
+<h3 id="stepseconds">StepSeconds</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">StepSeconds</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How long a foot is in the air in one step, and how long all feet stand between two steps (seconds). Null: as long as for any walker of its size (<code>Natural</code>).</p>
+<h3 id="doubleseconds">DoubleSeconds</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">DoubleSeconds</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="runfrom">RunFrom</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">RunFrom</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The speeds it starts to run at and runs fully at (units per second; an infinite <code>RunFrom</code>: it never runs). Whatever its gait, a foot stands as long as it takes the body to pass over it, shorter the faster it goes, and its steps quicken with that. One on two legs, or on four in two groups, goes from its quickened steps over into a run its legs carry it in, a third faster than <code>RunFrom</code> (<code>Strides</code>). Any other quickens its steps further: its body goes lower, which lengthens its stride, leans into the run and flies between its steps (<code>Flight</code>). Null: where any walker of its size starts to run, and well past the fastest a walk can go (<code>RunFroude</code>).</p>
+<h3 id="runfull">RunFull</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">RunFull</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<h3 id="runseconds">RunSeconds</h3>
+<pre><code class="language-csharp"><span class="kt">float?</span><span class="w"> </span><span class="n">RunSeconds</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The quickest its steps follow one another (seconds from one step's start to the next's). Null: as quick as for any walker of its size. Its steps quicken with its speed down to that, which is the fastest its gait carries it (<code>Pace</code>).</p>
+<h3 id="flight">Flight</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Flight</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The share of its quickest step all its feet are in the air running fully (0 to under 1). 0: a foot is always down, its steps the quicker for it; the more, the longer and higher it leaps from step to step. Slower it flies as long a time (as far as it runs) and stands longer. It changes how it runs, not how fast: <code>Paced</code> comes after it. One whose legs carry it (<code>Strides</code>) is off the ground for a moment only, however much it is given (<code>RunGait</code>): in long leaps it seemed to float (user).</p>
+<h3 id="runlift">RunLift</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">RunLift</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How much higher a running foot is lifted in its step, as a share of its leg's length: a heavy machine's stays low, a runner on springs folds its leg up under it. One whose legs carry it (<code>Strides</code>) lifts them as its run has it.</p>
+<h3 id="feet">Feet</h3>
+<pre><code class="language-csharp"><span class="k">static</span><span class="w"> </span><span class="n">GroundResponse</span><span class="w"> </span><span class="n">Feet</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>A walker's feet on each ground when its vehicle's <a href="/meitou-mods/api/reference/VehicleDefinition/"><code>VehicleDefinition.Ground</code></a> says nothing else: for a mod to make its own from (feet with more hold take steeper slopes).</p>
+<h3 id="riseseconds">RiseSeconds</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">RiseSeconds</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How long it takes to stand up after a fall from lying on its belly, its legs drawn in first (seconds): with its driver aboard, lying still on ground its feet hold on well, it does so by itself. From any other side it rolls onto its belly in between, where it has the room, which comes on top: some two seconds a side for one 3.5 m wide, longer the bigger it is. 0: it never gets up, and lies until it is recovered.</p>
+<h3 id="stepvoice">StepVoice</h3>
+<pre><code class="language-csharp"><span class="n">Func</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="n">IOneShot</span><span class="o">&gt;?</span><span class="w"> </span><span class="n">StepVoice</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The sound of a foot coming down, made for a sample rate: the mod's own in place of the built-in thud (null: that one).</p>
+<h3 id="turnrate">TurnRate</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">TurnRate</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The fastest it turns (radians per second), where its feet hold it.</p>
+<h3 id="falltilt">FallTilt</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">FallTilt</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The tilt past which it is down (radians off upright).</p>
+<h3 id="ankletilt">AnkleTilt</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">AnkleTilt</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The steepest ground a sole rests on flat (radians): on steeper ground it stands on its edge.</p>
+<h3 id="dig">Dig</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Dig</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How much steeper ground its feet hold on by digging into it than their grip and their ankles alone do (rise over run): all of it on dirt, grass and dried mud, half on sand, ash and a stream's bed, which give way, nothing on concrete, wood and metal. Claws dig in best. 0: they stand on every ground as on a floor. Feet of every kind dig in, and only so far: past it they plough down the slope (user).</p>
+<h3 id="acceleration">Acceleration</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Acceleration</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The most it speeds up by (units per second each second), if its power gives that much.</p>
+<h3 id="backshare">BackShare</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">BackShare</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The fastest it goes backwards, a share of its top speed: its gait runs backward as it runs ahead.</p>
+<h3 id="fold">Fold</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Fold</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The shortest its legs fold with a foot on the ground (a share of their length: how far its knees bend). Its body goes no lower over a standing foot, so ground further down than that and its legs' length is out of a stepping foot's reach: it steps into nothing and falls.</p>
+<h3 id="collapses">Collapses</h3>
+<pre><code class="language-csharp"><span class="kt">bool</span><span class="w"> </span><span class="n">Collapses</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>Whether, its balance gone, it collapses instead of going over: its legs buckle and its body comes down on the ground between its feet. For one that stands low and wide (legs splayed round it), which would only go over by rolling onto its back. Tilted past <code>FallTilt</code> after all (off an edge), it falls as any other.</p>
+<h3 id="lean">Lean</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Lean</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How far it leans into its pull, its turns and its run (1: as one balancing on two legs does; less for one that stands on legs fore and aft, which hold its body level).</p>
+<h3 id="knockspeed">KnockSpeed</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">KnockSpeed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The sudden change of its speed (units per second) that alone throws it off its balance: a hit that much changes it by knocks it down, a smaller one takes its share of its balance.</p>
+<h3 id="recovery">Recovery</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Recovery</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="k">init</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>How much of its balance comes back each second.</p>
+<h3 id="pace">Pace</h3>
+<pre><code class="language-csharp"><span class="kt">float</span><span class="w"> </span><span class="n">Pace</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+</code></pre>
+<p>The fastest its gait carries it (units per second): its body goes over a standing foot (<code>Travel</code>) in its shortest stance, running if it runs (<code>LeastStance</code>), else walking (a step of the others and the pauses).</p>
+<h2 id="methods">Methods</h2>
+<h3 id="paced">Paced</h3>
+<pre><code class="language-csharp"><span class="n">WalkerDefinition</span><span class="w"> </span><span class="nf">Paced</span><span class="p">(</span><span class="kt">float</span><span class="w"> </span><span class="n">pace</span><span class="p">)</span>
+</code></pre>
+<p>This walker with its quickest step (<code>RunSeconds</code>) set so that its gait carries it as fast as <code>pace</code> (units per second) and no faster: a cap on its top speed, as a gearbox's on wheels.</p>
+<p class="md"><a href="/meitou-mods/api/reference/WalkerDefinition/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

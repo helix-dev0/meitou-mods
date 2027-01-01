@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caravan Radio · Meitou mods</title>
+<meta name="description" content="Caravan Radio: Synced Music for Your Server. A mod for Kenshi under Meitou."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/mods/caravan-radio/index.md">
+<meta property="og:title" content="Caravan Radio"><meta property="og:description" content="Caravan Radio: Synced Music for Your Server. A mod for Kenshi under Meitou."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/caravan-radio/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods" aria-current="page">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Mods"><div><b>Mods</b><a href="/meitou-mods/mods/atlas/">Atlas</a><a href="/meitou-mods/mods/beeps-garage/">Beep&#x27;s Garage</a><a href="/meitou-mods/mods/bounty-board/">Bounty Board</a><a href="/meitou-mods/mods/caravan-radio/" aria-current=page>Caravan Radio</a><a href="/meitou-mods/mods/caravan-radio-songs/">Caravan Radio Songs</a><a href="/meitou-mods/mods/claim-ruins/">Claim Ruins</a><a href="/meitou-mods/mods/clan-pause/">Clan Pause</a><a href="/meitou-mods/mods/direct-control-mp/">Direct Control MP</a><a href="/meitou-mods/mods/hand-cart/">Hand Cart</a><a href="/meitou-mods/mods/latchkey/">Latchkey</a><a href="/meitou-mods/mods/loudmouths/">Loudmouths</a><a href="/meitou-mods/mods/party/">Party</a><a href="/meitou-mods/mods/shared-dialogue/">Shared Dialogue</a><a href="/meitou-mods/mods/foreman/">Straw Boss</a><a href="/meitou-mods/mods/vehicle-framework-mp/">Vehicle Framework MP</a><a href="/meitou-mods/mods/wallwright/">Wallwright</a></div></nav><div class="text"><img class="cover" src="/meitou-mods/mods/caravan-radio/cover.jpg" alt="" width="660" height="660"><h1 id="caravan-radio">Caravan Radio</h1>
+<div class="go"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3864085219">Get it on the Workshop</a><a href="https://github.com/helix-dev0/meitou-mods/tree/master/mods/caravan-radio">Source</a></div>
+<p><strong>Everyone hears the same song at the same time.</strong> One radio for the whole server, with its own music for each kind of land.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul>
+<li><strong>Four channels:</strong> desert, plains and bones, swamp, ash and fog. Everyone who looks at the same kind of land hears the same track at the same moment.</li>
+<li><strong>Room to breathe:</strong> a few quiet minutes between tracks, 4 to 7 by default.</li>
+<li><strong>No repeats</strong> until every song has played.</li>
+<li><strong>/skip</strong> in the chat ends the music for everyone.</li>
+<li>Regions that had no music of their own get the channel that fits best.</li>
+</ul>
+<p>A track goes on when you cross a border; the next one fits the new land. If you join in the middle of a track, you hear the next one. Your Music volume slider works as always.</p>
+<h2 id="what-it-plays">What it plays</h2>
+<ul>
+<li>Kenshi's own biome music, day and night, its title theme and radio songs the game never used</li>
+<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3864126233">Caravan Radio Songs</a> adds 47 songs. <strong>Recommended.</strong></li>
+<li><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3436247219">Vanilla Style Music Expanded</a>: its songs join in when that mod is on</li>
+<li>Track packs you make yourself: the README in the mod's folder says how</li>
+</ul>
+<p>This mod contains no recordings. It plays what the game and the other mods already have.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong><a href="https://github.com/VlcekM/MeitouClient">Meitou</a> 0.53.0 or newer.</strong> This is a code mod for Meitou, the open-source rebuild of Kenshi's engine. It does nothing in the original game.</li>
+<li><strong>Multiplayer:</strong> the server and every player need it, in the same version.</li>
+</ul>
+<h2 id="with-vanilla-style-music-expanded">With Vanilla Style Music Expanded</h2>
+<ul>
+<li>Put Caravan Radio <strong>above</strong> it in the load order. Below it, both play at once.</li>
+<li>Turn Vanilla Style Music Expanded - Meitou Rotation <strong>off</strong>. It plays its own songs on each player's game.</li>
+</ul>
+<p>It works in single player too, without /skip.</p>
+<h2 id="load-order">Load order</h2>
+<ul>
+<li>Above <em>Vanilla Style Music Expanded</em>. Below it, Expanded's music plays over the radio.</li>
+<li>Turn <em>Vanilla Style Music Expanded - Meitou Rotation</em> off: it plays songs of its own on each player's game.</li>
+</ul>
+<p>The server's <code>log.txt</code> says when either is wrong. It also names every track as it starts.</p>
+<h2 id="track-packs">Track packs</h2>
+<p>A pack is a mod with a sound bank and a <code>caravan-radio.json</code> in its folder, on the server and every player's game:</p>
+<pre><code>{ &quot;songs&quot;: [ { &quot;id&quot;: &quot;my-song&quot;, &quot;title&quot;: &quot;My Song&quot;, &quot;author&quot;: &quot;...&quot;, &quot;licence&quot;: &quot;CC BY 4.0&quot;, &quot;source&quot;: &quot;https://...&quot;,
+               &quot;biomes&quot;: [&quot;Dunes&quot;], &quot;event&quot;: &quot;...&quot;, &quot;seconds&quot;: 212.4 } ] }
+</code></pre>
+<p><code>biomes</code> lists where it plays: <code>Dunes</code> (desert), <code>Savannah</code> (plains and bones), <code>Swamplands</code>, <code>Tarsands</code> (ash and fog). The bank has an event
+<code>&lt;event&gt;__&lt;biome&gt;</code> for each. <code>tools/radio-bank</code> in this repository makes both files from <code>.ogg</code> files. <code>&quot;needs&quot;: &quot;&lt;mod name&gt;&quot;</code> leaves a song out when that mod is off.</p>
+<h2 id="settings">Settings</h2>
+<p>On the <a href="/meitou-mods/settings/#in-the-game">Mods page of the settings</a>. In the <a href="/meitou-mods/settings/#in-the-settings-file">settings file</a> the mod's id is <code>helix.caravan-radio</code>.</p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shortest quiet time (minutes)</td>
+<td>Silence after a track, at least this long.</td>
+<td>4</td>
+<td>0 to 60</td>
+<td>Server</td>
+<td><code>QuietMin</code></td>
+</tr>
+<tr>
+<td>Longest quiet time (minutes)</td>
+<td>Silence after a track, at most this long.</td>
+<td>7</td>
+<td>0 to 60</td>
+<td>Server</td>
+<td><code>QuietMax</code></td>
+</tr>
+<tr>
+<td>Songs (%)</td>
+<td>How many of the tracks are whole songs; the rest are Kenshi's biome mixes.</td>
+<td>50</td>
+<td>0 to 100</td>
+<td>Server</td>
+<td><code>SongShare</code></td>
+</tr>
+<tr>
+<td>Longest song (minutes)</td>
+<td>Longer songs are never picked. Someone who joins during a song waits for the next track.</td>
+<td>8</td>
+<td>1 to 30</td>
+<td>Server</td>
+<td><code>LongestSong</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<p><strong>More music:</strong> set both quiet times to 0. <strong>Only Kenshi's own mixes:</strong> set Songs to 0.</p>
+<h2 id="commands">Commands</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/skip</code></td>
+<td>In the chat: ends the music for everyone, in every land</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="versions-and-other-mods">Versions and other mods</h2>
+<ul>
+<li><strong>Version:</strong> 0.2.0, for Meitou 0.53.0 or newer</li>
+<li><strong>Install on:</strong> the server and every player, all in the same version</li>
+<li><strong>Mod id:</strong> <code>helix.caravan-radio</code></li>
+<li><strong>Changes the game's own code</strong> (Harmony patches), so another mod that changes the same part can get in its way</li>
+<li><strong>For other mods:</strong> it has no API; songs can be added with a <a href="#track-packs">track pack</a></li>
+</ul>
+<h2 id="changes">Changes</h2>
+<h3 id="0-2-0">0.2.0</h3>
+<p>2026-12-27. Update Caravan Radio Songs too.</p>
+<ul>
+<li><strong>New:</strong> Music by biome. Regions without music of their own get the best fit.</li>
+</ul>
+<h3 id="0-1-0">0.1.0</h3>
+<p>2026-12-26. First version.</p>
+<p class="md"><a href="/meitou-mods/mods/caravan-radio/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>
