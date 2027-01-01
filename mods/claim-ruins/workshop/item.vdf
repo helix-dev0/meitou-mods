@@ -3,5 +3,4 @@
 	"appid"		"233860"
 	"publishedfileid"		"3862733310"
 	"visibility"		"0"
-	"changenote"		"0.3.0: ruins with good loot can no longer be claimed, unless the server allows it (new setting). New setting for the most ruins a clan can claim. The claim box now says that chests won't refill. unclaimruin is refused while the ruin is a Fiefdom town"
 }

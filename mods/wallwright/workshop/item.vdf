@@ -3,5 +3,4 @@
 	"appid"		"233860"
 	"publishedfileid"		"3864080917"
 	"visibility"		"0"
-	"changenote"		"0.2.1: also runs on Meitou 0.52.0 and newer (0.2.0 needed 0.57.0). Nothing else changed. The server and every player need the same version"
 }

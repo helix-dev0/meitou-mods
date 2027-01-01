@@ -3,5 +3,4 @@
 	"appid"		"233860"
 	"publishedfileid"		"3861778571"
 	"visibility"		"0"
-	"changenote"		"0.4.6: private squads stay private on newer Meitou. A Leader can use Meitou's own ticks only on a squad they control, and your private squad leaves the world when you log off even if one of the clan owner's characters is in it. The server and every player need the same version"
 }
