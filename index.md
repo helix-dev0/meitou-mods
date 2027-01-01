@@ -1,6 +1,6 @@
 # Mods for Kenshi, rebuilt
 
-Play Kenshi with friends, run a base without the busywork, build walls that fit the land. Sixteen free mods, most of them made for servers. They run on [Meitou](https://github.com/VlcekM/MeitouClient), the open-source rebuild of Kenshi's engine, not in the original game.
+Play Kenshi with friends, run a base without the busywork, build walls that fit the land. Eighteen free mods, most of them made for servers. They run on [Meitou](https://github.com/VlcekM/MeitouClient), the open-source rebuild of Kenshi's engine, not in the original game.
 
 ## Mods
 
@@ -12,11 +12,13 @@ Play Kenshi with friends, run a base without the busywork, build walls that fit 
 - [Claim Ruins](https://helix-dev0.github.io/meitou-mods/mods/claim-ruins/): Make an Abandoned Ruin Your Outpost
 - [Clan Pause](https://helix-dev0.github.io/meitou-mods/mods/clan-pause/): Any Player Can Pause
 - [Direct Control MP](https://helix-dev0.github.io/meitou-mods/mods/direct-control-mp/): WASD Movement for Multiplayer
+- [Glizzmo](https://helix-dev0.github.io/meitou-mods/mods/plumbline/): Flat, Easy Building Placement
 - [Hand Cart](https://helix-dev0.github.io/meitou-mods/mods/hand-cart/): Pull Your Loot Home (early test version)
 - [Latchkey](https://helix-dev0.github.io/meitou-mods/mods/latchkey/): Your People Unlock, Pass and Relock Your Own Gates
 - [Loudmouths](https://helix-dev0.github.io/meitou-mods/mods/loudmouths/): Voiced Speech Bubbles
 - [Party](https://helix-dev0.github.io/meitou-mods/mods/party/): Clan HUD and Squad Control
 - [Shared Dialogue](https://helix-dev0.github.io/meitou-mods/mods/shared-dialogue/): Conversations for the Whole Clan
+- [Stockroom](https://helix-dev0.github.io/meitou-mods/mods/stockroom/): Outpost Stock and Production
 - [Taskmaster](https://helix-dev0.github.io/meitou-mods/mods/foreman/): Base Work and Outfits
 - [Vehicle Framework MP](https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/): Vehicles for Multiplayer (early test version)
 - [Wallwright](https://helix-dev0.github.io/meitou-mods/mods/wallwright/): Level, Curved and Joined Walls

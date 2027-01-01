@@ -169,6 +169,14 @@ Id in the file: `helix.directcontrol-mp`
 
 The Mods page shows only the rows of the scheme in use: Direct Control (keys for combat) or Action RPG (mouse for combat).
 
+### Glizzmo
+
+Id in the file: `helix.plumbline`
+
+| Setting | What it does | Default | Choices | Set by | Name in the file |
+|---|---|---|---|---|---|
+| Flat placing | New and moved pieces sit flat on the ground or floor, and Shift+scroll turns them. Off: build mode as in the game | On | On, off | You | `Enabled` |
+
 ### Latchkey
 
 Id in the file: `helix.latchkey`
@@ -213,6 +221,16 @@ Id in the file: `helix.shared-dialogue`
 | Move my camera to the conversation | When a clanmate talks to someone; it returns when the conversation closes | On | On, off | You | `MoveCamera` |
 
 **On a server with several clans** think about switching the pause off: every conversation stops the world for everyone.
+
+### Stockroom
+
+Id in the file: `helix.stockroom`
+
+| Setting | What it does | Default | Choices | Set by | Name in the file |
+|---|---|---|---|---|---|
+| Layout | Stockroom's item page: tiles or a list. | Tiles | Tiles, List | You | `Layout` |
+| Sort by | The order of items on Stockroom's item page. | Most | Most, Name, Fullest | You | `Sort` |
+| Count what people carry | Adds what your people at an outpost carry to its totals. | Off | On, off | You | `CountCarried` |
 
 ### Taskmaster
 

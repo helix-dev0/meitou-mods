@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glizzmo · Meitou mods</title>
+<meta name="description" content="Glizzmo: Flat, Easy Building Placement. A mod for Kenshi under Meitou."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/mods/plumbline/index.md">
+<meta property="og:title" content="Glizzmo"><meta property="og:description" content="Glizzmo: Flat, Easy Building Placement. A mod for Kenshi under Meitou."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/plumbline/cover.jpg"></head>
+<body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods" aria-current="page">Mods</a><a href="/meitou-mods/settings/">Settings</a><a href="/meitou-mods/api/">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
+<main class="wrap cols"><nav aria-label="Mods"><div><b>Mods</b><a href="/meitou-mods/mods/atlas/">Atlas</a><a href="/meitou-mods/mods/beeps-garage/">Beep&#x27;s Garage</a><a href="/meitou-mods/mods/bounty-board/">Bounty Board</a><a href="/meitou-mods/mods/caravan-radio/">Caravan Radio</a><a href="/meitou-mods/mods/caravan-radio-songs/">Caravan Radio Songs</a><a href="/meitou-mods/mods/claim-ruins/">Claim Ruins</a><a href="/meitou-mods/mods/clan-pause/">Clan Pause</a><a href="/meitou-mods/mods/direct-control-mp/">Direct Control MP</a><a href="/meitou-mods/mods/plumbline/" aria-current=page>Glizzmo</a><a href="/meitou-mods/mods/hand-cart/">Hand Cart</a><a href="/meitou-mods/mods/latchkey/">Latchkey</a><a href="/meitou-mods/mods/loudmouths/">Loudmouths</a><a href="/meitou-mods/mods/party/">Party</a><a href="/meitou-mods/mods/shared-dialogue/">Shared Dialogue</a><a href="/meitou-mods/mods/stockroom/">Stockroom</a><a href="/meitou-mods/mods/foreman/">Taskmaster</a><a href="/meitou-mods/mods/vehicle-framework-mp/">Vehicle Framework MP</a><a href="/meitou-mods/mods/wallwright/">Wallwright</a></div></nav><div class="text"><img class="cover" src="/meitou-mods/mods/plumbline/cover.jpg" alt="" width="660" height="660"><h1 id="glizzmo">Glizzmo</h1>
+<div class="go"><a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3867538165">Get it on the Workshop</a><a href="https://github.com/helix-dev0/meitou-mods/tree/master/mods/plumbline">Source</a></div>
+<p><strong>Put things down and move them without fiddling with height and tilt.</strong> Pieces find the ground or the floor by themselves, and Shift + mouse wheel turns them.</p>
+<h2 id="what-it-does">What it does</h2>
+<ul>
+<li><strong>New pieces sit right:</strong> a piece stays on the ground or floor under your cursor. A bump you passed on the way no longer leaves it hanging in the air.</li>
+<li><strong>Moving follows the ground:</strong> drag the centre of the gizmo, or one of its flat arrows, and the piece keeps to the ground and its slope while you drag.</li>
+<li><strong>From floor to floor:</strong> hold the centre of the gizmo and press PageUp or PageDown, and the piece comes along. Furniture can be dragged out of a building, or into another one.</li>
+<li><strong>Shift + mouse wheel</strong> turns a new, a selected or a dragged piece by 15 degrees a notch. The camera does not zoom meanwhile.</li>
+</ul>
+<h2 id="level-or-flush">Level or flush</h2>
+<ul>
+<li><strong>Level:</strong> buildings, and tall or walkable things such as wind generators, silos, towers, statues, lamp and torch posts, walkways and platforms. On a steep spot they lean only as far as the game needs to accept them.</li>
+<li><strong>Flush with the slope:</strong> everything low or small, such as storage boxes, campfires, mines and farms.</li>
+<li><strong>Your choice:</strong> the button left of the Confirm panel, or <strong>Shift+L</strong>, switches the piece in hand.</li>
+</ul>
+<p>You can still raise a piece by hand. It keeps that height above the ground when you move it.</p>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong><a href="https://github.com/VlcekM/MeitouClient">Meitou</a> 0.52.0 or newer.</strong> This is a code mod for Meitou, the open-source rebuild of Kenshi's engine. It does nothing in the original game.</li>
+<li><strong>Multiplayer:</strong> the server and every player need it, in the same version.</li>
+<li>The gizmo and the button belong to the Meitou interface. With the Faithful one you still get the help with new pieces, Shift + wheel and Shift+L.</li>
+</ul>
+<h2 id="good-to-know">Good to know</h2>
+<ul>
+<li>It moves what the game lets you move: furniture and outdoor pieces, not finished houses.</li>
+<li>A piece you raised in an earlier session comes down to the ground the first time you drag it, because the game does not save that height.</li>
+<li>Shift no longer slows down the centre of the gizmo, since it now turns the piece. The Precision button still does.</li>
+<li>Walls, turrets and pieces that snap onto others are left as they are. For walls there is <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3864080917">Wallwright</a>, and the two work together.</li>
+<li>Everything you build is an ordinary building, so it stays when you remove the mod.</li>
+<li>You can turn it off under Settings, Mods, and change the key under Settings, Controls.</li>
+</ul>
+<h2 id="settings">Settings</h2>
+<p>On the <a href="/meitou-mods/settings/#in-the-game">Mods page of the settings</a>. In the <a href="/meitou-mods/settings/#in-the-settings-file">settings file</a> the mod's id is <code>helix.plumbline</code>.</p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flat placing</td>
+<td>New and moved pieces sit flat on the ground or floor, and Shift+scroll turns them. Off: build mode as in the game</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Enabled</code></td>
+</tr>
+
+</tbody>
+</table></div>
+<h2 id="keys">Keys</h2>
+<p>Change them under <strong>Settings &gt; Controls</strong>.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Build mode: level or flush</td>
+<td><code>Shift+L</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="commands">Commands</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>glizzmo-classes [name]</code></td>
+<td>Lists every piece you can build and how it stands: level, flush or the game's own way</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="versions-and-other-mods">Versions and other mods</h2>
+<ul>
+<li><strong>Version:</strong> 0.1.1, for Meitou 0.52.0 or newer</li>
+<li><strong>Install on:</strong> the server and every player, all in the same version</li>
+<li><strong>Mod id:</strong> <code>helix.plumbline</code></li>
+<li><strong>Changes the game's own code</strong> (Harmony patches), so another mod that changes the same part can get in its way</li>
+<li><strong>For other mods:</strong> it has no API</li>
+</ul>
+<h2 id="changes">Changes</h2>
+<h3 id="0-1-1">0.1.1</h3>
+<p>2027-01-01. A new name. Tick Glizzmo on the Mods page; your settings and keys carry over.</p>
+<ul>
+<li><strong>Changed:</strong> The mod is now called Glizzmo, it was Plumbline. The console command <code>plumbline-classes</code> is now <code>glizzmo-classes</code>. Nothing else changes.</li>
+</ul>
+<h3 id="0-1-0">0.1.0</h3>
+<p>2026-12-31. First version.</p>
+<ul>
+<li><strong>New:</strong> Pieces find the ground or the floor by themselves, while you place them and while you drag them.</li>
+<li><strong>New:</strong> Shift + mouse wheel turns a piece by 15 degrees a notch.</li>
+<li><strong>New:</strong> Shift+L switches the piece in hand between level and flush with the slope.</li>
+</ul>
+<p class="md"><a href="/meitou-mods/mods/plumbline/index.md">This page as Markdown</a></p></div></main><footer><div>Free mods for <a href="https://github.com/VlcekM/MeitouClient">Meitou</a>, the open-source rebuild of Kenshi's engine. Something wrong? <a href="https://github.com/helix-dev0/meitou-mods/issues">Open an issue</a>. For coding agents: <a href="/meitou-mods/llms.txt">llms.txt</a>. Kenshi belongs to Lo-Fi Games.</div></footer>
+<script src="/meitou-mods/site.js" defer></script></body></html>

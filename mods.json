@@ -1217,6 +1217,81 @@
   ]
  },
  {
+  "mod": "plumbline",
+  "name": "Glizzmo",
+  "line": "Flat, Easy Building Placement",
+  "id": "helix.plumbline",
+  "version": "0.1.1",
+  "meitou": "0.52.0",
+  "install": "server and every player",
+  "early": false,
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3867538165",
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/plumbline",
+  "dependencies": [],
+  "incompatible": [],
+  "settings": [
+   {
+    "label": "Flat placing",
+    "key": "Enabled",
+    "hint": "New and moved pieces sit flat on the ground or floor, and Shift+scroll turns them. Off: build mode as in the game",
+    "kind": "switch",
+    "default": "On",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "",
+    "scheme": ""
+   }
+  ],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/plumbline/index.md",
+  "keys": [
+   {
+    "action": "Build mode: level or flush",
+    "key": "Shift+L"
+   }
+  ],
+  "commands": [
+   {
+    "command": "glizzmo-classes [name]",
+    "about": "Lists every piece you can build and how it stands: level, flush or the game's own way"
+   }
+  ],
+  "changes": [
+   {
+    "version": "0.1.1",
+    "date": "2027-01-01",
+    "line": "A new name. Tick Glizzmo on the Mods page; your settings and keys carry over.",
+    "points": [
+     {
+      "kind": "Changed",
+      "text": "The mod is now called Glizzmo, it was Plumbline. The console command `plumbline-classes` is now `glizzmo-classes`. Nothing else changes."
+     }
+    ]
+   },
+   {
+    "version": "0.1.0",
+    "date": "2026-12-31",
+    "line": "First version.",
+    "points": [
+     {
+      "kind": "New",
+      "text": "Pieces find the ground or the floor by themselves, while you place them and while you drag them."
+     },
+     {
+      "kind": "New",
+      "text": "Shift + mouse wheel turns a piece by 15 degrees a notch."
+     },
+     {
+      "kind": "New",
+      "text": "Shift+L switches the piece in hand between level and flush with the slope."
+     }
+    ]
+   }
+  ]
+ },
+ {
   "mod": "hand-cart",
   "name": "Hand Cart",
   "line": "Pull Your Loot Home",
@@ -1749,6 +1824,92 @@
     "date": "2026-12-26",
     "line": "First version.",
     "points": []
+   }
+  ]
+ },
+ {
+  "mod": "stockroom",
+  "name": "Stockroom",
+  "line": "Outpost Stock and Production",
+  "id": "helix.stockroom",
+  "version": "0.1.0",
+  "meitou": "0.53.0",
+  "install": "server and every player",
+  "early": false,
+  "workshop": "https://steamcommunity.com/sharedfiles/filedetails/?id=3867525057",
+  "source": "https://github.com/helix-dev0/meitou-mods/tree/master/mods/stockroom",
+  "dependencies": [],
+  "incompatible": [],
+  "settings": [
+   {
+    "label": "Layout",
+    "key": "Layout",
+    "hint": "Stockroom's item page: tiles or a list.",
+    "kind": "list",
+    "default": "Tiles",
+    "options": [
+     "Tiles",
+     "List"
+    ],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Sort by",
+    "key": "Sort",
+    "hint": "The order of items on Stockroom's item page.",
+    "kind": "list",
+    "default": "Most",
+    "options": [
+     "Most",
+     "Name",
+     "Fullest"
+    ],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "",
+    "scheme": ""
+   },
+   {
+    "label": "Count what people carry",
+    "key": "CountCarried",
+    "hint": "Adds what your people at an outpost carry to its totals.",
+    "kind": "switch",
+    "default": "Off",
+    "options": [],
+    "min": null,
+    "max": null,
+    "step": null,
+    "server": false,
+    "group": "",
+    "scheme": ""
+   }
+  ],
+  "page": "https://helix-dev0.github.io/meitou-mods/mods/stockroom/index.md",
+  "keys": [
+   {
+    "action": "Open or close the window",
+    "key": "/"
+   }
+  ],
+  "commands": [],
+  "changes": [
+   {
+    "version": "0.1.0",
+    "date": "2026-12-31",
+    "line": "First version.",
+    "points": [
+     {
+      "kind": "New",
+      "text": "One window with everything an outpost has in storage and what it produces."
+     }
+    ]
    }
   ]
  },

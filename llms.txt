@@ -38,11 +38,13 @@ Every page is Markdown. The framework is a modified version of deseven's Vehicle
 - [Claim Ruins](https://helix-dev0.github.io/meitou-mods/mods/claim-ruins/index.md): Claim Ruins: Make an Abandoned Ruin Your Outpost. A mod for Kenshi under Meitou.
 - [Clan Pause](https://helix-dev0.github.io/meitou-mods/mods/clan-pause/index.md): Clan Pause: Any Player Can Pause. A mod for Kenshi under Meitou.
 - [Direct Control MP](https://helix-dev0.github.io/meitou-mods/mods/direct-control-mp/index.md): Direct Control MP: WASD Movement for Multiplayer. A mod for Kenshi under Meitou.
+- [Glizzmo](https://helix-dev0.github.io/meitou-mods/mods/plumbline/index.md): Glizzmo: Flat, Easy Building Placement. A mod for Kenshi under Meitou.
 - [Hand Cart](https://helix-dev0.github.io/meitou-mods/mods/hand-cart/index.md): Hand Cart: Pull Your Loot Home. A mod for Kenshi under Meitou.
 - [Latchkey](https://helix-dev0.github.io/meitou-mods/mods/latchkey/index.md): Latchkey: Your People Unlock, Pass and Relock Your Own Gates. A mod for Kenshi under Meitou.
 - [Loudmouths](https://helix-dev0.github.io/meitou-mods/mods/loudmouths/index.md): Loudmouths: Voiced Speech Bubbles. A mod for Kenshi under Meitou.
 - [Party](https://helix-dev0.github.io/meitou-mods/mods/party/index.md): Party: Clan HUD and Squad Control. A mod for Kenshi under Meitou.
 - [Shared Dialogue](https://helix-dev0.github.io/meitou-mods/mods/shared-dialogue/index.md): Shared Dialogue: Conversations for the Whole Clan. A mod for Kenshi under Meitou.
+- [Stockroom](https://helix-dev0.github.io/meitou-mods/mods/stockroom/index.md): Stockroom: Outpost Stock and Production. A mod for Kenshi under Meitou.
 - [Taskmaster](https://helix-dev0.github.io/meitou-mods/mods/foreman/index.md): Taskmaster: Base Work and Outfits. A mod for Kenshi under Meitou.
 - [Vehicle Framework MP](https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/index.md): Vehicle Framework MP: Vehicles for Multiplayer. A mod for Kenshi under Meitou.
 - [Wallwright](https://helix-dev0.github.io/meitou-mods/mods/wallwright/index.md): Wallwright: Level, Curved and Joined Walls. A mod for Kenshi under Meitou.

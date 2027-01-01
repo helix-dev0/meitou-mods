@@ -3,7 +3,7 @@
 <meta name="description" content="How to change the mods&#x27; settings as a player or server owner, and what every setting does."><link rel="stylesheet" href="/meitou-mods/style.css"><link rel="icon" href="/meitou-mods/icon.png"><link rel="alternate" type="text/markdown" href="/meitou-mods/settings/index.md">
 <meta property="og:title" content="Settings"><meta property="og:description" content="How to change the mods&#x27; settings as a player or server owner, and what every setting does."><meta property="og:image" content="https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/cover.jpg"></head>
 <body><header class="top"><div><a class="name" href="/meitou-mods/">Helix's Meitou mods</a><a href="/meitou-mods/#mods">Mods</a><a href="/meitou-mods/settings/" aria-current="page">Settings</a><a href="/meitou-mods/api/">Developers</a><a href="https://github.com/helix-dev0/meitou-mods">GitHub</a></div></header>
-<main class="wrap cols"><nav aria-label="On this page"><div><a href="#in-the-game">In the game</a><a href="#on-a-server">On a server</a><a href="#in-the-settings-file">In the settings file</a><b>All settings</b><a href="#atlas">Atlas</a><a href="#beep-s-garage">Beep&#x27;s Garage</a><a href="#caravan-radio">Caravan Radio</a><a href="#claim-ruins">Claim Ruins</a><a href="#direct-control-mp">Direct Control MP</a><a href="#latchkey">Latchkey</a><a href="#loudmouths">Loudmouths</a><a href="#party">Party</a><a href="#shared-dialogue">Shared Dialogue</a><a href="#taskmaster">Taskmaster</a><a href="#vehicle-framework-mp">Vehicle Framework MP</a><a href="#wallwright">Wallwright</a></div></nav><div class="text"><h1 id="settings">Settings</h1>
+<main class="wrap cols"><nav aria-label="On this page"><div><a href="#in-the-game">In the game</a><a href="#on-a-server">On a server</a><a href="#in-the-settings-file">In the settings file</a><b>All settings</b><a href="#atlas">Atlas</a><a href="#beep-s-garage">Beep&#x27;s Garage</a><a href="#caravan-radio">Caravan Radio</a><a href="#claim-ruins">Claim Ruins</a><a href="#direct-control-mp">Direct Control MP</a><a href="#glizzmo">Glizzmo</a><a href="#latchkey">Latchkey</a><a href="#loudmouths">Loudmouths</a><a href="#party">Party</a><a href="#shared-dialogue">Shared Dialogue</a><a href="#stockroom">Stockroom</a><a href="#taskmaster">Taskmaster</a><a href="#vehicle-framework-mp">Vehicle Framework MP</a><a href="#wallwright">Wallwright</a></div></nav><div class="text"><h1 id="settings">Settings</h1>
 <p>Every setting of every mod, what it does, and how to change it as a player or a server owner.</p>
 <h2 id="in-the-game">In the game</h2>
 <ol>
@@ -626,6 +626,31 @@
 </tbody>
 </table></div>
 <p>The Mods page shows only the rows of the scheme in use: Direct Control (keys for combat) or Action RPG (mouse for combat).</p>
+<h3 id="glizzmo">Glizzmo</h3>
+<p>Id in the file: <code>helix.plumbline</code></p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flat placing</td>
+<td>New and moved pieces sit flat on the ground or floor, and Shift+scroll turns them. Off: build mode as in the game</td>
+<td>On</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>Enabled</code></td>
+</tr>
+
+</tbody>
+</table></div>
 <h3 id="latchkey">Latchkey</h3>
 <p>Id in the file: <code>helix.latchkey</code></p>
 <div class="scroll set"><table>
@@ -800,6 +825,47 @@
 </tbody>
 </table></div>
 <p><strong>On a server with several clans</strong> think about switching the pause off: every conversation stops the world for everyone.</p>
+<h3 id="stockroom">Stockroom</h3>
+<p>Id in the file: <code>helix.stockroom</code></p>
+<div class="scroll set"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>What it does</th>
+<th>Default</th>
+<th>Choices</th>
+<th>Set by</th>
+<th>Name in the file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layout</td>
+<td>Stockroom's item page: tiles or a list.</td>
+<td>Tiles</td>
+<td>Tiles, List</td>
+<td>You</td>
+<td><code>Layout</code></td>
+</tr>
+<tr>
+<td>Sort by</td>
+<td>The order of items on Stockroom's item page.</td>
+<td>Most</td>
+<td>Most, Name, Fullest</td>
+<td>You</td>
+<td><code>Sort</code></td>
+</tr>
+<tr>
+<td>Count what people carry</td>
+<td>Adds what your people at an outpost carry to its totals.</td>
+<td>Off</td>
+<td>On, off</td>
+<td>You</td>
+<td><code>CountCarried</code></td>
+</tr>
+
+</tbody>
+</table></div>
 <h3 id="taskmaster">Taskmaster</h3>
 <p>Taskmaster keeps its settings in its own window, behind the cog. They belong to your clan and are saved with the world, so they are not on the Mods page.</p>
 <div class="scroll set"><table>
