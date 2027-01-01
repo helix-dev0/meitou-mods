@@ -59,12 +59,18 @@ Change them under **Settings > Controls**.
 
 ## Versions and other mods
 
-- **Version:** 0.1.0, for Meitou 0.53.0 or newer
+- **Version:** 0.1.1, for Meitou 0.53.0 or newer
 - **Install on:** the server and every player, all in the same version
 - **Mod id:** `helix.stockroom`
 - **For other mods:** it has no API
 
 ## Changes
+
+### 0.1.1
+
+2027-01-01. Only the description changed; your settings and numbers carry over.
+
+- **Fixed:** The mod list showed the description of another mod for Stockroom.
 
 ### 0.1.0
 

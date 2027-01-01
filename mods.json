@@ -1832,7 +1832,7 @@
   "name": "Stockroom",
   "line": "Outpost Stock and Production",
   "id": "helix.stockroom",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "meitou": "0.53.0",
   "install": "server and every player",
   "early": false,
@@ -1900,6 +1900,17 @@
   ],
   "commands": [],
   "changes": [
+   {
+    "version": "0.1.1",
+    "date": "2027-01-01",
+    "line": "Only the description changed; your settings and numbers carry over.",
+    "points": [
+     {
+      "kind": "Fixed",
+      "text": "The mod list showed the description of another mod for Stockroom."
+     }
+    ]
+   },
    {
     "version": "0.1.0",
     "date": "2026-12-31",
