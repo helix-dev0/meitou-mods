@@ -1,0 +1,1078 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_CN\n"
+
+msgid "{1} can't be boarded until it is repaired."
+msgstr "{1}修好之前无法乘坐。"
+
+msgid "{1} can't be boarded while it lies overturned."
+msgstr "{1}翻倒时无法乘坐。"
+
+msgid "{1} is broken and needs repair."
+msgstr "{1}已损坏，需要修理。"
+
+msgid "{1} kg"
+msgstr "{1} 千克"
+
+msgid "chassis {1}, parts {2}, load {3}"
+msgstr "底盘 {1}，部件 {2}，载重 {3}"
+
+msgid "{1} kW ({2} hp)"
+msgstr "{1} 千瓦（{2} 马力）"
+
+msgid "{1} of {2}"
+msgstr "{1} / {2}"
+
+msgid "{1} of {2} taken"
+msgstr "已占用 {1} / {2}"
+
+msgid "{1} of {2}, broken"
+msgstr "{1} / {2}，已损坏"
+
+msgid "Exit vehicle"
+msgstr "下车"
+
+msgid "Lower: {1}"
+msgstr "放下：{1}"
+
+msgid "Lower ramp"
+msgstr "放下坡道"
+
+msgid "Mass"
+msgstr "质量"
+
+msgid "None"
+msgstr "无"
+
+msgid "Pedalled"
+msgstr "脚踏驱动"
+
+msgid "Power"
+msgstr "功率"
+
+msgid "Raise: {1}"
+msgstr "收起：{1}"
+
+msgid "Raise ramp"
+msgstr "收起坡道"
+
+msgid "Recover"
+msgstr "扶正"
+
+msgid "Seat {1}"
+msgstr "座位 {1}"
+
+msgid "Seats"
+msgstr "座位"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Speed:"
+msgstr "速度："
+
+msgid "Storage"
+msgstr "储物"
+
+msgid "The ramp can only be lowered when the vehicle stands still."
+msgstr "只有载具停稳时才能放下坡道。"
+
+msgid "The sea is too rough to lower the ramp: find calmer water near the coast."
+msgstr "海面太过汹涌，无法放下坡道：去海岸附近找平静些的水域。"
+
+msgid "The ramp can't be raised until the vehicle is repaired."
+msgstr "车辆修好之前无法收起坡道。"
+
+msgid "{1} can't drive aboard {2}: no ramp is down."
+msgstr "{1}无法开上{2}：没有放下的跳板。"
+
+msgid "{1} can't get off {2}'s deck: its way to a ramp is blocked."
+msgstr "{1}无法离开{2}的甲板：通往跳板的路被挡住了。"
+
+msgid "{1} can't get off {2}'s deck: the ground past its ramp is too steep."
+msgstr "{1}无法离开{2}的甲板：跳板外的地面太陡。"
+
+msgid "{1} can't use {2}'s ramp: it ends in deep water."
+msgstr "{1}无法使用{2}的跳板：它的尽头是深水。"
+
+msgid "{1} doesn't fit through any of {2}'s lowered ramps."
+msgstr "{1}无法通过{2}任何已放下的跳板。"
+
+msgid "{1} stays on {2}'s deck: no ramp is down."
+msgstr "{1}留在{2}的甲板上：没有放下的跳板。"
+
+msgid "There is no room for {1} on {2}'s deck."
+msgstr "{2}的甲板上没有{1}的位置。"
+
+msgid "The vehicle is broken and needs repair."
+msgstr "车辆已损坏，需要修理。"
+
+msgid "The vehicle is damaged."
+msgstr "车辆已受损。"
+
+msgid "The vehicle is in good condition."
+msgstr "车辆状况良好。"
+
+msgid "Top speed (ideal)"
+msgstr "最高速度（理想）"
+
+msgid "Max speed"
+msgstr "极限速度"
+
+msgid "Vehicle info"
+msgstr "载具信息"
+
+msgid "Only furniture and turrets can be built on a vehicle."
+msgstr "车辆上只能建造家具和炮塔。"
+
+msgid "Turn lights off"
+msgstr "关闭车灯"
+
+msgid "Turn lights on"
+msgstr "打开车灯"
+
+msgid "{1} is too heavy for this hill."
+msgstr "{1}太重，上不了这个坡。"
+
+msgid "{1} got stuck and stopped."
+msgstr "{1}被卡住并停下了。"
+
+msgid "{1} found no way on and stopped."
+msgstr "{1}找不到去路并停下了。"
+
+msgid "The convoy stopped: {1} got stuck."
+msgstr "车队已停下：{1}被卡住了。"
+
+msgid "The convoy stopped: {1} found no way on."
+msgstr "车队已停下：{1}找不到去路。"
+
+msgid "{1} found no way in time and stopped."
+msgstr "{1}未能及时找到去路并停下了。"
+
+msgid "The convoy stopped: {1} found no way in time."
+msgstr "车队已停下：{1}未能及时找到去路。"
+
+msgid "The convoy stopped: {1} is broken."
+msgstr "车队已停下：{1}已损坏。"
+
+msgid "The convoy stopped: {1} lost its driver."
+msgstr "车队已停下：{1}失去了驾驶员。"
+
+msgid "Condition"
+msgstr "状况"
+
+msgid "RPM"
+msgstr "转速"
+
+msgid "RPM:"
+msgstr "转速："
+
+msgid "Off"
+msgstr "熄火"
+
+msgid "{1} needs water to be put on."
+msgstr "{1}只能放在水上。"
+
+msgid "{1} can't be put in deep water."
+msgstr "{1}不能放在深水中。"
+
+msgid "Set mode: fly and hover"
+msgstr "模式：飞行并悬停"
+
+msgid "Set mode: fly and land"
+msgstr "模式：飞行并降落"
+
+msgid "Mode:"
+msgstr "模式："
+
+msgid "Fly and hover"
+msgstr "飞行并悬停"
+
+msgid "Fly and land"
+msgstr "飞行并降落"
+
+msgid "Vehicle toolbar"
+msgstr "载具工具栏"
+
+msgid "Vertical"
+msgstr "纵向"
+
+msgid "Horizontal"
+msgstr "横向"
+
+msgid "Compact"
+msgstr "紧凑"
+
+msgid "Frameless"
+msgstr "无框"
+
+msgid "The vehicles stand one under the other instead of side by side."
+msgstr "载具上下排列，而不是左右并排。"
+
+msgid "One line a vehicle: its driver's name and percentages in place of the bars."
+msgstr "每辆载具一行：驾驶员姓名，以百分比代替进度条。"
+
+msgid "No plate behind it, and clicks between the vehicles reach the world."
+msgstr "没有背景板，点击载具之间的空隙会作用于游戏世界。"
+
+msgid "The icons stand one under the other instead of side by side."
+msgstr "图标上下排列，而不是左右并排。"
+
+msgid "Behaviour"
+msgstr "行为"
+
+msgid "Effects"
+msgstr "特效"
+
+msgid "Sounds"
+msgstr "声音"
+
+msgid "Tree and rock collisions"
+msgstr "树木与岩石碰撞"
+
+msgid "Trees, boulders and ruins stop vehicles. Off: only those the game itself gives a collision do. Takes effect after a restart of the game."
+msgstr "树木、巨石和废墟会挡住载具。关闭后，只有游戏本身带有碰撞的才会挡住。重启游戏后生效。"
+
+msgid "Route search limit (seconds)"
+msgstr "寻路时限（秒）"
+
+msgid "How long the search for a ground vehicle's way may take. After that the best way found so far is taken, or the order is given up."
+msgstr "地面载具寻路最多可用的时间。超时后采用目前找到的最佳路线，若没有则放弃命令。"
+
+msgid "Show current routes on the map"
+msgstr "在地图上显示当前路线"
+
+msgid "The ways of the vehicles under way, as lines on the world map with a marker on each goal."
+msgstr "行进中载具的路线，以线条显示在世界地图上，并在每个目的地加上标记。"
+
+msgid "Developer tools"
+msgstr "开发者工具"
+
+msgid "The Vehicles window that spawns vehicles and switches cheats, the test keys and the test commands. The same as vehicle-debug in the console."
+msgstr "用于生成载具和切换作弊的“Vehicles”窗口、测试按键和测试命令。与控制台中的 vehicle-debug 相同。"
+
+msgid "Tracks"
+msgstr "痕迹"
+
+msgid "Tracks of tyres and belts and the footprints of walkers on soft ground. They need Ground trails in the graphics settings."
+msgstr "轮胎和履带在松软地面上的痕迹，以及步行机的脚印。需要在图形设置中开启“地面痕迹”。"
+
+msgid "Dust"
+msgstr "扬尘"
+
+msgid "Dust from wheels that spin or slide, and from the ground under a helicopter's rotor."
+msgstr "打滑或侧滑的车轮以及直升机旋翼下方地面扬起的尘土。"
+
+msgid "Water spray"
+msgstr "水花"
+
+msgid "Spray at the bow, waves breaking on the hull, and the water that side thrusters churn up."
+msgstr "船头的浪花、拍击船体的波浪，以及侧推器搅起的水。"
+
+msgid "Wakes"
+msgstr "尾流"
+
+msgid "The foam a moving hull leaves on the water."
+msgstr "行进中的船体在水面留下的泡沫。"
+
+msgid "Exhaust smoke"
+msgstr "排气烟雾"
+
+msgid "Smoke from the exhausts of running engines."
+msgstr "运转中的发动机排气管冒出的烟。"
+
+msgid "Engines (%)"
+msgstr "发动机（%）"
+
+msgid "Engines and rotors."
+msgstr "发动机和旋翼。"
+
+msgid "Weapons (%)"
+msgstr "武器（%）"
+
+msgid "Shots of the vehicles' own weapons. The game's turrets on a vehicle go by the game's volume."
+msgstr "载具自带武器的射击声。装在载具上的游戏炮塔遵循游戏音量。"
+
+msgid "Explosions (%)"
+msgstr "爆炸（%）"
+
+msgid "Exploding vehicles and shells."
+msgstr "载具和炮弹的爆炸。"
+
+msgid "Other sounds (%)"
+msgstr "其他声音（%）"
+
+msgid "Horns, walkers' steps, reloading, turret motors and breakdowns."
+msgstr "喇叭、步行机的脚步、装填、炮塔电机和故障。"
+
+msgid "Speed limit for move orders: none, the vehicle's full speed."
+msgstr "移动命令的限速：无，载具全速。"
+
+msgid "Speed limit for move orders: {1}% of the vehicle's full speed."
+msgstr "移动命令的限速：载具全速的{1}%。"
+
+msgid "Flying height: {1,num} m above the ground."
+msgstr "飞行高度：离地{1,num}米。"
+
+msgid "Flight mode: it lands where it is sent."
+msgstr "飞行模式：到达目的地后降落。"
+
+msgid "Flight mode: it hovers where it is sent."
+msgstr "飞行模式：到达目的地后悬停。"
+
+msgid "Combat AI: auto. When attacked, the vehicle fights or keeps out of the way, by its own choice."
+msgstr "战斗AI：自动。遭到攻击时，载具自行决定战斗或避开。"
+
+msgid "Combat AI: evade. When attacked, the vehicle only keeps out of the way. Gunners still fire."
+msgstr "战斗AI：规避。遭到攻击时，载具只会避开。炮手仍会开火。"
+
+msgid "Combat AI: off. When attacked, the vehicle doesn't move by itself. Gunners still fire."
+msgstr "战斗AI：关闭。遭到攻击时，载具不会自行移动。炮手仍会开火。"
+
+msgid "Anchor: up."
+msgstr "船锚：已收起。"
+
+msgid "Anchor: moving."
+msgstr "船锚：正在移动。"
+
+msgid "Anchor: down."
+msgstr "船锚：已放下。"
+
+msgid "Anchors: only some are down."
+msgstr "船锚：只放下了一部分。"
+
+msgid "Ramp: up."
+msgstr "坡道：已收起。"
+
+msgid "Ramp: moving."
+msgstr "坡道：正在移动。"
+
+msgid "Ramp: down."
+msgstr "坡道：已放下。"
+
+msgid "Ramps: only some are down."
+msgstr "坡道：只放下了一部分。"
+
+msgid "Lights: auto. They are on at night while somebody drives."
+msgstr "车灯：自动。有人驾驶时，夜间会亮起。"
+
+msgid "Lights: off."
+msgstr "车灯：关闭。"
+
+msgid "Lower all ramps"
+msgstr "放下所有坡道"
+
+msgid "Raise all ramps"
+msgstr "收起所有坡道"
+
+msgid "Click: next. Right click: previous."
+msgstr "单击：下一个。右键单击：上一个。"
+
+msgid "Click: {1}"
+msgstr "单击：{1}"
+
+msgid "The vehicles differ: this is the first one's. A click sets them all."
+msgstr "各载具不同：显示的是第一辆的状态。单击会统一设置全部。"
+
+msgid "Set flying height: {1,num} m"
+msgstr "飞行高度：{1,num}米"
+
+msgid "Set combat AI: auto"
+msgstr "战斗AI：自动"
+
+msgid "Set combat AI: evade"
+msgstr "战斗AI：规避"
+
+msgid "Set combat AI: off"
+msgstr "战斗AI：关闭"
+
+msgid "Altitude:"
+msgstr "高度："
+
+msgid "{1,num} m"
+msgstr "{1,num} 米"
+
+msgid "{1} is too heavy to take off."
+msgstr "{1}太重，无法起飞。"
+
+msgid "Let go"
+msgstr "放手"
+
+msgid "{1} (on {2})"
+msgstr "{1}（{2}）"
+
+msgid "{1} is destroyed and can't be repaired."
+msgstr "{1}已被摧毁，无法修理。"
+
+msgid "The vehicle is destroyed and can't be repaired."
+msgstr "载具已被摧毁，无法修理。"
+
+msgid "The convoy stopped: {1} was thrown from {2}."
+msgstr "车队已停下：{1}从{2}上被甩了出去。"
+
+msgid "{1} was thrown from {2}: it stopped."
+msgstr "{1}从{2}上被甩了出去：载具已停下。"
+
+msgid "{1}, {2}"
+msgstr "{1}，{2}"
+
+msgid "Vehicle seat"
+msgstr "载具座位"
+
+msgid "Repairing vehicle"
+msgstr "修理载具"
+
+msgid "{1} finds no place to land within {2} m: it stays in the air, set to fly and hover."
+msgstr "{1}在{2}米内找不到降落的地方：停在空中，已设为悬停。"
+
+msgid "{1} ran aground and stopped."
+msgstr "{1}搁浅并停下了。"
+
+msgid "The convoy stopped: {1} ran aground."
+msgstr "车队已停下：{1}搁浅了。"
+
+msgid "The flight stopped: {1} dropped out."
+msgstr "编队已停下：{1}掉队了。"
+
+msgid "The flight stopped: {1} got stuck."
+msgstr "编队已停下：{1}被卡住了。"
+
+msgid "The flight stopped: {1} is broken."
+msgstr "编队已停下：{1}已损坏。"
+
+msgid "The flight stopped: {1} lost its pilot."
+msgstr "编队已停下：{1}失去了驾驶员。"
+
+msgid "The convoy stopped: {1} is out of fuel."
+msgstr "车队已停下：{1}燃料耗尽。"
+
+msgid "The convoy stopped: {1} lies at anchor."
+msgstr "车队已停下：{1}正在锚泊。"
+
+msgid "The convoy stopped: {1} can't go on."
+msgstr "车队已停下：{1}无法继续前进。"
+
+msgid "The flight stopped: {1} is out of fuel."
+msgstr "编队已停下：{1}燃料耗尽。"
+
+msgid "Vehicles: tech preview"
+msgstr "载具：技术预览"
+
+msgid "Welcome to the tech preview of the Meitou Vehicle Framework."
+msgstr "欢迎体验 Meitou Vehicle Framework 的技术预览。"
+
+msgid "Limitations"
+msgstr "限制"
+
+msgid "- Vehicles are not part of the world yet: spawn them in the Vehicles window, opened with {1} or from Mods in the debug menu ({2})."
+msgstr "- 载具尚未融入世界：请在“Vehicles”窗口中生成，按 {1} 或从调试菜单（{2}）的“Mods”打开该窗口。"
+
+msgid "- Vehicles are not part of the world yet: spawn them in the Vehicles window, opened from Mods in the debug menu ({1})."
+msgstr "- 载具尚未融入世界：请在“Vehicles”窗口中生成，从调试菜单（{1}）的“Mods”打开该窗口。"
+
+msgid "- NPCs can't use vehicles and have no good weapons against them."
+msgstr "- NPC 不会使用载具，也没有对付载具的好武器。"
+
+msgid "Basics"
+msgstr "基础"
+
+msgid "- Every way to interact with a vehicle is in its right-click menu."
+msgstr "- 与载具互动的所有方式都在它的右键菜单里。"
+
+msgid "- Vehicle info in that menu opens a window that controls the whole vehicle."
+msgstr "- 该菜单中的“载具信息”会打开控制整辆载具的窗口。"
+
+msgid "- Two ways to drive: hold the right button to steer directly, or click once to let the driver find the way."
+msgstr "- 两种驾驶方式：按住右键直接操控，或单击一次让驾驶员自己找路。"
+
+msgid "- Seats, refuelling and repairs (Engineer) can be given to characters as jobs."
+msgstr "- 座位、加油和修理（工程师）可以作为工作分配给角色。"
+
+msgid "Systems"
+msgstr "系统"
+
+msgid "- Engines, tires, armor and weapons are items, changed in the vehicle's window."
+msgstr "- 引擎、轮胎、装甲和武器都是物品，在载具窗口中更换。"
+
+msgid "- Engines burn fuel: refuel a vehicle with the game's Fuel items."
+msgstr "- 引擎消耗燃料：用游戏中的燃料物品为载具加油。"
+
+msgid "- A running engine makes electricity for lamps, weapons and buildings on a deck."
+msgstr "- 运转的引擎为车灯、武器和甲板上的建筑供电。"
+
+msgid "- Weapons use the vehicle's ammo store, and a crew without orders defends itself."
+msgstr "- 武器使用载具的弹药库，没有命令的乘员会自行防卫。"
+
+msgid "- The Meitou interface shows a toolbar and a HUD for the vehicles you drive."
+msgstr "- Meitou 界面会为你驾驶的载具显示工具栏和 HUD。"
+
+msgid "Acknowledged"
+msgstr "知道了"
+
+msgid "Feedback is welcome: on the Steam Workshop page, in the repository's issues or on the MeitouClient Discord."
+msgstr "欢迎反馈：可在 Steam 创意工坊页面、仓库的 issue 或 MeitouClient 的 Discord 上留言。"
+
+msgid "{1} can't move without: {2}."
+msgstr "{1}无法移动，缺少：{2}。"
+
+msgid "{1} can't move: not enough power for what is fitted."
+msgstr "{1}无法移动：动力不足以带动所装的部件。"
+
+msgid "A wreck's components can't be changed."
+msgstr "残骸的部件无法更换。"
+
+msgid "Components can't be changed while the vehicle is moving."
+msgstr "载具移动时无法更换部件。"
+
+msgid "Not installed"
+msgstr "未安装"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "N/A"
+msgstr "不适用"
+
+msgid "Turrets"
+msgstr "炮塔"
+
+msgid "{1} x {2}"
+msgstr "{1} × {2}"
+
+msgid "{1} x ({2} x {3})"
+msgstr "{1} × ({2} × {3})"
+
+msgid "Fits:"
+msgstr "适用于："
+
+msgid "Ammo:"
+msgstr "弹药："
+
+msgid "That component doesn't fit this slot."
+msgstr "该部件不适合这个槽位。"
+
+msgid "That is not a vehicle component."
+msgstr "那不是载具部件。"
+
+msgid "The vehicle has no such slot."
+msgstr "该载具没有这个槽位。"
+
+msgid "The vehicle is gone."
+msgstr "载具已不存在。"
+
+msgid "By power"
+msgstr "按功率"
+
+msgid "By gearbox"
+msgstr "按变速箱"
+
+msgid "Drag"
+msgstr "阻力"
+
+msgid "{1} (limit)"
+msgstr "{1}（上限）"
+
+msgid "Electricity"
+msgstr "电力"
+
+msgid "Generator load"
+msgstr "发电机负载"
+
+msgid "Without power"
+msgstr "无电力"
+
+msgid "lights"
+msgstr "车灯"
+
+msgid "turrets: {1}"
+msgstr "炮塔：{1}"
+
+msgid "Generates"
+msgstr "发电量"
+
+msgid "buildings: {1}"
+msgstr "建筑：{1}"
+
+msgid "Batteries"
+msgstr "电池"
+
+msgid "Parts"
+msgstr "部件"
+
+msgid "Overview"
+msgstr "概况"
+
+msgid "Drive"
+msgstr "驱动"
+
+msgid "In use"
+msgstr "使用中"
+
+msgid "{1} can't move: it is out of fuel."
+msgstr "{1}无法移动：燃料耗尽。"
+
+msgid "No fuel for {1}: none carried, in its storage or in a vehicle standing near."
+msgstr "没有可给{1}加的燃料：身上、它的储物里和附近停着的载具里都没有。"
+
+msgid "Somebody is refuelling {1} already."
+msgstr "已经有人在给{1}加油了。"
+
+msgid "Refuelling"
+msgstr "加油中"
+
+msgid "Refuel"
+msgstr "加油"
+
+msgid "Fuel"
+msgstr "燃料"
+
+msgid "{1} / {2} l"
+msgstr "{1} / {2} 升"
+
+msgid "Consumption"
+msgstr "油耗"
+
+msgid "{1} l/h"
+msgstr "{1} 升/小时"
+
+msgid "Lasts"
+msgstr "可用"
+
+msgid "{1} h"
+msgstr "{1} 小时"
+
+msgid "{1} l/100 km"
+msgstr "{1} 升/100 公里"
+
+msgid "Range"
+msgstr "续航里程"
+
+msgid "{1} km"
+msgstr "{1} 公里"
+
+msgid "Tank"
+msgstr "油箱"
+
+msgid "{1} l"
+msgstr "{1} 升"
+
+msgid "Drawing fuel"
+msgstr "正在取油"
+
+msgid "Transport tank"
+msgstr "运输油罐"
+
+msgid "Several workers at once"
+msgstr "可多名工人同时作业"
+
+msgid "Built-in tanks"
+msgstr "内置油箱"
+
+msgid "Internal tanks"
+msgstr "内部油箱"
+
+msgid "Transport tanks"
+msgstr "运输油箱"
+
+msgid "{1} / {2} l, not for its engine"
+msgstr "{1} / {2} 升，不供自身引擎"
+
+msgid "{1} more tanks"
+msgstr "另有 {1} 个油箱"
+
+msgid "Gives"
+msgstr "供出"
+
+msgid "Takes"
+msgstr "接收"
+
+msgid "{1}'s tanks that lack fuel do not take fuel."
+msgstr "{1}缺油的油箱不接收燃料。"
+
+msgid "{1}'s tanks that lack fuel take only spare fuel, and other vehicles still need it."
+msgstr "{1}缺油的油箱只接收多余的燃料，而其他车辆仍然需要燃料。"
+
+msgid "Gives fuel when fitted"
+msgstr "安装后供出燃料"
+
+msgid "Takes no fuel when fitted"
+msgstr "安装后不接收燃料"
+
+msgid "Use"
+msgstr "使用"
+
+msgid "{1} can't move: it is out of fuel in the tanks its engine uses."
+msgstr "{1}无法移动：发动机使用的油箱里没有燃料了。"
+
+msgid "{1}: its engine burns this tank. {2}: workers may take its fuel for other tanks. {3}: workers refuel it, with {2} on only from spare fuel."
+msgstr "{1}：发动机燃烧这个油箱的燃料。{2}：工人可以取出它的燃料给其他油箱。{3}：工人为它加油（{2}开启时只用多余的燃料）。"
+
+msgid "{1}: workers may take its fuel for other tanks. {2}: workers refuel it, with {1} on only from spare fuel."
+msgstr "{1}：工人可以取出它的燃料给其他油箱。{2}：工人为它加油（{1}开启时只用多余的燃料）。"
+
+msgid "Not used by the engine when fitted"
+msgstr "安装后发动机不使用"
+
+msgid "Ammo store"
+msgstr "弹药库"
+
+msgid "The ammo store takes only ammunition."
+msgstr "弹药库只能存放弹药。"
+
+msgid "This storage doesn't take that."
+msgstr "这个储物空间不能存放它。"
+
+msgid "Casualties: {1}"
+msgstr "伤亡：{1}"
+
+msgid "The water is too deep to anchor here."
+msgstr "这里水太深，无法抛锚。"
+
+msgid "The anchor can't be weighed while the ramp is down."
+msgstr "坡道放下时无法起锚。"
+
+msgid "The ramp can only be lowered at anchor or aground."
+msgstr "只有抛锚或搁浅时才能放下坡道。"
+
+msgid "{1} lies at anchor: weigh the anchor first."
+msgstr "{1}正在锚泊：请先起锚。"
+
+msgid "{1} can't attack: nobody aboard works an armed weapon."
+msgstr "{1}无法攻击：车上无人操作已启用的武器。"
+
+msgid "Drop anchor"
+msgstr "抛锚"
+
+msgid "Weigh anchor"
+msgstr "起锚"
+
+msgid "{1} ({2})"
+msgstr "{1}（{2}）"
+
+msgid "Board"
+msgstr "上车"
+
+msgid "Change seat"
+msgstr "更换座位"
+
+msgid "Put in"
+msgstr "放入"
+
+msgid "Pilot"
+msgstr "飞行员"
+
+msgid "Helmsman"
+msgstr "舵手"
+
+msgid "Driver"
+msgstr "驾驶员"
+
+msgid "Gunners"
+msgstr "炮手"
+
+msgid "Passengers"
+msgstr "乘客"
+
+msgid "{1} has this seat as a job"
+msgstr "{1}以此座位为工作"
+
+msgid "Hold Shift to give the seat as a job."
+msgstr "按住 Shift 可将座位作为工作分配。"
+
+msgid "Storage {1}"
+msgstr "储物 {1}"
+
+msgid "Ammunition"
+msgstr "弹药"
+
+msgid "{1} of {2} cells taken, {3} kg"
+msgstr "已占用 {1} / {2} 格，{3} 千克"
+
+msgid "Weapons"
+msgstr "武器"
+
+msgid "All weapons"
+msgstr "所有武器"
+
+msgid "Armed"
+msgstr "启用"
+
+msgid "Ready"
+msgstr "就绪"
+
+msgid "Reloading"
+msgstr "装填中"
+
+msgid "Disarmed"
+msgstr "已停用"
+
+msgid "No power"
+msgstr "无电力"
+
+msgid "No ammo"
+msgstr "无弹药"
+
+msgid "No gunner"
+msgstr "无炮手"
+
+msgid "Gunner down"
+msgstr "炮手倒下"
+
+msgid "No driver"
+msgstr "无驾驶员"
+
+msgid "Driver down"
+msgstr "驾驶员倒下"
+
+msgid "No pilot"
+msgstr "无驾驶员"
+
+msgid "Pilot down"
+msgstr "驾驶员倒下"
+
+msgid "No helmsman"
+msgstr "无舵手"
+
+msgid "Helmsman down"
+msgstr "舵手倒下"
+
+msgid "{1} + {2} carried"
+msgstr "{1} + 携带 {2}"
+
+msgid "Shots in the vehicle's ammo store, for every weapon that takes them, and what the gunner carries"
+msgstr "车辆弹药库中的弹药，供所有使用它的武器共用，以及炮手随身携带的弹药"
+
+msgid "{1} more weapons"
+msgstr "另有 {1} 件武器"
+
+msgid "{1}: switched off, a weapon neither aims nor fires and draws no electricity, and its gunner's seat is an ordinary one. {2}: its gunner picks the targets; switched off, it fires only at the one you order."
+msgstr "{1}：关闭后，武器既不瞄准也不开火，也不耗电，炮手的座位只是普通座位。{2}：炮手自行选择目标；关闭后只攻击你指定的目标。"
+
+msgid "Inventory"
+msgstr "库存"
+
+msgid "{1} / {2} cells"
+msgstr "{1} / {2} 格"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Fire at will"
+msgstr "自由开火"
+
+msgid "Vehicle status"
+msgstr "载具状态"
+
+msgid "{1}%"
+msgstr "{1}%"
+
+msgid "{1} belongs to another clan."
+msgstr "{1}属于另一个氏族。"
+
+msgid "{1} doesn't work in multiplayer yet."
+msgstr "{1}暂不支持多人游戏。"
+
+msgid "Pick up"
+msgstr "拾起"
+
+msgid "{1} must be repaired before it is picked up."
+msgstr "{1}需要先修理才能拾起。"
+
+msgid "{1} can't be picked up while somebody pulls it or rides on it."
+msgstr "有人在拉动或乘坐时无法拾起{1}。"
+
+msgid "{1} can't be picked up until it is empty."
+msgstr "{1}清空后才能拾起。"
+
+msgid "{1} has no room for {2}."
+msgstr "{1}没有空间放下{2}。"
+
+msgid "Get in: everyone who has a seat in these vehicles as a job, even with their jobs switched off."
+msgstr "上车：所有以这些载具的座位为工作的人，即使他们的工作已关闭。"
+
+msgid "Get in: nobody has a seat in these vehicles as a job. Hold Shift while choosing a seat to give it as one."
+msgstr "上车：没有人以这些载具的座位为工作。选择座位时按住 Shift 可将其作为工作分配。"
+
+msgid "Get in: everyone who can is in already."
+msgstr "上车：能上车的人都已经上车了。"
+
+msgid "Select all drivers: everyone at the controls now."
+msgstr "选择所有驾驶员：当前正在驾驶的所有人。"
+
+msgid "Select all drivers: nobody is at the controls."
+msgstr "选择所有驾驶员：没有人在驾驶。"
+
+msgid "Shift-click: add them to the selection"
+msgstr "Shift+单击：加入当前选择"
+
+msgid "Click: select the driver"
+msgstr "单击：选择驾驶员"
+
+msgid "Shift-click: add to or remove from the selection"
+msgstr "Shift+单击：加入或移出当前选择"
+
+msgid "Right click: vehicle info"
+msgstr "右键单击：载具信息"
+
+msgid "On foot"
+msgstr "步行"
+
+msgid "Aboard"
+msgstr "在载具上"
+
+msgid "Other vehicle"
+msgstr "其他载具"
+
+msgid "Nobody in this squad drives a vehicle."
+msgstr "这个小队里没有人驾驶载具。"
+
+msgid "Squad's vehicles: everyone gets in"
+msgstr "小队载具：全员上车"
+
+msgid "Squad's vehicles: select all drivers"
+msgstr "小队载具：选择所有驾驶员"
+
+msgid "Only a garru or a bull goes in the shafts."
+msgstr "只有加鲁兽或牛才能套进车辕。"
+
+msgid "{1} is too big for the shafts."
+msgstr "{1}太大，套不进车辕。"
+
+msgid "{1} is too small for the shafts."
+msgstr "{1}太小，套不了车辕。"
+
+msgid "{1} needs a garru or a bull in the shafts."
+msgstr "{1}需要在车辕里套一头加鲁兽或牛。"
+
+msgid "Harness"
+msgstr "套车"
+
+msgid "Harness {1}"
+msgstr "套上{1}"
+
+msgid "Unharness"
+msgstr "卸套"
+
+msgid "Theft"
+msgstr "偷窃"
+
+msgid "Players can steal vehicles"
+msgstr "玩家可以偷走载具"
+
+msgid "In multiplayer another clan's vehicle can be taken while nobody looks after it. Off: only its own clan uses it, and one already stolen can still be taken back."
+msgstr "多人游戏中，无人看管的其他氏族载具可以被开走。关闭：只有本氏族能使用，已被偷走的仍可夺回。"
+
+msgid "Guard radius (m)"
+msgstr "看守半径（米）"
+
+msgid "A vehicle is guarded while somebody of its clan sits in it or stands this near."
+msgstr "只要本氏族有人坐在载具里或站在此距离内，载具就算有人看守。"
+
+msgid "Days until a stolen vehicle is the thief's"
+msgstr "被偷载具归小偷所有所需天数"
+
+msgid "Game days, counted only while a player of the owners is connected. 0: it is the thief's as soon as one is."
+msgstr "游戏内天数，仅在车主方有玩家在线时计算。0：只要车主方有玩家在线，立即归小偷所有。"
+
+msgid "The {1} is yours now."
+msgstr "{1}现在归你了。"
+
+msgid "Your {1} is lost to {2} for good."
+msgstr "你的{1}永远归{2}了。"
+
+msgid "another clan"
+msgstr "另一个氏族"
+
+msgid "Take"
+msgstr "开走"
+
+msgid "Somebody is guarding it."
+msgstr "有人看守着它。"
+
+msgid "It is locked. Break in first."
+msgstr "它锁着。先撬开。"
+
+msgid "Its owners are away and it stands in their outpost."
+msgstr "车主不在，它停在他们的据点里。"
+
+msgid "Your {1} was taken near {2}."
+msgstr "你的{1}在{2}附近被开走了。"
+
+msgid "You have your {1} back."
+msgstr "你夺回了{1}。"
+
+msgid "You took the {1} of {2}."
+msgstr "你开走了{2}的{1}。"
+
+msgid "the wilds"
+msgstr "荒野"
+
+msgid "It is stolen. You can't pack it up yet."
+msgstr "这是偷来的，暂时不能收起。"
+
+msgid "Break in"
+msgstr "撬开"
+
+msgid "Breaking in"
+msgstr "正在撬开"
+
+msgid "Somebody is already at it."
+msgstr "已经有人在撬了。"
+
+msgid "Hours between parts taken from a stolen vehicle"
+msgstr "从被偷载具上拆部件的间隔（小时）"
+
+msgid "Until it is the thief's, one part may be taken out for every this many game hours, counted as the days are."
+msgstr "在载具归小偷所有之前，每经过这么多游戏小时可以拆下一个部件，计时方式与天数相同。"
+
+msgid "You can take the next part in 1 hour."
+msgstr "1小时后才能拆下一个部件。"
+
+msgid "You can take the next part in {1} hours."
+msgstr "{1}小时后才能拆下一个部件。"
+
+msgid "Take its parts out first."
+msgstr "请先拆下它的部件。"
+
+msgid "needs repair"
+msgstr "需修理"
+
+msgid "in use"
+msgstr "使用中"
+
+msgid "not empty"
+msgstr "未清空"
+
+msgid "take parts out"
+msgstr "先拆部件"
+
+msgid "stolen"
+msgstr "赃车"
+
+msgid "guarded"
+msgstr "有人看守"
+
+msgid "in their outpost"
+msgstr "在其据点内"
+
+msgid "another clan's"
+msgstr "其他氏族"
+
+msgid "moving"
+msgstr "行驶中"
+
+msgid "sea too rough"
+msgstr "风浪太大"
+
+msgid "not anchored"
+msgstr "未停泊"
+
+msgid "too deep"
+msgstr "水太深"
+
+msgid "ramp is down"
+msgstr "坡道未收"
+
+msgid "Vehicle status (multiplayer)"
+msgstr "载具状态（多人游戏）"

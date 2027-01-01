@@ -1,0 +1,1078 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ru_RU\n"
+
+msgid "{1} can't be boarded until it is repaired."
+msgstr "В {1} нельзя сесть, пока его не починят."
+
+msgid "{1} can't be boarded while it lies overturned."
+msgstr "В {1} нельзя сесть, пока он перевёрнут."
+
+msgid "{1} is broken and needs repair."
+msgstr "{1}: поломка, нужен ремонт."
+
+msgid "{1} kg"
+msgstr "{1} кг"
+
+msgid "chassis {1}, parts {2}, load {3}"
+msgstr "шасси {1}, детали {2}, груз {3}"
+
+msgid "{1} kW ({2} hp)"
+msgstr "{1} кВт ({2} л. с.)"
+
+msgid "{1} of {2}"
+msgstr "{1} из {2}"
+
+msgid "{1} of {2} taken"
+msgstr "Занято {1} из {2}"
+
+msgid "{1} of {2}, broken"
+msgstr "{1} из {2}, сломана"
+
+msgid "Exit vehicle"
+msgstr "Выйти из транспорта"
+
+msgid "Lower: {1}"
+msgstr "Опустить: {1}"
+
+msgid "Lower ramp"
+msgstr "Опустить трап"
+
+msgid "Mass"
+msgstr "Масса"
+
+msgid "None"
+msgstr "Нет"
+
+msgid "Pedalled"
+msgstr "Педальный привод"
+
+msgid "Power"
+msgstr "Мощность"
+
+msgid "Raise: {1}"
+msgstr "Поднять: {1}"
+
+msgid "Raise ramp"
+msgstr "Поднять трап"
+
+msgid "Recover"
+msgstr "Поставить на колёса"
+
+msgid "Seat {1}"
+msgstr "Место {1}"
+
+msgid "Seats"
+msgstr "Места"
+
+msgid "Speed"
+msgstr "Скорость"
+
+msgid "Speed:"
+msgstr "Скорость:"
+
+msgid "Storage"
+msgstr "Багаж"
+
+msgid "The ramp can only be lowered when the vehicle stands still."
+msgstr "Трап можно опустить, только когда машина стоит."
+
+msgid "The sea is too rough to lower the ramp: find calmer water near the coast."
+msgstr "Море слишком бурное, чтобы опустить трап: найдите воду поспокойнее у берега."
+
+msgid "The ramp can't be raised until the vehicle is repaired."
+msgstr "Нельзя поднять трап, пока машина не отремонтирована."
+
+msgid "{1} can't drive aboard {2}: no ramp is down."
+msgstr "{1} не может заехать на {2}: ни одна аппарель не опущена."
+
+msgid "{1} can't get off {2}'s deck: its way to a ramp is blocked."
+msgstr "{1} не может съехать с палубы {2}: путь к аппарели перекрыт."
+
+msgid "{1} can't get off {2}'s deck: the ground past its ramp is too steep."
+msgstr "{1} не может съехать с палубы {2}: склон за аппарелью слишком крутой."
+
+msgid "{1} can't use {2}'s ramp: it ends in deep water."
+msgstr "{1} не может воспользоваться аппарелью {2}: она уходит в глубокую воду."
+
+msgid "{1} doesn't fit through any of {2}'s lowered ramps."
+msgstr "{1} не проходит ни в одну из опущенных аппарелей {2}."
+
+msgid "{1} stays on {2}'s deck: no ramp is down."
+msgstr "{1} остаётся на палубе {2}: ни одна аппарель не опущена."
+
+msgid "There is no room for {1} on {2}'s deck."
+msgstr "На палубе {2} нет места для {1}."
+
+msgid "The vehicle is broken and needs repair."
+msgstr "Машина сломана, нужен ремонт."
+
+msgid "The vehicle is damaged."
+msgstr "Машина повреждена."
+
+msgid "The vehicle is in good condition."
+msgstr "Машина в хорошем состоянии."
+
+msgid "Top speed (ideal)"
+msgstr "Макс. скорость (идеал.)"
+
+msgid "Max speed"
+msgstr "Предел скорости"
+
+msgid "Vehicle info"
+msgstr "Сведения о машине"
+
+msgid "Only furniture and turrets can be built on a vehicle."
+msgstr "На машине можно строить только мебель и турели."
+
+msgid "Turn lights off"
+msgstr "Выключить фары"
+
+msgid "Turn lights on"
+msgstr "Включить фары"
+
+msgid "{1} is too heavy for this hill."
+msgstr "{1}: слишком большой груз для этого склона."
+
+msgid "{1} got stuck and stopped."
+msgstr "{1}: застрял и остановился."
+
+msgid "{1} found no way on and stopped."
+msgstr "{1}: не нашёл пути и остановился."
+
+msgid "The convoy stopped: {1} got stuck."
+msgstr "Колонна остановилась: {1} застрял."
+
+msgid "The convoy stopped: {1} found no way on."
+msgstr "Колонна остановилась: {1} не нашёл пути."
+
+msgid "{1} found no way in time and stopped."
+msgstr "{1}: не успел найти путь и остановился."
+
+msgid "The convoy stopped: {1} found no way in time."
+msgstr "Колонна остановилась: {1} не успел найти путь."
+
+msgid "The convoy stopped: {1} is broken."
+msgstr "Колонна остановилась: {1} сломан."
+
+msgid "The convoy stopped: {1} lost its driver."
+msgstr "Колонна остановилась: {1} остался без водителя."
+
+msgid "Condition"
+msgstr "Состояние"
+
+msgid "RPM"
+msgstr "Обороты"
+
+msgid "RPM:"
+msgstr "Обороты:"
+
+msgid "Off"
+msgstr "Заглушен"
+
+msgid "{1} needs water to be put on."
+msgstr "{1}: нужна вода, чтобы поставить."
+
+msgid "{1} can't be put in deep water."
+msgstr "{1}: нельзя поставить в глубокую воду."
+
+msgid "Set mode: fly and hover"
+msgstr "Режим: лететь и зависнуть"
+
+msgid "Set mode: fly and land"
+msgstr "Режим: лететь и сесть"
+
+msgid "Mode:"
+msgstr "Режим:"
+
+msgid "Fly and hover"
+msgstr "Лететь и зависнуть"
+
+msgid "Fly and land"
+msgstr "Лететь и сесть"
+
+msgid "Vehicle toolbar"
+msgstr "Панель машины"
+
+msgid "Vertical"
+msgstr "Вертикально"
+
+msgid "Horizontal"
+msgstr "Горизонтально"
+
+msgid "Compact"
+msgstr "Компактно"
+
+msgid "Frameless"
+msgstr "Без рамки"
+
+msgid "The vehicles stand one under the other instead of side by side."
+msgstr "Машины показаны одна под другой, а не в ряд."
+
+msgid "One line a vehicle: its driver's name and percentages in place of the bars."
+msgstr "Одна строка на машину: имя водителя и проценты вместо полос."
+
+msgid "No plate behind it, and clicks between the vehicles reach the world."
+msgstr "Без подложки; щелчки между машинами попадают в игровой мир."
+
+msgid "The icons stand one under the other instead of side by side."
+msgstr "Значки стоят один под другим, а не в ряд."
+
+msgid "Behaviour"
+msgstr "Поведение"
+
+msgid "Effects"
+msgstr "Эффекты"
+
+msgid "Sounds"
+msgstr "Звуки"
+
+msgid "Tree and rock collisions"
+msgstr "Столкновения с деревьями и камнями"
+
+msgid "Trees, boulders and ruins stop vehicles. Off: only those the game itself gives a collision do. Takes effect after a restart of the game."
+msgstr "Деревья, валуны и руины останавливают машины. Выключено: только те, у которых столкновения есть в самой игре. Действует после перезапуска игры."
+
+msgid "Route search limit (seconds)"
+msgstr "Предел поиска пути (секунды)"
+
+msgid "How long the search for a ground vehicle's way may take. After that the best way found so far is taken, or the order is given up."
+msgstr "Сколько может длиться поиск пути для наземной машины. Затем берётся лучший из найденных путей, а если их нет, приказ отменяется."
+
+msgid "Show current routes on the map"
+msgstr "Показывать текущие маршруты на карте"
+
+msgid "The ways of the vehicles under way, as lines on the world map with a marker on each goal."
+msgstr "Пути машин в дороге: линии на карте мира с отметкой у каждой цели."
+
+msgid "Developer tools"
+msgstr "Инструменты разработчика"
+
+msgid "The Vehicles window that spawns vehicles and switches cheats, the test keys and the test commands. The same as vehicle-debug in the console."
+msgstr "Окно «Vehicles», где создают машины и включают читы, тестовые клавиши и тестовые команды. То же, что vehicle-debug в консоли."
+
+msgid "Tracks"
+msgstr "Следы"
+
+msgid "Tracks of tyres and belts and the footprints of walkers on soft ground. They need Ground trails in the graphics settings."
+msgstr "Следы шин и гусениц и отпечатки ног шагоходов на мягкой земле. Нужны «Следы на земле» в настройках графики."
+
+msgid "Dust"
+msgstr "Пыль"
+
+msgid "Dust from wheels that spin or slide, and from the ground under a helicopter's rotor."
+msgstr "Пыль из-под буксующих и скользящих колёс и с земли под винтом вертолёта."
+
+msgid "Water spray"
+msgstr "Брызги воды"
+
+msgid "Spray at the bow, waves breaking on the hull, and the water that side thrusters churn up."
+msgstr "Брызги у носа, волны, бьющие о корпус, и вода, взбитая подруливающими устройствами."
+
+msgid "Wakes"
+msgstr "Кильватерный след"
+
+msgid "The foam a moving hull leaves on the water."
+msgstr "Пена, которую движущийся корпус оставляет на воде."
+
+msgid "Exhaust smoke"
+msgstr "Дым выхлопа"
+
+msgid "Smoke from the exhausts of running engines."
+msgstr "Дым из выхлопных труб работающих двигателей."
+
+msgid "Engines (%)"
+msgstr "Двигатели (%)"
+
+msgid "Engines and rotors."
+msgstr "Двигатели и винты."
+
+msgid "Weapons (%)"
+msgstr "Оружие (%)"
+
+msgid "Shots of the vehicles' own weapons. The game's turrets on a vehicle go by the game's volume."
+msgstr "Выстрелы собственного оружия машин. Турели игры, стоящие на машине, следуют громкости игры."
+
+msgid "Explosions (%)"
+msgstr "Взрывы (%)"
+
+msgid "Exploding vehicles and shells."
+msgstr "Взрывы машин и снарядов."
+
+msgid "Other sounds (%)"
+msgstr "Прочие звуки (%)"
+
+msgid "Horns, walkers' steps, reloading, turret motors and breakdowns."
+msgstr "Гудки, шаги шагоходов, перезарядка, приводы турелей и поломки."
+
+msgid "Speed limit for move orders: none, the vehicle's full speed."
+msgstr "Ограничение скорости по приказам движения: нет, полный ход машины."
+
+msgid "Speed limit for move orders: {1}% of the vehicle's full speed."
+msgstr "Ограничение скорости по приказам движения: {1}% от полного хода машины."
+
+msgid "Flying height: {1,num} m above the ground."
+msgstr "Высота полёта: {1,num} м над землёй."
+
+msgid "Flight mode: it lands where it is sent."
+msgstr "Режим полёта: садится там, куда послали."
+
+msgid "Flight mode: it hovers where it is sent."
+msgstr "Режим полёта: зависает там, куда послали."
+
+msgid "Combat AI: auto. When attacked, the vehicle fights or keeps out of the way, by its own choice."
+msgstr "Боевой ИИ: авто. При нападении машина сама решает, драться или держаться в стороне."
+
+msgid "Combat AI: evade. When attacked, the vehicle only keeps out of the way. Gunners still fire."
+msgstr "Боевой ИИ: уклонение. При нападении машина только держится в стороне. Стрелки продолжают огонь."
+
+msgid "Combat AI: off. When attacked, the vehicle doesn't move by itself. Gunners still fire."
+msgstr "Боевой ИИ: выключен. При нападении машина сама не двигается. Стрелки продолжают огонь."
+
+msgid "Anchor: up."
+msgstr "Якорь: поднят."
+
+msgid "Anchor: moving."
+msgstr "Якорь: движется."
+
+msgid "Anchor: down."
+msgstr "Якорь: опущен."
+
+msgid "Anchors: only some are down."
+msgstr "Якоря: опущены только некоторые."
+
+msgid "Ramp: up."
+msgstr "Трап: поднят."
+
+msgid "Ramp: moving."
+msgstr "Трап: движется."
+
+msgid "Ramp: down."
+msgstr "Трап: опущен."
+
+msgid "Ramps: only some are down."
+msgstr "Трапы: опущены только некоторые."
+
+msgid "Lights: auto. They are on at night while somebody drives."
+msgstr "Фары: авто. Горят ночью, пока кто-то ведёт машину."
+
+msgid "Lights: off."
+msgstr "Фары: выключены."
+
+msgid "Lower all ramps"
+msgstr "Опустить все трапы"
+
+msgid "Raise all ramps"
+msgstr "Поднять все трапы"
+
+msgid "Click: next. Right click: previous."
+msgstr "Щелчок: следующее. Правый щелчок: предыдущее."
+
+msgid "Click: {1}"
+msgstr "Щелчок: {1}"
+
+msgid "The vehicles differ: this is the first one's. A click sets them all."
+msgstr "У машин по-разному: показано для первой. Щелчок задаст всем одно."
+
+msgid "Set flying height: {1,num} m"
+msgstr "Высота полёта: {1,num} м"
+
+msgid "Set combat AI: auto"
+msgstr "Боевой ИИ: авто"
+
+msgid "Set combat AI: evade"
+msgstr "Боевой ИИ: уклонение"
+
+msgid "Set combat AI: off"
+msgstr "Боевой ИИ: выключен"
+
+msgid "Altitude:"
+msgstr "Высота:"
+
+msgid "{1,num} m"
+msgstr "{1,num} м"
+
+msgid "{1} is too heavy to take off."
+msgstr "{1}: слишком тяжело для взлёта."
+
+msgid "Let go"
+msgstr "Отпустить"
+
+msgid "{1} (on {2})"
+msgstr "{1} ({2})"
+
+msgid "{1} is destroyed and can't be repaired."
+msgstr "{1} уничтожен и не подлежит ремонту."
+
+msgid "The vehicle is destroyed and can't be repaired."
+msgstr "Транспорт уничтожен и не подлежит ремонту."
+
+msgid "The convoy stopped: {1} was thrown from {2}."
+msgstr "Конвой остановился: {1} выбросило из {2}."
+
+msgid "{1} was thrown from {2}: it stopped."
+msgstr "{1} выбросило из {2}: транспорт остановился."
+
+msgid "{1}, {2}"
+msgstr "{1}, {2}"
+
+msgid "Vehicle seat"
+msgstr "Место в транспорте"
+
+msgid "Repairing vehicle"
+msgstr "Ремонт транспорта"
+
+msgid "{1} finds no place to land within {2} m: it stays in the air, set to fly and hover."
+msgstr "{1}: негде сесть в пределах {2} м, остаётся в воздухе, режим переключён на висение."
+
+msgid "{1} ran aground and stopped."
+msgstr "{1}: сел на мель и остановился."
+
+msgid "The convoy stopped: {1} ran aground."
+msgstr "Колонна остановилась: {1} сел на мель."
+
+msgid "The flight stopped: {1} dropped out."
+msgstr "Полёт прерван: {1} выбыл."
+
+msgid "The flight stopped: {1} got stuck."
+msgstr "Полёт прерван: {1} застрял."
+
+msgid "The flight stopped: {1} is broken."
+msgstr "Полёт прерван: {1} сломан."
+
+msgid "The flight stopped: {1} lost its pilot."
+msgstr "Полёт прерван: {1} остался без пилота."
+
+msgid "The convoy stopped: {1} is out of fuel."
+msgstr "Колонна остановилась: у {1} кончилось топливо."
+
+msgid "The convoy stopped: {1} lies at anchor."
+msgstr "Колонна остановилась: {1} стоит на якоре."
+
+msgid "The convoy stopped: {1} can't go on."
+msgstr "Колонна остановилась: {1} не может ехать дальше."
+
+msgid "The flight stopped: {1} is out of fuel."
+msgstr "Полёт прерван: у {1} кончилось топливо."
+
+msgid "Vehicles: tech preview"
+msgstr "Транспорт: техническое превью"
+
+msgid "Welcome to the tech preview of the Meitou Vehicle Framework."
+msgstr "Добро пожаловать в техническое превью Meitou Vehicle Framework."
+
+msgid "Limitations"
+msgstr "Ограничения"
+
+msgid "- Vehicles are not part of the world yet: spawn them in the Vehicles window, opened with {1} or from Mods in the debug menu ({2})."
+msgstr "- Транспорт пока не встроен в мир: создать его можно в окне «Vehicles», которое открывается по {1} или из раздела «Mods» меню отладки ({2})."
+
+msgid "- Vehicles are not part of the world yet: spawn them in the Vehicles window, opened from Mods in the debug menu ({1})."
+msgstr "- Транспорт пока не встроен в мир: создать его можно в окне «Vehicles», которое открывается из раздела «Mods» меню отладки ({1})."
+
+msgid "- NPCs can't use vehicles and have no good weapons against them."
+msgstr "- NPC не умеют пользоваться транспортом, и у них нет хорошего оружия против него."
+
+msgid "Basics"
+msgstr "Основы"
+
+msgid "- Every way to interact with a vehicle is in its right-click menu."
+msgstr "- Все способы взаимодействия с транспортом есть в его меню по правой кнопке."
+
+msgid "- Vehicle info in that menu opens a window that controls the whole vehicle."
+msgstr "- «Сведения о машине» в этом меню открывают окно управления всей машиной."
+
+msgid "- Two ways to drive: hold the right button to steer directly, or click once to let the driver find the way."
+msgstr "- Два способа вождения: удерживайте правую кнопку для прямого управления или щёлкните один раз и водитель сам найдёт путь."
+
+msgid "- Seats, refuelling and repairs (Engineer) can be given to characters as jobs."
+msgstr "- Места, заправку и ремонт (инженер) можно назначать персонажам как работу."
+
+msgid "Systems"
+msgstr "Системы"
+
+msgid "- Engines, tires, armor and weapons are items, changed in the vehicle's window."
+msgstr "- Двигатели, шины, броня и оружие — это предметы, их меняют в окне машины."
+
+msgid "- Engines burn fuel: refuel a vehicle with the game's Fuel items."
+msgstr "- Двигатели расходуют топливо: заправляйте машины топливом из игры."
+
+msgid "- A running engine makes electricity for lamps, weapons and buildings on a deck."
+msgstr "- Работающий двигатель даёт ток лампам, оружию и постройкам на палубе."
+
+msgid "- Weapons use the vehicle's ammo store, and a crew without orders defends itself."
+msgstr "- Оружие берёт снаряды из боеукладки, а экипаж без приказов защищается сам."
+
+msgid "- The Meitou interface shows a toolbar and a HUD for the vehicles you drive."
+msgstr "- В интерфейсе Meitou есть панель и HUD для машин, которые вы ведёте."
+
+msgid "Acknowledged"
+msgstr "Понятно"
+
+msgid "Feedback is welcome: on the Steam Workshop page, in the repository's issues or on the MeitouClient Discord."
+msgstr "Будем рады отзывам: на странице в Мастерской Steam, в issues репозитория или в Discord MeitouClient."
+
+msgid "{1} can't move without: {2}."
+msgstr "{1} не может ехать, не хватает: {2}."
+
+msgid "{1} can't move: not enough power for what is fitted."
+msgstr "{1} не может ехать: не хватает мощности для установленного."
+
+msgid "A wreck's components can't be changed."
+msgstr "Компоненты остова нельзя менять."
+
+msgid "Components can't be changed while the vehicle is moving."
+msgstr "Компоненты нельзя менять, пока транспорт движется."
+
+msgid "Not installed"
+msgstr "Не установлено"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "N/A"
+msgstr "Н/Д"
+
+msgid "Turrets"
+msgstr "Турели"
+
+msgid "{1} x {2}"
+msgstr "{1} × {2}"
+
+msgid "{1} x ({2} x {3})"
+msgstr "{1} × ({2} × {3})"
+
+msgid "Fits:"
+msgstr "Подходит для:"
+
+msgid "Ammo:"
+msgstr "Боеприпасы:"
+
+msgid "That component doesn't fit this slot."
+msgstr "Этот компонент не подходит к этому слоту."
+
+msgid "That is not a vehicle component."
+msgstr "Это не компонент транспорта."
+
+msgid "The vehicle has no such slot."
+msgstr "У транспорта нет такого слота."
+
+msgid "The vehicle is gone."
+msgstr "Транспорта больше нет."
+
+msgid "By power"
+msgstr "По мощности"
+
+msgid "By gearbox"
+msgstr "По КПП"
+
+msgid "Drag"
+msgstr "Сопротивление"
+
+msgid "{1} (limit)"
+msgstr "{1} (предел)"
+
+msgid "Electricity"
+msgstr "Электричество"
+
+msgid "Generator load"
+msgstr "Нагрузка генератора"
+
+msgid "Without power"
+msgstr "Без питания"
+
+msgid "lights"
+msgstr "фары"
+
+msgid "turrets: {1}"
+msgstr "турели: {1}"
+
+msgid "Generates"
+msgstr "Вырабатывает"
+
+msgid "buildings: {1}"
+msgstr "постройки: {1}"
+
+msgid "Batteries"
+msgstr "Аккумуляторы"
+
+msgid "Parts"
+msgstr "Детали"
+
+msgid "Overview"
+msgstr "Обзор"
+
+msgid "Drive"
+msgstr "Привод"
+
+msgid "In use"
+msgstr "Используется"
+
+msgid "{1} can't move: it is out of fuel."
+msgstr "{1} не может ехать: кончилось топливо."
+
+msgid "No fuel for {1}: none carried, in its storage or in a vehicle standing near."
+msgstr "Нет топлива для {1}: ни с собой, ни в его хранилище, ни в стоящем рядом транспорте."
+
+msgid "Somebody is refuelling {1} already."
+msgstr "{1} уже кто-то заправляет."
+
+msgid "Refuelling"
+msgstr "Заправка"
+
+msgid "Refuel"
+msgstr "Заправить"
+
+msgid "Fuel"
+msgstr "Топливо"
+
+msgid "{1} / {2} l"
+msgstr "{1} / {2} л"
+
+msgid "Consumption"
+msgstr "Расход"
+
+msgid "{1} l/h"
+msgstr "{1} л/ч"
+
+msgid "Lasts"
+msgstr "Хватит на"
+
+msgid "{1} h"
+msgstr "{1} ч"
+
+msgid "{1} l/100 km"
+msgstr "{1} л/100 км"
+
+msgid "Range"
+msgstr "Запас хода"
+
+msgid "{1} km"
+msgstr "{1} км"
+
+msgid "Tank"
+msgstr "Бак"
+
+msgid "{1} l"
+msgstr "{1} л"
+
+msgid "Drawing fuel"
+msgstr "Набор топлива"
+
+msgid "Transport tank"
+msgstr "Цистерна"
+
+msgid "Several workers at once"
+msgstr "Несколько рабочих сразу"
+
+msgid "Built-in tanks"
+msgstr "Встроенные баки"
+
+msgid "Internal tanks"
+msgstr "Внутренние баки"
+
+msgid "Transport tanks"
+msgstr "Транспортные баки"
+
+msgid "{1} / {2} l, not for its engine"
+msgstr "{1} / {2} л, не для своего двигателя"
+
+msgid "{1} more tanks"
+msgstr "Ещё баков: {1}"
+
+msgid "Gives"
+msgstr "Отдаёт"
+
+msgid "Takes"
+msgstr "Берёт"
+
+msgid "{1}'s tanks that lack fuel do not take fuel."
+msgstr "Баки {1}, которым не хватает топлива, не принимают топливо."
+
+msgid "{1}'s tanks that lack fuel take only spare fuel, and other vehicles still need it."
+msgstr "Баки {1}, которым не хватает топлива, принимают только лишнее топливо, а другим машинам оно ещё нужно."
+
+msgid "Gives fuel when fitted"
+msgstr "Отдаёт топливо после установки"
+
+msgid "Takes no fuel when fitted"
+msgstr "Не принимает топливо после установки"
+
+msgid "Use"
+msgstr "Расход"
+
+msgid "{1} can't move: it is out of fuel in the tanks its engine uses."
+msgstr "{1} не может двигаться: в баках, которые использует двигатель, кончилось топливо."
+
+msgid "{1}: its engine burns this tank. {2}: workers may take its fuel for other tanks. {3}: workers refuel it, with {2} on only from spare fuel."
+msgstr "{1}: двигатель сжигает топливо из этого бака. {2}: рабочие могут брать его топливо для других баков. {3}: рабочие заправляют его, при {2} только лишним топливом."
+
+msgid "{1}: workers may take its fuel for other tanks. {2}: workers refuel it, with {1} on only from spare fuel."
+msgstr "{1}: рабочие могут брать его топливо для других баков. {2}: рабочие заправляют его, при {1} только лишним топливом."
+
+msgid "Not used by the engine when fitted"
+msgstr "Установленный, двигатель его не использует"
+
+msgid "Ammo store"
+msgstr "Боеукладка"
+
+msgid "The ammo store takes only ammunition."
+msgstr "В боеукладку можно класть только боеприпасы."
+
+msgid "This storage doesn't take that."
+msgstr "Это хранилище такого не принимает."
+
+msgid "Casualties: {1}"
+msgstr "Потери: {1}"
+
+msgid "The water is too deep to anchor here."
+msgstr "Здесь слишком глубоко, чтобы встать на якорь."
+
+msgid "The anchor can't be weighed while the ramp is down."
+msgstr "Нельзя поднять якорь, пока трап опущен."
+
+msgid "The ramp can only be lowered at anchor or aground."
+msgstr "Трап можно опустить, только стоя на якоре или на мели."
+
+msgid "{1} lies at anchor: weigh the anchor first."
+msgstr "{1} стоит на якоре: сначала поднимите якорь."
+
+msgid "{1} can't attack: nobody aboard works an armed weapon."
+msgstr "{1} не может атаковать: на борту никто не управляет включённым оружием."
+
+msgid "Drop anchor"
+msgstr "Отдать якорь"
+
+msgid "Weigh anchor"
+msgstr "Поднять якорь"
+
+msgid "{1} ({2})"
+msgstr "{1} ({2})"
+
+msgid "Board"
+msgstr "Сесть в транспорт"
+
+msgid "Change seat"
+msgstr "Пересесть"
+
+msgid "Put in"
+msgstr "Посадить"
+
+msgid "Pilot"
+msgstr "Пилот"
+
+msgid "Helmsman"
+msgstr "Рулевой"
+
+msgid "Driver"
+msgstr "Водитель"
+
+msgid "Gunners"
+msgstr "Стрелки"
+
+msgid "Passengers"
+msgstr "Пассажиры"
+
+msgid "{1} has this seat as a job"
+msgstr "{1}: это место назначено как работа"
+
+msgid "Hold Shift to give the seat as a job."
+msgstr "Удерживайте Shift, чтобы назначить место как работу."
+
+msgid "Storage {1}"
+msgstr "Багаж {1}"
+
+msgid "Ammunition"
+msgstr "Боеприпасы"
+
+msgid "{1} of {2} cells taken, {3} kg"
+msgstr "Занято клеток: {1} из {2}, {3} кг"
+
+msgid "Weapons"
+msgstr "Оружие"
+
+msgid "All weapons"
+msgstr "Всё оружие"
+
+msgid "Armed"
+msgstr "Включено"
+
+msgid "Ready"
+msgstr "Готово"
+
+msgid "Reloading"
+msgstr "Перезарядка"
+
+msgid "Disarmed"
+msgstr "Отключено"
+
+msgid "No power"
+msgstr "Нет питания"
+
+msgid "No ammo"
+msgstr "Нет боеприпасов"
+
+msgid "No gunner"
+msgstr "Нет стрелка"
+
+msgid "Gunner down"
+msgstr "Стрелок выбыл"
+
+msgid "No driver"
+msgstr "Нет водителя"
+
+msgid "Driver down"
+msgstr "Водитель выбыл"
+
+msgid "No pilot"
+msgstr "Нет пилота"
+
+msgid "Pilot down"
+msgstr "Пилот выбыл"
+
+msgid "No helmsman"
+msgstr "Нет рулевого"
+
+msgid "Helmsman down"
+msgstr "Рулевой выбыл"
+
+msgid "{1} + {2} carried"
+msgstr "{1} + {2} при себе"
+
+msgid "Shots in the vehicle's ammo store, for every weapon that takes them, and what the gunner carries"
+msgstr "Выстрелы в боеукладке машины, общие для всего оружия, которому они подходят, и те, что стрелок носит при себе"
+
+msgid "{1} more weapons"
+msgstr "Ещё оружия: {1}"
+
+msgid "{1}: switched off, a weapon neither aims nor fires and draws no electricity, and its gunner's seat is an ordinary one. {2}: its gunner picks the targets; switched off, it fires only at the one you order."
+msgstr "{1}: если выключить, оружие не наводится, не стреляет и не тратит электричество, а место стрелка становится обычным. {2}: стрелок сам выбирает цели; если выключить, он стреляет только по той, что вы укажете."
+
+msgid "Inventory"
+msgstr "Инвентарь"
+
+msgid "{1} / {2} cells"
+msgstr "{1} / {2} ячеек"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Fire at will"
+msgstr "Огонь по готовности"
+
+msgid "Vehicle status"
+msgstr "Состояние машин"
+
+msgid "{1}%"
+msgstr "{1}%"
+
+msgid "{1} belongs to another clan."
+msgstr "«{1}» принадлежит другому клану."
+
+msgid "{1} doesn't work in multiplayer yet."
+msgstr "«{1}» пока не работает в сетевой игре."
+
+msgid "Pick up"
+msgstr "Подобрать"
+
+msgid "{1} must be repaired before it is picked up."
+msgstr "{1}: сначала нужно отремонтировать, чтобы подобрать."
+
+msgid "{1} can't be picked up while somebody pulls it or rides on it."
+msgstr "{1}: нельзя подобрать, пока кто-то тянет или едет на нём."
+
+msgid "{1} can't be picked up until it is empty."
+msgstr "{1}: нельзя подобрать, пока не пусто."
+
+msgid "{1} has no room for {2}."
+msgstr "{1}: нет места для «{2}»."
+
+msgid "Get in: everyone who has a seat in these vehicles as a job, even with their jobs switched off."
+msgstr "Все по местам: садятся все, кому место в этих машинах назначено как работа, даже если работы у них выключены."
+
+msgid "Get in: nobody has a seat in these vehicles as a job. Hold Shift while choosing a seat to give it as one."
+msgstr "Все по местам: место в этих машинах никому не назначено как работа. Удерживайте Shift, выбирая место, чтобы назначить его как работу."
+
+msgid "Get in: everyone who can is in already."
+msgstr "Все по местам: все, кто может, уже в машинах."
+
+msgid "Select all drivers: everyone at the controls now."
+msgstr "Выбрать всех водителей: всех, кто сейчас за рулём."
+
+msgid "Select all drivers: nobody is at the controls."
+msgstr "Выбрать всех водителей: за рулём никого нет."
+
+msgid "Shift-click: add them to the selection"
+msgstr "Shift+щелчок: добавить их к выделению"
+
+msgid "Click: select the driver"
+msgstr "Щелчок: выбрать водителя"
+
+msgid "Shift-click: add to or remove from the selection"
+msgstr "Shift+щелчок: добавить к выделению или убрать из него"
+
+msgid "Right click: vehicle info"
+msgstr "Правый щелчок: сведения о машине"
+
+msgid "On foot"
+msgstr "Пешком"
+
+msgid "Aboard"
+msgstr "На борту"
+
+msgid "Other vehicle"
+msgstr "Другая машина"
+
+msgid "Nobody in this squad drives a vehicle."
+msgstr "В этом отряде никто не водит машину."
+
+msgid "Squad's vehicles: everyone gets in"
+msgstr "Машины отряда: все по местам"
+
+msgid "Squad's vehicles: select all drivers"
+msgstr "Машины отряда: выбрать всех водителей"
+
+msgid "Only a garru or a bull goes in the shafts."
+msgstr "В оглобли можно запрячь только гарру или быка."
+
+msgid "{1} is too big for the shafts."
+msgstr "{1} слишком велик для оглобель."
+
+msgid "{1} is too small for the shafts."
+msgstr "{1} слишком мал для оглобель."
+
+msgid "{1} needs a garru or a bull in the shafts."
+msgstr "{1}: запрягите в оглобли гарру или быка."
+
+msgid "Harness"
+msgstr "Запрячь"
+
+msgid "Harness {1}"
+msgstr "Запрячь: {1}"
+
+msgid "Unharness"
+msgstr "Распрячь"
+
+msgid "Theft"
+msgstr "Угон"
+
+msgid "Players can steal vehicles"
+msgstr "Игроки могут угонять технику"
+
+msgid "In multiplayer another clan's vehicle can be taken while nobody looks after it. Off: only its own clan uses it, and one already stolen can still be taken back."
+msgstr "В сетевой игре технику другого клана можно забрать, пока за ней никто не присматривает. Выключено: ею пользуется только свой клан, а уже угнанную всё равно можно вернуть."
+
+msgid "Guard radius (m)"
+msgstr "Радиус охраны (м)"
+
+msgid "A vehicle is guarded while somebody of its clan sits in it or stands this near."
+msgstr "Техника под охраной, пока кто-то из её клана сидит в ней или стоит не дальше этого."
+
+msgid "Days until a stolen vehicle is the thief's"
+msgstr "Дней до перехода угнанной техники угонщику"
+
+msgid "Game days, counted only while a player of the owners is connected. 0: it is the thief's as soon as one is."
+msgstr "Игровые дни; считаются, только пока подключён кто-то из игроков-владельцев. 0: достаётся вору, как только кто-то из них подключён."
+
+msgid "The {1} is yours now."
+msgstr "«{1}» теперь ваша."
+
+msgid "Your {1} is lost to {2} for good."
+msgstr "«{1}» навсегда достаётся клану {2}."
+
+msgid "another clan"
+msgstr "другой клан"
+
+msgid "Take"
+msgstr "Забрать"
+
+msgid "Somebody is guarding it."
+msgstr "Его кто-то охраняет."
+
+msgid "It is locked. Break in first."
+msgstr "Заперто. Сначала взломайте."
+
+msgid "Its owners are away and it stands in their outpost."
+msgstr "Хозяев нет, и она стоит на их заставе."
+
+msgid "Your {1} was taken near {2}."
+msgstr "Вашу «{1}» угнали рядом с местом «{2}»."
+
+msgid "You have your {1} back."
+msgstr "Вы вернули свою «{1}»."
+
+msgid "You took the {1} of {2}."
+msgstr "Вы забрали «{1}» у клана {2}."
+
+msgid "the wilds"
+msgstr "пустошь"
+
+msgid "It is stolen. You can't pack it up yet."
+msgstr "Она угнана. Свернуть её пока нельзя."
+
+msgid "Break in"
+msgstr "Взломать"
+
+msgid "Breaking in"
+msgstr "Взлом"
+
+msgid "Somebody is already at it."
+msgstr "Этим уже кто-то занимается."
+
+msgid "Hours between parts taken from a stolen vehicle"
+msgstr "Часов между деталями, снятыми с угнанной техники"
+
+msgid "Until it is the thief's, one part may be taken out for every this many game hours, counted as the days are."
+msgstr "Пока техника не перешла угонщику, с неё можно снимать по одной детали раз в столько игровых часов; считаются так же, как дни."
+
+msgid "You can take the next part in 1 hour."
+msgstr "Следующую деталь можно снять через 1 ч."
+
+msgid "You can take the next part in {1} hours."
+msgstr "Следующую деталь можно снять через {1} ч."
+
+msgid "Take its parts out first."
+msgstr "Сначала снимите детали."
+
+msgid "needs repair"
+msgstr "ремонт"
+
+msgid "in use"
+msgstr "занято"
+
+msgid "not empty"
+msgstr "не пусто"
+
+msgid "take parts out"
+msgstr "снять детали"
+
+msgid "stolen"
+msgstr "угнано"
+
+msgid "guarded"
+msgstr "охрана"
+
+msgid "in their outpost"
+msgstr "их база"
+
+msgid "another clan's"
+msgstr "чужое"
+
+msgid "moving"
+msgstr "на ходу"
+
+msgid "sea too rough"
+msgstr "шторм"
+
+msgid "not anchored"
+msgstr "не на якоре"
+
+msgid "too deep"
+msgstr "глубоко"
+
+msgid "ramp is down"
+msgstr "трап опущен"
+
+msgid "Vehicle status (multiplayer)"
+msgstr "Состояние машин (сетевая игра)"

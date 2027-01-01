@@ -1,0 +1,1078 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr_FR\n"
+
+msgid "{1} can't be boarded until it is repaired."
+msgstr "Impossible de monter dans {1} avant sa réparation."
+
+msgid "{1} can't be boarded while it lies overturned."
+msgstr "Impossible de monter dans {1} tant qu'il est renversé."
+
+msgid "{1} is broken and needs repair."
+msgstr "{1} est hors d'usage et doit être réparé."
+
+msgid "{1} kg"
+msgstr "{1} kg"
+
+msgid "chassis {1}, parts {2}, load {3}"
+msgstr "châssis {1}, pièces {2}, charge {3}"
+
+msgid "{1} kW ({2} hp)"
+msgstr "{1} kW ({2} ch)"
+
+msgid "{1} of {2}"
+msgstr "{1} sur {2}"
+
+msgid "{1} of {2} taken"
+msgstr "{1} sur {2} occupés"
+
+msgid "{1} of {2}, broken"
+msgstr "{1} sur {2}, en panne"
+
+msgid "Exit vehicle"
+msgstr "Quitter le véhicule"
+
+msgid "Lower: {1}"
+msgstr "Abaisser : {1}"
+
+msgid "Lower ramp"
+msgstr "Abaisser la rampe"
+
+msgid "Mass"
+msgstr "Masse"
+
+msgid "None"
+msgstr "Aucun"
+
+msgid "Pedalled"
+msgstr "À pédales"
+
+msgid "Power"
+msgstr "Puissance"
+
+msgid "Raise: {1}"
+msgstr "Relever : {1}"
+
+msgid "Raise ramp"
+msgstr "Relever la rampe"
+
+msgid "Recover"
+msgstr "Récupérer"
+
+msgid "Seat {1}"
+msgstr "Siège {1}"
+
+msgid "Seats"
+msgstr "Sièges"
+
+msgid "Speed"
+msgstr "Vitesse"
+
+msgid "Speed:"
+msgstr "Vitesse :"
+
+msgid "Storage"
+msgstr "Rangement"
+
+msgid "The ramp can only be lowered when the vehicle stands still."
+msgstr "La rampe ne peut être abaissée que lorsque le véhicule est à l'arrêt."
+
+msgid "The sea is too rough to lower the ramp: find calmer water near the coast."
+msgstr "La mer est trop agitée pour abaisser la rampe : cherchez des eaux plus calmes près de la côte."
+
+msgid "The ramp can't be raised until the vehicle is repaired."
+msgstr "Impossible de relever la rampe tant que le véhicule n'est pas réparé."
+
+msgid "{1} can't drive aboard {2}: no ramp is down."
+msgstr "{1} ne peut pas monter à bord de {2} : aucune rampe n'est baissée."
+
+msgid "{1} can't get off {2}'s deck: its way to a ramp is blocked."
+msgstr "{1} ne peut pas quitter le pont de {2} : le chemin vers la rampe est bloqué."
+
+msgid "{1} can't get off {2}'s deck: the ground past its ramp is too steep."
+msgstr "{1} ne peut pas quitter le pont de {2} : le terrain au bout de la rampe est trop raide."
+
+msgid "{1} can't use {2}'s ramp: it ends in deep water."
+msgstr "{1} ne peut pas utiliser la rampe de {2} : elle finit en eau profonde."
+
+msgid "{1} doesn't fit through any of {2}'s lowered ramps."
+msgstr "{1} ne passe par aucune des rampes baissées de {2}."
+
+msgid "{1} stays on {2}'s deck: no ramp is down."
+msgstr "{1} reste sur le pont de {2} : aucune rampe n'est baissée."
+
+msgid "There is no room for {1} on {2}'s deck."
+msgstr "Il n'y a pas de place pour {1} sur le pont de {2}."
+
+msgid "The vehicle is broken and needs repair."
+msgstr "Le véhicule est hors d'usage et doit être réparé."
+
+msgid "The vehicle is damaged."
+msgstr "Le véhicule est endommagé."
+
+msgid "The vehicle is in good condition."
+msgstr "Le véhicule est en bon état."
+
+msgid "Top speed (ideal)"
+msgstr "Vitesse max. (idéale)"
+
+msgid "Max speed"
+msgstr "Vitesse maximale"
+
+msgid "Vehicle info"
+msgstr "Infos du véhicule"
+
+msgid "Only furniture and turrets can be built on a vehicle."
+msgstr "Seuls des meubles et des tourelles peuvent être construits sur un véhicule."
+
+msgid "Turn lights off"
+msgstr "Éteindre les phares"
+
+msgid "Turn lights on"
+msgstr "Allumer les phares"
+
+msgid "{1} is too heavy for this hill."
+msgstr "{1} est trop lourd pour cette côte."
+
+msgid "{1} got stuck and stopped."
+msgstr "{1} est bloqué et s'est arrêté."
+
+msgid "{1} found no way on and stopped."
+msgstr "{1} n'a trouvé aucun passage et s'est arrêté."
+
+msgid "The convoy stopped: {1} got stuck."
+msgstr "Le convoi s'est arrêté : {1} est bloqué."
+
+msgid "The convoy stopped: {1} found no way on."
+msgstr "Le convoi s'est arrêté : {1} n'a trouvé aucun passage."
+
+msgid "{1} found no way in time and stopped."
+msgstr "{1} n'a pas trouvé de passage à temps et s'est arrêté."
+
+msgid "The convoy stopped: {1} found no way in time."
+msgstr "Le convoi s'est arrêté : {1} n'a pas trouvé de passage à temps."
+
+msgid "The convoy stopped: {1} is broken."
+msgstr "Le convoi s'est arrêté : {1} est en panne."
+
+msgid "The convoy stopped: {1} lost its driver."
+msgstr "Le convoi s'est arrêté : {1} a perdu son conducteur."
+
+msgid "Condition"
+msgstr "État"
+
+msgid "RPM"
+msgstr "tr/min"
+
+msgid "RPM:"
+msgstr "tr/min :"
+
+msgid "Off"
+msgstr "Arrêté"
+
+msgid "{1} needs water to be put on."
+msgstr "{1} a besoin d'eau pour être placé."
+
+msgid "{1} can't be put in deep water."
+msgstr "{1} ne peut pas être placé en eau profonde."
+
+msgid "Set mode: fly and hover"
+msgstr "Mode : voler et rester en vol stationnaire"
+
+msgid "Set mode: fly and land"
+msgstr "Mode : voler et atterrir"
+
+msgid "Mode:"
+msgstr "Mode :"
+
+msgid "Fly and hover"
+msgstr "Voler et rester en vol stationnaire"
+
+msgid "Fly and land"
+msgstr "Voler et atterrir"
+
+msgid "Vehicle toolbar"
+msgstr "Barre du véhicule"
+
+msgid "Vertical"
+msgstr "Vertical"
+
+msgid "Horizontal"
+msgstr "Horizontal"
+
+msgid "Compact"
+msgstr "Compact"
+
+msgid "Frameless"
+msgstr "Sans cadre"
+
+msgid "The vehicles stand one under the other instead of side by side."
+msgstr "Les véhicules sont affichés l'un sous l'autre au lieu d'être côte à côte."
+
+msgid "One line a vehicle: its driver's name and percentages in place of the bars."
+msgstr "Une ligne par véhicule : le nom du conducteur et des pourcentages à la place des barres."
+
+msgid "No plate behind it, and clicks between the vehicles reach the world."
+msgstr "Pas de fond, et les clics entre les véhicules atteignent le monde."
+
+msgid "The icons stand one under the other instead of side by side."
+msgstr "Les icônes sont affichées l'une sous l'autre au lieu d'être côte à côte."
+
+msgid "Behaviour"
+msgstr "Comportement"
+
+msgid "Effects"
+msgstr "Effets"
+
+msgid "Sounds"
+msgstr "Sons"
+
+msgid "Tree and rock collisions"
+msgstr "Collisions avec les arbres et les rochers"
+
+msgid "Trees, boulders and ruins stop vehicles. Off: only those the game itself gives a collision do. Takes effect after a restart of the game."
+msgstr "Les arbres, les rochers et les ruines arrêtent les véhicules. Désactivé : seulement ceux auxquels le jeu lui-même donne une collision. Prend effet après un redémarrage du jeu."
+
+msgid "Route search limit (seconds)"
+msgstr "Limite de recherche d'itinéraire (secondes)"
+
+msgid "How long the search for a ground vehicle's way may take. After that the best way found so far is taken, or the order is given up."
+msgstr "Durée maximale de la recherche du chemin d'un véhicule terrestre. Ensuite, le meilleur chemin trouvé jusque-là est pris, ou l'ordre est abandonné."
+
+msgid "Show current routes on the map"
+msgstr "Afficher les itinéraires en cours sur la carte"
+
+msgid "The ways of the vehicles under way, as lines on the world map with a marker on each goal."
+msgstr "Les chemins des véhicules en route, en lignes sur la carte du monde avec un repère à chaque destination."
+
+msgid "Developer tools"
+msgstr "Outils de développement"
+
+msgid "The Vehicles window that spawns vehicles and switches cheats, the test keys and the test commands. The same as vehicle-debug in the console."
+msgstr "La fenêtre « Vehicles », qui crée des véhicules et active les triches, les touches de test et les commandes de test. Identique à vehicle-debug dans la console."
+
+msgid "Tracks"
+msgstr "Traces"
+
+msgid "Tracks of tyres and belts and the footprints of walkers on soft ground. They need Ground trails in the graphics settings."
+msgstr "Traces de pneus et de chenilles et empreintes des marcheurs sur sol meuble. Nécessite « Traces au sol » dans les réglages graphiques."
+
+msgid "Dust"
+msgstr "Poussière"
+
+msgid "Dust from wheels that spin or slide, and from the ground under a helicopter's rotor."
+msgstr "Poussière des roues qui patinent ou glissent, et du sol sous le rotor d'un hélicoptère."
+
+msgid "Water spray"
+msgstr "Projections d'eau"
+
+msgid "Spray at the bow, waves breaking on the hull, and the water that side thrusters churn up."
+msgstr "Embruns à la proue, vagues qui se brisent sur la coque et eau brassée par les propulseurs latéraux."
+
+msgid "Wakes"
+msgstr "Sillages"
+
+msgid "The foam a moving hull leaves on the water."
+msgstr "L'écume qu'une coque en mouvement laisse sur l'eau."
+
+msgid "Exhaust smoke"
+msgstr "Fumée d'échappement"
+
+msgid "Smoke from the exhausts of running engines."
+msgstr "Fumée des échappements des moteurs en marche."
+
+msgid "Engines (%)"
+msgstr "Moteurs (%)"
+
+msgid "Engines and rotors."
+msgstr "Moteurs et rotors."
+
+msgid "Weapons (%)"
+msgstr "Armes (%)"
+
+msgid "Shots of the vehicles' own weapons. The game's turrets on a vehicle go by the game's volume."
+msgstr "Tirs des armes propres aux véhicules. Les tourelles du jeu montées sur un véhicule suivent le volume du jeu."
+
+msgid "Explosions (%)"
+msgstr "Explosions (%)"
+
+msgid "Exploding vehicles and shells."
+msgstr "Véhicules et obus qui explosent."
+
+msgid "Other sounds (%)"
+msgstr "Autres sons (%)"
+
+msgid "Horns, walkers' steps, reloading, turret motors and breakdowns."
+msgstr "Klaxons, pas des marcheurs, rechargement, moteurs de tourelle et pannes."
+
+msgid "Speed limit for move orders: none, the vehicle's full speed."
+msgstr "Limite de vitesse des ordres de déplacement : aucune, pleine vitesse du véhicule."
+
+msgid "Speed limit for move orders: {1}% of the vehicle's full speed."
+msgstr "Limite de vitesse des ordres de déplacement : {1} % de la pleine vitesse du véhicule."
+
+msgid "Flying height: {1,num} m above the ground."
+msgstr "Hauteur de vol : {1,num} m au-dessus du sol."
+
+msgid "Flight mode: it lands where it is sent."
+msgstr "Mode de vol : atterrit là où on l'envoie."
+
+msgid "Flight mode: it hovers where it is sent."
+msgstr "Mode de vol : reste en vol stationnaire là où on l'envoie."
+
+msgid "Combat AI: auto. When attacked, the vehicle fights or keeps out of the way, by its own choice."
+msgstr "IA de combat : automatique. Attaqué, le véhicule se bat ou se tient à l'écart, selon son propre choix."
+
+msgid "Combat AI: evade. When attacked, the vehicle only keeps out of the way. Gunners still fire."
+msgstr "IA de combat : esquive. Attaqué, le véhicule se tient seulement à l'écart. Les tireurs continuent de tirer."
+
+msgid "Combat AI: off. When attacked, the vehicle doesn't move by itself. Gunners still fire."
+msgstr "IA de combat : désactivée. Attaqué, le véhicule ne bouge pas de lui-même. Les tireurs continuent de tirer."
+
+msgid "Anchor: up."
+msgstr "Ancre : levée."
+
+msgid "Anchor: moving."
+msgstr "Ancre : en mouvement."
+
+msgid "Anchor: down."
+msgstr "Ancre : au fond."
+
+msgid "Anchors: only some are down."
+msgstr "Ancres : seules certaines sont au fond."
+
+msgid "Ramp: up."
+msgstr "Rampe : relevée."
+
+msgid "Ramp: moving."
+msgstr "Rampe : en mouvement."
+
+msgid "Ramp: down."
+msgstr "Rampe : abaissée."
+
+msgid "Ramps: only some are down."
+msgstr "Rampes : seules certaines sont abaissées."
+
+msgid "Lights: auto. They are on at night while somebody drives."
+msgstr "Phares : automatiques. Ils sont allumés la nuit tant que quelqu'un conduit."
+
+msgid "Lights: off."
+msgstr "Phares : éteints."
+
+msgid "Lower all ramps"
+msgstr "Abaisser toutes les rampes"
+
+msgid "Raise all ramps"
+msgstr "Relever toutes les rampes"
+
+msgid "Click: next. Right click: previous."
+msgstr "Clic : suivant. Clic droit : précédent."
+
+msgid "Click: {1}"
+msgstr "Clic : {1}"
+
+msgid "The vehicles differ: this is the first one's. A click sets them all."
+msgstr "Les véhicules diffèrent : ceci est l'état du premier. Un clic les règle tous."
+
+msgid "Set flying height: {1,num} m"
+msgstr "Hauteur de vol : {1,num} m"
+
+msgid "Set combat AI: auto"
+msgstr "IA de combat : automatique"
+
+msgid "Set combat AI: evade"
+msgstr "IA de combat : esquive"
+
+msgid "Set combat AI: off"
+msgstr "IA de combat : désactivée"
+
+msgid "Altitude:"
+msgstr "Altitude :"
+
+msgid "{1,num} m"
+msgstr "{1,num} m"
+
+msgid "{1} is too heavy to take off."
+msgstr "{1} est trop lourd pour décoller."
+
+msgid "Let go"
+msgstr "Lâcher"
+
+msgid "{1} (on {2})"
+msgstr "{1} (sur {2})"
+
+msgid "{1} is destroyed and can't be repaired."
+msgstr "{1} est détruit et ne peut pas être réparé."
+
+msgid "The vehicle is destroyed and can't be repaired."
+msgstr "Le véhicule est détruit et ne peut pas être réparé."
+
+msgid "The convoy stopped: {1} was thrown from {2}."
+msgstr "Le convoi s'est arrêté : {1} a été éjecté de {2}."
+
+msgid "{1} was thrown from {2}: it stopped."
+msgstr "{1} a été éjecté de {2} : le véhicule s'est arrêté."
+
+msgid "{1}, {2}"
+msgstr "{1}, {2}"
+
+msgid "Vehicle seat"
+msgstr "Siège de véhicule"
+
+msgid "Repairing vehicle"
+msgstr "Répare un véhicule"
+
+msgid "{1} finds no place to land within {2} m: it stays in the air, set to fly and hover."
+msgstr "{1} ne trouve pas où se poser dans un rayon de {2} m : il reste en l'air, réglé sur le vol stationnaire."
+
+msgid "{1} ran aground and stopped."
+msgstr "{1} s'est échoué et s'est arrêté."
+
+msgid "The convoy stopped: {1} ran aground."
+msgstr "Le convoi s'est arrêté : {1} s'est échoué."
+
+msgid "The flight stopped: {1} dropped out."
+msgstr "Le vol s'est arrêté : {1} a décroché."
+
+msgid "The flight stopped: {1} got stuck."
+msgstr "Le vol s'est arrêté : {1} est bloqué."
+
+msgid "The flight stopped: {1} is broken."
+msgstr "Le vol s'est arrêté : {1} est en panne."
+
+msgid "The flight stopped: {1} lost its pilot."
+msgstr "Le vol s'est arrêté : {1} a perdu son pilote."
+
+msgid "The convoy stopped: {1} is out of fuel."
+msgstr "Le convoi s'est arrêté : {1} n'a plus de carburant."
+
+msgid "The convoy stopped: {1} lies at anchor."
+msgstr "Le convoi s'est arrêté : {1} est au mouillage."
+
+msgid "The convoy stopped: {1} can't go on."
+msgstr "Le convoi s'est arrêté : {1} ne peut pas continuer."
+
+msgid "The flight stopped: {1} is out of fuel."
+msgstr "Le vol s'est arrêté : {1} n'a plus de carburant."
+
+msgid "Vehicles: tech preview"
+msgstr "Véhicules : aperçu technique"
+
+msgid "Welcome to the tech preview of the Meitou Vehicle Framework."
+msgstr "Bienvenue dans l'aperçu technique de Meitou Vehicle Framework."
+
+msgid "Limitations"
+msgstr "Limites"
+
+msgid "- Vehicles are not part of the world yet: spawn them in the Vehicles window, opened with {1} or from Mods in the debug menu ({2})."
+msgstr "- Les véhicules ne font pas encore partie du monde : créez-les dans la fenêtre « Vehicles », qui s'ouvre avec {1} ou depuis « Mods » dans le menu de débogage ({2})."
+
+msgid "- Vehicles are not part of the world yet: spawn them in the Vehicles window, opened from Mods in the debug menu ({1})."
+msgstr "- Les véhicules ne font pas encore partie du monde : créez-les dans la fenêtre « Vehicles », qui s'ouvre depuis « Mods » dans le menu de débogage ({1})."
+
+msgid "- NPCs can't use vehicles and have no good weapons against them."
+msgstr "- Les PNJ ne savent pas utiliser les véhicules et n'ont pas de bonnes armes contre eux."
+
+msgid "Basics"
+msgstr "Les bases"
+
+msgid "- Every way to interact with a vehicle is in its right-click menu."
+msgstr "- Toutes les façons d'interagir avec un véhicule se trouvent dans son menu du clic droit."
+
+msgid "- Vehicle info in that menu opens a window that controls the whole vehicle."
+msgstr "- « Infos du véhicule » dans ce menu ouvre une fenêtre qui contrôle tout le véhicule."
+
+msgid "- Two ways to drive: hold the right button to steer directly, or click once to let the driver find the way."
+msgstr "- Deux façons de conduire : maintenez le bouton droit pour diriger directement, ou cliquez une fois pour que le conducteur trouve le chemin."
+
+msgid "- Seats, refuelling and repairs (Engineer) can be given to characters as jobs."
+msgstr "- Les sièges, le plein et les réparations (ingénieur) peuvent être confiés comme tâches."
+
+msgid "Systems"
+msgstr "Systèmes"
+
+msgid "- Engines, tires, armor and weapons are items, changed in the vehicle's window."
+msgstr "- Moteurs, pneus, blindage et armes sont des objets à changer dans la fenêtre du véhicule."
+
+msgid "- Engines burn fuel: refuel a vehicle with the game's Fuel items."
+msgstr "- Les moteurs consomment du carburant : faites le plein avec le carburant du jeu."
+
+msgid "- A running engine makes electricity for lamps, weapons and buildings on a deck."
+msgstr "- Un moteur en marche alimente les lampes, les armes et les bâtiments sur le pont."
+
+msgid "- Weapons use the vehicle's ammo store, and a crew without orders defends itself."
+msgstr "- Les armes puisent dans la soute à munitions ; un équipage sans ordres se défend seul."
+
+msgid "- The Meitou interface shows a toolbar and a HUD for the vehicles you drive."
+msgstr "- L'interface Meitou affiche une barre et un HUD pour les véhicules que vous conduisez."
+
+msgid "Acknowledged"
+msgstr "Compris"
+
+msgid "Feedback is welcome: on the Steam Workshop page, in the repository's issues or on the MeitouClient Discord."
+msgstr "Vos retours sont les bienvenus : sur la page du Steam Workshop, dans les tickets du dépôt ou sur le Discord de MeitouClient."
+
+msgid "{1} can't move without: {2}."
+msgstr "{1} ne peut pas bouger, il manque : {2}."
+
+msgid "{1} can't move: not enough power for what is fitted."
+msgstr "{1} ne peut pas bouger : pas assez de puissance pour ce qui est monté."
+
+msgid "A wreck's components can't be changed."
+msgstr "Les composants d'une épave ne peuvent pas être changés."
+
+msgid "Components can't be changed while the vehicle is moving."
+msgstr "Les composants ne peuvent pas être changés pendant que le véhicule roule."
+
+msgid "Not installed"
+msgstr "Non installé"
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "N/A"
+msgstr "N/D"
+
+msgid "Turrets"
+msgstr "Tourelles"
+
+msgid "{1} x {2}"
+msgstr "{1} × {2}"
+
+msgid "{1} x ({2} x {3})"
+msgstr "{1} × ({2} × {3})"
+
+msgid "Fits:"
+msgstr "Va sur :"
+
+msgid "Ammo:"
+msgstr "Munitions :"
+
+msgid "That component doesn't fit this slot."
+msgstr "Ce composant ne va pas dans cet emplacement."
+
+msgid "That is not a vehicle component."
+msgstr "Ce n'est pas un composant de véhicule."
+
+msgid "The vehicle has no such slot."
+msgstr "Le véhicule n'a pas cet emplacement."
+
+msgid "The vehicle is gone."
+msgstr "Le véhicule n'est plus là."
+
+msgid "By power"
+msgstr "Par la puissance"
+
+msgid "By gearbox"
+msgstr "Par la boîte"
+
+msgid "Drag"
+msgstr "Traînée"
+
+msgid "{1} (limit)"
+msgstr "{1} (limite)"
+
+msgid "Electricity"
+msgstr "Électricité"
+
+msgid "Generator load"
+msgstr "Charge du générateur"
+
+msgid "Without power"
+msgstr "Sans courant"
+
+msgid "lights"
+msgstr "phares"
+
+msgid "turrets: {1}"
+msgstr "tourelles : {1}"
+
+msgid "Generates"
+msgstr "Produit"
+
+msgid "buildings: {1}"
+msgstr "bâtiments : {1}"
+
+msgid "Batteries"
+msgstr "Batteries"
+
+msgid "Parts"
+msgstr "Pièces"
+
+msgid "Overview"
+msgstr "Aperçu"
+
+msgid "Drive"
+msgstr "Propulsion"
+
+msgid "In use"
+msgstr "Utilisé"
+
+msgid "{1} can't move: it is out of fuel."
+msgstr "{1} ne peut pas bouger : plus de carburant."
+
+msgid "No fuel for {1}: none carried, in its storage or in a vehicle standing near."
+msgstr "Pas de carburant pour {1} : ni sur soi, ni dans son stockage, ni dans un véhicule à l'arrêt à proximité."
+
+msgid "Somebody is refuelling {1} already."
+msgstr "Quelqu'un fait déjà le plein de {1}."
+
+msgid "Refuelling"
+msgstr "Fait le plein"
+
+msgid "Refuel"
+msgstr "Faire le plein"
+
+msgid "Fuel"
+msgstr "Carburant"
+
+msgid "{1} / {2} l"
+msgstr "{1} / {2} l"
+
+msgid "Consumption"
+msgstr "Consommation"
+
+msgid "{1} l/h"
+msgstr "{1} l/h"
+
+msgid "Lasts"
+msgstr "Autonomie"
+
+msgid "{1} h"
+msgstr "{1} h"
+
+msgid "{1} l/100 km"
+msgstr "{1} l/100 km"
+
+msgid "Range"
+msgstr "Autonomie"
+
+msgid "{1} km"
+msgstr "{1} km"
+
+msgid "Tank"
+msgstr "Réservoir"
+
+msgid "{1} l"
+msgstr "{1} l"
+
+msgid "Drawing fuel"
+msgstr "Prélèvement de carburant"
+
+msgid "Transport tank"
+msgstr "Citerne"
+
+msgid "Several workers at once"
+msgstr "Plusieurs ouvriers à la fois"
+
+msgid "Built-in tanks"
+msgstr "Réservoirs intégrés"
+
+msgid "Internal tanks"
+msgstr "Réservoirs internes"
+
+msgid "Transport tanks"
+msgstr "Réservoirs de transport"
+
+msgid "{1} / {2} l, not for its engine"
+msgstr "{1} / {2} l, pas pour son moteur"
+
+msgid "{1} more tanks"
+msgstr "{1} réservoirs de plus"
+
+msgid "Gives"
+msgstr "Donne"
+
+msgid "Takes"
+msgstr "Reçoit"
+
+msgid "{1}'s tanks that lack fuel do not take fuel."
+msgstr "Les réservoirs de {1} à qui il manque du carburant n'en reçoivent pas."
+
+msgid "{1}'s tanks that lack fuel take only spare fuel, and other vehicles still need it."
+msgstr "Les réservoirs de {1} à qui il manque du carburant ne reçoivent que le carburant en trop, et d'autres véhicules en ont encore besoin."
+
+msgid "Gives fuel when fitted"
+msgstr "Donne du carburant une fois monté"
+
+msgid "Takes no fuel when fitted"
+msgstr "Ne reçoit pas de carburant une fois monté"
+
+msgid "Use"
+msgstr "Utilisé"
+
+msgid "{1} can't move: it is out of fuel in the tanks its engine uses."
+msgstr "{1} ne peut pas bouger : plus de carburant dans les réservoirs qu'utilise son moteur."
+
+msgid "{1}: its engine burns this tank. {2}: workers may take its fuel for other tanks. {3}: workers refuel it, with {2} on only from spare fuel."
+msgstr "{1} : son moteur brûle ce réservoir. {2} : les ouvriers peuvent prendre son carburant pour d'autres réservoirs. {3} : les ouvriers le remplissent, avec {2} seulement de carburant en trop."
+
+msgid "{1}: workers may take its fuel for other tanks. {2}: workers refuel it, with {1} on only from spare fuel."
+msgstr "{1} : les ouvriers peuvent prendre son carburant pour d'autres réservoirs. {2} : les ouvriers le remplissent, avec {1} seulement de carburant en trop."
+
+msgid "Not used by the engine when fitted"
+msgstr "Monté, pas utilisé par le moteur"
+
+msgid "Ammo store"
+msgstr "Soute à munitions"
+
+msgid "The ammo store takes only ammunition."
+msgstr "La soute à munitions n'accepte que des munitions."
+
+msgid "This storage doesn't take that."
+msgstr "Ce rangement n'accepte pas cela."
+
+msgid "Casualties: {1}"
+msgstr "Pertes : {1}"
+
+msgid "The water is too deep to anchor here."
+msgstr "L'eau est trop profonde pour mouiller ici."
+
+msgid "The anchor can't be weighed while the ramp is down."
+msgstr "L'ancre ne peut pas être levée tant que la rampe est abaissée."
+
+msgid "The ramp can only be lowered at anchor or aground."
+msgstr "La rampe ne peut être abaissée qu'au mouillage ou échoué."
+
+msgid "{1} lies at anchor: weigh the anchor first."
+msgstr "{1} est au mouillage : levez d'abord l'ancre."
+
+msgid "{1} can't attack: nobody aboard works an armed weapon."
+msgstr "{1} ne peut pas attaquer : personne à bord ne sert une arme armée."
+
+msgid "Drop anchor"
+msgstr "Jeter l'ancre"
+
+msgid "Weigh anchor"
+msgstr "Lever l'ancre"
+
+msgid "{1} ({2})"
+msgstr "{1} ({2})"
+
+msgid "Board"
+msgstr "Monter à bord"
+
+msgid "Change seat"
+msgstr "Changer de siège"
+
+msgid "Put in"
+msgstr "Installer à bord"
+
+msgid "Pilot"
+msgstr "Pilote"
+
+msgid "Helmsman"
+msgstr "Barreur"
+
+msgid "Driver"
+msgstr "Conducteur"
+
+msgid "Gunners"
+msgstr "Tireurs"
+
+msgid "Passengers"
+msgstr "Passagers"
+
+msgid "{1} has this seat as a job"
+msgstr "{1} a ce siège comme tâche"
+
+msgid "Hold Shift to give the seat as a job."
+msgstr "Maintenez Maj pour confier le siège comme tâche."
+
+msgid "Storage {1}"
+msgstr "Rangement {1}"
+
+msgid "Ammunition"
+msgstr "Munitions"
+
+msgid "{1} of {2} cells taken, {3} kg"
+msgstr "{1} cases sur {2} occupées, {3} kg"
+
+msgid "Weapons"
+msgstr "Armes"
+
+msgid "All weapons"
+msgstr "Toutes les armes"
+
+msgid "Armed"
+msgstr "Armée"
+
+msgid "Ready"
+msgstr "Prête"
+
+msgid "Reloading"
+msgstr "Rechargement"
+
+msgid "Disarmed"
+msgstr "Désarmée"
+
+msgid "No power"
+msgstr "Pas de courant"
+
+msgid "No ammo"
+msgstr "Pas de munitions"
+
+msgid "No gunner"
+msgstr "Pas de tireur"
+
+msgid "Gunner down"
+msgstr "Tireur à terre"
+
+msgid "No driver"
+msgstr "Pas de conducteur"
+
+msgid "Driver down"
+msgstr "Conducteur à terre"
+
+msgid "No pilot"
+msgstr "Pas de pilote"
+
+msgid "Pilot down"
+msgstr "Pilote à terre"
+
+msgid "No helmsman"
+msgstr "Pas de barreur"
+
+msgid "Helmsman down"
+msgstr "Barreur à terre"
+
+msgid "{1} + {2} carried"
+msgstr "{1} + {2} sur soi"
+
+msgid "Shots in the vehicle's ammo store, for every weapon that takes them, and what the gunner carries"
+msgstr "Tirs dans la soute à munitions du véhicule, pour toutes les armes qui les utilisent, et ceux que porte le tireur"
+
+msgid "{1} more weapons"
+msgstr "{1} armes de plus"
+
+msgid "{1}: switched off, a weapon neither aims nor fires and draws no electricity, and its gunner's seat is an ordinary one. {2}: its gunner picks the targets; switched off, it fires only at the one you order."
+msgstr "{1} : désactivée, une arme ne vise pas, ne tire pas et ne consomme pas d'électricité, et la place de son tireur est un siège ordinaire. {2} : le tireur choisit ses cibles ; désactivé, il ne tire que sur celle que vous ordonnez."
+
+msgid "Inventory"
+msgstr "Inventaire"
+
+msgid "{1} / {2} cells"
+msgstr "{1} / {2} cases"
+
+msgid "Open"
+msgstr "Ouvrir"
+
+msgid "Fire at will"
+msgstr "Feu à volonté"
+
+msgid "Vehicle status"
+msgstr "État des véhicules"
+
+msgid "{1}%"
+msgstr "{1} %"
+
+msgid "{1} belongs to another clan."
+msgstr "{1} appartient à un autre clan."
+
+msgid "{1} doesn't work in multiplayer yet."
+msgstr "{1} ne fonctionne pas encore en multijoueur."
+
+msgid "Pick up"
+msgstr "Ramasser"
+
+msgid "{1} must be repaired before it is picked up."
+msgstr "Il faut réparer {1} avant de le ramasser."
+
+msgid "{1} can't be picked up while somebody pulls it or rides on it."
+msgstr "Impossible de ramasser {1} tant que quelqu'un le tire ou monte dessus."
+
+msgid "{1} can't be picked up until it is empty."
+msgstr "Impossible de ramasser {1} tant qu'il n'est pas vide."
+
+msgid "{1} has no room for {2}."
+msgstr "{1} n'a pas de place pour {2}."
+
+msgid "Get in: everyone who has a seat in these vehicles as a job, even with their jobs switched off."
+msgstr "Monter à bord : tous ceux qui ont un siège de ces véhicules comme tâche, même si leurs tâches sont désactivées."
+
+msgid "Get in: nobody has a seat in these vehicles as a job. Hold Shift while choosing a seat to give it as one."
+msgstr "Monter à bord : personne n'a un siège de ces véhicules comme tâche. Maintenez Maj en choisissant un siège pour le confier comme tâche."
+
+msgid "Get in: everyone who can is in already."
+msgstr "Monter à bord : tous ceux qui le peuvent sont déjà à bord."
+
+msgid "Select all drivers: everyone at the controls now."
+msgstr "Sélectionner tous les conducteurs : ceux qui sont aux commandes en ce moment."
+
+msgid "Select all drivers: nobody is at the controls."
+msgstr "Sélectionner tous les conducteurs : personne n'est aux commandes."
+
+msgid "Shift-click: add them to the selection"
+msgstr "Maj+clic : les ajouter à la sélection"
+
+msgid "Click: select the driver"
+msgstr "Clic : sélectionner le conducteur"
+
+msgid "Shift-click: add to or remove from the selection"
+msgstr "Maj+clic : l'ajouter à la sélection ou l'en retirer"
+
+msgid "Right click: vehicle info"
+msgstr "Clic droit : infos du véhicule"
+
+msgid "On foot"
+msgstr "À pied"
+
+msgid "Aboard"
+msgstr "À bord"
+
+msgid "Other vehicle"
+msgstr "Autre véhicule"
+
+msgid "Nobody in this squad drives a vehicle."
+msgstr "Personne dans cette escouade ne conduit de véhicule."
+
+msgid "Squad's vehicles: everyone gets in"
+msgstr "Véhicules de l'escouade : tous à bord"
+
+msgid "Squad's vehicles: select all drivers"
+msgstr "Véhicules de l'escouade : sélectionner tous les conducteurs"
+
+msgid "Only a garru or a bull goes in the shafts."
+msgstr "Seul un garru ou un taureau va entre les brancards."
+
+msgid "{1} is too big for the shafts."
+msgstr "{1} est trop grand pour les brancards."
+
+msgid "{1} is too small for the shafts."
+msgstr "{1} est trop petit pour les brancards."
+
+msgid "{1} needs a garru or a bull in the shafts."
+msgstr "Il faut à {1} un garru ou un taureau entre les brancards."
+
+msgid "Harness"
+msgstr "Atteler"
+
+msgid "Harness {1}"
+msgstr "Atteler {1}"
+
+msgid "Unharness"
+msgstr "Dételer"
+
+msgid "Theft"
+msgstr "Vol"
+
+msgid "Players can steal vehicles"
+msgstr "Les joueurs peuvent voler des véhicules"
+
+msgid "In multiplayer another clan's vehicle can be taken while nobody looks after it. Off: only its own clan uses it, and one already stolen can still be taken back."
+msgstr "En multijoueur, le véhicule d'un autre clan peut être pris tant que personne ne le surveille. Désactivé : seul son propre clan l'utilise, et un véhicule déjà volé peut toujours être repris."
+
+msgid "Guard radius (m)"
+msgstr "Rayon de garde (m)"
+
+msgid "A vehicle is guarded while somebody of its clan sits in it or stands this near."
+msgstr "Un véhicule est gardé tant qu'un membre de son clan y est assis ou se tient aussi près."
+
+msgid "Days until a stolen vehicle is the thief's"
+msgstr "Jours avant qu'un véhicule volé soit au voleur"
+
+msgid "Game days, counted only while a player of the owners is connected. 0: it is the thief's as soon as one is."
+msgstr "Jours de jeu, comptés seulement tant qu'un joueur du clan propriétaire est connecté. 0 : il est au voleur dès que l'un d'eux est connecté."
+
+msgid "The {1} is yours now."
+msgstr "{1} est désormais à vous."
+
+msgid "Your {1} is lost to {2} for good."
+msgstr "{1} est définitivement perdu au profit de {2}."
+
+msgid "another clan"
+msgstr "un autre clan"
+
+msgid "Take"
+msgstr "Prendre"
+
+msgid "Somebody is guarding it."
+msgstr "Quelqu'un le garde."
+
+msgid "It is locked. Break in first."
+msgstr "C'est verrouillé. Il faut d'abord le forcer."
+
+msgid "Its owners are away and it stands in their outpost."
+msgstr "Ses propriétaires sont absents et il est dans leur avant-poste."
+
+msgid "Your {1} was taken near {2}."
+msgstr "{1} vous a été pris près de {2}."
+
+msgid "You have your {1} back."
+msgstr "Vous avez récupéré {1}."
+
+msgid "You took the {1} of {2}."
+msgstr "Vous avez pris {1} à {2}."
+
+msgid "the wilds"
+msgstr "les terres sauvages"
+
+msgid "It is stolen. You can't pack it up yet."
+msgstr "Il est volé. Vous ne pouvez pas encore le remballer."
+
+msgid "Break in"
+msgstr "Forcer"
+
+msgid "Breaking in"
+msgstr "Effraction"
+
+msgid "Somebody is already at it."
+msgstr "Quelqu'un s'en occupe déjà."
+
+msgid "Hours between parts taken from a stolen vehicle"
+msgstr "Heures entre deux pièces prises sur un véhicule volé"
+
+msgid "Until it is the thief's, one part may be taken out for every this many game hours, counted as the days are."
+msgstr "Tant qu'il n'est pas au voleur, une pièce peut en être retirée toutes les tant d'heures de jeu, comptées comme les jours."
+
+msgid "You can take the next part in 1 hour."
+msgstr "Vous pourrez retirer la prochaine pièce dans 1 heure."
+
+msgid "You can take the next part in {1} hours."
+msgstr "Vous pourrez retirer la prochaine pièce dans {1} heures."
+
+msgid "Take its parts out first."
+msgstr "Retirez d'abord ses pièces."
+
+msgid "needs repair"
+msgstr "à réparer"
+
+msgid "in use"
+msgstr "occupé"
+
+msgid "not empty"
+msgstr "pas vide"
+
+msgid "take parts out"
+msgstr "ôter pièces"
+
+msgid "stolen"
+msgstr "volé"
+
+msgid "guarded"
+msgstr "gardé"
+
+msgid "in their outpost"
+msgstr "à leur poste"
+
+msgid "another clan's"
+msgstr "autre clan"
+
+msgid "moving"
+msgstr "en marche"
+
+msgid "sea too rough"
+msgstr "mer agitée"
+
+msgid "not anchored"
+msgstr "pas ancré"
+
+msgid "too deep"
+msgstr "trop profond"
+
+msgid "ramp is down"
+msgstr "rampe baissée"
+
+msgid "Vehicle status (multiplayer)"
+msgstr "État des véhicules (multijoueur)"

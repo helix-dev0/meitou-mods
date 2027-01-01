@@ -1,0 +1,1078 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja_JP\n"
+
+msgid "{1} can't be boarded until it is repaired."
+msgstr "{1}は修理するまで乗れない。"
+
+msgid "{1} can't be boarded while it lies overturned."
+msgstr "{1}は横転している間は乗れない。"
+
+msgid "{1} is broken and needs repair."
+msgstr "{1}は壊れている。修理が必要だ。"
+
+msgid "{1} kg"
+msgstr "{1} kg"
+
+msgid "chassis {1}, parts {2}, load {3}"
+msgstr "車体 {1}、部品 {2}、積載 {3}"
+
+msgid "{1} kW ({2} hp)"
+msgstr "{1} kW（{2} 馬力）"
+
+msgid "{1} of {2}"
+msgstr "{1} / {2}"
+
+msgid "{1} of {2} taken"
+msgstr "{2}席中{1}席使用中"
+
+msgid "{1} of {2}, broken"
+msgstr "{1} / {2}、故障"
+
+msgid "Exit vehicle"
+msgstr "乗り物から降りる"
+
+msgid "Lower: {1}"
+msgstr "下ろす：{1}"
+
+msgid "Lower ramp"
+msgstr "ランプを下ろす"
+
+msgid "Mass"
+msgstr "質量"
+
+msgid "None"
+msgstr "なし"
+
+msgid "Pedalled"
+msgstr "ペダル式"
+
+msgid "Power"
+msgstr "出力"
+
+msgid "Raise: {1}"
+msgstr "上げる：{1}"
+
+msgid "Raise ramp"
+msgstr "ランプを上げる"
+
+msgid "Recover"
+msgstr "立て直す"
+
+msgid "Seat {1}"
+msgstr "座席 {1}"
+
+msgid "Seats"
+msgstr "座席"
+
+msgid "Speed"
+msgstr "速度"
+
+msgid "Speed:"
+msgstr "速度:"
+
+msgid "Storage"
+msgstr "収納"
+
+msgid "The ramp can only be lowered when the vehicle stands still."
+msgstr "ランプは車両が停止しているときにしか下ろせない。"
+
+msgid "The sea is too rough to lower the ramp: find calmer water near the coast."
+msgstr "海が荒れていてランプを下ろせない。海岸近くの穏やかな水域を探せ。"
+
+msgid "The ramp can't be raised until the vehicle is repaired."
+msgstr "車両を修理するまでランプを上げられない。"
+
+msgid "{1} can't drive aboard {2}: no ramp is down."
+msgstr "{1}は{2}に乗り込めません：ランプが下りていません。"
+
+msgid "{1} can't get off {2}'s deck: its way to a ramp is blocked."
+msgstr "{1}は{2}の甲板から降りられません：ランプへの道がふさがっています。"
+
+msgid "{1} can't get off {2}'s deck: the ground past its ramp is too steep."
+msgstr "{1}は{2}の甲板から降りられません：ランプの先の地面が急すぎます。"
+
+msgid "{1} can't use {2}'s ramp: it ends in deep water."
+msgstr "{1}は{2}のランプを使えません：先が深い水です。"
+
+msgid "{1} doesn't fit through any of {2}'s lowered ramps."
+msgstr "{1}は{2}の下りているランプをどれも通れません。"
+
+msgid "{1} stays on {2}'s deck: no ramp is down."
+msgstr "{1}は{2}の甲板に留まります：ランプが下りていません。"
+
+msgid "There is no room for {1} on {2}'s deck."
+msgstr "{2}の甲板に{1}を置く場所がありません。"
+
+msgid "The vehicle is broken and needs repair."
+msgstr "車両は壊れている。修理が必要だ。"
+
+msgid "The vehicle is damaged."
+msgstr "車両は損傷している。"
+
+msgid "The vehicle is in good condition."
+msgstr "車両は良好な状態だ。"
+
+msgid "Top speed (ideal)"
+msgstr "最高速度（理想）"
+
+msgid "Max speed"
+msgstr "最大速度"
+
+msgid "Vehicle info"
+msgstr "車両情報"
+
+msgid "Only furniture and turrets can be built on a vehicle."
+msgstr "乗り物の上には家具とタレットしか建てられない。"
+
+msgid "Turn lights off"
+msgstr "ライトを消す"
+
+msgid "Turn lights on"
+msgstr "ライトをつける"
+
+msgid "{1} is too heavy for this hill."
+msgstr "{1}は重すぎてこの坂を登れない。"
+
+msgid "{1} got stuck and stopped."
+msgstr "{1}は立ち往生して停止した。"
+
+msgid "{1} found no way on and stopped."
+msgstr "{1}は進む道が見つからず停止した。"
+
+msgid "The convoy stopped: {1} got stuck."
+msgstr "車列が停止した：{1}が立ち往生した。"
+
+msgid "The convoy stopped: {1} found no way on."
+msgstr "車列が停止した：{1}は進む道が見つからなかった。"
+
+msgid "{1} found no way in time and stopped."
+msgstr "{1}は時間内に道が見つからず停止した。"
+
+msgid "The convoy stopped: {1} found no way in time."
+msgstr "車列が停止した：{1}は時間内に道が見つからなかった。"
+
+msgid "The convoy stopped: {1} is broken."
+msgstr "車列が停止した：{1}が故障した。"
+
+msgid "The convoy stopped: {1} lost its driver."
+msgstr "車列が停止した：{1}の運転手がいなくなった。"
+
+msgid "Condition"
+msgstr "状態"
+
+msgid "RPM"
+msgstr "回転数"
+
+msgid "RPM:"
+msgstr "回転数:"
+
+msgid "Off"
+msgstr "停止"
+
+msgid "{1} needs water to be put on."
+msgstr "{1}は水の上にしか置けません。"
+
+msgid "{1} can't be put in deep water."
+msgstr "{1}は深い水の中には置けません。"
+
+msgid "Set mode: fly and hover"
+msgstr "モード：飛行してホバリング"
+
+msgid "Set mode: fly and land"
+msgstr "モード：飛行して着陸"
+
+msgid "Mode:"
+msgstr "モード："
+
+msgid "Fly and hover"
+msgstr "飛行してホバリング"
+
+msgid "Fly and land"
+msgstr "飛行して着陸"
+
+msgid "Vehicle toolbar"
+msgstr "乗り物ツールバー"
+
+msgid "Vertical"
+msgstr "縦並び"
+
+msgid "Horizontal"
+msgstr "横並び"
+
+msgid "Compact"
+msgstr "コンパクト"
+
+msgid "Frameless"
+msgstr "枠なし"
+
+msgid "The vehicles stand one under the other instead of side by side."
+msgstr "乗り物を横ではなく縦に並べる。"
+
+msgid "One line a vehicle: its driver's name and percentages in place of the bars."
+msgstr "乗り物1台につき1行。運転手の名前と、バーの代わりに割合を表示する。"
+
+msgid "No plate behind it, and clicks between the vehicles reach the world."
+msgstr "背景をなくし、乗り物と乗り物の間のクリックはゲームの世界に届く。"
+
+msgid "The icons stand one under the other instead of side by side."
+msgstr "アイコンを横ではなく縦に並べる。"
+
+msgid "Behaviour"
+msgstr "動作"
+
+msgid "Effects"
+msgstr "エフェクト"
+
+msgid "Sounds"
+msgstr "サウンド"
+
+msgid "Tree and rock collisions"
+msgstr "木や岩との衝突"
+
+msgid "Trees, boulders and ruins stop vehicles. Off: only those the game itself gives a collision do. Takes effect after a restart of the game."
+msgstr "木、大岩、廃墟が乗り物を止める。オフ：ゲーム本体が衝突判定を持たせているものだけが止める。ゲームの再起動後に反映される。"
+
+msgid "Route search limit (seconds)"
+msgstr "経路探索の制限時間（秒）"
+
+msgid "How long the search for a ground vehicle's way may take. After that the best way found so far is taken, or the order is given up."
+msgstr "地上の乗り物の経路探索にかけてよい時間。過ぎるとそれまでに見つかった最良の道を使うか、命令を取りやめる。"
+
+msgid "Show current routes on the map"
+msgstr "現在の経路を地図に表示"
+
+msgid "The ways of the vehicles under way, as lines on the world map with a marker on each goal."
+msgstr "移動中の乗り物の道筋を世界地図に線で示し、各目的地に印を付ける。"
+
+msgid "Developer tools"
+msgstr "開発者ツール"
+
+msgid "The Vehicles window that spawns vehicles and switches cheats, the test keys and the test commands. The same as vehicle-debug in the console."
+msgstr "乗り物を出しチートを切り替える「Vehicles」ウィンドウ、テスト用のキーとコマンド。コンソールの vehicle-debug と同じ。"
+
+msgid "Tracks"
+msgstr "わだちと足跡"
+
+msgid "Tracks of tyres and belts and the footprints of walkers on soft ground. They need Ground trails in the graphics settings."
+msgstr "柔らかい地面に残るタイヤや履帯の跡と歩行機の足跡。グラフィック設定の「地面の跡」が必要。"
+
+msgid "Dust"
+msgstr "土ぼこり"
+
+msgid "Dust from wheels that spin or slide, and from the ground under a helicopter's rotor."
+msgstr "空転や横滑りする車輪と、ヘリコプターのローターの下の地面から上がる土ぼこり。"
+
+msgid "Water spray"
+msgstr "水しぶき"
+
+msgid "Spray at the bow, waves breaking on the hull, and the water that side thrusters churn up."
+msgstr "船首のしぶき、船体に砕ける波、サイドスラスターがかき立てる水。"
+
+msgid "Wakes"
+msgstr "航跡"
+
+msgid "The foam a moving hull leaves on the water."
+msgstr "動く船体が水面に残す泡。"
+
+msgid "Exhaust smoke"
+msgstr "排気煙"
+
+msgid "Smoke from the exhausts of running engines."
+msgstr "動いているエンジンの排気管から出る煙。"
+
+msgid "Engines (%)"
+msgstr "エンジン（%）"
+
+msgid "Engines and rotors."
+msgstr "エンジンとローター。"
+
+msgid "Weapons (%)"
+msgstr "武器（%）"
+
+msgid "Shots of the vehicles' own weapons. The game's turrets on a vehicle go by the game's volume."
+msgstr "乗り物自身の武器の発射音。乗り物に載せたゲーム本体のタレットはゲームの音量に従う。"
+
+msgid "Explosions (%)"
+msgstr "爆発（%）"
+
+msgid "Exploding vehicles and shells."
+msgstr "乗り物や砲弾の爆発。"
+
+msgid "Other sounds (%)"
+msgstr "その他の音（%）"
+
+msgid "Horns, walkers' steps, reloading, turret motors and breakdowns."
+msgstr "クラクション、歩行機の足音、装填、砲塔のモーター、故障。"
+
+msgid "Speed limit for move orders: none, the vehicle's full speed."
+msgstr "移動命令の速度制限：なし（乗り物の全速）。"
+
+msgid "Speed limit for move orders: {1}% of the vehicle's full speed."
+msgstr "移動命令の速度制限：乗り物の全速の{1}%。"
+
+msgid "Flying height: {1,num} m above the ground."
+msgstr "飛行高度：地上{1,num} m。"
+
+msgid "Flight mode: it lands where it is sent."
+msgstr "飛行モード：行き先で着陸する。"
+
+msgid "Flight mode: it hovers where it is sent."
+msgstr "飛行モード：行き先でホバリングする。"
+
+msgid "Combat AI: auto. When attacked, the vehicle fights or keeps out of the way, by its own choice."
+msgstr "戦闘AI：自動。攻撃されると、乗り物は自らの判断で戦うか、離れて身を守る。"
+
+msgid "Combat AI: evade. When attacked, the vehicle only keeps out of the way. Gunners still fire."
+msgstr "戦闘AI：回避。攻撃されると、乗り物は離れて身を守るだけになる。銃手は撃ち続ける。"
+
+msgid "Combat AI: off. When attacked, the vehicle doesn't move by itself. Gunners still fire."
+msgstr "戦闘AI：オフ。攻撃されても、乗り物はひとりでに動かない。銃手は撃ち続ける。"
+
+msgid "Anchor: up."
+msgstr "錨：上がっている。"
+
+msgid "Anchor: moving."
+msgstr "錨：動いている。"
+
+msgid "Anchor: down."
+msgstr "錨：下りている。"
+
+msgid "Anchors: only some are down."
+msgstr "錨：一部だけ下りている。"
+
+msgid "Ramp: up."
+msgstr "ランプ：上がっている。"
+
+msgid "Ramp: moving."
+msgstr "ランプ：動いている。"
+
+msgid "Ramp: down."
+msgstr "ランプ：下りている。"
+
+msgid "Ramps: only some are down."
+msgstr "ランプ：一部だけ下りている。"
+
+msgid "Lights: auto. They are on at night while somebody drives."
+msgstr "ライト：自動。誰かが運転している間、夜に点灯する。"
+
+msgid "Lights: off."
+msgstr "ライト：オフ。"
+
+msgid "Lower all ramps"
+msgstr "すべてのランプを下ろす"
+
+msgid "Raise all ramps"
+msgstr "すべてのランプを上げる"
+
+msgid "Click: next. Right click: previous."
+msgstr "クリック：次へ。右クリック：前へ。"
+
+msgid "Click: {1}"
+msgstr "クリック：{1}"
+
+msgid "The vehicles differ: this is the first one's. A click sets them all."
+msgstr "乗り物ごとに異なる：表示は最初の一台のもの。クリックするとすべてに設定する。"
+
+msgid "Set flying height: {1,num} m"
+msgstr "飛行高度：{1,num} m"
+
+msgid "Set combat AI: auto"
+msgstr "戦闘AI：自動"
+
+msgid "Set combat AI: evade"
+msgstr "戦闘AI：回避"
+
+msgid "Set combat AI: off"
+msgstr "戦闘AI：オフ"
+
+msgid "Altitude:"
+msgstr "高度："
+
+msgid "{1,num} m"
+msgstr "{1,num} m"
+
+msgid "{1} is too heavy to take off."
+msgstr "{1}は重すぎて離陸できない。"
+
+msgid "Let go"
+msgstr "手を離す"
+
+msgid "{1} (on {2})"
+msgstr "{1}（{2}）"
+
+msgid "{1} is destroyed and can't be repaired."
+msgstr "{1}は大破し、修理できない。"
+
+msgid "The vehicle is destroyed and can't be repaired."
+msgstr "この乗り物は大破しており、修理できない。"
+
+msgid "The convoy stopped: {1} was thrown from {2}."
+msgstr "車列が停止した：{1}が{2}から投げ出された。"
+
+msgid "{1} was thrown from {2}: it stopped."
+msgstr "{1}が{2}から投げ出された：乗り物は停止した。"
+
+msgid "{1}, {2}"
+msgstr "{1}、{2}"
+
+msgid "Vehicle seat"
+msgstr "乗り物の座席"
+
+msgid "Repairing vehicle"
+msgstr "乗り物を修理中"
+
+msgid "{1} finds no place to land within {2} m: it stays in the air, set to fly and hover."
+msgstr "{1}は{2} m以内に着陸場所が見つからない：空中にとどまり、ホバリングに設定された。"
+
+msgid "{1} ran aground and stopped."
+msgstr "{1}は座礁して停止した。"
+
+msgid "The convoy stopped: {1} ran aground."
+msgstr "車列が停止した：{1}が座礁した。"
+
+msgid "The flight stopped: {1} dropped out."
+msgstr "編隊が停止した：{1}が脱落した。"
+
+msgid "The flight stopped: {1} got stuck."
+msgstr "編隊が停止した：{1}が立ち往生した。"
+
+msgid "The flight stopped: {1} is broken."
+msgstr "編隊が停止した：{1}が故障した。"
+
+msgid "The flight stopped: {1} lost its pilot."
+msgstr "編隊が停止した：{1}の操縦士がいなくなった。"
+
+msgid "The convoy stopped: {1} is out of fuel."
+msgstr "車列が停止した：{1}が燃料切れになった。"
+
+msgid "The convoy stopped: {1} lies at anchor."
+msgstr "車列が停止した：{1}が錨泊中だ。"
+
+msgid "The convoy stopped: {1} can't go on."
+msgstr "車列が停止した：{1}はこれ以上進めない。"
+
+msgid "The flight stopped: {1} is out of fuel."
+msgstr "編隊が停止した：{1}が燃料切れになった。"
+
+msgid "Vehicles: tech preview"
+msgstr "乗り物：技術プレビュー"
+
+msgid "Welcome to the tech preview of the Meitou Vehicle Framework."
+msgstr "Meitou Vehicle Frameworkの技術プレビューへようこそ。"
+
+msgid "Limitations"
+msgstr "制限事項"
+
+msgid "- Vehicles are not part of the world yet: spawn them in the Vehicles window, opened with {1} or from Mods in the debug menu ({2})."
+msgstr "- 乗り物はまだ世界に組み込まれていません。{1} かデバッグメニュー（{2}）の「Mods」で開く「Vehicles」ウィンドウから出してください。"
+
+msgid "- Vehicles are not part of the world yet: spawn them in the Vehicles window, opened from Mods in the debug menu ({1})."
+msgstr "- 乗り物はまだ世界に組み込まれていません。デバッグメニュー（{1}）の「Mods」で開く「Vehicles」ウィンドウから出してください。"
+
+msgid "- NPCs can't use vehicles and have no good weapons against them."
+msgstr "- NPCは乗り物を使えず、乗り物に有効な武器も持っていません。"
+
+msgid "Basics"
+msgstr "基本"
+
+msgid "- Every way to interact with a vehicle is in its right-click menu."
+msgstr "- 乗り物への操作はすべて右クリックメニューにあります。"
+
+msgid "- Vehicle info in that menu opens a window that controls the whole vehicle."
+msgstr "- そのメニューの「車両情報」で、乗り物全体を操作するウィンドウが開きます。"
+
+msgid "- Two ways to drive: hold the right button to steer directly, or click once to let the driver find the way."
+msgstr "- 運転は二通り：右ボタンを押し続けて直接操縦するか、一度クリックして運転手に道を探させます。"
+
+msgid "- Seats, refuelling and repairs (Engineer) can be given to characters as jobs."
+msgstr "- 座席、給油、修理（エンジニア）はキャラクターの仕事として割り当てられます。"
+
+msgid "Systems"
+msgstr "システム"
+
+msgid "- Engines, tires, armor and weapons are items, changed in the vehicle's window."
+msgstr "- エンジン、タイヤ、装甲、武器はアイテムで、乗り物のウィンドウで交換します。"
+
+msgid "- Engines burn fuel: refuel a vehicle with the game's Fuel items."
+msgstr "- エンジンは燃料を消費します。ゲームの燃料アイテムで給油してください。"
+
+msgid "- A running engine makes electricity for lamps, weapons and buildings on a deck."
+msgstr "- 動いているエンジンは、ライト、武器、甲板の建物に電力を供給します。"
+
+msgid "- Weapons use the vehicle's ammo store, and a crew without orders defends itself."
+msgstr "- 武器は乗り物の弾薬庫を使い、命令のない乗員は自分で身を守ります。"
+
+msgid "- The Meitou interface shows a toolbar and a HUD for the vehicles you drive."
+msgstr "- Meitouのインターフェースでは、運転中の乗り物のツールバーとHUDが表示されます。"
+
+msgid "Acknowledged"
+msgstr "了解"
+
+msgid "Feedback is welcome: on the Steam Workshop page, in the repository's issues or on the MeitouClient Discord."
+msgstr "フィードバックを歓迎します：Steamワークショップのページ、リポジトリのIssue、またはMeitouClientのDiscordへ。"
+
+msgid "{1} can't move without: {2}."
+msgstr "{1}は動けません。足りないもの：{2}。"
+
+msgid "{1} can't move: not enough power for what is fitted."
+msgstr "{1}は動けません。装備に対して出力が足りません。"
+
+msgid "A wreck's components can't be changed."
+msgstr "残骸の部品は変更できません。"
+
+msgid "Components can't be changed while the vehicle is moving."
+msgstr "車両が動いている間は部品を変更できません。"
+
+msgid "Not installed"
+msgstr "未装着"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "N/A"
+msgstr "なし"
+
+msgid "Turrets"
+msgstr "砲塔"
+
+msgid "{1} x {2}"
+msgstr "{1} × {2}"
+
+msgid "{1} x ({2} x {3})"
+msgstr "{1} × ({2} × {3})"
+
+msgid "Fits:"
+msgstr "対応車両:"
+
+msgid "Ammo:"
+msgstr "弾薬:"
+
+msgid "That component doesn't fit this slot."
+msgstr "その部品はこのスロットに合いません。"
+
+msgid "That is not a vehicle component."
+msgstr "それは車両の部品ではありません。"
+
+msgid "The vehicle has no such slot."
+msgstr "この車両にそのスロットはありません。"
+
+msgid "The vehicle is gone."
+msgstr "車両がもうありません。"
+
+msgid "By power"
+msgstr "出力による"
+
+msgid "By gearbox"
+msgstr "変速機による"
+
+msgid "Drag"
+msgstr "抵抗"
+
+msgid "{1} (limit)"
+msgstr "{1}（上限）"
+
+msgid "Electricity"
+msgstr "電力"
+
+msgid "Generator load"
+msgstr "発電機の負荷"
+
+msgid "Without power"
+msgstr "電力不足"
+
+msgid "lights"
+msgstr "ライト"
+
+msgid "turrets: {1}"
+msgstr "タレット: {1}"
+
+msgid "Generates"
+msgstr "発電量"
+
+msgid "buildings: {1}"
+msgstr "建物: {1}"
+
+msgid "Batteries"
+msgstr "バッテリー"
+
+msgid "Parts"
+msgstr "部品"
+
+msgid "Overview"
+msgstr "概要"
+
+msgid "Drive"
+msgstr "駆動"
+
+msgid "In use"
+msgstr "使用中"
+
+msgid "{1} can't move: it is out of fuel."
+msgstr "{1}は動けません。燃料切れです。"
+
+msgid "No fuel for {1}: none carried, in its storage or in a vehicle standing near."
+msgstr "{1}の燃料がありません。手持ちにも、その収納にも、近くに停まっている乗り物にもありません。"
+
+msgid "Somebody is refuelling {1} already."
+msgstr "{1}にはすでに誰かが給油しています。"
+
+msgid "Refuelling"
+msgstr "給油中"
+
+msgid "Refuel"
+msgstr "給油"
+
+msgid "Fuel"
+msgstr "燃料"
+
+msgid "{1} / {2} l"
+msgstr "{1} / {2} L"
+
+msgid "Consumption"
+msgstr "消費"
+
+msgid "{1} l/h"
+msgstr "{1} L/時"
+
+msgid "Lasts"
+msgstr "持続"
+
+msgid "{1} h"
+msgstr "{1} 時間"
+
+msgid "{1} l/100 km"
+msgstr "{1} L/100 km"
+
+msgid "Range"
+msgstr "航続距離"
+
+msgid "{1} km"
+msgstr "{1} km"
+
+msgid "Tank"
+msgstr "タンク"
+
+msgid "{1} l"
+msgstr "{1} L"
+
+msgid "Drawing fuel"
+msgstr "燃料を汲み出し中"
+
+msgid "Transport tank"
+msgstr "輸送タンク"
+
+msgid "Several workers at once"
+msgstr "複数の作業員が同時に作業可"
+
+msgid "Built-in tanks"
+msgstr "内蔵タンク"
+
+msgid "Internal tanks"
+msgstr "内部タンク"
+
+msgid "Transport tanks"
+msgstr "輸送タンク"
+
+msgid "{1} / {2} l, not for its engine"
+msgstr "{1} / {2} L（自身のエンジン用ではない）"
+
+msgid "{1} more tanks"
+msgstr "他 {1} 個のタンク"
+
+msgid "Gives"
+msgstr "供給"
+
+msgid "Takes"
+msgstr "受給"
+
+msgid "{1}'s tanks that lack fuel do not take fuel."
+msgstr "{1}の燃料が足りないタンクは燃料を受け付けません。"
+
+msgid "{1}'s tanks that lack fuel take only spare fuel, and other vehicles still need it."
+msgstr "{1}の燃料が足りないタンクは余った燃料しか受け付けず、他の車両がまだ燃料を必要としています。"
+
+msgid "Gives fuel when fitted"
+msgstr "取り付け時は燃料を供給"
+
+msgid "Takes no fuel when fitted"
+msgstr "取り付け時は燃料を受給しない"
+
+msgid "Use"
+msgstr "使用"
+
+msgid "{1} can't move: it is out of fuel in the tanks its engine uses."
+msgstr "{1}は動けない：エンジンが使うタンクの燃料が切れている。"
+
+msgid "{1}: its engine burns this tank. {2}: workers may take its fuel for other tanks. {3}: workers refuel it, with {2} on only from spare fuel."
+msgstr "{1}：エンジンがこのタンクの燃料を燃やす。{2}：作業者が他のタンク用に燃料を抜き取れる。{3}：作業者が給油する（{2}がオンなら余った燃料だけ）。"
+
+msgid "{1}: workers may take its fuel for other tanks. {2}: workers refuel it, with {1} on only from spare fuel."
+msgstr "{1}：作業者が他のタンク用に燃料を抜き取れる。{2}：作業者が給油する（{1}がオンなら余った燃料だけ）。"
+
+msgid "Not used by the engine when fitted"
+msgstr "取り付けてもエンジンは使わない"
+
+msgid "Ammo store"
+msgstr "弾薬庫"
+
+msgid "The ammo store takes only ammunition."
+msgstr "弾薬庫には弾薬しか入りません。"
+
+msgid "This storage doesn't take that."
+msgstr "この収納には入れられません。"
+
+msgid "Casualties: {1}"
+msgstr "死傷者: {1}"
+
+msgid "The water is too deep to anchor here."
+msgstr "ここは水深が深すぎて錨泊できない。"
+
+msgid "The anchor can't be weighed while the ramp is down."
+msgstr "ランプが下りている間は錨を上げられない。"
+
+msgid "The ramp can only be lowered at anchor or aground."
+msgstr "ランプは錨泊中か着底しているときにしか下ろせない。"
+
+msgid "{1} lies at anchor: weigh the anchor first."
+msgstr "{1}は錨泊中だ。先に錨を上げろ。"
+
+msgid "{1} can't attack: nobody aboard works an armed weapon."
+msgstr "{1}は攻撃できない。武装状態の武器を扱う者が乗っていない。"
+
+msgid "Drop anchor"
+msgstr "錨を下ろす"
+
+msgid "Weigh anchor"
+msgstr "錨を上げる"
+
+msgid "{1} ({2})"
+msgstr "{1}（{2}）"
+
+msgid "Board"
+msgstr "乗り込む"
+
+msgid "Change seat"
+msgstr "座席を移る"
+
+msgid "Put in"
+msgstr "乗せる"
+
+msgid "Pilot"
+msgstr "パイロット"
+
+msgid "Helmsman"
+msgstr "操舵手"
+
+msgid "Driver"
+msgstr "運転手"
+
+msgid "Gunners"
+msgstr "銃手"
+
+msgid "Passengers"
+msgstr "乗客"
+
+msgid "{1} has this seat as a job"
+msgstr "{1}がこの座席を仕事にしています"
+
+msgid "Hold Shift to give the seat as a job."
+msgstr "Shiftを押しながら選ぶと、座席を仕事として割り当てます。"
+
+msgid "Storage {1}"
+msgstr "収納 {1}"
+
+msgid "Ammunition"
+msgstr "弾薬"
+
+msgid "{1} of {2} cells taken, {3} kg"
+msgstr "{2}マス中{1}マス使用中、{3} kg"
+
+msgid "Weapons"
+msgstr "武器"
+
+msgid "All weapons"
+msgstr "すべての武器"
+
+msgid "Armed"
+msgstr "武装"
+
+msgid "Ready"
+msgstr "準備完了"
+
+msgid "Reloading"
+msgstr "装填中"
+
+msgid "Disarmed"
+msgstr "武装解除"
+
+msgid "No power"
+msgstr "電力なし"
+
+msgid "No ammo"
+msgstr "弾薬なし"
+
+msgid "No gunner"
+msgstr "銃手なし"
+
+msgid "Gunner down"
+msgstr "銃手ダウン"
+
+msgid "No driver"
+msgstr "運転手なし"
+
+msgid "Driver down"
+msgstr "運転手ダウン"
+
+msgid "No pilot"
+msgstr "操縦士なし"
+
+msgid "Pilot down"
+msgstr "操縦士ダウン"
+
+msgid "No helmsman"
+msgstr "操舵手なし"
+
+msgid "Helmsman down"
+msgstr "操舵手ダウン"
+
+msgid "{1} + {2} carried"
+msgstr "{1} + 携行 {2}"
+
+msgid "Shots in the vehicle's ammo store, for every weapon that takes them, and what the gunner carries"
+msgstr "乗り物の弾薬庫にある弾数（その弾を使うすべての武器で共用）と、銃手が持っている弾数"
+
+msgid "{1} more weapons"
+msgstr "他 {1} 個の武器"
+
+msgid "{1}: switched off, a weapon neither aims nor fires and draws no electricity, and its gunner's seat is an ordinary one. {2}: its gunner picks the targets; switched off, it fires only at the one you order."
+msgstr "{1}：オフにすると、武器は照準も射撃もせず電力も使わず、銃手の席は普通の座席になる。{2}：銃手が自分で目標を選ぶ。オフなら命令した目標だけを撃つ。"
+
+msgid "Inventory"
+msgstr "インベントリ"
+
+msgid "{1} / {2} cells"
+msgstr "{1} / {2} マス"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Fire at will"
+msgstr "自由射撃"
+
+msgid "Vehicle status"
+msgstr "車両の状態"
+
+msgid "{1}%"
+msgstr "{1}%"
+
+msgid "{1} belongs to another clan."
+msgstr "{1}は別のクランのものです。"
+
+msgid "{1} doesn't work in multiplayer yet."
+msgstr "{1}はまだマルチプレイに対応していません。"
+
+msgid "Pick up"
+msgstr "拾い上げる"
+
+msgid "{1} must be repaired before it is picked up."
+msgstr "{1}は修理してからでないと拾い上げられない。"
+
+msgid "{1} can't be picked up while somebody pulls it or rides on it."
+msgstr "誰かが引いているか乗っている間は{1}を拾い上げられない。"
+
+msgid "{1} can't be picked up until it is empty."
+msgstr "{1}は空にしないと拾い上げられない。"
+
+msgid "{1} has no room for {2}."
+msgstr "{1}には{2}を持つ空きがない。"
+
+msgid "Get in: everyone who has a seat in these vehicles as a job, even with their jobs switched off."
+msgstr "乗り込む：これらの乗り物の座席を仕事にしている全員。仕事をオフにしている者も乗ります。"
+
+msgid "Get in: nobody has a seat in these vehicles as a job. Hold Shift while choosing a seat to give it as one."
+msgstr "乗り込む：これらの乗り物の座席を仕事にしている者がいません。Shiftを押しながら座席を選ぶと、仕事として割り当てます。"
+
+msgid "Get in: everyone who can is in already."
+msgstr "乗り込む：乗れる者はもう全員乗っています。"
+
+msgid "Select all drivers: everyone at the controls now."
+msgstr "運転手を全員選択：いま運転席にいる全員。"
+
+msgid "Select all drivers: nobody is at the controls."
+msgstr "運転手を全員選択：運転席に誰もいません。"
+
+msgid "Shift-click: add them to the selection"
+msgstr "Shift+クリック：選択に追加"
+
+msgid "Click: select the driver"
+msgstr "クリック：運転手を選択"
+
+msgid "Shift-click: add to or remove from the selection"
+msgstr "Shift+クリック：選択に追加、または選択から外す"
+
+msgid "Right click: vehicle info"
+msgstr "右クリック：車両情報"
+
+msgid "On foot"
+msgstr "徒歩"
+
+msgid "Aboard"
+msgstr "搭乗中"
+
+msgid "Other vehicle"
+msgstr "別の乗り物"
+
+msgid "Nobody in this squad drives a vehicle."
+msgstr "この部隊に乗り物を運転する者はいません。"
+
+msgid "Squad's vehicles: everyone gets in"
+msgstr "部隊の乗り物：全員乗り込む"
+
+msgid "Squad's vehicles: select all drivers"
+msgstr "部隊の乗り物：運転手を全員選択"
+
+msgid "Only a garru or a bull goes in the shafts."
+msgstr "轅につなげるのはガルかブルだけです。"
+
+msgid "{1} is too big for the shafts."
+msgstr "{1}は轅には大きすぎます。"
+
+msgid "{1} is too small for the shafts."
+msgstr "{1}は轅には小さすぎます。"
+
+msgid "{1} needs a garru or a bull in the shafts."
+msgstr "{1}を動かすにはガルかブルを轅につなぐ必要があります。"
+
+msgid "Harness"
+msgstr "つなぐ"
+
+msgid "Harness {1}"
+msgstr "{1}をつなぐ"
+
+msgid "Unharness"
+msgstr "外す"
+
+msgid "Theft"
+msgstr "窃盗"
+
+msgid "Players can steal vehicles"
+msgstr "プレイヤーは乗り物を盗める"
+
+msgid "In multiplayer another clan's vehicle can be taken while nobody looks after it. Off: only its own clan uses it, and one already stolen can still be taken back."
+msgstr "マルチプレイでは、見張りのいない他のクランの乗り物を奪えます。オフ: 持ち主のクランだけが使えます。すでに盗まれた乗り物は取り返せます。"
+
+msgid "Guard radius (m)"
+msgstr "見張りの範囲 (m)"
+
+msgid "A vehicle is guarded while somebody of its clan sits in it or stands this near."
+msgstr "持ち主のクランの誰かが乗っているか、この距離内にいる間、乗り物は見張られています。"
+
+msgid "Days until a stolen vehicle is the thief's"
+msgstr "盗んだ乗り物が自分のものになるまでの日数"
+
+msgid "Game days, counted only while a player of the owners is connected. 0: it is the thief's as soon as one is."
+msgstr "ゲーム内の日数。持ち主側のプレイヤーが接続している間だけ数えます。0にすると、持ち主側の誰かが接続していればすぐ泥棒のものになります。"
+
+msgid "The {1} is yours now."
+msgstr "{1}はあなたのものになりました。"
+
+msgid "Your {1} is lost to {2} for good."
+msgstr "{1}は完全に{2}のものになりました。"
+
+msgid "another clan"
+msgstr "別のクラン"
+
+msgid "Take"
+msgstr "奪う"
+
+msgid "Somebody is guarding it."
+msgstr "誰かが見張っています。"
+
+msgid "It is locked. Break in first."
+msgstr "鍵がかかっています。先にこじ開けてください。"
+
+msgid "Its owners are away and it stands in their outpost."
+msgstr "持ち主は不在で、彼らの拠点に置かれています。"
+
+msgid "Your {1} was taken near {2}."
+msgstr "{2}の近くで{1}が奪われました。"
+
+msgid "You have your {1} back."
+msgstr "{1}を取り返しました。"
+
+msgid "You took the {1} of {2}."
+msgstr "{2}の{1}を奪いました。"
+
+msgid "the wilds"
+msgstr "荒野"
+
+msgid "It is stolen. You can't pack it up yet."
+msgstr "盗難品です。まだ梱包できません。"
+
+msgid "Break in"
+msgstr "こじ開ける"
+
+msgid "Breaking in"
+msgstr "こじ開け中"
+
+msgid "Somebody is already at it."
+msgstr "すでに誰かが取りかかっています。"
+
+msgid "Hours between parts taken from a stolen vehicle"
+msgstr "盗んだ乗り物から部品を外せる間隔（時間）"
+
+msgid "Until it is the thief's, one part may be taken out for every this many game hours, counted as the days are."
+msgstr "自分のものになるまで、この時間（ゲーム内）ごとに部品を一つ外せます。日数と同じ数え方です。"
+
+msgid "You can take the next part in 1 hour."
+msgstr "次の部品は1時間後に外せます。"
+
+msgid "You can take the next part in {1} hours."
+msgstr "次の部品は{1}時間後に外せます。"
+
+msgid "Take its parts out first."
+msgstr "先に部品を外してください。"
+
+msgid "needs repair"
+msgstr "要修理"
+
+msgid "in use"
+msgstr "使用中"
+
+msgid "not empty"
+msgstr "中身あり"
+
+msgid "take parts out"
+msgstr "部品あり"
+
+msgid "stolen"
+msgstr "盗品"
+
+msgid "guarded"
+msgstr "見張り中"
+
+msgid "in their outpost"
+msgstr "拠点内"
+
+msgid "another clan's"
+msgstr "別クラン"
+
+msgid "moving"
+msgstr "走行中"
+
+msgid "sea too rough"
+msgstr "波が荒い"
+
+msgid "not anchored"
+msgstr "未停泊"
+
+msgid "too deep"
+msgstr "深すぎる"
+
+msgid "ramp is down"
+msgstr "ランプが下り"
+
+msgid "Vehicle status (multiplayer)"
+msgstr "車両の状態（マルチプレイ）"

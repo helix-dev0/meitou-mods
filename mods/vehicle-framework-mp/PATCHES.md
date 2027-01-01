@@ -1,0 +1,69 @@
+# Harmony patches
+
+The framework patches the engine only where the engine has no mod API for what it needs. Each patch is listed here: what it patches, why, how it fails safe, and how the engine could offer the same thing as a generic mod API, so the patch can be dropped. The rules for adding one are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Foliage collision
+
+**Code:** `src/VehicleFramework/Vehicles/FoliageCollision.cs`, with the shapes worked out in `TrunkShape.cs` and `RoughMesh.cs` and the owner's list of what stays open in `DriveThrough.cs`, installed from `VehicleFrameworkMod.Initialize`.
+
+**Why.** Many plants, stones and pieces of the map have no collision file. For a mod's bodies (`StaticTiles.IncludeFoliage`) the engine stands a thin post for each foliage object with a navmesh cutter, 0.3 of the cutter's width whatever it looks like, and nothing for the rest: vehicles drove through the sides of boulders and through whole ruins, and stopped dead at a cactus. No mod API changes what stands there.
+
+**What.** Three patches. `FoliageWorld.ZoneMeshes` (public, Meitou.Data) and `FoliageObstacles.PlaceFoliageZone` (internal), which calls it, note what the engine's list of a zone's obstacles was made from, since that list leaves out what has neither a collision nor a cutter. After `ZoneGeometryGatherer.CutterPosts` (internal; a zone's posts, one an object) each object's post is replaced by its own shape, and shapes are added for the noted objects without a post and for the map's features (`features.dat`) without a collision file. A plant's shape is its trunk, a stone's a column or, when it is low, a box (at most 28 triangles, a post has 32), anything else's a rough copy of its drawn mesh. What is in `DriveThrough` gets nothing; an object whose mesh can't be read keeps its post. A shape is worked out the first time its record is met and kept for the session. The vehicles' scene, the planners and the pilots all read the same triangles; characters, ragdolls, projectiles and the navmesh never do, and what has a collision file is left to the engine. With the player's setting for these collisions off (read at the start of the game) the posts are taken out and nothing is put in their place.
+
+**Safety.** The methods and every internal member used (`_foliage`, `_install`, `_db`, `_gatherTerrain`, `FoliageRing`, `Features`, `FoliageObstacles.Of`) are looked up by name and checked before patching, and by a test; a mismatch logs `trees and stones stop vehicles with the engine's thin posts: <reason>` and they do. Where the posts and the objects don't match in number, that zone keeps its posts (logged once). A fault inside turns the patches off for the session (`the foliage collision patch failed and is off`), that zone's posts untouched. `the foliage collision patch runs.` is logged on the first zone. Deterministic: the shapes come from the game's files alone.
+
+**Observed** (2026-12-24, macOS): over 100 zones all over the map a zone had 4,200 triangles of shapes on average where it had 7,600 of posts, and the fullest 13,000 where it had 32,800, gathered in 1 ms on a worker (posts: 0.5 ms), the first time in up to 50 ms where a very big mesh is read.
+
+**Engine integration (proposal).** A mod's own collision for a foliage object or a map feature, asked for once a record by a scene that includes the foliage. Inert without a mod using it.
+
+## Foliage posts
+
+**Code:** `src/VehicleFramework/Vehicles/FoliagePosts.cs`, installed from `VehicleFrameworkMod.Initialize`.
+
+**Why.** The vehicles' scene holds the foliage (`StaticTiles.IncludeFoliage`). Most trees have no collision file and stand there as their trunk ("Foliage collision") or, without that patch, a thin post. What flies looks down for what stands under it and ahead of it, and either is too thin for those looks to find: a pilot needs to know where the posts are and how tall, before the scene's tile is built, and for zones nobody placed yet. The engine's foliage (`FoliageWorld`) is not reachable from a mod's context, and its obstacles (`FoliageObstacles`) are internal.
+
+**What.** A postfix on `FoliageWorld.Zone` (public, Meitou.Data) notes, once per zone, the place and the top of each object without a collision file (the record's `collision` path empty) that stops vehicles: its mesh's bounds, read once per mesh (`OgreMeshReader.TryReadBounds`, else the whole file: its stored box or the box round its triangles, as most of the game's rock meshes stop the quick walk), their corners turned and scaled as the instance is placed, the highest over its position (at least 1 unit, as the engine's own post). The same postfix keeps the foliage it ran for, so the pilots can ask it for a zone ahead that nobody placed yet (`FoliagePosts.Scout`, one zone every 15 ticks through the public `Zone`). Nothing of the engine's is changed: its posts, its navmesh carvers and the ragdolls are its own.
+
+**Safety.** `FoliageWorld.Zone(ZoneCoordinate)` returning a `FoliageZone` and `FoliageWorld._install` (the `GameInstall`, for the meshes' files) are looked up by name and checked before patching; Harmony's patch info is checked after. Any mismatch or exception logs `the pilots do not know the foliage's posts: <reason>` and nothing is noted: what flies then goes by the scene alone (it may come too near a thin tree). An object whose mesh is not read is left out; a fault inside the postfix or a scouting turns both off for the session (`the foliage posts patch failed and is off`). `the foliage posts patch runs.` is logged on the first zone noted. Deterministic: the tops come from the game's files and the positions, and a pilot reads only zones it asked about itself, the same in every run.
+
+**Observed** (2026-12-07, macOS): the patch applies and runs with the engine building its own posts. A helicopter sent to land on a tree's foot refused that point for its trunk and came down 20 m off, clear of the next trunk; one flown 10 km to a point among 50 m trees climbed over them (the trees' tops in its trace), refused 23 points for trunks and landed in a clearing, unhurt.
+
+**Engine integration (proposal).** A read-only view of the placed foliage for mods' simulation code: the solid objects of a zone (position, cutter, top, as `FoliageObstacles` already has them with `PostTop`), asked by zone or by a circle, placed on demand. Inert without a mod using it.
+
+## Vehicle marker
+
+**Code:** `src/VehicleFramework/Display/VehicleMarker.cs` with the forms it adds in `Display/CourseArrow.cs` and `Display/StopSign.cs`, installed from `VehicleDisplay.Register`.
+
+**Why.** A right button held on the ground steers a vehicle directly, a click sends it there by a planned way, and which of the two is under way showed nowhere, nor whether a steered vehicle turns to the point, backs or slides to it, nor how hard it is driven. The game's movement marker is where the player looks then, but it is made for people (1.25 m tall, lost beside a truck), and no mod API changes its form, size or colour.
+
+**What.** Two patches on `MarkerRenderer`. A postfix on `Append` (private; it puts one mesh's triangles into the list the renderer's vertex buffer is made of) adds a set of arrows, each bent a little more than the last, and a stop sign after the marker's own mesh. A prefix on `Draw` (private; called for each of the marker's two passes) changes only the calls for the marker's mesh, and only where a selected character drives a vehicle: the marker keeps its size on the screen at any zoom; under direct control (`VehicleSnapshot.Steered`), and after that until it has faded, the arrow of the vehicle's course (`VehicleSnapshot.Course`) is drawn in its place, or the stop sign where the vehicle has none (it stops), in blue and whole over the scene. The arrow is lit from its head back by the share of its power the vehicle is driven with: the rest of its tail is drawn dark and translucent, by a second call of the renderer's own `Draw`. The marker of characters on foot, the red and the form of an attack move, and everything else drawn there keep as they are.
+
+**Safety.** Both methods (each the only one of its name), their parameters' names and types (the command list among them, which the second call needs) and the field with the marker's mesh are checked before patching; a mismatch or an exception logs `the movement marker stays the game's own for vehicles: <reason>` and it does. A renderer made before the patch has neither, and direct control then shows by the blue alone. A fault inside the prefix turns it off for the session (`the vehicle marker patch failed and is off`). `the vehicle marker patch runs.` is logged on the first marker drawn. Display only.
+
+**Observed** (2026-12-26, macOS, Metal, by day): the arrow of a motorcycle and of a barge is lit in part with the point close by and whole at full power, sideways always whole; its dark tail is lost against black water. Before that (2026-12-24): a motorcycle's arrow points ahead, bends to a point aside, hooks round to one far behind and points back to one close behind; a barge's points sideways beside it and back astern; the stop sign shows for a point on the barge's own deck and right under a hovering helicopter, level on the screen at its edge too. As large at a zoom of 60 as at 900, and readable from a camera 12 degrees over the ground. A click's marker stays the game's; one on foot has the game's own. Not seen on Vulkan.
+
+**Engine integration (proposal).** A mesh, a size and a colour a mod may give the movement marker, asked each time it is put down. Inert without a mod using it.
+
+## Seated riders on a joined player's screen
+
+**Code:** `src/VehicleFramework/Display/SeatedReplicas.cs`, installed from `VehicleDisplay` with the first frame of a joined player's game.
+
+**Why.** A dedicated server sends no animation layers (its animation proxy), so a joined player's game picks them itself and takes a character's gait speed from how its position changes (`ReplicaAnimations`). A mod's seat (`CharacterCold.ModHold`) is not known to it: the server's animation gives a held rider no speed, and the engine's one exception on the client is for its Christmas sleigh. A moving vehicle's riders therefore got up and ran on the spot through the roof, and sat again when it stopped. No mod API says how fast a character goes for its animation, and `CharacterHold.Seated` is not a mod's to set, nor sent.
+
+**What.** A prefix on `ReplicaAnimations.Take(current, previous, drawn)` (public, Meitou.Simulation), once a frame received. With anybody in a seat that does not `Walk`, by the roster's riders, `drawn` (the engine's own hook for the velocity a character is drawn moving at) answers zero for them and for everybody else what it answered before. A puller, a draught animal and whoever stands on a deck keep the velocity measured. With nobody seated nothing is changed. Display only.
+
+**Safety.** The method and the names of the parameters used are checked before patching; a mismatch or an exception logs `a joined player's riders run on the spot in a moving vehicle: <reason>` and they do. A fault inside turns the patch off for the session (`the seated riders patch failed and is off`). `the seated riders patch runs.` is logged the first time somebody is in a seat. Never patched on a server or in single player. `SeatedReplicaTests` runs the engine's replica animations with it, so a build against an engine that no longer asks `drawn` fails there.
+
+**Engine integration (proposal).** A character the server's animation treats as seated says so in its `AnimationIntent`, or `CharacterSnapshot.HeldBy` with a seated hold stops the replica's gait, as the sleigh's riders do.
+
+## Whose character it is
+
+**Code:** `src/VehicleFramework/Vehicles/Net/VehicleLeavers.cs`. Not a Harmony patch: a read of the engine's internals.
+
+**Why.** When a player leaves a server while a clanmate stays, the engine keeps the clan's characters in the world. A cart whose puller belongs to the player who left has to stop, one a clanmate drives has to go on. Which member brought a character into its clan is known only to the engine.
+
+**What.** `CharacterCold.JoinedWith` (internal) is read through a delegate, on the server, once for each walker at a bar when a player leaves. Nothing is written.
+
+**Safety.** The property and its type are looked up once and checked; without it `a cart goes by its last order, not by whose its puller is, when a player leaves` is logged and only the last order counts (`PlayerLeavesTests.TheEngineStillMarksWhoseACharacterIs` fails too, so a build against a changed engine tells).
+
+**Engine integration (proposal).** A public read of the member a clan's character came with. Inert without a mod using it.

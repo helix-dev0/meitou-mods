@@ -1,0 +1,48 @@
+[MeitouClient] Vehicle Framework MP - Vehicles for Multiplayer
+[b]The base that vehicle mods run on, made to work on multiplayer servers.[/b] It adds no vehicle of its own. Get one of the mods below for something to drive.
+
+[h2]A modified version of deseven's mod[/h2]
+This is a changed copy of [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3851326722]deseven's Vehicle Framework[/url], used under its licence, the GNU AGPL v3. The physics, route finding, windows and nearly everything else are deseven's work. [b]It is not deseven's release, so please don't report its problems there.[/b] The two can't be switched on together.
+
+[h2]What this version adds[/h2]
+[list]
+[*][b]Multiplayer servers:[/b] the server runs the vehicles and everybody sees the same ones. Joined players drive, ride, load, refuel, repair and swap parts.
+[*][b]Clans own vehicles.[/b] Yours is used by your whole clan and by nobody else, unless it is stolen.
+[*][b]Theft.[/b] Another clan can take a vehicle nobody is guarding. You are told, and you can take it back.
+[*][b]New kinds of vehicles:[/b] carts pulled by a person, wagons drawn by a garru or a bull, and hovering ones.
+[*][b]Log out safely:[/b] vehicles, riders and cargo are kept when you leave or the server restarts.
+[/list]
+
+[h2]Stealing[/h2]
+[list]
+[*]A vehicle is guarded while one of its clan sits in it or stands within 50 m.
+[*]While your whole clan is offline, it is safe at your own outpost.
+[*]A stolen vehicle becomes the thief's after 10 game days. Until then it can be taken back. Days count only while one of its owners is online.
+[*]The server's settings change all of this, or switch theft off: [url=https://helix-dev0.github.io/meitou-mods/mods/vehicle-framework-mp/#settings]what each one does[/url].
+[/list]
+
+[h2]Mods that use it[/h2]
+[list]
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3868170292]Hand Cart[/url]: an early cart one person pulls
+[*][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3868170532]Beep's Garage[/url]: a wagon, cars, a motorcycle and a hover speeder
+[/list]
+Vehicle mods made for deseven's framework do not run on this one unless their author adds it.
+
+[h2]Requirements[/h2]
+[list]
+[*][b][url=https://github.com/VlcekM/MeitouClient]Meitou[/url] 0.61.0 or newer.[/b] This is a code mod for Meitou, the open-source rebuild of Kenshi's engine. It does nothing in the original game.
+[*][b]Multiplayer:[/b] the server and every player need it, in the same version.
+[*]Load it above the mods that use it.
+[/list]
+
+[h2]Good to know[/h2]
+[list]
+[*]On a server only vehicles on wheels or tracks, drawn ones and hovering ones work. Boats, aircraft and walking machines are refused there.
+[*]NPCs don't drive.
+[/list]
+
+[h2]For mod authors[/h2]
+The guide, the API reference and a version for coding agents are on [url=https://helix-dev0.github.io/meitou-mods/api/]the documentation site[/url].
+
+[h2]Source and problems[/h2]
+The source is on [url=https://github.com/helix-dev0/meitou-mods/tree/master/mods/vehicle-framework-mp]GitHub[/url], under the GNU AGPL v3. Found a problem? Leave a comment here or open an issue there, with your Meitou version and what happened.

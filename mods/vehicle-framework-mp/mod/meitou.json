@@ -1,0 +1,9 @@
+{
+  "id": "VehicleFrameworkMP",
+  "apiVersion": 10,
+  "version": "0.2.0",
+  "gameVersion": ">=0.61.0",
+  "incompatible": ["VehicleFramework"],
+  "assemblies": ["VehicleFramework.dll"],
+  "entry": "VehicleFramework.VehicleFrameworkMod"
+}

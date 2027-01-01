@@ -1,0 +1,1078 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ko_KR\n"
+
+msgid "{1} can't be boarded until it is repaired."
+msgstr "{1}은(는) 수리하기 전까지 탈 수 없다."
+
+msgid "{1} can't be boarded while it lies overturned."
+msgstr "{1}이(가) 뒤집혀 있는 동안에는 탈 수 없다."
+
+msgid "{1} is broken and needs repair."
+msgstr "{1}이(가) 고장 났다. 수리가 필요하다."
+
+msgid "{1} kg"
+msgstr "{1} kg"
+
+msgid "chassis {1}, parts {2}, load {3}"
+msgstr "차체 {1}, 부품 {2}, 적재 {3}"
+
+msgid "{1} kW ({2} hp)"
+msgstr "{1} kW ({2} 마력)"
+
+msgid "{1} of {2}"
+msgstr "{1} / {2}"
+
+msgid "{1} of {2} taken"
+msgstr "{2}석 중 {1}석 사용 중"
+
+msgid "{1} of {2}, broken"
+msgstr "{1} / {2}, 고장"
+
+msgid "Exit vehicle"
+msgstr "탈것에서 내리기"
+
+msgid "Lower: {1}"
+msgstr "내리기: {1}"
+
+msgid "Lower ramp"
+msgstr "경사판 내리기"
+
+msgid "Mass"
+msgstr "질량"
+
+msgid "None"
+msgstr "없음"
+
+msgid "Pedalled"
+msgstr "페달식"
+
+msgid "Power"
+msgstr "출력"
+
+msgid "Raise: {1}"
+msgstr "올리기: {1}"
+
+msgid "Raise ramp"
+msgstr "경사판 올리기"
+
+msgid "Recover"
+msgstr "복구"
+
+msgid "Seat {1}"
+msgstr "좌석 {1}"
+
+msgid "Seats"
+msgstr "좌석"
+
+msgid "Speed"
+msgstr "속도"
+
+msgid "Speed:"
+msgstr "속도:"
+
+msgid "Storage"
+msgstr "보관함"
+
+msgid "The ramp can only be lowered when the vehicle stands still."
+msgstr "경사판은 차량이 멈춰 있을 때만 내릴 수 있다."
+
+msgid "The sea is too rough to lower the ramp: find calmer water near the coast."
+msgstr "바다가 너무 거칠어 경사판을 내릴 수 없다. 해안 근처의 잔잔한 물을 찾아라."
+
+msgid "The ramp can't be raised until the vehicle is repaired."
+msgstr "차량을 수리하기 전에는 경사판을 올릴 수 없다."
+
+msgid "{1} can't drive aboard {2}: no ramp is down."
+msgstr "{1}은(는) {2}에 올라탈 수 없습니다: 내려진 램프가 없습니다."
+
+msgid "{1} can't get off {2}'s deck: its way to a ramp is blocked."
+msgstr "{1}은(는) {2}의 갑판에서 내릴 수 없습니다: 램프로 가는 길이 막혔습니다."
+
+msgid "{1} can't get off {2}'s deck: the ground past its ramp is too steep."
+msgstr "{1}은(는) {2}의 갑판에서 내릴 수 없습니다: 램프 너머의 지면이 너무 가파릅니다."
+
+msgid "{1} can't use {2}'s ramp: it ends in deep water."
+msgstr "{1}은(는) {2}의 램프를 쓸 수 없습니다: 끝이 깊은 물입니다."
+
+msgid "{1} doesn't fit through any of {2}'s lowered ramps."
+msgstr "{1}은(는) {2}의 내려진 램프 어느 것도 통과하지 못합니다."
+
+msgid "{1} stays on {2}'s deck: no ramp is down."
+msgstr "{1}은(는) {2}의 갑판에 머뭅니다: 내려진 램프가 없습니다."
+
+msgid "There is no room for {1} on {2}'s deck."
+msgstr "{2}의 갑판에 {1}을(를) 둘 자리가 없습니다."
+
+msgid "The vehicle is broken and needs repair."
+msgstr "차량이 고장 났다. 수리가 필요하다."
+
+msgid "The vehicle is damaged."
+msgstr "차량이 손상되었다."
+
+msgid "The vehicle is in good condition."
+msgstr "차량 상태가 좋다."
+
+msgid "Top speed (ideal)"
+msgstr "최고 속도(이상적)"
+
+msgid "Max speed"
+msgstr "최대 속도"
+
+msgid "Vehicle info"
+msgstr "차량 정보"
+
+msgid "Only furniture and turrets can be built on a vehicle."
+msgstr "탈것 위에는 가구와 포탑만 지을 수 있다."
+
+msgid "Turn lights off"
+msgstr "라이트 끄기"
+
+msgid "Turn lights on"
+msgstr "라이트 켜기"
+
+msgid "{1} is too heavy for this hill."
+msgstr "{1}은(는) 너무 무거워서 이 언덕을 오를 수 없습니다."
+
+msgid "{1} got stuck and stopped."
+msgstr "{1}이(가) 갇혀서 멈췄습니다."
+
+msgid "{1} found no way on and stopped."
+msgstr "{1}이(가) 길을 찾지 못해 멈췄습니다."
+
+msgid "The convoy stopped: {1} got stuck."
+msgstr "호송대가 멈췄습니다: {1}이(가) 갇혔습니다."
+
+msgid "The convoy stopped: {1} found no way on."
+msgstr "호송대가 멈췄습니다: {1}이(가) 길을 찾지 못했습니다."
+
+msgid "{1} found no way in time and stopped."
+msgstr "{1}이(가) 제한 시간 안에 길을 찾지 못해 멈췄습니다."
+
+msgid "The convoy stopped: {1} found no way in time."
+msgstr "호송대가 멈췄습니다: {1}이(가) 제한 시간 안에 길을 찾지 못했습니다."
+
+msgid "The convoy stopped: {1} is broken."
+msgstr "호송대가 멈췄습니다: {1}이(가) 고장 났습니다."
+
+msgid "The convoy stopped: {1} lost its driver."
+msgstr "호송대가 멈췄습니다: {1}의 운전자가 사라졌습니다."
+
+msgid "Condition"
+msgstr "상태"
+
+msgid "RPM"
+msgstr "RPM"
+
+msgid "RPM:"
+msgstr "RPM:"
+
+msgid "Off"
+msgstr "꺼짐"
+
+msgid "{1} needs water to be put on."
+msgstr "{1}은(는) 물 위에만 놓을 수 있습니다."
+
+msgid "{1} can't be put in deep water."
+msgstr "{1}은(는) 깊은 물에 놓을 수 없습니다."
+
+msgid "Set mode: fly and hover"
+msgstr "모드: 비행 후 제자리 비행"
+
+msgid "Set mode: fly and land"
+msgstr "모드: 비행 후 착륙"
+
+msgid "Mode:"
+msgstr "모드:"
+
+msgid "Fly and hover"
+msgstr "비행 후 제자리 비행"
+
+msgid "Fly and land"
+msgstr "비행 후 착륙"
+
+msgid "Vehicle toolbar"
+msgstr "차량 도구 모음"
+
+msgid "Vertical"
+msgstr "세로"
+
+msgid "Horizontal"
+msgstr "가로"
+
+msgid "Compact"
+msgstr "간략"
+
+msgid "Frameless"
+msgstr "테두리 없음"
+
+msgid "The vehicles stand one under the other instead of side by side."
+msgstr "차량을 옆으로 나란히 두지 않고 위아래로 늘어놓습니다."
+
+msgid "One line a vehicle: its driver's name and percentages in place of the bars."
+msgstr "차량마다 한 줄: 운전자 이름과 막대 대신 백분율을 표시합니다."
+
+msgid "No plate behind it, and clicks between the vehicles reach the world."
+msgstr "배경이 없고, 차량과 차량 사이를 클릭하면 게임 세계에 전달됩니다."
+
+msgid "The icons stand one under the other instead of side by side."
+msgstr "아이콘을 옆으로 나란히 두지 않고 위아래로 늘어놓습니다."
+
+msgid "Behaviour"
+msgstr "동작"
+
+msgid "Effects"
+msgstr "효과"
+
+msgid "Sounds"
+msgstr "소리"
+
+msgid "Tree and rock collisions"
+msgstr "나무와 바위 충돌"
+
+msgid "Trees, boulders and ruins stop vehicles. Off: only those the game itself gives a collision do. Takes effect after a restart of the game."
+msgstr "나무, 큰 바위, 폐허가 차량을 막습니다. 끄면 게임 자체에서 충돌이 있는 것만 막습니다. 게임을 다시 시작하면 적용됩니다."
+
+msgid "Route search limit (seconds)"
+msgstr "경로 탐색 제한 시간(초)"
+
+msgid "How long the search for a ground vehicle's way may take. After that the best way found so far is taken, or the order is given up."
+msgstr "지상 차량의 길 찾기에 쓸 수 있는 시간. 지나면 그때까지 찾은 가장 좋은 길로 가거나 명령을 포기합니다."
+
+msgid "Show current routes on the map"
+msgstr "현재 경로를 지도에 표시"
+
+msgid "The ways of the vehicles under way, as lines on the world map with a marker on each goal."
+msgstr "이동 중인 차량의 길을 세계 지도에 선으로 그리고 목적지마다 표시를 남깁니다."
+
+msgid "Developer tools"
+msgstr "개발자 도구"
+
+msgid "The Vehicles window that spawns vehicles and switches cheats, the test keys and the test commands. The same as vehicle-debug in the console."
+msgstr "차량을 소환하고 치트를 켜고 끄는 'Vehicles' 창, 테스트 키와 테스트 명령어. 콘솔의 vehicle-debug와 같습니다."
+
+msgid "Tracks"
+msgstr "자국"
+
+msgid "Tracks of tyres and belts and the footprints of walkers on soft ground. They need Ground trails in the graphics settings."
+msgstr "부드러운 땅에 남는 타이어와 궤도 자국, 보행 기계의 발자국. 그래픽 설정의 '지면 흔적'이 필요합니다."
+
+msgid "Dust"
+msgstr "먼지"
+
+msgid "Dust from wheels that spin or slide, and from the ground under a helicopter's rotor."
+msgstr "헛돌거나 미끄러지는 바퀴와 헬리콥터 로터 아래 땅에서 이는 먼지."
+
+msgid "Water spray"
+msgstr "물보라"
+
+msgid "Spray at the bow, waves breaking on the hull, and the water that side thrusters churn up."
+msgstr "뱃머리의 물보라, 선체에 부서지는 파도, 측면 추진기가 휘젓는 물."
+
+msgid "Wakes"
+msgstr "항적"
+
+msgid "The foam a moving hull leaves on the water."
+msgstr "움직이는 선체가 물 위에 남기는 거품."
+
+msgid "Exhaust smoke"
+msgstr "배기 연기"
+
+msgid "Smoke from the exhausts of running engines."
+msgstr "작동 중인 엔진의 배기구에서 나오는 연기."
+
+msgid "Engines (%)"
+msgstr "엔진(%)"
+
+msgid "Engines and rotors."
+msgstr "엔진과 로터."
+
+msgid "Weapons (%)"
+msgstr "무기(%)"
+
+msgid "Shots of the vehicles' own weapons. The game's turrets on a vehicle go by the game's volume."
+msgstr "차량 자체 무기의 발사음. 차량에 실린 게임의 포탑은 게임 음량을 따릅니다."
+
+msgid "Explosions (%)"
+msgstr "폭발(%)"
+
+msgid "Exploding vehicles and shells."
+msgstr "차량과 포탄의 폭발."
+
+msgid "Other sounds (%)"
+msgstr "기타 소리(%)"
+
+msgid "Horns, walkers' steps, reloading, turret motors and breakdowns."
+msgstr "경적, 보행 기계의 발소리, 재장전, 포탑 모터, 고장."
+
+msgid "Speed limit for move orders: none, the vehicle's full speed."
+msgstr "이동 명령의 속도 제한: 없음, 차량의 최대 속력."
+
+msgid "Speed limit for move orders: {1}% of the vehicle's full speed."
+msgstr "이동 명령의 속도 제한: 차량 최대 속력의 {1}%."
+
+msgid "Flying height: {1,num} m above the ground."
+msgstr "비행 높이: 지면 위 {1,num} m."
+
+msgid "Flight mode: it lands where it is sent."
+msgstr "비행 모드: 보낸 곳에 착륙한다."
+
+msgid "Flight mode: it hovers where it is sent."
+msgstr "비행 모드: 보낸 곳에서 제자리 비행한다."
+
+msgid "Combat AI: auto. When attacked, the vehicle fights or keeps out of the way, by its own choice."
+msgstr "전투 AI: 자동. 공격받으면 차량이 스스로 판단해 싸우거나 피한다."
+
+msgid "Combat AI: evade. When attacked, the vehicle only keeps out of the way. Gunners still fire."
+msgstr "전투 AI: 회피. 공격받으면 차량이 피하기만 한다. 사수는 계속 쏜다."
+
+msgid "Combat AI: off. When attacked, the vehicle doesn't move by itself. Gunners still fire."
+msgstr "전투 AI: 끔. 공격받아도 차량이 스스로 움직이지 않는다. 사수는 계속 쏜다."
+
+msgid "Anchor: up."
+msgstr "닻: 올라가 있음."
+
+msgid "Anchor: moving."
+msgstr "닻: 움직이는 중."
+
+msgid "Anchor: down."
+msgstr "닻: 내려가 있음."
+
+msgid "Anchors: only some are down."
+msgstr "닻: 일부만 내려가 있음."
+
+msgid "Ramp: up."
+msgstr "경사판: 올라가 있음."
+
+msgid "Ramp: moving."
+msgstr "경사판: 움직이는 중."
+
+msgid "Ramp: down."
+msgstr "경사판: 내려가 있음."
+
+msgid "Ramps: only some are down."
+msgstr "경사판: 일부만 내려가 있음."
+
+msgid "Lights: auto. They are on at night while somebody drives."
+msgstr "라이트: 자동. 누군가 운전하는 동안 밤에 켜집니다."
+
+msgid "Lights: off."
+msgstr "라이트: 꺼짐."
+
+msgid "Lower all ramps"
+msgstr "모든 경사판 내리기"
+
+msgid "Raise all ramps"
+msgstr "모든 경사판 올리기"
+
+msgid "Click: next. Right click: previous."
+msgstr "클릭: 다음. 우클릭: 이전."
+
+msgid "Click: {1}"
+msgstr "클릭: {1}"
+
+msgid "The vehicles differ: this is the first one's. A click sets them all."
+msgstr "차량마다 다르다: 첫 번째 차량의 상태이다. 클릭하면 모두 설정한다."
+
+msgid "Set flying height: {1,num} m"
+msgstr "비행 높이: {1,num} m"
+
+msgid "Set combat AI: auto"
+msgstr "전투 AI: 자동"
+
+msgid "Set combat AI: evade"
+msgstr "전투 AI: 회피"
+
+msgid "Set combat AI: off"
+msgstr "전투 AI: 끔"
+
+msgid "Altitude:"
+msgstr "고도:"
+
+msgid "{1,num} m"
+msgstr "{1,num} m"
+
+msgid "{1} is too heavy to take off."
+msgstr "{1}은(는) 너무 무거워 이륙할 수 없다."
+
+msgid "Let go"
+msgstr "놓기"
+
+msgid "{1} (on {2})"
+msgstr "{1}({2})"
+
+msgid "{1} is destroyed and can't be repaired."
+msgstr "{1}이(가) 파괴되어 수리할 수 없습니다."
+
+msgid "The vehicle is destroyed and can't be repaired."
+msgstr "차량이 파괴되어 수리할 수 없습니다."
+
+msgid "The convoy stopped: {1} was thrown from {2}."
+msgstr "호송대가 멈췄습니다: {1}이(가) {2}에서 튕겨 나갔습니다."
+
+msgid "{1} was thrown from {2}: it stopped."
+msgstr "{1}이(가) {2}에서 튕겨 나가 차량이 멈췄습니다."
+
+msgid "{1}, {2}"
+msgstr "{1}, {2}"
+
+msgid "Vehicle seat"
+msgstr "차량 좌석"
+
+msgid "Repairing vehicle"
+msgstr "차량 수리 중"
+
+msgid "{1} finds no place to land within {2} m: it stays in the air, set to fly and hover."
+msgstr "{1}은(는) {2} m 안에서 착륙할 곳을 찾지 못했습니다: 공중에 머물며 제자리 비행으로 설정됩니다."
+
+msgid "{1} ran aground and stopped."
+msgstr "{1}이(가) 좌초되어 멈췄습니다."
+
+msgid "The convoy stopped: {1} ran aground."
+msgstr "호송대가 멈췄습니다: {1}이(가) 좌초되었습니다."
+
+msgid "The flight stopped: {1} dropped out."
+msgstr "편대가 멈췄습니다: {1}이(가) 이탈했습니다."
+
+msgid "The flight stopped: {1} got stuck."
+msgstr "편대가 멈췄습니다: {1}이(가) 갇혔습니다."
+
+msgid "The flight stopped: {1} is broken."
+msgstr "편대가 멈췄습니다: {1}이(가) 고장 났습니다."
+
+msgid "The flight stopped: {1} lost its pilot."
+msgstr "편대가 멈췄습니다: {1}의 조종사가 사라졌습니다."
+
+msgid "The convoy stopped: {1} is out of fuel."
+msgstr "호송대가 멈췄습니다: {1}의 연료가 떨어졌습니다."
+
+msgid "The convoy stopped: {1} lies at anchor."
+msgstr "호송대가 멈췄습니다: {1}이(가) 정박 중입니다."
+
+msgid "The convoy stopped: {1} can't go on."
+msgstr "호송대가 멈췄습니다: {1}이(가) 더 갈 수 없습니다."
+
+msgid "The flight stopped: {1} is out of fuel."
+msgstr "편대가 멈췄습니다: {1}의 연료가 떨어졌습니다."
+
+msgid "Vehicles: tech preview"
+msgstr "차량: 기술 미리보기"
+
+msgid "Welcome to the tech preview of the Meitou Vehicle Framework."
+msgstr "Meitou Vehicle Framework의 기술 미리보기에 오신 것을 환영합니다."
+
+msgid "Limitations"
+msgstr "제한 사항"
+
+msgid "- Vehicles are not part of the world yet: spawn them in the Vehicles window, opened with {1} or from Mods in the debug menu ({2})."
+msgstr "- 차량은 아직 세계에 통합되지 않았습니다. {1} 키나 디버그 메뉴({2})의 'Mods'로 여는 'Vehicles' 창에서 소환하세요."
+
+msgid "- Vehicles are not part of the world yet: spawn them in the Vehicles window, opened from Mods in the debug menu ({1})."
+msgstr "- 차량은 아직 세계에 통합되지 않았습니다. 디버그 메뉴({1})의 'Mods'로 여는 'Vehicles' 창에서 소환하세요."
+
+msgid "- NPCs can't use vehicles and have no good weapons against them."
+msgstr "- NPC는 차량을 쓸 수 없고 차량에 맞설 좋은 무기도 없습니다."
+
+msgid "Basics"
+msgstr "기본"
+
+msgid "- Every way to interact with a vehicle is in its right-click menu."
+msgstr "- 차량과 상호작용하는 모든 방법은 우클릭 메뉴에 있습니다."
+
+msgid "- Vehicle info in that menu opens a window that controls the whole vehicle."
+msgstr "- 그 메뉴의 '차량 정보'는 차량 전체를 다루는 창을 엽니다."
+
+msgid "- Two ways to drive: hold the right button to steer directly, or click once to let the driver find the way."
+msgstr "- 운전 방법은 두 가지입니다. 오른쪽 버튼을 누른 채 직접 조종하거나, 한 번 클릭해 운전자가 길을 찾게 합니다."
+
+msgid "- Seats, refuelling and repairs (Engineer) can be given to characters as jobs."
+msgstr "- 좌석, 급유, 수리(엔지니어)는 캐릭터에게 작업으로 맡길 수 있습니다."
+
+msgid "Systems"
+msgstr "시스템"
+
+msgid "- Engines, tires, armor and weapons are items, changed in the vehicle's window."
+msgstr "- 엔진, 타이어, 장갑, 무기는 아이템이며 차량 창에서 교체합니다."
+
+msgid "- Engines burn fuel: refuel a vehicle with the game's Fuel items."
+msgstr "- 엔진은 연료를 소모합니다. 게임의 연료 아이템으로 급유하세요."
+
+msgid "- A running engine makes electricity for lamps, weapons and buildings on a deck."
+msgstr "- 작동 중인 엔진은 조명, 무기, 갑판 위 건물에 전력을 공급합니다."
+
+msgid "- Weapons use the vehicle's ammo store, and a crew without orders defends itself."
+msgstr "- 무기는 차량의 탄약고를 쓰고, 명령이 없는 승무원은 스스로 방어합니다."
+
+msgid "- The Meitou interface shows a toolbar and a HUD for the vehicles you drive."
+msgstr "- Meitou 인터페이스는 운전 중인 차량의 도구 모음과 HUD를 보여 줍니다."
+
+msgid "Acknowledged"
+msgstr "확인"
+
+msgid "Feedback is welcome: on the Steam Workshop page, in the repository's issues or on the MeitouClient Discord."
+msgstr "피드백을 환영합니다: Steam 창작마당 페이지, 저장소의 이슈, 또는 MeitouClient 디스코드에 남겨 주세요."
+
+msgid "{1} can't move without: {2}."
+msgstr "{1}은(는) 움직일 수 없습니다. 없는 것: {2}."
+
+msgid "{1} can't move: not enough power for what is fitted."
+msgstr "{1}은(는) 움직일 수 없습니다. 장착한 것에 비해 출력이 부족합니다."
+
+msgid "A wreck's components can't be changed."
+msgstr "잔해의 부품은 바꿀 수 없습니다."
+
+msgid "Components can't be changed while the vehicle is moving."
+msgstr "차량이 움직이는 동안에는 부품을 바꿀 수 없습니다."
+
+msgid "Not installed"
+msgstr "장착 안 됨"
+
+msgid "Back"
+msgstr "뒤로"
+
+msgid "N/A"
+msgstr "해당 없음"
+
+msgid "Turrets"
+msgstr "포탑"
+
+msgid "{1} x {2}"
+msgstr "{1} × {2}"
+
+msgid "{1} x ({2} x {3})"
+msgstr "{1} × ({2} × {3})"
+
+msgid "Fits:"
+msgstr "장착 가능:"
+
+msgid "Ammo:"
+msgstr "탄약:"
+
+msgid "That component doesn't fit this slot."
+msgstr "그 부품은 이 슬롯에 맞지 않습니다."
+
+msgid "That is not a vehicle component."
+msgstr "그것은 차량 부품이 아닙니다."
+
+msgid "The vehicle has no such slot."
+msgstr "이 차량에는 그런 슬롯이 없습니다."
+
+msgid "The vehicle is gone."
+msgstr "차량이 더 이상 없습니다."
+
+msgid "By power"
+msgstr "출력 기준"
+
+msgid "By gearbox"
+msgstr "변속기 기준"
+
+msgid "Drag"
+msgstr "저항"
+
+msgid "{1} (limit)"
+msgstr "{1} (한계)"
+
+msgid "Electricity"
+msgstr "전력"
+
+msgid "Generator load"
+msgstr "발전기 부하"
+
+msgid "Without power"
+msgstr "전력 없음"
+
+msgid "lights"
+msgstr "조명"
+
+msgid "turrets: {1}"
+msgstr "포탑: {1}"
+
+msgid "Generates"
+msgstr "발전량"
+
+msgid "buildings: {1}"
+msgstr "건물: {1}"
+
+msgid "Batteries"
+msgstr "배터리"
+
+msgid "Parts"
+msgstr "부품"
+
+msgid "Overview"
+msgstr "개요"
+
+msgid "Drive"
+msgstr "구동"
+
+msgid "In use"
+msgstr "사용 중"
+
+msgid "{1} can't move: it is out of fuel."
+msgstr "{1}은(는) 움직일 수 없습니다. 연료가 떨어졌습니다."
+
+msgid "No fuel for {1}: none carried, in its storage or in a vehicle standing near."
+msgstr "{1}에 넣을 연료가 없습니다. 가진 것도, 보관함에도, 근처에 멈춘 차량에도 없습니다."
+
+msgid "Somebody is refuelling {1} already."
+msgstr "누군가 이미 {1}에 연료를 넣고 있습니다."
+
+msgid "Refuelling"
+msgstr "급유 중"
+
+msgid "Refuel"
+msgstr "급유"
+
+msgid "Fuel"
+msgstr "연료"
+
+msgid "{1} / {2} l"
+msgstr "{1} / {2} L"
+
+msgid "Consumption"
+msgstr "소비"
+
+msgid "{1} l/h"
+msgstr "{1} L/시"
+
+msgid "Lasts"
+msgstr "지속"
+
+msgid "{1} h"
+msgstr "{1}시간"
+
+msgid "{1} l/100 km"
+msgstr "{1} L/100 km"
+
+msgid "Range"
+msgstr "항속 거리"
+
+msgid "{1} km"
+msgstr "{1} km"
+
+msgid "Tank"
+msgstr "탱크"
+
+msgid "{1} l"
+msgstr "{1} L"
+
+msgid "Drawing fuel"
+msgstr "연료 받는 중"
+
+msgid "Transport tank"
+msgstr "수송 탱크"
+
+msgid "Several workers at once"
+msgstr "여러 일꾼이 동시에"
+
+msgid "Built-in tanks"
+msgstr "내장 탱크"
+
+msgid "Internal tanks"
+msgstr "내부 탱크"
+
+msgid "Transport tanks"
+msgstr "수송 탱크"
+
+msgid "{1} / {2} l, not for its engine"
+msgstr "{1} / {2} L, 자체 엔진용 아님"
+
+msgid "{1} more tanks"
+msgstr "탱크 {1}개 더"
+
+msgid "Gives"
+msgstr "공급"
+
+msgid "Takes"
+msgstr "수급"
+
+msgid "{1}'s tanks that lack fuel do not take fuel."
+msgstr "{1}의 연료가 부족한 탱크는 연료를 받지 않습니다."
+
+msgid "{1}'s tanks that lack fuel take only spare fuel, and other vehicles still need it."
+msgstr "{1}의 연료가 부족한 탱크는 남는 연료만 받으며, 다른 차량에 아직 연료가 필요합니다."
+
+msgid "Gives fuel when fitted"
+msgstr "장착 시 연료 공급"
+
+msgid "Takes no fuel when fitted"
+msgstr "장착 시 연료 수급 안 함"
+
+msgid "Use"
+msgstr "사용"
+
+msgid "{1} can't move: it is out of fuel in the tanks its engine uses."
+msgstr "{1}은(는) 움직일 수 없다: 엔진이 쓰는 탱크에 연료가 없다."
+
+msgid "{1}: its engine burns this tank. {2}: workers may take its fuel for other tanks. {3}: workers refuel it, with {2} on only from spare fuel."
+msgstr "{1}: 엔진이 이 탱크의 연료를 태운다. {2}: 작업자가 다른 탱크를 위해 연료를 빼 갈 수 있다. {3}: 작업자가 급유한다({2}이(가) 켜져 있으면 남는 연료로만)."
+
+msgid "{1}: workers may take its fuel for other tanks. {2}: workers refuel it, with {1} on only from spare fuel."
+msgstr "{1}: 작업자가 다른 탱크를 위해 연료를 빼 갈 수 있다. {2}: 작업자가 급유한다({1}이(가) 켜져 있으면 남는 연료로만)."
+
+msgid "Not used by the engine when fitted"
+msgstr "장착해도 엔진이 쓰지 않음"
+
+msgid "Ammo store"
+msgstr "탄약고"
+
+msgid "The ammo store takes only ammunition."
+msgstr "탄약고에는 탄약만 넣을 수 있습니다."
+
+msgid "This storage doesn't take that."
+msgstr "이 보관함에는 넣을 수 없습니다."
+
+msgid "Casualties: {1}"
+msgstr "사상자: {1}"
+
+msgid "The water is too deep to anchor here."
+msgstr "여기는 물이 너무 깊어 닻을 내릴 수 없다."
+
+msgid "The anchor can't be weighed while the ramp is down."
+msgstr "경사판이 내려가 있는 동안에는 닻을 올릴 수 없다."
+
+msgid "The ramp can only be lowered at anchor or aground."
+msgstr "경사판은 정박 중이거나 바닥에 닿아 있을 때만 내릴 수 있다."
+
+msgid "{1} lies at anchor: weigh the anchor first."
+msgstr "{1}은(는) 정박 중이다: 먼저 닻을 올려라."
+
+msgid "{1} can't attack: nobody aboard works an armed weapon."
+msgstr "{1}은(는) 공격할 수 없다: 무장된 무기를 다루는 탑승자가 없다."
+
+msgid "Drop anchor"
+msgstr "닻 내리기"
+
+msgid "Weigh anchor"
+msgstr "닻 올리기"
+
+msgid "{1} ({2})"
+msgstr "{1} ({2})"
+
+msgid "Board"
+msgstr "탑승하기"
+
+msgid "Change seat"
+msgstr "좌석 옮기기"
+
+msgid "Put in"
+msgstr "태우기"
+
+msgid "Pilot"
+msgstr "조종사"
+
+msgid "Helmsman"
+msgstr "조타수"
+
+msgid "Driver"
+msgstr "운전사"
+
+msgid "Gunners"
+msgstr "사수"
+
+msgid "Passengers"
+msgstr "승객"
+
+msgid "{1} has this seat as a job"
+msgstr "{1}의 작업으로 지정된 좌석"
+
+msgid "Hold Shift to give the seat as a job."
+msgstr "Shift를 누른 채 고르면 좌석을 작업으로 맡깁니다."
+
+msgid "Storage {1}"
+msgstr "보관함 {1}"
+
+msgid "Ammunition"
+msgstr "탄약"
+
+msgid "{1} of {2} cells taken, {3} kg"
+msgstr "{2}칸 중 {1}칸 사용 중, {3} kg"
+
+msgid "Weapons"
+msgstr "무기"
+
+msgid "All weapons"
+msgstr "모든 무기"
+
+msgid "Armed"
+msgstr "무장"
+
+msgid "Ready"
+msgstr "준비됨"
+
+msgid "Reloading"
+msgstr "재장전 중"
+
+msgid "Disarmed"
+msgstr "무장 해제"
+
+msgid "No power"
+msgstr "전력 없음"
+
+msgid "No ammo"
+msgstr "탄약 없음"
+
+msgid "No gunner"
+msgstr "사수 없음"
+
+msgid "Gunner down"
+msgstr "사수 쓰러짐"
+
+msgid "No driver"
+msgstr "운전자 없음"
+
+msgid "Driver down"
+msgstr "운전자 쓰러짐"
+
+msgid "No pilot"
+msgstr "조종사 없음"
+
+msgid "Pilot down"
+msgstr "조종사 쓰러짐"
+
+msgid "No helmsman"
+msgstr "조타수 없음"
+
+msgid "Helmsman down"
+msgstr "조타수 쓰러짐"
+
+msgid "{1} + {2} carried"
+msgstr "{1} + 휴대 {2}"
+
+msgid "Shots in the vehicle's ammo store, for every weapon that takes them, and what the gunner carries"
+msgstr "탈것의 탄약고에 있는 발수(그 탄을 쓰는 모든 무기가 함께 쓴다)와 사수가 지닌 발수"
+
+msgid "{1} more weapons"
+msgstr "무기 {1}개 더"
+
+msgid "{1}: switched off, a weapon neither aims nor fires and draws no electricity, and its gunner's seat is an ordinary one. {2}: its gunner picks the targets; switched off, it fires only at the one you order."
+msgstr "{1}: 끄면 무기가 조준도 사격도 하지 않고 전력도 쓰지 않으며, 사수 자리는 보통 좌석이 된다. {2}: 사수가 스스로 목표를 고른다. 끄면 명령한 목표에만 쏜다."
+
+msgid "Inventory"
+msgstr "인벤토리"
+
+msgid "{1} / {2} cells"
+msgstr "{1} / {2} 칸"
+
+msgid "Open"
+msgstr "열기"
+
+msgid "Fire at will"
+msgstr "자유 사격"
+
+msgid "Vehicle status"
+msgstr "차량 상태"
+
+msgid "{1}%"
+msgstr "{1}%"
+
+msgid "{1} belongs to another clan."
+msgstr "{1}은(는) 다른 클랜의 것입니다."
+
+msgid "{1} doesn't work in multiplayer yet."
+msgstr "{1}은(는) 아직 멀티플레이에서 작동하지 않습니다."
+
+msgid "Pick up"
+msgstr "집어 들기"
+
+msgid "{1} must be repaired before it is picked up."
+msgstr "{1}은(는) 수리한 뒤에야 집어 들 수 있다."
+
+msgid "{1} can't be picked up while somebody pulls it or rides on it."
+msgstr "누군가 끌거나 타고 있는 동안에는 {1}을(를) 집어 들 수 없다."
+
+msgid "{1} can't be picked up until it is empty."
+msgstr "{1}은(는) 비어 있어야 집어 들 수 있다."
+
+msgid "{1} has no room for {2}."
+msgstr "{1}에게는 {2}을(를) 넣을 공간이 없다."
+
+msgid "Get in: everyone who has a seat in these vehicles as a job, even with their jobs switched off."
+msgstr "탑승하기: 이 차량들의 좌석을 작업으로 맡은 모두. 작업을 꺼 둔 사람도 탑니다."
+
+msgid "Get in: nobody has a seat in these vehicles as a job. Hold Shift while choosing a seat to give it as one."
+msgstr "탑승하기: 이 차량들의 좌석을 작업으로 맡은 사람이 없습니다. Shift를 누른 채 좌석을 고르면 작업으로 맡깁니다."
+
+msgid "Get in: everyone who can is in already."
+msgstr "탑승하기: 탈 수 있는 사람은 이미 모두 탔습니다."
+
+msgid "Select all drivers: everyone at the controls now."
+msgstr "모든 운전자 선택: 지금 운전석에 있는 모두."
+
+msgid "Select all drivers: nobody is at the controls."
+msgstr "모든 운전자 선택: 운전석에 아무도 없습니다."
+
+msgid "Shift-click: add them to the selection"
+msgstr "Shift+클릭: 선택에 추가"
+
+msgid "Click: select the driver"
+msgstr "클릭: 운전자 선택"
+
+msgid "Shift-click: add to or remove from the selection"
+msgstr "Shift+클릭: 선택에 추가하거나 제외"
+
+msgid "Right click: vehicle info"
+msgstr "우클릭: 차량 정보"
+
+msgid "On foot"
+msgstr "도보"
+
+msgid "Aboard"
+msgstr "탑승 중"
+
+msgid "Other vehicle"
+msgstr "다른 차량"
+
+msgid "Nobody in this squad drives a vehicle."
+msgstr "이 분대에는 차량을 운전하는 사람이 없습니다."
+
+msgid "Squad's vehicles: everyone gets in"
+msgstr "분대 차량: 모두 탑승"
+
+msgid "Squad's vehicles: select all drivers"
+msgstr "분대 차량: 모든 운전자 선택"
+
+msgid "Only a garru or a bull goes in the shafts."
+msgstr "가루나 황소만 수레채에 맬 수 있습니다."
+
+msgid "{1} is too big for the shafts."
+msgstr "{1}은(는) 너무 커서 수레채에 맬 수 없습니다."
+
+msgid "{1} is too small for the shafts."
+msgstr "{1}은(는) 너무 작아서 수레채에 맬 수 없습니다."
+
+msgid "{1} needs a garru or a bull in the shafts."
+msgstr "{1}을(를) 움직이려면 가루나 황소를 수레채에 매야 합니다."
+
+msgid "Harness"
+msgstr "매기"
+
+msgid "Harness {1}"
+msgstr "{1} 매기"
+
+msgid "Unharness"
+msgstr "풀기"
+
+msgid "Theft"
+msgstr "도난"
+
+msgid "Players can steal vehicles"
+msgstr "플레이어가 차량을 훔칠 수 있음"
+
+msgid "In multiplayer another clan's vehicle can be taken while nobody looks after it. Off: only its own clan uses it, and one already stolen can still be taken back."
+msgstr "멀티플레이에서는 아무도 지키지 않는 다른 클랜의 차량을 가져갈 수 있습니다. 끄면: 주인 클랜만 사용하며, 이미 도난당한 차량은 되찾을 수 있습니다."
+
+msgid "Guard radius (m)"
+msgstr "경비 반경 (m)"
+
+msgid "A vehicle is guarded while somebody of its clan sits in it or stands this near."
+msgstr "주인 클랜의 누군가가 타고 있거나 이 거리 안에 있으면 차량은 지켜지는 상태입니다."
+
+msgid "Days until a stolen vehicle is the thief's"
+msgstr "도난 차량이 도둑의 것이 되기까지의 일수"
+
+msgid "Game days, counted only while a player of the owners is connected. 0: it is the thief's as soon as one is."
+msgstr "게임 내 일수이며, 주인 클랜의 플레이어가 접속해 있는 동안만 셉니다. 0이면 주인 클랜의 플레이어가 접속하는 즉시 도둑의 것이 됩니다."
+
+msgid "The {1} is yours now."
+msgstr "{1}은(는) 이제 당신의 것입니다."
+
+msgid "Your {1} is lost to {2} for good."
+msgstr "{1}은(는) {2}에게 영영 넘어갔습니다."
+
+msgid "another clan"
+msgstr "다른 클랜"
+
+msgid "Take"
+msgstr "가져가기"
+
+msgid "Somebody is guarding it."
+msgstr "누군가 지키고 있습니다."
+
+msgid "It is locked. Break in first."
+msgstr "잠겨 있습니다. 먼저 강제로 열어야 합니다."
+
+msgid "Its owners are away and it stands in their outpost."
+msgstr "주인은 자리를 비웠고, 그들의 전초기지에 세워져 있습니다."
+
+msgid "Your {1} was taken near {2}."
+msgstr "{2} 근처에서 {1}을(를) 빼앗겼습니다."
+
+msgid "You have your {1} back."
+msgstr "{1}을(를) 되찾았습니다."
+
+msgid "You took the {1} of {2}."
+msgstr "{2}의 {1}을(를) 가져갔습니다."
+
+msgid "the wilds"
+msgstr "황야"
+
+msgid "It is stolen. You can't pack it up yet."
+msgstr "훔친 것입니다. 아직 포장할 수 없습니다."
+
+msgid "Break in"
+msgstr "강제로 열기"
+
+msgid "Breaking in"
+msgstr "강제로 여는 중"
+
+msgid "Somebody is already at it."
+msgstr "이미 누군가 작업 중입니다."
+
+msgid "Hours between parts taken from a stolen vehicle"
+msgstr "도난 차량에서 부품을 떼는 간격(시간)"
+
+msgid "Until it is the thief's, one part may be taken out for every this many game hours, counted as the days are."
+msgstr "도둑의 것이 되기 전까지, 게임 내 이 시간마다 부품 하나를 뗄 수 있습니다. 일수와 같은 방식으로 셉니다."
+
+msgid "You can take the next part in 1 hour."
+msgstr "다음 부품은 1시간 후에 뗄 수 있습니다."
+
+msgid "You can take the next part in {1} hours."
+msgstr "다음 부품은 {1}시간 후에 뗄 수 있습니다."
+
+msgid "Take its parts out first."
+msgstr "먼저 부품을 떼어 내세요."
+
+msgid "needs repair"
+msgstr "수리 필요"
+
+msgid "in use"
+msgstr "사용 중"
+
+msgid "not empty"
+msgstr "비우기 필요"
+
+msgid "take parts out"
+msgstr "부품 분리"
+
+msgid "stolen"
+msgstr "도난품"
+
+msgid "guarded"
+msgstr "감시 중"
+
+msgid "in their outpost"
+msgstr "거점 안"
+
+msgid "another clan's"
+msgstr "다른 클랜"
+
+msgid "moving"
+msgstr "이동 중"
+
+msgid "sea too rough"
+msgstr "파도 거셈"
+
+msgid "not anchored"
+msgstr "정박 필요"
+
+msgid "too deep"
+msgstr "너무 깊음"
+
+msgid "ramp is down"
+msgstr "경사판 내림"
+
+msgid "Vehicle status (multiplayer)"
+msgstr "차량 상태 (멀티플레이)"
