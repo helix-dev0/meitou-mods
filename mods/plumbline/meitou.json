@@ -1,0 +1,8 @@
+{
+  "id": "helix.plumbline",
+  "version": "0.1.1",
+  "apiVersion": 9,
+  "assemblies": ["Glizzmo.dll"],
+  "entry": "Plumbline.PlumblineMod",
+  "gameVersion": ">=0.52.0"
+}

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Build mode's internals the supported way (docs/modding.md "Reference package"): publicized references, so every member used is checked
+       when the mod is built. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>Glizzmo</AssemblyName>
+    <RootNamespace>Plumbline</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <MeitouPublicized>true</MeitouPublicized>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Meitou.References" Version="[$(MeitouVersion)]" />
+  </ItemGroup>
+</Project>

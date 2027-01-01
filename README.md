@@ -19,7 +19,9 @@ Code mods for [Meitou](https://github.com/VlcekM/MeitouClient), the open-source 
 | [Latchkey](mods/latchkey) | Your people unlock, pass and relock your own gates | 0.1.3 | 0.53.0 | server only | [release](../../releases) |
 | [Loudmouths](mods/loudmouths) | Voiced Speech Bubbles | 0.1.0 | 0.53.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866137707) |
 | [Party](mods/party) | Clan HUD and Squad Control | 0.4.6 | 0.52.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3861778571) |
+| [Glizzmo](mods/plumbline) | Flat, Easy Building Placement | 0.1.1 | 0.52.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3867538165) |
 | [Shared Dialogue](mods/shared-dialogue) | Conversations for the Whole Clan | 0.1.5 | 0.53.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864053668) |
+| [Stockroom](mods/stockroom) | Outpost Stock and Production | 0.1.0 | 0.53.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3867525057) |
 | [Vehicle Framework MP](mods/vehicle-framework-mp) | Vehicles for Multiplayer (early test version) | 0.2.0 | 0.61.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3868170120) |
 | [Wallwright](mods/wallwright) | Level, Curved and Joined Walls | 0.2.1 | 0.52.0 | server and players | [Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3864080917) |
 
